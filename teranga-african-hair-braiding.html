@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teranga African hair Braiding · Hair salon · Charlotte, NC</title>
+<meta name="description" content="Teranga African hair Braiding, hair salon at 3509 David Cox Rd, Charlotte, NC 28269. Call (704) 919-0300.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
+<style>
+/* Riso fluorescent pink and teal, glowing on a dark screen; copperplate script; one giant spreadsheet read in columns, right to left. */
+:root{--ground:#14060F;--ink:#FFE1F0;--pink:#FF48B0;--teal:#00838A;--u:8px;
+  --script:'Pinyon Script','Snell Roundhand','Apple Chancery','Segoe Script',cursive;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --s1:12px;--s2:15px;--s3:32px;--s4:46px;--s5:clamp(54px,8vw,104px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--s2)/1.55 var(--mono);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.38) 2px 3px),radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.55))}
+@media (prefers-reduced-motion:no-preference){body::after{animation:flick 6s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}48%{opacity:.88}49%{opacity:1}}}
+a{color:var(--pink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+.lab{font-size:var(--s1);letter-spacing:.14em;text-transform:uppercase}
+.glow{color:var(--pink);text-shadow:0 0 .25em rgba(255,72,176,.75)}
+.notice{padding:var(--u) calc(var(--u)*3);border-bottom:1px solid var(--teal);font-size:var(--s1)}
+
+/* spreadsheet chrome: the formula bar */
+.fbar{display:flex;gap:calc(var(--u)*2);align-items:center;padding:var(--u) calc(var(--u)*3);border-bottom:1px solid var(--teal);font-size:var(--s1);white-space:nowrap;overflow:hidden}
+.fbar b{border:1px solid var(--teal);padding:0 var(--u)}
+.fbar i{font-style:italic;color:var(--pink)}
+.letters{display:grid;grid-template-columns:repeat(8,1fr);margin:0 calc(var(--u)*3);border-inline:1px solid var(--teal);font-size:var(--s1);color:var(--ink);text-align:center}
+.letters span{border-right:1px solid var(--teal);border-bottom:1px solid var(--teal)}
+.letters span:last-child{border-right:0}
+[data-cell]{position:relative}
+[data-cell]::before{content:attr(data-cell);position:absolute;top:-1px;left:-1px;z-index:1;padding:0 6px;border:1px solid var(--teal);background:var(--ground);color:var(--ink);font:12px/1.5 var(--mono)}
+
+/* hero: a boarding pass with its stub; the countdown is the flight */
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 22rem;margin:0 calc(var(--u)*3) calc(var(--u)*3);border:1px solid var(--teal)}
+.main{padding:calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*3)}
+.pass h1{font:400 var(--s5)/1.05 var(--script);margin-top:var(--u);text-wrap:balance}
+.city{margin-top:var(--u);font-size:var(--s2)}
+.call{display:inline-block;margin-top:calc(var(--u)*2);padding:var(--u) calc(var(--u)*2);background:var(--pink);color:var(--ground);font:700 18px/1.3 var(--mono);text-decoration:none}
+.call:hover{background:var(--ink)}
+.count{margin-top:calc(var(--u)*3)}
+.digits{font:400 var(--s4)/1.2 var(--script);font-variant-numeric:tabular-nums}
+.digits span{font-family:var(--mono);font-size:.8em;font-weight:700;letter-spacing:-.02em}
+.stub{position:relative;padding:calc(var(--u)*3);border-left:2px dashed var(--teal)}
+.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--ground);border:1px solid var(--teal)}
+.stub::before{top:-13px}.stub::after{bottom:-13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
+.fields dt{font-size:var(--s1);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.stub p{margin-top:calc(var(--u)*2)}
+
+/* navigation: a tracklist with running times */
+.tracks{margin:0 calc(var(--u)*3) calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*2);border:1px solid var(--teal)}
+.tracks ol{list-style:none;padding:0;margin-top:var(--u);display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 calc(var(--u)*4)}
+.tracks a{display:flex;gap:calc(var(--u)*2);align-items:baseline;padding:var(--u) 0;border-bottom:1px dotted var(--teal);color:var(--ink);text-decoration:none}
+.tracks a:hover .t{color:var(--pink)}
+.tracks .t{flex:1;font:400 var(--s3)/1 var(--script)}
+.tracks .n,.tracks .rt{font-variant-numeric:tabular-nums}
+
+/* the giant spreadsheet: vertical columns, top to bottom, right to left (writing-mode on this full-width box only) */
+.frame{padding:0 calc(var(--u)*3) calc(var(--u)*3)}
+.cap{margin-bottom:var(--u)}
+.sheet{position:relative;width:100%;height:min(600px,calc(100svh - 120px));writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;overflow-x:auto;overflow-y:hidden;border:1px solid var(--teal);background:var(--ground);transform-origin:50% 100%;scrollbar-color:var(--teal) transparent}
+.row{flex:none;block-size:15rem;display:grid;grid-template-columns:3rem 26% 27% 23% minmax(0,1fr)}
+.row>*{padding:calc(var(--u)*1.5);border-block-end:1px solid var(--teal);border-inline-end:1px solid var(--teal)}
+.hd{block-size:4rem;color:var(--teal);font-size:var(--s1);letter-spacing:.12em;text-transform:uppercase}
+.rn{color:var(--teal);text-combine-upright:all;font-variant-numeric:tabular-nums;text-align:center}
+.a{font:400 var(--s3)/1.25 var(--script)}
+.c{font:400 var(--s3)/1.25 var(--script);color:var(--teal);filter:brightness(1.6)}
+.c a{font:700 var(--s1)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.d{position:relative;font-size:var(--s1);letter-spacing:.1em;text-transform:uppercase}
+.tk .d{background:var(--pink);color:var(--ground);border-inline-start:2px dashed var(--ground);font-weight:700}
+.tk .d::before,.tk .d::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--ground)}
+.tk .d::before{left:-9px}.tk .d::after{right:-9px}
+.mo .frame{position:sticky;top:0;height:100svh;padding-top:calc(var(--u)*2);perspective:900px;perspective-origin:50% -30%;overflow:hidden}
+.mo .sheet{overflow:hidden}
+
+.gate{margin:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*3);border:1px solid var(--teal);display:grid;gap:var(--u)}
+.gate h2{font:400 var(--s4)/1.1 var(--script)}
+
+@media (max-width:760px){
+  .pass{grid-template-columns:1fr;margin:0 calc(var(--u)*2) calc(var(--u)*2)}
+  .letters{margin-inline:calc(var(--u)*2)}
+  .main,.stub{padding:calc(var(--u)*2)}
+  .stub{border-left:0;border-top:2px dashed var(--teal)}
+  .stub::before,.stub::after{top:-13px;bottom:auto}
+  .stub::before{left:-13px}.stub::after{left:auto;right:-13px}
+  .tracks,.frame,.gate{margin-inline:calc(var(--u)*2)}
+  .frame{padding:0 0 calc(var(--u)*2)}
+  .row{block-size:13rem}
+}
+a[href^="tel:"]{white-space:nowrap}
+</style>
+</head>
+<body>
+<p class="notice" role="note">Free preview made for Teranga African hair Braiding. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="fbar" aria-hidden="true"><b>A1</b><i>fx</i><span id="formula">=COUNTDOWN(DATE(2026,12,25))</span></div>
+
+<div class="letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+<header class="pass" data-cell="A1:H12">
+  <div class="main">
+    <p class="lab">Boarding pass · Flight TRG 1225</p>
+    <h1 class="glow">Teranga African hair Braiding</h1>
+    <p class="city">Hair salon · African braiding · Charlotte, NC</p>
+    <a class="call" href="tel:+17049190300">Call (704) 919-0300</a>
+    <div class="count">
+      <p class="lab">Christmas Day boards in</p>
+      <p class="digits glow" id="count"><span>22</span> days <span>00</span> hrs <span>00</span> min <span>00</span> sec</p>
+      <p>Braids take time in the chair. Book your holiday style ahead.</p>
+    </div>
+  </div>
+  <div class="stub">
+    <dl class="fields">
+      <div><dt>Passenger</dt><dd>You</dd></div>
+      <div><dt>From</dt><dd>Charlotte, NC</dd></div>
+      <div><dt>Gate</dt><dd>3509 David Cox Rd</dd></div>
+      <div><dt>Boarding</dt><dd>When you call</dd></div>
+    </dl>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Teranga%20African%20hair%20Braiding%203509%20David%20Cox%20Rd%2C%20Charlotte%2C%20NC%2028269" target="_blank" rel="noopener">★ 4.8 from 102 Google reviews</a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Teranga%20African%20hair%20Braiding%203509%20David%20Cox%20Rd%2C%20Charlotte%2C%20NC%2028269" target="_blank" rel="noopener">Get directions</a></p>
+  </div>
+</header>
+
+<nav class="tracks" aria-label="Tracklist" data-cell="A13:H15">
+  <p class="lab">Tracklist · running times are reading times</p>
+  <ol>
+    <li><a href="#r1"><span class="n">01</span><span class="t">Teranga</span><span class="rt" data-rows="r1">0:10</span></a></li>
+    <li><a href="#r2"><span class="n">02</span><span class="t">Styles</span><span class="rt" data-rows="r2 r3 r4 r5">0:30</span></a></li>
+    <li><a href="#r6"><span class="n">03</span><span class="t">Seat classes</span><span class="rt" data-rows="r6">0:10</span></a></li>
+    <li><a href="#r7"><span class="n">04</span><span class="t">Gate</span><span class="rt" data-rows="r7">0:10</span></a></li>
+  </ol>
+</nav>
+
+<section class="track" aria-label="Sheet 1">
+  <div class="frame">
+    <p class="cap lab">Sheet 1 · read down, then leftward · Sample services — the owner confirms the real list</p>
+    <div class="sheet" role="region" aria-label="Spreadsheet, read in columns top to bottom, right to left" tabindex="0">
+      <div class="row hd" aria-hidden="true"><span>#</span><span>A · Style</span><span>B · Notes</span><span>C · Class</span><span>D · Stub</span></div>
+      <div class="row" id="r1"><span class="rn">1</span><h2 class="a glow">Teranga</h2><p class="b">The Wolof word for hospitality. A hair salon for African braiding at 3509 David Cox Rd, Charlotte.</p><p class="c">All classes</p><p class="d">Free preview · not live yet</p></div>
+      <div class="row tk" id="r2"><span class="rn">2</span><h3 class="a glow">Box braids</h3><p class="b">Square parts, braided to the length you choose.</p><p class="c">Business</p><p class="d">Admit one · Call for price</p></div>
+      <div class="row tk" id="r3"><span class="rn">3</span><h3 class="a glow">Knotless braids</h3><p class="b">Started from your own hair, so the root sits flat and light.</p><p class="c">First</p><p class="d">Admit one · Call for price</p></div>
+      <div class="row tk" id="r4"><span class="rn">4</span><h3 class="a glow">Cornrows</h3><p class="b">Braided flat to the scalp in rows, straight back or in a pattern.</p><p class="c">Economy</p><p class="d">Admit one · Call for price</p></div>
+      <div class="row tk" id="r5"><span class="rn">5</span><h3 class="a glow">Senegalese twists</h3><p class="b">Two-strand rope twists, smooth and even.</p><p class="c">Business</p><p class="d">Admit one · Call for price</p></div>
+      <div class="row" id="r6"><span class="rn">6</span><h2 class="a glow">Seat classes</h2><p class="b">First: long styles, the longest sit. Business: medium length. Economy: short styles and cornrows. Sample classes, no prices published.</p><p class="c">Pick one</p><p class="d"><a href="tel:+17049190300">Call for price</a></p></div>
+      <div class="row" id="r7"><span class="rn">7</span><h2 class="a glow">Gate</h2><p class="b">3509 David Cox Rd, Charlotte, NC 28269</p><p class="c"><a href="https://www.google.com/maps/search/?api=1&amp;query=Teranga%20African%20hair%20Braiding%203509%20David%20Cox%20Rd%2C%20Charlotte%2C%20NC%2028269" target="_blank" rel="noopener">Directions</a></p><p class="d"><a href="tel:+17049190300">(704) 919-0300</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="gate" data-cell="A30:H34">
+  <h2 class="glow">Final call</h2>
+  <p>3509 David Cox Rd, Charlotte, NC 28269 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Teranga%20African%20hair%20Braiding%203509%20David%20Cox%20Rd%2C%20Charlotte%2C%20NC%2028269" target="_blank" rel="noopener">Get directions</a></p>
+  <p><a class="call" href="tel:+17049190300">Call (704) 919-0300</a></p>
+  <p><a href="#r1">Back to the top of the sheet</a></p>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2, '0');
+
+// Hero: count down to the next Christmas Day.
+const nextXmas = d => { const x = new Date(d.getFullYear(), 11, 25); return d >= x ? new Date(d.getFullYear() + 1, 11, 25) : x; };
+const split = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; };
+console.assert(+nextXmas(new Date(2026, 11, 2)) === +new Date(2026, 11, 25) && nextXmas(new Date(2026, 11, 25, 9)).getFullYear() === 2027, 'countdown: next Christmas');
+console.assert(split(86400000 + 3661000).join() === '1,1,1,1' && split(-5).join() === '0,0,0,0', 'countdown: split into d h m s');
+const count = document.getElementById('count');
+const tick = () => {
+  const now = new Date(), x = nextXmas(now), [d, h, m, s] = split(x - now);
+  count.innerHTML = `<span>${d}</span> days <span>${pad(h)}</span> hrs <span>${pad(m)}</span> min` + (reduce ? '' : ` <span>${pad(s)}</span> sec`);
+  document.getElementById('formula').textContent = `=COUNTDOWN(DATE(${x.getFullYear()},12,25))`;
+};
+tick();
+if (!reduce) setInterval(tick, 1000);
+
+// Tracklist: running times are reading times at 200 words a minute.
+const runtime = words => { const s = Math.max(1, Math.round(words / 200 * 60)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
+console.assert(runtime(200) === '1:00' && runtime(130) === '0:39' && runtime(0) === '0:01', 'tracklist: running time');
+document.querySelectorAll('.rt').forEach(el => {
+  const words = el.dataset.rows.split(' ').reduce((n, id) => n + document.getElementById(id).textContent.trim().split(/\s+/).length, 0);
+  el.textContent = runtime(words);
+});
+
+// Motion: page scroll carries the sheet's columns past; while it moves the sheet lies back into a floor, then stands up.
+const track = document.querySelector('.track'), frame = track.querySelector('.frame'), sheet = track.querySelector('.sheet');
+const K = 120, C = 2 * Math.sqrt(K), DT = 1 / 120, MAX = 30; // critically damped spring chasing a push that decays
+let ang = 0, vel = 0, push = 0;
+const step = () => { vel += (K * (push - ang) - C * vel) * DT; ang += vel * DT; push *= Math.exp(-DT * 6); };
+{ push = MAX; let top = 0; for (let i = 0; i < 240; i++) { step(); top = Math.max(top, ang); } console.assert(top <= MAX && Math.abs(ang) < .5 && Math.abs(vel) < .5, 'tilt: a hard push settles flat within 2 s'); ang = vel = push = 0; }
+if (!reduce) {
+  document.documentElement.classList.add('mo');
+  const clamp = x => Math.min(1, Math.max(0, x));
+  let max = 0, raf = 0, carry = 0, last = 0, lastY = scrollY;
+  const size = () => { max = Math.max(0, sheet.scrollWidth - sheet.clientWidth); track.style.height = frame.offsetHeight + max + 'px'; };
+  const prog = () => { const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight; return span > 0 ? clamp(-r.top / span) : 0; };
+  const place = () => { sheet.scrollLeft = -prog() * max; }; // vertical-rl: 0 is the right edge, negative runs left
+  const loop = t => {
+    carry += Math.min(.1, (t - last) / 1000); last = t;
+    while (carry >= DT) { step(); carry -= DT; }
+    sheet.style.transform = `rotateX(${ang.toFixed(2)}deg)`;
+    if (push < .05 && Math.abs(ang) < .05 && Math.abs(vel) < .05) { ang = vel = push = 0; sheet.style.transform = ''; raf = 0; }
+    else raf = requestAnimationFrame(loop);
+  };
+  addEventListener('scroll', () => {
+    const dy = Math.abs(scrollY - lastY), p = prog(); lastY = scrollY;
+    place();
+    if (p > 0 && p < 1) { push = Math.min(MAX, push + dy * .12); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  }, {passive: true});
+  addEventListener('resize', () => { size(); place(); });
+  // Plain links and keyboard focus still reach every row: they scroll the page to where that row passes.
+  const toRow = el => {
+    const s = sheet.getBoundingClientRect(), r = el.getBoundingClientRect(), d = s.right - r.right - sheet.scrollLeft;
+    scrollTo({top: track.offsetTop + (max ? clamp(d / max) : 0) * (track.offsetHeight - frame.offsetHeight), behavior: 'smooth'});
+  };
+  document.querySelectorAll('a[href^="#r"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toRow(document.querySelector(a.hash)); history.replaceState(null, '', a.hash); }));
+  sheet.addEventListener('focusin', e => { const row = e.target.closest('.row'); if (row) toRow(row); });
+  size(); place();
+  if (/^#r\d$/.test(location.hash)) toRow(document.querySelector(location.hash));
+}
+</script>
+</body>
+</html>

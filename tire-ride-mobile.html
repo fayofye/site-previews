@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tire &amp; Ride Mobile · Tire shop · Atlanta, GA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Archivo+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Hi-vis orange and navy. A sideways stack of classified-ad cards; every link is a numbered note. */
+:root{--navy:#0B1D3A;--orange:#FF6B00;--paper:#FFF4E6;--u:8px;
+  --neon:'Monoton','Arial Black',Impact,sans-serif;--ad:'Archivo Narrow','Arial Narrow','Roboto Condensed',sans-serif;
+  --w:min(86vw,540px);--stack:14px;--ov:56px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--navy);color:var(--paper);font:18px/1.4 var(--ad);overflow:hidden}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.c1 :focus-visible,.c4 :focus-visible,.c2 :focus-visible{outline-color:var(--navy)}
+sup{font:700 .72em/0 var(--ad);vertical-align:.5em;margin-right:2px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*3);background:var(--paper);color:var(--navy);font:14px/1.35 var(--ad);border-bottom:3px solid var(--orange)}
+/* horizontal-only reading, after library lay-01; cards stick at the left and pile into a stack */
+.strip{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*4);scrollbar-color:var(--orange) var(--navy);overscroll-behavior-x:contain}
+.card{position:sticky;left:calc(var(--i) * var(--stack));flex:0 0 var(--w);display:flex;flex-direction:column;gap:calc(var(--u)*2);padding:calc(var(--u)*3) calc(var(--u)*3 + var(--ov)) calc(var(--u)*3) calc(var(--u)*3);overflow-y:auto;rotate:var(--r);border:3px solid var(--navy)}
+.card+.card{margin-left:calc(var(--ov) * -1)}
+.c4{padding-right:calc(var(--u)*3)}
+.c1,.c4{background:var(--orange);color:var(--navy);box-shadow:10px 10px 0 var(--paper)}
+.c2{background:var(--paper);color:var(--navy);box-shadow:10px 10px 0 var(--orange);
+  background-image:radial-gradient(rgba(11,29,58,.28) 1.5px,transparent 2px);background-size:24px 24px}
+.c3{background:var(--navy);color:var(--paper);border-color:var(--orange);box-shadow:10px 10px 0 var(--orange)}
+.kick{margin:0;padding-bottom:var(--u);border-bottom:3px double currentColor;font:700 14px/1.2 var(--ad);letter-spacing:.14em;text-transform:uppercase}
+h1,h2{margin:0;font:400 clamp(26px,6.4vw,44px)/1.05 var(--neon);text-wrap:balance}
+h2{font-size:26px}
+p{margin:0;text-wrap:pretty}
+.giant{margin:0;font:400 clamp(96px,25vw,168px)/.9 var(--neon);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.under{font-weight:700}
+.call{margin-top:auto;align-self:flex-start;display:inline-block;padding:var(--u) calc(var(--u)*2);background:var(--navy);color:var(--paper);text-decoration:none;font:700 26px/1.1 var(--ad);box-shadow:6px 6px 0 var(--paper)}
+.call:hover{background:var(--paper);color:var(--navy);box-shadow:6px 6px 0 var(--navy)}
+.no{margin-top:auto;font:700 14px/1.2 var(--ad);letter-spacing:.08em;text-transform:uppercase}
+.label{align-self:flex-start;padding:2px var(--u);background:var(--navy);color:var(--paper);font:700 14px/1.4 var(--ad)}
+/* the board: specimens pinned */
+.board{position:relative;aspect-ratio:4/3;margin:0;padding:0;list-style:none}
+.board li{position:absolute;left:var(--x);top:var(--y);width:var(--w);padding:calc(var(--u)*2) var(--u) var(--u);background:var(--paper);border:2px solid var(--navy);box-shadow:5px 5px 0 var(--navy);rotate:var(--t,0deg);font-size:14px;line-height:1.3}
+.board li::before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--orange);border:2px solid var(--navy)}
+.board svg{display:block;width:100%;height:44px;margin-bottom:6px}
+.board b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+/* the price tag on a string */
+.hang{position:relative;flex:1;min-height:300px}
+.hang svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:12%;right:8%;top:120px;padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*7);background:var(--paper);color:var(--navy);rotate:-6deg;transform-origin:0 50%;
+  clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 calc(100% - 28px),0 28px);filter:drop-shadow(8px 8px 0 var(--orange))}
+.tag::before{content:"";position:absolute;left:14px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px var(--orange)}
+.tag p{margin-bottom:var(--u)}
+.tag .big{font:400 30px/1.05 var(--neon)}
+.ads{display:grid;gap:calc(var(--u)*2)}
+.ad{padding-top:var(--u);border-top:2px solid currentColor}
+.ad b{text-transform:uppercase;letter-spacing:.06em}
+.addr{font:700 26px/1.15 var(--ad)}
+/* footnotes: the only navigation */
+.notes{padding:var(--u) calc(var(--u)*3) calc(var(--u)*2);border-top:3px solid var(--orange)}
+.notes ol{columns:4 180px;column-gap:calc(var(--u)*3);margin:0;padding:0;list-style:none;font:14px/1.3 var(--ad)}
+.notes li{break-inside:avoid}
+.notes a{display:inline-flex;gap:6px;align-items:baseline;min-height:28px;padding-top:4px}
+.notes b{color:var(--orange);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){
+  :root{--stack:8px;--ov:20px}
+  .board{aspect-ratio:3/4}
+  .notes ol{columns:2}
+  .notes a{min-height:24px;padding-top:2px}
+  .strip{padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*3)}
+  .card{padding:calc(var(--u)*2) calc(var(--u)*2 + var(--ov)) calc(var(--u)*2) calc(var(--u)*2)}
+  .notes{padding:var(--u) calc(var(--u)*2)}
+  .tag{left:4%;right:2%;top:96px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Tire &amp; Ride Mobile. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<main class="strip" role="region" aria-label="Tire &amp; Ride Mobile, four cards; scrolls sideways" tabindex="0">
+
+ <section class="card c1" id="c1" tabindex="-1" style="--i:0;--r:-1.2deg" aria-labelledby="t1">
+  <p class="kick">Automotive · Tires · Atlanta, GA</p>
+  <p class="giant"><span id="count" aria-hidden="true">150</span><span class="sr">150</span></p>
+  <p class="under">Google reviews so far · <a href="https://www.google.com/maps/search/?api=1&query=Tire%20%26%20Ride%20Mobile%201192%20Pryor%20Rd%20SW%20Suite%20D%2C%20Atlanta%2C%20GA%2030315" target="_blank" rel="noopener"><sup>3</sup>★ 3.7 from 150 Google reviews</a></p>
+  <h1 id="t1">Tire &amp; Ride Mobile</h1>
+  <p>Tire shop. Pryor Rd SW, Suite D, Atlanta. Flats, swaps, sizes. Call first.</p>
+  <a class="call" href="tel:+14047490918"><sup>1</sup>Call (404) 749-0918</a>
+  <p class="no">Card 1 of 4 · scroll or swipe sideways →</p>
+ </section>
+
+ <section class="card c2" id="c2" tabindex="-1" style="--i:1;--r:1deg" aria-labelledby="t2">
+  <p class="kick">Classified · Services</p>
+  <h2 id="t2">The board</h2>
+  <span class="label">Sample services — the owner confirms the real list</span>
+  <ul class="board">
+   <li style="--x:2%;--y:2%;--w:56%;--t:-3deg"><svg viewBox="0 0 120 44" aria-hidden="true"><rect width="120" height="44" fill="#0B1D3A"/><path d="M8 0V44M26 0V44M44 0V44M62 0V44M80 0V44M98 0V44M116 0V44" stroke="#FFF4E6" stroke-width="4"/></svg><b>Flat repair</b>Plug or patch. Ask if yours can be saved. <sup>1</sup></li>
+   <li style="--x:60%;--y:4%;--w:38%;--t:4deg"><svg viewBox="0 0 120 44" aria-hidden="true"><rect width="120" height="44" fill="#0B1D3A"/><path d="M0 8L15 22L0 36M20 8L35 22L20 36M40 8L55 22L40 36M60 8L75 22L60 36M80 8L95 22L80 36M100 8L115 22L100 36" fill="none" stroke="#FFF4E6" stroke-width="5"/></svg><b>Mount &amp; balance</b>Tire on the rim, spun true. <sup>1</sup></li>
+   <li style="--x:4%;--y:58%;--w:42%;--t:2deg"><svg viewBox="0 0 120 44" aria-hidden="true"><rect width="120" height="44" fill="#0B1D3A"/><g fill="#FFF4E6"><rect x="4" y="4" width="22" height="14"/><rect x="34" y="4" width="22" height="14"/><rect x="64" y="4" width="22" height="14"/><rect x="94" y="4" width="22" height="14"/><rect x="18" y="26" width="22" height="14"/><rect x="48" y="26" width="22" height="14"/><rect x="78" y="26" width="22" height="14"/></g></svg><b>Used tires</b>Call with your size. <sup>1</sup></li>
+   <li style="--x:50%;--y:54%;--w:48%;--t:-2deg"><svg viewBox="0 0 120 44" aria-hidden="true"><rect width="120" height="44" fill="#0B1D3A"/><path d="M0 22L10 6L20 22L30 38L40 22L50 6L60 22L70 38L80 22L90 6L100 22L110 38L120 22" fill="none" stroke="#FFF4E6" stroke-width="5"/></svg><b>Rotation</b>Front to back, for even wear. <sup>1</sup></li>
+  </ul>
+  <p class="no">Drawings of tread, not photos of stock · card 2 of 4 →</p>
+ </section>
+
+ <section class="card c3" id="c3" tabindex="-1" style="--i:2;--r:-.6deg" aria-labelledby="t3">
+  <p class="kick">Classified · Prices</p>
+  <h2 id="t3">The tag</h2>
+  <div class="hang">
+   <svg viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><circle cx="150" cy="14" r="7" fill="#FF6B00"/><path d="M150 14C120 60 70 90 58 150" fill="none" stroke="#FFF4E6" stroke-width="2"/></svg>
+   <div class="tag">
+    <p><b>PRICE</b></p>
+    <p class="big">Call for price</p>
+    <p>Tires are priced by size. Read yours off the sidewall (it looks like 205/55R16, an example) and <a href="tel:+14047490918"><sup>1</sup>call (404) 749-0918</a>.</p>
+   </div>
+  </div>
+  <p class="no">No figures printed here, on purpose · card 3 of 4 →</p>
+ </section>
+
+ <section class="card c4" id="c4" tabindex="-1" style="--i:3;--r:1.4deg" aria-labelledby="t4">
+  <p class="kick">Classified · Where</p>
+  <h2 id="t4">Find it</h2>
+  <div class="ads">
+   <p class="addr">1192 Pryor Rd SW Suite D, Atlanta, GA 30315</p>
+   <p class="ad"><b>Directions.</b> <a href="https://www.google.com/maps/search/?api=1&query=Tire%20%26%20Ride%20Mobile%201192%20Pryor%20Rd%20SW%20Suite%20D%2C%20Atlanta%2C%20GA%2030315" target="_blank" rel="noopener"><sup>2</sup>Get directions</a> on Google Maps.</p>
+   <p class="ad"><b>Hours.</b> Not listed here. <a href="tel:+14047490918"><sup>1</sup>Call first</a>.</p>
+   <p class="ad"><b>Word of mouth.</b> <a href="https://www.google.com/maps/search/?api=1&query=Tire%20%26%20Ride%20Mobile%201192%20Pryor%20Rd%20SW%20Suite%20D%2C%20Atlanta%2C%20GA%2030315" target="_blank" rel="noopener"><sup>3</sup>★ 3.7 from 150 Google reviews</a>.</p>
+  </div>
+  <p class="no">Card 4 of 4 · the stack ends here</p>
+ </section>
+</main>
+
+<footer class="notes" aria-label="Notes">
+ <ol>
+  <li id="n1"><a href="tel:+14047490918"><b>1</b>Call (404) 749-0918</a></li>
+  <li id="n2"><a href="https://www.google.com/maps/search/?api=1&query=Tire%20%26%20Ride%20Mobile%201192%20Pryor%20Rd%20SW%20Suite%20D%2C%20Atlanta%2C%20GA%2030315" target="_blank" rel="noopener"><b>2</b>Get directions</a></li>
+  <li id="n3"><a href="https://www.google.com/maps/search/?api=1&query=Tire%20%26%20Ride%20Mobile%201192%20Pryor%20Rd%20SW%20Suite%20D%2C%20Atlanta%2C%20GA%2030315" target="_blank" rel="noopener"><b>3</b>★ 3.7 · 150 reviews</a></li>
+  <li><a href="#c1"><b>4</b>The count</a></li>
+  <li><a href="#c2"><b>5</b>The board</a></li>
+  <li><a href="#c3"><b>6</b>The tag</a></li>
+  <li><a href="#c4"><b>7</b>Where</a></li>
+ </ol>
+</footer>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const strip = document.querySelector('.strip'), cards = [...strip.querySelectorAll('.card')];
+const max = () => strip.scrollWidth - strip.clientWidth;
+// where the strip must sit for card i to lie on top of the stack
+const leftFor = i => {
+  const w = cards[0].offsetWidth, ov = -parseFloat(getComputedStyle(cards[1]).marginLeft) || 0;
+  const stack = parseFloat(getComputedStyle(cards[i]).left) || 0;
+  return Math.max(0, Math.min(max(), i * (w - ov) - stack));
+};
+console.assert(leftFor(0) === 0 && leftFor(cards.length - 1) <= max(), 'Tire: card positions stay inside the strip');
+const go = i => strip.scrollTo({left: leftFor(i), behavior: still ? 'auto' : 'smooth'});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#c"]'), i = a ? cards.findIndex(c => '#' + c.id === a.hash) : -1;
+  if (i < 0) return;
+  e.preventDefault(); go(i); cards[i].focus({preventScroll: true});
+});
+strip.addEventListener('focusin', e => { const c = e.target.closest('.card'); if (c) go(cards.indexOf(c)); });
+// a mouse wheel moves the strip sideways until an end, then lets go
+strip.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+  if (e.deltaY > 0 ? strip.scrollLeft >= max() - 1 : strip.scrollLeft <= 0) return;
+  e.preventDefault();
+  strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+}, {passive: false});
+// one giant number counting up to the real review count
+const out = document.getElementById('count'), END = 150, DUR = 1600;
+const ease = t => 1 - Math.pow(1 - t, 3);
+console.assert(ease(0) === 0 && ease(1) === 1 && Math.round(END * ease(1)) === END && Math.round(END * ease(.5)) < END, 'Tire: the count lands on 150');
+if (!still) {
+  const t0 = performance.now();
+  let done = false;
+  out.textContent = '0';
+  const step = () => {
+    if (done) return;
+    const t = Math.min(1, (performance.now() - t0) / DUR);
+    out.textContent = Math.round(END * ease(t));
+    if (t < 1) requestAnimationFrame(step); else done = true;
+  };
+  requestAnimationFrame(step);
+  setTimeout(() => { done = true; out.textContent = END; }, DUR + 300); // lands on the real figure even if frames are throttled
+}
+</script>
+</body>
+</html>

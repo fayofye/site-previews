@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Seasons Auto Service · Auto repair shop · Detroit, MI</title>
+<meta name="description" content="All Seasons Auto Service, auto repair shop at 19545 Van Dyke Ave, Detroit, MI 48234. Call (313) 368-1425.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&amp;family=Spectral+SC:wght@400;600&amp;display=swap">
+<style>
+/* Burgundy on cool stone grey; paper grain only. Small caps and old-style figures throughout. */
+:root{--ground:#D3D7D8;--ink:#5A1225;--lift:#E2E5E6;--u:8px;
+  --serif:'Spectral','Iowan Old Style',Georgia,serif;--sc:'Spectral SC','Iowan Old Style',Georgia,serif;
+  --s1:13px;--s2:17px;--s3:22px;--s4:34px;--s5:clamp(40px,6vw,76px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--u)*3)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--s2)/1.6 var(--serif);font-variant-numeric:oldstyle-nums}
+body::before{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .12 1.2 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px 220px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0}
+.sc{font-family:var(--sc);font-variant-caps:small-caps;letter-spacing:.04em}
+.sp{font-size:var(--s1);line-height:1.5}
+.big .sp{font-size:var(--s2)}
+.notice{padding:var(--u) calc(var(--u)*5);border-bottom:1px solid var(--ink)}
+
+/* the grid: twelve columns, everything flush left of centre; the before/after block breaks it */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:calc(var(--u)*3);padding:0 calc(var(--u)*5) calc(var(--u)*10)}
+.grid>*{grid-column:2/7}
+.mast{padding-top:calc(var(--u)*6)}
+.mast h1{font:400 var(--s5)/1.02 var(--sc);font-variant-caps:small-caps;letter-spacing:.01em;text-wrap:balance;margin-top:var(--u)}
+.what{font-size:var(--s3);font-style:italic;margin-top:var(--u)}
+.mast p+p{margin-top:var(--u)}
+.call{display:inline-block;margin-top:var(--u);padding:var(--u) calc(var(--u)*2);border:1px solid var(--ink);font:600 var(--s3)/1.3 var(--sc);font-variant-caps:small-caps;text-decoration:none}
+.call:hover{background:var(--ink);color:var(--ground)}
+.present{display:grid;grid-template-columns:auto 1fr;gap:0 calc(var(--u)*2);margin-top:calc(var(--u)*3);padding-top:var(--u);border-top:1px solid var(--ink)}
+.present dt{font-family:var(--sc);font-variant-caps:small-caps}
+.tools{margin-top:calc(var(--u)*2)}
+.tools button{font:inherit;font-family:var(--sc);font-variant-caps:small-caps;padding:var(--u) calc(var(--u)*2);border:1px solid var(--ink);background:transparent;color:inherit;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+
+/* the index: each entry opens its section in place */
+.ixh{margin-top:calc(var(--u)*6);font-size:var(--s3)}
+.item{grid-column:2/13;display:grid;grid-template-columns:subgrid}
+.entry{border-top:1px solid var(--ink)}
+.item:last-of-type .entry{border-bottom:1px solid var(--ink)}
+.item:last-of-type .entry:has([aria-expanded=true]){border-bottom:0}
+.item>*{grid-column:1/6}
+.entry button{display:flex;align-items:baseline;gap:calc(var(--u)*2);width:100%;padding:calc(var(--u)*2) 0;border:0;background:none;color:inherit;font:400 var(--s3)/1.3 var(--serif);text-align:left;cursor:pointer}
+.entry .no{font-family:var(--sc);min-width:2em}
+.entry i{flex:1;border-bottom:1px dotted var(--ink);transform:translateY(-6px)}
+.entry .fo{font-family:var(--sc);font-variant-caps:small-caps;font-size:var(--s2)}
+.entry [aria-expanded=true] .tt{font-style:italic}
+.body{padding:var(--u) 0 calc(var(--u)*5)}
+.body>*+*{margin-top:calc(var(--u)*2)}
+.body:not([hidden]){display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+.body>*{grid-column:1/6}
+
+/* before and after: two plain columns of text, the one block that runs past centre */
+.ba{grid-column:1/-1 !important;display:grid;grid-template-columns:1fr 1fr;border-block:3px double var(--ink);background:var(--lift)}
+.ba>div{padding:calc(var(--u)*3)}
+.ba>div+div{border-left:1px solid var(--ink)}
+.ba h4{margin:0;font:600 var(--s2)/1.4 var(--sc);font-variant-caps:small-caps;letter-spacing:.08em;margin-bottom:var(--u)}
+.ba p{font-size:var(--s3);line-height:1.5;text-wrap:pretty}
+
+/* minutes, with the price in the margin beside what it buys and a leader line out to it */
+.min{display:grid;grid-template-columns:subgrid;grid-column:1/-1 !important}
+.min p{grid-column:1/6}
+.min .mn{grid-column:6/9;position:relative;align-self:start;font-family:var(--sc);font-variant-caps:small-caps;padding-left:var(--u)}
+.mn::before{content:"";position:absolute;right:100%;top:.8em;width:calc(var(--u)*3);border-top:1px solid var(--ink)}
+.mn small{display:block;font-family:var(--serif);font-variant-caps:normal;font-style:italic}
+.label{display:inline-block;border:1px solid var(--ink);padding:2px var(--u)}
+.fig svg{display:block;width:100%;height:auto}
+.toc ol{list-style:none;padding:0}
+.toc [aria-current]{font-style:italic;text-decoration:none}
+.toc [aria-current]::after{content:" — this item"}
+
+.loupe{position:fixed;left:0;top:0;z-index:10;width:180px;height:180px;border-radius:50%;overflow:hidden;pointer-events:none;background:var(--ground);border:1px solid var(--ink);outline:4px solid var(--lift)}
+.loupe>*{position:absolute;left:0;top:0;margin:0;transform-origin:0 0}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:minmax(0,1fr);padding:0 calc(var(--u)*3) calc(var(--u)*8)}
+  .grid>*,.item,.item>*,.body>*,.min p,.mn,.ba{grid-column:1/-1 !important}
+  .item,.body:not([hidden]),.min{display:block}
+  .notice{padding-inline:calc(var(--u)*3)}
+  .ba{grid-template-columns:1fr}
+  .ba>div+div{border-left:0;border-top:1px solid var(--ink)}
+  .min .mn{margin-top:var(--u);padding-left:calc(var(--u)*4)}
+  .mn::before{right:auto;left:0;width:calc(var(--u)*3)}
+}
+a[href^="tel:"]{white-space:nowrap}
+</style>
+</head>
+<body>
+<p class="notice sp" role="note">Free preview made for All Seasons Auto Service. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="grid">
+  <header class="mast">
+    <p class="sc">Minutes of a meeting held at</p>
+    <h1>All Seasons Auto Service</h1>
+    <p class="what">Auto repair shop · Detroit, MI</p>
+    <p>19545 Van Dyke Ave, Detroit, MI 48234 · <a href="https://www.google.com/maps/search/?api=1&amp;query=All%20Seasons%20Auto%20Service%2019545%20Van%20Dyke%20Ave%2C%20Detroit%2C%20MI%2048234" target="_blank" rel="noopener">Get directions</a></p>
+    <p><a class="call" href="tel:+13133681425">Call (313) 368-1425</a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=All%20Seasons%20Auto%20Service%2019545%20Van%20Dyke%20Ave%2C%20Detroit%2C%20MI%2048234" target="_blank" rel="noopener">★ 4.7 from 147 Google reviews</a></p>
+    <dl class="present sp">
+      <dt>Present</dt><dd>You, your car, and the shop.</dd>
+      <dt>Date</dt><dd id="today">2 December 2026</dd>
+      <dt>Secretary</dt><dd>This page, a preview. The owner corrects these minutes before they are approved.</dd>
+    </dl>
+    <p class="tools"><button type="button" id="enlarge" aria-pressed="false">Enlarge the small print</button></p>
+  </header>
+
+  <h2 class="ixh sc">Index</h2>
+
+  <section class="item" id="i1">
+    <h3 class="entry"><button type="button" aria-expanded="true" aria-controls="b1"><span class="no sc">i.</span><span class="tt">The matter in hand</span><i aria-hidden="true"></i><span class="fo">before &amp; after</span></button></h3>
+    <div class="body" id="b1">
+      <div class="ba">
+        <div><h4>Before</h4><p>The car will not start on a January morning. A squeal at every stop on Van Dyke. A light on the dashboard nobody can explain. Tires worn smooth before the first snow.</p></div>
+        <div><h4>After</h4><p>The battery tested before the cold. The brakes inspected and the squeal traced. The light read and explained in plain words. Tires checked for the season.</p></div>
+      </div>
+      <p class="sp"><span class="label sc">Sample services — the owner confirms the real list</span> An illustration of the kind of work, not the record of a real job.</p>
+    </div>
+  </section>
+
+  <section class="item" id="i2">
+    <h3 class="entry"><button type="button" aria-expanded="false" aria-controls="b2"><span class="no sc">ii.</span><span class="tt">Matters arising, by season</span><i aria-hidden="true"></i><span class="fo">services</span></button></h3>
+    <div class="body" id="b2">
+      <p class="label sc">Sample services — the owner confirms the real list</p>
+      <div class="min"><p><b class="sc">2.1 Winter.</b> Resolved, that the battery and charging be tested before the cold, the coolant mix checked and the wipers changed if they streak.</p><p class="mn">Call for price</p></div>
+      <div class="min"><p><b class="sc">2.2 Spring.</b> After the pothole season: alignment, suspension and tires to be looked over.</p><p class="mn">Ask for a quote</p></div>
+      <div class="min"><p><b class="sc">2.3 Summer.</b> Air conditioning checked; cooling system and belts inspected.</p><p class="mn">Call for price</p></div>
+      <div class="min"><p><b class="sc">2.4 Fall.</b> Brakes inspected; tread checked before the snow.</p><p class="mn">Call for price<small>no prices are published yet</small></p></div>
+      <figure class="fig sp">
+        <svg viewBox="0 0 640 300" role="img" aria-labelledby="ft">
+          <title id="ft">A car in outline, with leader lines out to the battery, coolant, air conditioning, brakes and tires</title>
+          <g fill="none" stroke="#5A1225" stroke-width="2"><path d="M110 210V182Q112 164 146 158L248 146Q296 104 350 98H452Q500 100 538 138L580 146Q606 152 608 176V210Z"/><circle cx="200" cy="212" r="34"/><circle cx="520" cy="212" r="34"/><path d="M262 146Q300 112 350 108H398V146ZM410 108H452Q494 112 526 144H410Z"/></g>
+          <g fill="none" stroke="#5A1225" stroke-width="1"><path d="M560 160L600 60H636M520 212L600 270H636M200 212L120 270H10M470 150L470 30H636M520 166L420 60H330M140 176L60 90H10"/></g>
+          <g fill="#5A1225"><circle cx="560" cy="160" r="3"/><circle cx="520" cy="212" r="3"/><circle cx="200" cy="212" r="3"/><circle cx="470" cy="150" r="3"/><circle cx="520" cy="166" r="3"/><circle cx="140" cy="176" r="3"/></g>
+          <g fill="#5A1225" font-family="Spectral SC,Georgia,serif" font-size="17">
+            <text x="636" y="52" text-anchor="end">battery · winter</text><text x="636" y="22" text-anchor="end">coolant · winter</text><text x="330" y="52">a/c · summer</text>
+            <text x="636" y="292" text-anchor="end">brakes · fall</text><text x="10" y="292">tires · spring</text><text x="10" y="82">lights · any season</text>
+          </g>
+        </svg>
+        <figcaption>Fig. 1 — The car, annotated by season. A drawing; the owner adds real pictures.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="item" id="i3">
+    <h3 class="entry"><button type="button" aria-expanded="false" aria-controls="b3"><span class="no sc">iii.</span><span class="tt">Any other business</span><i aria-hidden="true"></i><span class="fo">where &amp; how</span></button></h3>
+    <div class="body" id="b3">
+      <div class="min"><p><b class="sc">3.1</b> The shop stands at 19545 Van Dyke Ave, Detroit, MI 48234.</p><p class="mn"><a href="https://www.google.com/maps/search/?api=1&amp;query=All%20Seasons%20Auto%20Service%2019545%20Van%20Dyke%20Ave%2C%20Detroit%2C%20MI%2048234" target="_blank" rel="noopener">Get directions</a></p></div>
+      <div class="min"><p><b class="sc">3.2</b> Noted: a rating of 4.7 from 147 reviews on Google.</p><p class="mn"><a href="https://www.google.com/maps/search/?api=1&amp;query=All%20Seasons%20Auto%20Service%2019545%20Van%20Dyke%20Ave%2C%20Detroit%2C%20MI%2048234" target="_blank" rel="noopener">★ 4.7 · read them</a></p></div>
+      <div class="min"><p><b class="sc">3.3</b> Hours and prices were not tabled. Members are asked to telephone first.</p><p class="mn"><a href="tel:+13133681425">(313) 368-1425</a></p></div>
+    </div>
+  </section>
+
+  <section class="item" id="i4">
+    <h3 class="entry"><button type="button" aria-expanded="false" aria-controls="b4"><span class="no sc">iv.</span><span class="tt">Date of next meeting</span><i aria-hidden="true"></i><span class="fo">by telephone</span></button></h3>
+    <div class="body" id="b4">
+      <p>To be fixed by telephone. <a class="call" href="tel:+13133681425">Call (313) 368-1425</a></p>
+      <p class="sp">Small print: services, seasons and the drawing on this page are placeholders. Nothing here is a promise or a price. The owner confirms the real list before the page goes live.</p>
+    </div>
+  </section>
+</main>
+<div class="loupe" aria-hidden="true" hidden></div>
+
+<script>
+const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const d = new Date();
+document.getElementById('today').textContent = `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
+
+// Index: each entry opens its section in place; every section ends with the contents, its own entry marked.
+const root = document.documentElement, items = [...document.querySelectorAll('.item')];
+const set = (it, open) => { it.querySelector('.entry button').setAttribute('aria-expanded', open); it.querySelector('.body').hidden = !open; };
+items.forEach((it, i) => {
+  const btn = it.querySelector('.entry button');
+  btn.addEventListener('click', () => set(it, btn.getAttribute('aria-expanded') !== 'true'));
+  const nav = document.createElement('nav');
+  nav.className = 'toc sp'; nav.setAttribute('aria-label', 'Contents');
+  nav.innerHTML = '<p class="sc">Contents</p><ol>' + items.map((o, j) => `<li><a href="#${o.id}"${i === j ? ' aria-current="true"' : ''}>${o.querySelector('.no').textContent} ${o.querySelector('.tt').textContent}</a></li>`).join('') + '</ol>';
+  it.querySelector('.body').append(nav);
+  set(it, i === 0);
+});
+const openHash = () => { const t = location.hash && document.querySelector(location.hash); const it = t && t.closest('.item'); if (it) set(it, true); };
+document.addEventListener('click', e => { const a = e.target.closest('.toc a'); if (a) setTimeout(openHash); });
+addEventListener('hashchange', openHash); openHash();
+console.assert(items.every(it => it.querySelectorAll('.toc [aria-current]').length === 1), 'index: each section marks its own entry once');
+
+// Small print: a loupe under a fine pointer; the button enlarges it for touch and keys.
+const enlarge = document.getElementById('enlarge');
+enlarge.addEventListener('click', () => { const on = enlarge.getAttribute('aria-pressed') !== 'true'; enlarge.setAttribute('aria-pressed', on); root.classList.toggle('big', on); });
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const loupe = document.querySelector('.loupe'), S = 2, R = 90;
+  let src = null, copy = null;
+  document.addEventListener('pointermove', e => {
+    const t = !root.classList.contains('big') && e.target.closest && e.target.closest('.sp');
+    if (!t) { loupe.hidden = true; src = null; return; }
+    if (t !== src) {
+      src = t; copy = t.cloneNode(true);
+      [copy, ...copy.querySelectorAll('[id]')].forEach(n => n.removeAttribute('id'));
+      copy.style.width = t.offsetWidth + 'px';
+      loupe.replaceChildren(copy);
+    }
+    const r = t.getBoundingClientRect();
+    loupe.hidden = false;
+    loupe.style.transform = `translate(${e.clientX - R}px,${e.clientY - R}px)`;
+    copy.style.transform = `translate(${R - (e.clientX - r.left) * S}px,${R - (e.clientY - r.top) * S}px) scale(${S})`;
+  });
+  document.addEventListener('pointerleave', () => { loupe.hidden = true; });
+}
+</script>
+</body>
+</html>

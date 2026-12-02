@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alamo Ranch Food Truck Park &amp; Cantina · Food court · San Antonio, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,400..900&display=swap" rel="stylesheet">
+<style>
+/* A site plan of the park in mid-greys only; everything sits on the plan as a museum wall label. */
+:root{--ground:#8C8C8C;--ink:#161616;--lite:#B9B9B9;--dark:#6B6B6B;--u:8px;
+  --st:'Big Shoulders Stencil','Stencil Std',Stencil,Impact,'Arial Narrow Bold',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--ink)}
+body{display:flex;flex-direction:column;font:600 20px/1.35 var(--st);font-optical-sizing:auto}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+p,h1,h2{margin:0}
+h1,h2{font-weight:900;line-height:.95;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(44px,5vw,64px)}h2{font-size:40px}
+.s16{font-size:16px}.s28{font-size:28px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--lite);border-bottom:2px solid var(--ink);font-size:16px}
+
+/* the legend is the navigation: each section is a place on the plan */
+.legend{position:absolute;right:calc(2*var(--u));bottom:calc(2*var(--u));z-index:3;width:260px;padding:calc(2*var(--u));background:var(--lite);border:3px solid var(--ink)}
+.legend ol{margin:var(--u) 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.legend a{display:flex;gap:var(--u);align-items:center;min-height:36px;text-decoration:none;font-size:20px}
+.legend a:hover{text-decoration:underline}
+.pin{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;background:var(--ink);color:var(--lite);border-radius:50% 50% 50% 0;transform:rotate(-45deg);font:900 16px var(--st)}
+.pin>span{transform:rotate(45deg)}
+.stage{position:relative;flex:1;min-height:0}
+
+/* lay-06 re-cut: the plan is a plane inside an ordinary scroll box */
+.view{position:absolute;inset:0;overflow:auto;cursor:grab;scrollbar-color:var(--ink) var(--ground)}
+.view.drag{cursor:grabbing;user-select:none}
+.plane{position:relative;width:1700px;height:1300px}
+.ground{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.walk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.walk path{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round}
+.place{position:absolute;left:var(--x);top:var(--y);width:var(--w);display:grid;gap:calc(1.5*var(--u));padding:calc(3*var(--u)) calc(2.5*var(--u)) calc(2.5*var(--u));background:var(--lite);border:3px solid var(--ink)}
+.place>.pin{position:absolute;left:-14px;top:-30px;width:40px;height:40px;font-size:20px}
+.medium{font-style:normal;font-weight:500;font-size:16px;text-transform:uppercase;letter-spacing:.08em}
+.btn{display:inline-block;justify-self:start;padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--lite);text-decoration:none;font-weight:800;font-size:28px;text-transform:uppercase}
+.btn.ghost{background:transparent;color:var(--ink);border:3px solid var(--ink);font-size:20px}
+.place ul{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.place li{padding:6px 0;border-bottom:2px solid var(--ink);font-size:28px;font-weight:800;text-transform:uppercase}
+
+/* the plan machine: a slot machine that lands on a plan */
+.machine{padding:calc(2*var(--u));background-color:var(--dark);background-size:100% 100%;image-rendering:pixelated}
+.machine>*{background:var(--lite)}
+.machine>.pin{background:var(--ink)}
+.machine h2{padding:var(--u) calc(1.5*var(--u))}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--u);padding:var(--u);background:var(--ink)!important}
+.reel{height:168px;overflow:hidden;background:var(--lite);position:relative}
+.reel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--dark),transparent 30%,transparent 70%,var(--dark));opacity:.55}
+.reel::before{content:'';position:absolute;left:0;right:0;top:56px;height:56px;border-block:3px solid var(--ink);z-index:1}
+.strip{will-change:transform}
+.strip div{height:56px;display:grid;place-items:center;text-align:center;font:800 20px/1 var(--st);text-transform:uppercase;padding:0 4px}
+.strip div span{font-size:16px;font-weight:500}
+.plan{padding:var(--u) calc(1.5*var(--u));font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.lever{font:900 28px var(--st);text-transform:uppercase;min-height:56px;border:3px solid var(--ink);background:var(--ink)!important;color:var(--lite);cursor:pointer}
+.lever:active{transform:translateY(2px)}
+.machine .s16{padding:var(--u) calc(1.5*var(--u))}
+
+/* the scoreboard */
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--ink);border:4px solid var(--ink)}
+.score div{display:grid;gap:4px;padding:var(--u) calc(1.5*var(--u));background:var(--dark);color:var(--ink)}
+.score span{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.score b{font:900 clamp(44px,5vw,64px)/1 var(--st);font-variant-numeric:tabular-nums}
+
+@media (max-width:760px){
+  .legend{position:static;width:auto;padding:var(--u) calc(2*var(--u));border-width:0 0 2px}
+  .legend ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--u);margin:0}
+  .legend a{font-size:16px;min-height:32px}
+  .legend .lg-title{display:none}
+  .pin{width:22px;height:22px;font-size:14px}
+  .place{left:var(--px,var(--x));top:var(--py,var(--y));width:var(--pw,var(--w))}
+}
+@media (prefers-reduced-motion:reduce){.strip{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Alamo Ranch Food Truck Park &amp; Cantina. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<nav class="legend" aria-label="Map legend: go to a place">
+  <p class="lg-title s28" style="font-weight:900;text-transform:uppercase">Legend</p>
+  <ol>
+    <li><a href="#entrance"><span class="pin"><span>1</span></span>Entrance</a></li>
+    <li><a href="#machine"><span class="pin"><span>2</span></span>Plan machine</a></li>
+    <li><a href="#board"><span class="pin"><span>3</span></span>Scoreboard</a></li>
+    <li><a href="#trucks"><span class="pin"><span>4</span></span>Truck row</a></li>
+    <li><a href="#cantina"><span class="pin"><span>5</span></span>Cantina</a></li>
+    <li><a href="#getting-here"><span class="pin"><span>6</span></span>Getting here</a></li>
+  </ol>
+</nav>
+<div class="stage">
+<main class="view" tabindex="0" role="region" aria-label="Site plan of the park; drag, scroll or use the arrow keys to move around">
+  <div class="plane">
+    <canvas class="ground" aria-hidden="true"></canvas>
+    <svg class="walk" viewBox="0 0 1700 1300" preserveAspectRatio="none" aria-hidden="true"><path d="M260 470C420 640 300 760 420 900S820 760 1000 560 1250 300 1300 420 1460 700 1420 880 900 1120 780 1060"/></svg>
+
+    <section class="place" id="entrance" tabindex="-1" style="--x:56px;--y:56px;--w:440px;--px:20px;--py:44px;--pw:330px" aria-labelledby="h1">
+      <span class="pin" aria-hidden="true"><span>1</span></span>
+      <h1 id="h1">Alamo Ranch Food Truck Park &amp; Cantina</h1>
+      <p>Food court · San Antonio, Texas</p>
+      <p class="medium">Medium: food trucks and a cantina</p>
+      <a class="btn" href="tel:+12102916511">Call (210) 291-6511</a>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Alamo%20Ranch%20Food%20Truck%20Park%20%26%20Cantina%205615%20Lone%20Star%20Pkwy%2C%20San%20Antonio%2C%20TX%2078253" target="_blank" rel="noopener">★ 4.3 from 107 Google reviews</a></p>
+      <p class="s16">On view at 5615 Lone Star Pkwy, San Antonio, TX 78253 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Alamo%20Ranch%20Food%20Truck%20Park%20%26%20Cantina%205615%20Lone%20Star%20Pkwy%2C%20San%20Antonio%2C%20TX%2078253" target="_blank" rel="noopener">Get directions</a></p>
+    </section>
+
+    <section class="place machine" id="machine" tabindex="-1" style="--x:540px;--y:56px;--w:470px;--px:20px;--py:520px;--pw:330px" aria-labelledby="h-machine">
+      <span class="pin" aria-hidden="true"><span>2</span></span>
+      <h2 id="h-machine">The plan machine</h2>
+      <div class="reels" aria-hidden="true"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
+      <p class="plan" aria-live="polite"></p>
+      <button class="lever" type="button">Pull for a plan</button>
+      <p class="s16">Three reels, steel and chance. Sample menu and sample prices — not real; the owner confirms both. The total is always the sum of the three.</p>
+    </section>
+
+    <section class="place" id="board" tabindex="-1" style="--x:56px;--y:600px;--w:440px;--px:400px;--py:44px;--pw:330px" aria-labelledby="h-board">
+      <span class="pin" aria-hidden="true"><span>3</span></span>
+      <h2 id="h-board">Scoreboard</h2>
+      <div class="score">
+        <div><span>Rating</span><b>4.3</b></div>
+        <div><span>Google reviews</span><b>107</b></div>
+        <div><span>Your pulls</span><b class="pulls">0</b></div>
+        <div><span>Today</span><b class="today">—</b></div>
+      </div>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Alamo%20Ranch%20Food%20Truck%20Park%20%26%20Cantina%205615%20Lone%20Star%20Pkwy%2C%20San%20Antonio%2C%20TX%2078253" target="_blank" rel="noopener">★ 4.3 from 107 Google reviews</a></p>
+    </section>
+
+    <section class="place" id="trucks" tabindex="-1" style="--x:1100px;--y:56px;--w:400px;--px:400px;--py:480px;--pw:330px" aria-labelledby="h-trucks">
+      <span class="pin" aria-hidden="true"><span>4</span></span>
+      <h2 id="h-trucks">Truck row</h2>
+      <p class="medium">Sample services — the owner confirms the real list</p>
+      <ul><li>Food trucks</li><li>Cantina bar</li><li>Seating for groups</li><li>Takeout</li></ul>
+    </section>
+
+    <section class="place" id="cantina" tabindex="-1" style="--x:1270px;--y:860px;--w:380px;--px:780px;--py:120px;--pw:330px" aria-labelledby="h-cantina">
+      <span class="pin" aria-hidden="true"><span>5</span></span>
+      <h2 id="h-cantina">Cantina</h2>
+      <p class="medium">Half of the name on the gate</p>
+      <p>What is poured, and when, is for the owner to set down here. Until then, ask by phone: <a href="tel:+12102916511">(210) 291-6511</a>.</p>
+    </section>
+
+    <section class="place" id="getting-here" tabindex="-1" style="--x:600px;--y:900px;--w:400px;--px:780px;--py:560px;--pw:330px" aria-labelledby="h-here">
+      <span class="pin" aria-hidden="true"><span>6</span></span>
+      <h2 id="h-here">Getting here</h2>
+      <p class="medium">Lone Star Pkwy, west San Antonio</p>
+      <p>5615 Lone Star Pkwy, San Antonio, TX 78253</p>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Alamo%20Ranch%20Food%20Truck%20Park%20%26%20Cantina%205615%20Lone%20Star%20Pkwy%2C%20San%20Antonio%2C%20TX%2078253" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="tel:+12102916511">Call (210) 291-6511</a>
+    </section>
+  </div>
+</main>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = document.querySelector('.view'), plane = document.querySelector('.plane');
+
+// tex-06 re-cut: greys drawn on a small canvas, then each pixel goes to one of two greys against a 4×4 Bayer threshold
+const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const lit = (v, x, y) => v > (B[(y & 3) * 4 + (x & 3)] + .5) / 16;
+console.assert([...B].sort((a, b) => a - b).every((v, i) => v === i) && B.filter((_, i) => lit(.5, i & 3, i >> 2)).length === 8, 'dither: Bayer matrix and 50% grey');
+const dither = (cv, w, h, paint, dark, light) => {
+  cv.width = w; cv.height = h; const g = cv.getContext('2d', {willReadFrequently: true});
+  paint(g, w, h);
+  const img = g.getImageData(0, 0, w, h), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const p = i / 4, c = lit(d[i] / 255, p % w, (p / w) | 0) ? light : dark; d[i] = d[i + 1] = d[i + 2] = c; d[i + 3] = 255; }
+  g.putImageData(img, 0, 0); return cv;
+};
+const PX = 5;
+const drawGround = () => {
+  const places = [...plane.querySelectorAll('.place')].map(p => [(p.offsetLeft + p.offsetWidth / 2) / PX, (p.offsetTop + p.offsetHeight / 2) / PX, Math.max(p.offsetWidth, p.offsetHeight) / PX]);
+  dither(document.querySelector('.ground'), 1700 / PX, 1300 / PX, (g, w, h) => {
+    const base = g.createLinearGradient(0, 0, w, h); base.addColorStop(0, '#5a5a5a'); base.addColorStop(1, '#2a2a2a');
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (const [x, y, r] of places) { const pool = g.createRadialGradient(x, y, 0, x, y, r * .9); pool.addColorStop(0, 'rgba(255,255,255,.75)'); pool.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = pool; g.fillRect(0, 0, w, h); }
+    g.fillStyle = '#1a1a1a'; g.fillRect(0, h - 30, w, 30); // the parkway
+    g.fillStyle = '#d0d0d0'; for (let x = 4; x < w; x += 24) g.fillRect(x, h - 16, 12, 2);
+  }, 0x7E, 0x9C);
+};
+
+// the plan machine: three reels, sample prices that always add up
+const REELS = [
+  [['Tacos', 9], ['Burger', 11], ['Brisket', 14], ['Wings', 10]],
+  [['Agua fresca', 4], ['Soda', 2], ['Iced tea', 3], ['Michelada', 8]],
+  [['Elote', 5], ['Chips & salsa', 4], ['Fries', 4], ['Churros', 5]]];
+const plan = picks => { const items = picks.map((k, r) => REELS[r][k]); return {items, total: items.reduce((s, [, v]) => s + v, 0)}; };
+console.assert(plan([0, 0, 0]).total === 18 && plan([2, 3, 1]).total === 26, 'machine: a plan costs the sum of its three sample prices');
+const strips = [...document.querySelectorAll('.strip')], H = 56, LAPS = 7, out = document.querySelector('.plan');
+strips.forEach((s, r) => { s.innerHTML = Array.from({length: LAPS}, () => REELS[r].map(([n, v]) => `<div>${n}<span>$${v} sample</span></div>`).join('')).join(''); });
+let picks = [0, 0, 0], pulls = 0; // the page lands the first plan itself
+const place = (s, r, k, lap, ms) => { s.style.transition = ms ? `transform ${ms}ms cubic-bezier(.15,.6,.2,1)` : 'none'; s.style.transform = `translateY(${-((lap * REELS[r].length + k) - 1) * H}px)`; };
+const say = () => { const p = plan(picks); out.textContent = `Plan: ${p.items.map(([n, v]) => `${n} $${v}`).join(' + ')} = $${p.total} (sample)`; };
+strips.forEach((s, r) => place(s, r, picks[r], 1, 0)); say();
+document.querySelector('.lever').addEventListener('click', () => {
+  picks = REELS.map(r => Math.floor(Math.random() * r.length));
+  strips.forEach((s, r) => { place(s, r, picks[r], 0, 0); s.getBoundingClientRect(); if (!reduce) place(s, r, picks[r], LAPS - 2, 900 + r * 450); else place(s, r, picks[r], 1, 0); });
+  setTimeout(say, reduce ? 0 : 1800);
+  document.querySelector('.pulls').textContent = ++pulls;
+  console.assert(+document.querySelector('.pulls').textContent === pulls, 'scoreboard: the pull count matches');
+});
+document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+// the machine's own body: a dithered steel gradient
+document.querySelector('.machine').style.backgroundImage = `url(${dither(document.createElement('canvas'), 60, 90, (g, w, h) => {
+  const s = g.createLinearGradient(0, 0, w, 0); s.addColorStop(0, '#333'); s.addColorStop(.35, '#ddd'); s.addColorStop(1, '#222'); g.fillStyle = s; g.fillRect(0, 0, w, h);
+}, 0x6B, 0x8C).toDataURL()})`;
+
+// drag the plan with a mouse; touch and trackpads scroll it natively; the legend jumps to a place
+const centre = item => ({left: item.offsetLeft - (view.clientWidth - item.offsetWidth) / 2, top: item.offsetTop - (view.clientHeight - item.offsetHeight) / 2});
+let drag = null;
+view.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button,input')) return;
+  e.preventDefault(); view.focus({preventScroll: true});
+  drag = {x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop};
+  view.setPointerCapture(e.pointerId); view.classList.add('drag');
+});
+view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.left - (e.clientX - drag.x); view.scrollTop = drag.top - (e.clientY - drag.y); } });
+const end = () => { drag = null; view.classList.remove('drag'); };
+view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+const goTo = (id, smooth) => { const item = document.getElementById(id); if (!item || !plane.contains(item)) return false; view.scrollTo({...centre(item), behavior: smooth && !reduce ? 'smooth' : 'auto'}); item.focus({preventScroll: true}); return true; };
+document.querySelector('.legend').addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && goTo(a.getAttribute('href').slice(1), true)) e.preventDefault(); });
+console.assert([...document.querySelectorAll('.legend a')].every(a => document.querySelector(a.getAttribute('href'))), 'legend: every entry has a place');
+const narrow = matchMedia('(max-width: 760px)');
+const layout = () => { drawGround(); if (!(location.hash && goTo(location.hash.slice(1), false))) view.scrollTo(0, 0); };
+narrow.addEventListener('change', layout);
+document.fonts.ready.then(layout);
+</script>
+</body>
+</html>

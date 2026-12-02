@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Panzon Tacos · Mobile caterer · San Antonio, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* A thermal camera pointed at a hot tortilla. Six channels ride around its rim; each one prints a receipt. */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--night:#160530;--hot:#FFF4D6;--amber:#FFB21A;--u:8px;
+  --m:'Permanent Marker','Marker Felt','Comic Sans MS',cursive}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--hot)}
+body{font:400 18px/1.45 var(--m)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+p,h1,h2{margin:0}
+h1,h2{font-weight:400;font-size:24px;line-height:1.1;text-wrap:balance}
+.s15{font-size:15px}.s36{font-size:36px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--hot);color:var(--night);font-size:15px}
+
+/* the one drawing: a camera frame with its on-screen display */
+.frame{position:relative;min-height:calc(100svh - 48px);display:grid;place-items:center;padding:calc(9*var(--u)) calc(2*var(--u)) calc(7*var(--u));
+  background:radial-gradient(circle at 50% 55%,#3A0C5E 0,var(--night) 70%)}
+.frame::before{content:'';position:absolute;inset:calc(2*var(--u));pointer-events:none;
+  background:linear-gradient(var(--amber),var(--amber)) 0 0/40px 3px,linear-gradient(var(--amber),var(--amber)) 0 0/3px 40px,
+  linear-gradient(var(--amber),var(--amber)) 100% 0/40px 3px,linear-gradient(var(--amber),var(--amber)) 100% 0/3px 40px,
+  linear-gradient(var(--amber),var(--amber)) 0 100%/40px 3px,linear-gradient(var(--amber),var(--amber)) 0 100%/3px 40px,
+  linear-gradient(var(--amber),var(--amber)) 100% 100%/40px 3px,linear-gradient(var(--amber),var(--amber)) 100% 100%/3px 40px;background-repeat:no-repeat}
+.osd{position:absolute;top:calc(3*var(--u));left:calc(4*var(--u));right:calc(4*var(--u));display:flex;justify-content:space-between;align-items:center;gap:calc(2*var(--u));color:var(--amber);z-index:2}
+.tuner{display:flex;align-items:center;gap:var(--u)}
+.tuner b{font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+.tuner button{font:400 18px var(--m);min-width:48px;min-height:48px;background:var(--night);color:var(--amber);border:0;position:relative;cursor:pointer}
+.scale{position:absolute;bottom:calc(3*var(--u));left:calc(4*var(--u));right:calc(4*var(--u));display:flex;align-items:center;gap:var(--u);color:var(--amber)}
+.scale i{flex:1;height:10px;background:linear-gradient(90deg,#3A0C5E,#9B1B8E,#FF3D4F,#FF8A1A,#FFD23F,#FFF4D6)}
+
+/* tex-05: a wobbly hand-drawn border on its own layer, so the words stay crisp */
+.wob{position:absolute;inset:0;border:3px solid currentColor;border-radius:16px 7px 14px 6px;filter:url(#wob);pointer-events:none}
+
+/* lay-08 re-cut: the ring is an ellipse, read clockwise; the channel on top is the one on air */
+.ring{--r:42px;position:relative;width:min(100%,820px);height:clamp(560px,calc(100svh - 150px),720px);container-type:size}
+.ring::before{content:'';position:absolute;inset:6%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,#FFF4D6 0 16%,#FFD23F 28%,#FF8A1A 42%,#FF3D4F 56%,#9B1B8E 72%,#3A0C5E 88%,transparent 100%)}
+.ch{--a:0deg;position:absolute;left:calc(50% + (50cqw - var(--r) - 4px) * sin(var(--a)));top:calc(50% - (50cqh - var(--r) - 4px) * cos(var(--a)));
+  width:calc(2*var(--r));height:calc(2*var(--r));margin:calc(-1*var(--r)) 0 0 calc(-1*var(--r));display:grid;place-content:center;text-align:center;
+  border-radius:50%;background:var(--night);color:var(--hot);text-decoration:none;font-size:15px;line-height:1.05;transition:--a .8s cubic-bezier(.3,.7,.2,1);z-index:1}
+.ch b{display:block;font-weight:400;font-size:24px;color:var(--amber)}
+.ch[aria-current]{background:var(--amber);color:var(--night)}
+.ch[aria-current] b{color:var(--night)}
+.ch .wob{border-radius:50%}
+
+/* receipts: the deck in the middle of the tortilla */
+.deck{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;perspective:900px;
+  width:min(330px,calc(86.6cqw - 3.8 * var(--r) - 8px));max-height:calc(100cqh - 4 * var(--r) - 16px)}
+.rc{grid-area:1/1;position:relative;display:grid;gap:var(--u);align-content:start;max-height:calc(100cqh - 4 * var(--r) - 16px);overflow:auto;
+  padding:calc(2*var(--u)) calc(2*var(--u)) calc(3*var(--u));background:var(--hot);color:var(--night);transform-origin:50% 0;
+  -webkit-mask:radial-gradient(circle 6px at 6px 100%,transparent 98%,#000) -6px 0/12px 100% repeat-x;mask:radial-gradient(circle 6px at 6px 100%,transparent 98%,#000) -6px 0/12px 100% repeat-x}
+.rc[hidden]{display:none}
+.rc .wob{inset:4px;border-width:2px}
+.rc .top{font-size:15px;display:flex;flex-wrap:wrap;gap:0 var(--u);justify-content:space-between}
+.rc hr{border:0;border-top:2px dashed var(--night);margin:4px 0;width:100%}
+.line{display:flex;justify-content:space-between;gap:var(--u);font-variant-numeric:tabular-nums}
+.line.total{font-size:24px;border-top:2px solid var(--night);padding-top:4px}
+.call{position:relative;display:block;text-align:center;padding:var(--u);background:var(--night);color:var(--hot);text-decoration:none;font-size:24px}
+.call .wob{color:var(--night);inset:-4px}
+.label{font-size:15px;padding:2px 6px;border:2px dashed var(--night)}
+.rc ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+@media (max-width:640px){
+  .ring{--r:33px;height:660px}
+  .ch{font-size:12px}.ch b{font-size:18px}
+  .rc{font-size:15px;padding:var(--u) calc(1.5*var(--u)) calc(3*var(--u))}
+  .call{font-size:18px}
+  .osd{position:static;margin-bottom:var(--u)}
+  .frame{place-items:start center;padding-top:calc(3*var(--u))}
+  .osd .where{display:none}
+}
+html:not(.js) .ring{height:auto;container-type:normal}
+html:not(.js) .ring::before,html:not(.js) .ch,html:not(.js) .tuner{display:none}
+html:not(.js) .deck{position:static;transform:none;width:auto;max-height:none;gap:calc(2*var(--u))}
+html:not(.js) .rc{grid-area:auto;max-height:none}
+@media (prefers-reduced-motion:reduce){.ch{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for El Panzon Tacos. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="frame">
+  <div class="osd">
+    <div class="tuner" role="group" aria-label="Channel">
+      <button type="button" data-step="-1" aria-label="Channel down"><span class="wob"></span>CH−</button>
+      <b aria-live="polite">CH 01</b>
+      <button type="button" data-step="1" aria-label="Channel up"><span class="wob"></span>CH+</button>
+    </div>
+    <p class="where s15">Thermal · 9354 Bandera Rd</p>
+  </div>
+  <div class="ring">
+    <nav aria-label="Channels, read clockwise">
+      <a class="ch" href="#ch-1"><span class="wob"></span><b>01</b>Reading</a>
+      <a class="ch" href="#ch-2"><span class="wob"></span><b>02</b>Signs</a>
+      <a class="ch" href="#ch-3"><span class="wob"></span><b>03</b>Total</a>
+      <a class="ch" href="#ch-4"><span class="wob"></span><b>04</b>Where</a>
+      <a class="ch" href="#ch-5"><span class="wob"></span><b>05</b>Verdict</a>
+      <a class="ch" href="#ch-6"><span class="wob"></span><b>06</b>Call</a>
+    </nav>
+    <div class="deck">
+      <section class="rc" id="ch-1" aria-labelledby="t1">
+        <span class="wob" aria-hidden="true"></span>
+        <p class="top"><span>CH01</span><span>Today's reading</span></p>
+        <h1 id="t1">El Panzon Tacos</h1>
+        <p>Mobile caterer · San Antonio, TX</p>
+        <a class="call" href="tel:+12108493143"><span class="wob" aria-hidden="true"></span>Call (210) 849-3143</a>
+        <p class="s15"><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Panzon%20Tacos%209354%20Bandera%20Rd%2C%20San%20Antonio%2C%20TX%2078250" target="_blank" rel="noopener">★ 4.9 from 89 Google reviews</a></p>
+        <hr>
+        <p class="s15">Horoscope for <span class="today">today</span></p>
+        <p>The stars gather over Bandera Rd. Something warm is in your near future. Your lucky number is the one above.</p>
+      </section>
+      <section class="rc" id="ch-2" aria-labelledby="t2">
+        <span class="wob" aria-hidden="true"></span>
+        <p class="top"><span>CH02</span><span>Your sign</span></p>
+        <h2 id="t2">Find your sign</h2>
+        <p class="label">Sample services — the owner confirms the real list</p>
+        <ul>
+          <li>♈ Hosting a party: a taco bar is written for you.</li>
+          <li>♋ Feeding a family: party trays.</li>
+          <li>♑ Stuck at the office: lunch comes to you.</li>
+          <li>♌ Big night: a taquero on site.</li>
+        </ul>
+        <hr><p class="s15">Ask the stars directly: <a href="tel:+12108493143">(210) 849-3143</a></p>
+      </section>
+      <section class="rc" id="ch-3" aria-labelledby="t3">
+        <span class="wob" aria-hidden="true"></span>
+        <p class="top"><span>CH03</span><span>The total</span></p>
+        <h2 id="t3">What the cards add up to</h2>
+        <p class="label">Sample prices — not real</p>
+        <div class="lines"></div>
+        <p class="s15">Your real total is told on the phone: <a href="tel:+12108493143">(210) 849-3143</a></p>
+      </section>
+      <section class="rc" id="ch-4" aria-labelledby="t4">
+        <span class="wob" aria-hidden="true"></span>
+        <p class="top"><span>CH04</span><span>Where</span></p>
+        <h2 id="t4">Your path leads west, to Bandera Rd</h2>
+        <p>9354 Bandera Rd<br>San Antonio, TX 78250</p>
+        <a class="call" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Panzon%20Tacos%209354%20Bandera%20Rd%2C%20San%20Antonio%2C%20TX%2078250" target="_blank" rel="noopener"><span class="wob" aria-hidden="true"></span>Get directions</a>
+      </section>
+      <section class="rc" id="ch-5" aria-labelledby="t5">
+        <span class="wob" aria-hidden="true"></span>
+        <p class="top"><span>CH05</span><span>The verdict</span></p>
+        <h2 id="t5">The stars, counted</h2>
+        <p class="s36">★ 4.9</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Panzon%20Tacos%209354%20Bandera%20Rd%2C%20San%20Antonio%2C%20TX%2078250" target="_blank" rel="noopener">★ 4.9 from 89 Google reviews</a></p>
+      </section>
+      <section class="rc" id="ch-6" aria-labelledby="t6">
+        <span class="wob" aria-hidden="true"></span>
+        <p class="top"><span>CH06</span><span>Call</span></p>
+        <h2 id="t6">The stars have spoken: call.</h2>
+        <a class="call" href="tel:+12108493143"><span class="wob" aria-hidden="true"></span>Call (210) 849-3143</a>
+        <p class="s15">A word from the cook goes here. — The owner (the owner adds their own words)</p>
+      </section>
+    </div>
+  </div>
+  <div class="scale s15" aria-hidden="true">Cold <i></i> Hot</div>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the receipt total (sample prices that add up)
+const LINES = [['50 tacos × $2.00', 100], ['Salsa bar', 15], ['Setup', 25]];
+const total = LINES.reduce((s, [, v]) => s + v, 0);
+console.assert(total === 140 && 50 * 2 === LINES[0][1], 'receipt: the sample lines add up to the total');
+const money = v => '$' + v.toFixed(2);
+document.querySelector('.lines').innerHTML = LINES.map(([n, v]) => `<p class="line"><span>${n}</span><span>${money(v)}</span></p>`).join('') + `<p class="line total"><span>Total</span><span>${money(total)}</span></p>`;
+document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'});
+
+// the ring and the channels
+const items = [...document.querySelectorAll('.ch')], cards = [...document.querySelectorAll('.rc')], n = items.length, step = 360 / n;
+const dial = document.querySelector('.tuner b');
+const mod = i => ((i % n) + n) % n;
+const delta = (from, to) => { const d = mod(to - from); return d > n / 2 ? d - n : d; }; // the short way round
+console.assert(delta(0, n - 1) === -1 && delta(0, 2) === 2 && mod(-1) === n - 1 && cards.length === n, 'ring: shortest turn, one receipt per channel');
+let turn = 0, on = 0;
+const place = () => items.forEach((a, i) => a.style.setProperty('--a', (i - turn) * step + 'deg'));
+const flip = (from, to, down) => { // pages that flip: the old receipt folds over the top, the new one drops in
+  to.hidden = false;
+  if (reduce) { from.hidden = true; return; }
+  to.animate([{transform: `rotateX(${down ? 90 : -90}deg)`}, {transform: 'rotateX(0)'}], {duration: 420, delay: 300, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards'});
+  from.animate([{transform: 'rotateX(0)'}, {transform: `rotateX(${down ? -90 : 90}deg)`}], {duration: 300, easing: 'ease-in', fill: 'forwards'}).onfinish = e => { from.hidden = true; e.target.cancel(); };
+};
+const tune = (d, focus) => {
+  if (!d) return;
+  const prev = on; turn += d; on = mod(turn); place();
+  items.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  dial.textContent = 'CH ' + String(on + 1).padStart(2, '0');
+  if (prev !== on) flip(cards[prev], cards[on], d > 0);
+  if (focus) items[on].focus();
+};
+cards.forEach((c, i) => c.hidden = i > 0);
+items[0].setAttribute('aria-current', 'page');
+items.forEach(a => a.style.transition = 'none'); place(); document.body.offsetWidth; items.forEach(a => a.style.transition = '');
+document.querySelector('.ring nav').addEventListener('click', e => { const a = e.target.closest('.ch'); if (!a) return; e.preventDefault(); tune(delta(on, items.indexOf(a)), false); });
+document.querySelector('.ring nav').addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d && e.target.closest('.ch')) { e.preventDefault(); tune(d, true); } });
+document.querySelector('.tuner').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) tune(+b.dataset.step, false); });
+const start = cards.findIndex(c => '#' + c.id === location.hash);
+if (start > 0) { cards[0].hidden = true; cards[start].hidden = false; turn = on = start; place(); items.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); dial.textContent = 'CH ' + String(on + 1).padStart(2, '0'); }
+// the hero receipt prints on arrival
+else if (!reduce) cards[0].animate([{clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0 0)'}], {duration: 1400, easing: 'steps(14, end)'});
+</script>
+</body>
+</html>

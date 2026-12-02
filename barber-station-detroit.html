@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Station Detroit · Barber shop · Detroit, MI (preview)</title>
+<meta name="description" content="Barber Station Detroit, a barber shop at 2601 Gratiot Ave, Detroit, MI. Call (313) 784-9197.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Pure RGB primaries, four colours with one job each: blue ground, white ink, green signal (blue text on it), red stamp (white text 24px+ only).
+   Five sizes: 14 / 18 / 28 / 44 / display. Unit 8px. Blackletter for the voice, mono for the facts. */
+:root{--b:#0000FF;--w:#FFFFFF;--g:#00FF00;--r:#FF0000;--u:8px;--bl:'UnifrakturCook','Old English Text MT','Goudy Text MT','Luminari',fantasy;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--b);color:var(--w);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.5 var(--mono);overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pre{margin:0;padding:var(--u) calc(var(--u)*2);background:var(--g);color:var(--b);font:700 14px/1.4 var(--mono)}
+h1,h2,h3,.stamp,.q{font-family:var(--bl);font-weight:700}
+/* hero: the 3D liquid (barber-pole satin) over a second picture; the cursor wipes the lather */
+.hero{position:relative;min-height:min(100svh,820px);display:grid;align-content:end;overflow:hidden;touch-action:pan-y}
+.pic,.liquid{position:absolute;inset:0;width:100%;height:100%}
+.pic{background:var(--g)}
+.liquid{display:block}
+.sign{position:relative;margin:calc(var(--u)*3);max-width:min(1000px,100% - 48px);padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*3);background:var(--b);box-shadow:8px 8px 0 var(--r)}
+h1{position:relative;margin:0;font-size:clamp(56px,8.4vw,112px);line-height:.92;font-weight:700;text-wrap:balance}
+.ch{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.ch-r{color:var(--r);transform:translateX(-4px)}
+.ch-g{color:var(--g);transform:translateX(4px)}
+@media (prefers-reduced-motion:no-preference){.ch-r{animation:jit 3.4s steps(1) infinite}.ch-g{animation:jit 3.4s steps(1) infinite -1.3s}}
+@keyframes jit{0%,84%,100%{clip-path:inset(0);translate:0 0}86%{clip-path:inset(18% 0 58% 0);translate:-8px 0}89%{clip-path:inset(62% 0 12% 0);translate:7px 0}92%{clip-path:inset(38% 0 40% 0);translate:-4px 0}}
+.kind{margin:var(--u) 0 calc(var(--u)*2);font:700 18px/1.4 var(--mono);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*2) calc(var(--u)*3)}
+.rate{font:700 18px var(--mono);color:var(--g)}
+.wipe{position:absolute;top:calc(var(--u)*2);right:calc(var(--u)*2);display:flex;flex-wrap:wrap;justify-content:end;gap:var(--u);max-width:60%}
+.wipe button{min-height:44px;padding:var(--u) calc(var(--u)*2);border:2px solid var(--w);background:var(--b);color:var(--w);font:700 14px var(--mono);cursor:pointer}
+.wipe button:hover{background:var(--w);color:var(--b)}
+/* rubber stamps: double rule, a tilt, ink that skips */
+.stamp{display:inline-block;padding:calc(var(--u)*1) calc(var(--u)*2.5);border:5px double currentColor;font-size:44px;line-height:1.05;text-decoration:none;rotate:-3deg;-webkit-mask:var(--ink);mask:var(--ink);--ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamp.call{color:var(--w);background:var(--r);border-color:var(--w);font-size:28px;rotate:2deg}
+.stamp.call:hover{background:var(--b)}
+.stamp.g{color:var(--g)}
+/* departure board */
+.board{padding:calc(var(--u)*6) calc(var(--u)*3)}
+.board h2,.split h3,.line h2,.price h2,.find h2{margin:0 0 calc(var(--u)*2);font-size:44px;line-height:1}
+.board table{width:100%;max-width:1100px;border-collapse:collapse;color:var(--g);font:700 18px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.board th{text-align:left;font:700 14px var(--mono);color:var(--w);padding:0 var(--u) var(--u) 0;border-bottom:2px solid var(--g)}
+.board td{padding:calc(var(--u)*1.5) var(--u) calc(var(--u)*1.5) 0;border-bottom:2px dashed var(--g);vertical-align:baseline}
+.board td:first-child{width:4.5em}
+.board a{display:inline-block;min-height:24px}
+.blink{animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+/* timeline: the rail runs off both edges */
+.line{padding:calc(var(--u)*6) 0}
+.line h2,.line .note{padding:0 calc(var(--u)*3)}
+.note{margin:0 0 calc(var(--u)*3);font:700 14px/1.4 var(--mono);color:var(--g)}
+.rail{overflow-x:auto;scrollbar-color:var(--g) var(--b)}
+.rail ol{position:relative;display:flex;gap:calc(var(--u)*4);width:max-content;margin:0 0 0 calc(min(280px,72vw) * -.6);padding:calc(var(--u)*5) calc(var(--u)*3) calc(var(--u)*2);list-style:none}
+.rail ol::before{content:'';position:absolute;left:-100vw;right:-100vw;top:calc(var(--u)*5 + 26px);height:6px;background:var(--r)}
+.rail li{position:relative;width:min(280px,72vw);padding-top:calc(var(--u)*6)}
+.rail li::before{content:'';position:absolute;left:0;top:14px;width:24px;height:24px;border:5px solid var(--w);background:var(--b);border-radius:50%}
+.rail li.ghost{opacity:.6}
+.q{margin:0;font-size:28px;line-height:1.1;color:var(--g)}
+.rail h3{margin:var(--u) 0;font:700 18px var(--mono);text-transform:uppercase}
+.rail p:last-child{margin:0}
+/* split screen: the halves move in opposite directions as the page scrolls */
+.split .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.half{min-width:0;overflow:hidden}
+.left{background:var(--b);color:var(--w);border-right:6px solid var(--r)}
+.right{background:var(--g);color:var(--b)}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*5);padding:calc(var(--u)*5) clamp(16px,4vw,56px)}
+.left .col{flex-direction:column-reverse}
+.svc p{margin:calc(var(--u)*2) 0 0;max-width:34ch}
+.score{display:grid;gap:var(--u);padding-bottom:calc(var(--u)*3);border-bottom:4px solid var(--b)}
+.score dt{font:700 14px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.score dd{margin:0;font:700 44px/1.05 var(--bl)}
+.score dd small{display:block;font:700 18px/1.4 var(--mono)}
+.right a{color:var(--b)}
+.right :focus-visible{outline-color:var(--b)}
+.price,.find{padding:calc(var(--u)*8) calc(var(--u)*3);max-width:1100px}
+.price p{margin:0;font:700 28px/1.3 var(--bl);max-width:36ch;text-wrap:pretty}
+.find p{margin:0 0 calc(var(--u)*2)}
+.find .addr{font:700 44px/1.1 var(--bl)}
+footer{padding:calc(var(--u)*3);border-top:6px solid var(--r);font:400 14px/1.5 var(--mono)}
+@media (max-width:599px),(prefers-reduced-motion:reduce){
+ .split .stage{position:static;height:auto;grid-template-columns:minmax(0,1fr)}
+ .split .track{height:auto!important}
+ .col{transform:none!important}
+ .left .col{flex-direction:column}
+ .left{border-right:0;border-bottom:6px solid var(--r)}
+}
+@media (max-width:599px){
+ .sign{margin:calc(var(--u)*2);padding:calc(var(--u)*2)}
+ .stamp{font-size:36px}
+ .board td:nth-child(3),.board th:nth-child(3){display:none}
+ .hero{min-height:760px}
+}
+</style>
+</head>
+<body>
+<p class="pre">Free preview made for Barber Station Detroit. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="hero" id="top">
+  <svg class="pic" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMin meet" role="img" aria-label="Under the lather, a drawing (not a photo): the back of a head with a fade, the guard numbers 3, 2, 1 and 0 marked down the side">
+    <rect width="400" height="400" fill="#00FF00"/>
+    <defs><clipPath id="head"><ellipse cx="200" cy="170" rx="86" ry="104"/></clipPath></defs>
+    <rect x="160" y="250" width="80" height="160" fill="#FFFFFF"/>
+    <ellipse cx="116" cy="190" rx="14" ry="28" fill="#FFFFFF"/><ellipse cx="284" cy="190" rx="14" ry="28" fill="#FFFFFF"/>
+    <ellipse id="skull" cx="200" cy="170" rx="86" ry="104" fill="#FFFFFF"/>
+    <g clip-path="url(#head)" fill="#0000FF"><rect x="100" y="60" width="200" height="100"/><rect x="100" y="160" width="200" height="9"/><rect x="100" y="178" width="200" height="7"/><rect x="100" y="194" width="200" height="5"/><rect x="100" y="208" width="200" height="3.5"/><rect x="100" y="220" width="200" height="2"/><rect x="100" y="231" width="200" height="1"/></g>
+    <path d="M150 252 H250" stroke="#0000FF" stroke-width="2"/>
+    <g stroke="#0000FF" stroke-width="2"><path d="M290 164 H330 M292 188 H330 M292 210 H330 M282 232 H330"/></g>
+    <g fill="#0000FF" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="15"><text x="336" y="169">#3</text><text x="336" y="193">#2</text><text x="336" y="215">#1</text><text x="336" y="237">#0</text></g>
+  </svg>
+  <canvas class="liquid" aria-hidden="true"></canvas>
+  <div class="wipe"><button type="button" data-act="wipe">Wipe the lather</button><button type="button" data-act="lather">Lather up</button></div>
+  <div class="sign">
+    <h1><span>Barber Station Detroit</span><span class="ch ch-r" aria-hidden="true">Barber Station Detroit</span><span class="ch ch-g" aria-hidden="true">Barber Station Detroit</span></h1>
+    <p class="kind">Barber shop · Detroit, Michigan · live from 2601 Gratiot Ave</p>
+    <div class="row"><a class="stamp call" href="tel:+13137849197">Call (313) 784-9197</a><a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Barber%20Station%20Detroit%202601%20Gratiot%20Ave%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">★ 4.6 from 167 Google reviews</a></div>
+  </div>
+</header>
+
+<nav class="board" aria-labelledby="dep">
+  <h2 id="dep">Departures</h2>
+  <table>
+    <thead><tr><th scope="col">Plat.</th><th scope="col">Destination</th><th scope="col">Remarks</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td><a href="#play">The play-by-play</a></td><td><span class="blink">Now boarding</span></td></tr>
+      <tr><td>02</td><td><a href="#services">Services</a></td><td>Sample list</td></tr>
+      <tr><td>03</td><td><a href="#scoreboard">Scoreboard</a></td><td>★ 4.6</td></tr>
+      <tr><td>04</td><td><a href="#price">Price</a></td><td>Call</td></tr>
+      <tr><td>05</td><td><a href="#find">Gratiot Ave</a></td><td>Directions</td></tr>
+      <tr><td>06</td><td><a href="tel:+13137849197">Call (313) 784-9197</a></td><td>On the line</td></tr>
+    </tbody>
+  </table>
+</nav>
+
+<section class="line" id="play" aria-labelledby="pbp">
+  <h2 id="pbp">The play-by-play</h2>
+  <p class="note">A sample call of a cut, quarter by quarter — not a real game, not a real customer.</p>
+  <div class="rail" data-bleed tabindex="0" role="region" aria-label="Play-by-play timeline, scrolls sideways">
+    <ol>
+      <li class="ghost" aria-hidden="true"><p class="q">Pre-game</p><h3>Warm-up</h3><p>Clippers oiled…</p></li>
+      <li><p class="q">Tip-off</p><h3>Into the chair</h3><p>The cape goes on and the whole shop leans in!</p></li>
+      <li><p class="q">Q1</p><h3>The consult</h3><p>Taper, fade or keep the length? The game plan is set.</p></li>
+      <li><p class="q">Q2</p><h3>Clippers on</h3><p>Working up from the neckline, steady hands, no fouls.</p></li>
+      <li><p class="q">Q3</p><h3>The fade</h3><p>Blending through the guards — not a line in sight, folks!</p></li>
+      <li><p class="q">Q4</p><h3>The line-up</h3><p>Edges sharp enough to referee by. What a finish!</p></li>
+      <li><p class="q">Final</p><h3>The mirror</h3><p>The chair spins, the mirror comes up — and that is a fresh cut, Detroit!</p></li>
+      <li class="ghost" aria-hidden="true"><p class="q">Next up</p><h3>Your cut</h3><p>Next in the chair…</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="split" aria-label="Services and scoreboard">
+  <div class="track"><div class="stage">
+    <div class="half left" id="services"><div class="col">
+      <div><h3>Services</h3><p class="note">Sample services — the owner confirms the real list</p></div>
+      <div class="svc"><span class="stamp g">Haircut</span><p>Straight down the middle, clean as a whistle.</p></div>
+      <div class="svc"><span class="stamp g" style="rotate:2deg">Skin fade</span><p>Skin to length without a seam — the crowd is on its feet!</p></div>
+      <div class="svc"><span class="stamp g" style="rotate:-1deg">Line-up</span><p>Edges you could set a ruler by.</p></div>
+      <div class="svc"><span class="stamp g" style="rotate:3deg">Beard trim</span><p>Shaped, tapered and back in the game.</p></div>
+      <div class="svc"><span class="stamp g" style="rotate:-2deg">Kids' cut</span><p>A rookie in the chair, sitting still — incredible scenes!</p></div>
+    </div></div>
+    <div class="half right" id="scoreboard"><div class="col">
+      <h3>Scoreboard</h3>
+      <dl class="score"><dt>Rating</dt><dd>★ 4.6</dd></dl>
+      <dl class="score"><dt>Google reviews</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Barber%20Station%20Detroit%202601%20Gratiot%20Ave%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">167</a><small>Read them on Google ↗</small></dd></dl>
+      <dl class="score"><dt>Home ground</dt><dd>2601 Gratiot Ave<small>Detroit, MI 48207</small></dd></dl>
+      <dl class="score"><dt>Hotline</dt><dd><a href="tel:+13137849197">(313) 784-9197</a></dd></dl>
+      <dl class="score"><dt>Price</dt><dd>Call for price</dd></dl>
+    </div></div>
+  </div></div>
+</section>
+
+<section class="price" id="price" aria-labelledby="ph">
+  <h2 id="ph">Price</h2>
+  <p>Price check from the booth: there are no numbers on the board yet, so call <a href="tel:+13137849197">(313) 784-9197</a> and ask for the price before the clippers start.</p>
+</section>
+
+<section class="find" id="find" aria-labelledby="fh">
+  <h2 id="fh">Find the station</h2>
+  <p class="addr">2601 Gratiot Ave, Detroit, MI 48207</p>
+  <p class="row"><a class="stamp call" href="tel:+13137849197">Call (313) 784-9197</a> <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Barber%20Station%20Detroit%202601%20Gratiot%20Ave%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">Get directions ↗</a></p>
+  <p><a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Barber%20Station%20Detroit%202601%20Gratiot%20Ave%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">★ 4.6 from 167 Google reviews</a></p>
+</section>
+
+<footer><a href="#top">Back to the top</a> · <a href="#dep">Departures board</a> · Barber Station Detroit, barber shop, 2601 Gratiot Ave, Detroit. The drawing under the lather stands in for real photos.</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hero: the 3D liquid (re-cut of elements/liquid-3d.html: Satin form, Chrome, an RGB palette that reads as a spun barber pole)
+// with the liquid reveal of library phy-01 folded in: the wipe is a mask texture the shader reads, healing back over a few seconds.
+{
+  const hero = document.querySelector('.hero'), cv = hero.querySelector('.liquid');
+  const FRAG = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform sampler2D mk;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
+vec2 hs(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(hs(i),f),dot(hs(i+vec2(1.,0.)),f-vec2(1.,0.)),u.x),mix(dot(hs(i+vec2(0.,1.)),f-vec2(0.,1.)),dot(hs(i+vec2(1.,1.)),f-vec2(1.,1.)),u.x),u.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float field(vec2 p){float w=fb(p*.7+.03*t);return .3*sin((p.y+p.x*.4)*5.+w*6.+t*.5);}
+void main(){vec2 q=gl_FragCoord.xy/r;float a=1.-smoothstep(.2,.45,texture2D(mk,vec2(q.x,1.-q.y)).r);
+ if(a<.004){gl_FragColor=vec4(0.);return;}
+ vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;vec2 p=uv*1.35+(m-.5)*.25;float e=1.5/r.y;
+ float h=field(p),hx=field(p+vec2(e,0.)),hy=field(p+vec2(0.,e));vec3 n=normalize(vec3((h-hx)*.8,(h-hy)*.8,e));
+ vec3 v=vec3(0.,0.,1.),L=normalize(vec3(-.5,.6,.8));vec3 rd=reflect(-v,n);float y=.5+.5*rd.y;
+ vec3 env=mix(c1,c2,smoothstep(.25,.95,y))+vec3(pow(max(dot(rd,L),0.),24.)*.9)+c3*pow(max(dot(rd,normalize(vec3(.7,-.2,.6))),0.),12.)*.5;
+ float fr=pow(1.-clamp(n.z,0.,1.),2.);vec3 col=clamp(mix(env,env*c3*1.6,fr*.6),0.,1.);gl_FragColor=vec4(col*a,a);}`;
+  const gl = cv.getContext('webgl', {antialias: false, premultipliedAlpha: true});
+  const C = 6, DT = 1 / 60, SCALE = .6, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'hero: a full wipe heals within about three seconds'); }
+  if (gl) {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(prog, n);
+    gl.uniform3fv(U('c1'), [0, 0, 1]); gl.uniform3fv(U('c2'), [1, 0, 0]); gl.uniform3fv(U('c3'), [0, 1, 0]); gl.uniform1i(U('mk'), 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    let W = 0, H = 0, gw = 0, gh = 0, m = new Float32Array(0), bytes = new Uint8Array(0), drops = [], peak = 0, seen = false, raf = 0, last = 0, acc = 0, t = 20, mouse = [.5, .5], sm = [.5, .5];
+    const stamp = (x, y, rad, k) => {
+      const x0 = Math.max(0, (x - rad) / C | 0), x1 = Math.min(gw - 1, (x + rad) / C | 0), y0 = Math.max(0, (y - rad) / C | 0), y1 = Math.min(gh - 1, (y + rad) / C | 0);
+      for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / rad; if (d < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - d) * (1 - d) * k); } }
+      peak = 1;
+    };
+    const step = () => {
+      for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+      drops = drops.filter(p => p.life > 0 && p.r > 3);
+      peak = 0; for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+      t += DT; sm = sm.map((s, i) => s + (mouse[i] - s) * .04);
+    };
+    const draw = () => {
+      const w = Math.max(1, Math.round(W * SCALE)), h = Math.max(1, Math.round(H * SCALE));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      for (let n = 0; n < m.length; n++) bytes[n] = m[n] * 255;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gw, gh, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
+      gl.viewport(0, 0, w, h); gl.uniform2f(U('r'), w, h); gl.uniform1f(U('t'), t); gl.uniform2f(U('m'), sm[0], sm[1]);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (seen && !reduce) raf = requestAnimationFrame(tick); };
+    const wake = () => { if (reduce) return draw(); if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const fit = () => { const r = hero.getBoundingClientRect(); W = r.width; H = r.height; gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); bytes = new Uint8Array(gw * gh); drops = []; draw(); };
+    let lx = null, ly = 0, lt = 0;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, ts = e.timeStamp;
+      mouse = [x / r.width, 1 - y / r.height];
+      if (lx !== null && ts > lt) {
+        if (reduce) stamp(x, y, 30, 1); // reduced motion: the wipe follows the hand, then stays still
+        else { const vx = (x - lx) / (ts - lt) * 1000, vy = (y - ly) / (ts - lt) * 1000, sp = Math.hypot(vx, vy); stamp(x, y, 18 + Math.min(sp / 60, 24), .6); if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 20 + Math.min(sp / 45, 30), life: .9, spin: drops.length % 2 ? .07 : -.07}); }
+        wake();
+      }
+      lx = x; ly = y; lt = ts;
+    });
+    hero.addEventListener('pointerleave', () => { lx = null; });
+    hero.querySelector('.wipe').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.act === 'lather') { m.fill(0); drops = []; return wake(); }
+      const r = document.getElementById('skull').getBoundingClientRect(), hr = hero.getBoundingClientRect(), cx = r.left - hr.left + r.width / 2, cy = r.top - hr.top + r.height * .45;
+      if (reduce) { for (let a = 0; a < 14; a += .35) stamp(cx + Math.cos(a) * a * r.width / 90, cy + Math.sin(a) * a * r.width / 110, r.width * .2, 1); return draw(); }
+      const R = r.width * .5; stamp(cx, cy, R * 1.3, 1);
+      for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; drops.push({x: cx + Math.cos(a) * R * .5, y: cy + Math.sin(a) * R * .5, vx: -Math.sin(a) * R * 5, vy: Math.cos(a) * R * 5, r: R * .45, life: 1.4, spin: .05}); }
+      wake();
+    });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(hero);
+    new ResizeObserver(fit).observe(hero);
+  } else hero.querySelector('.wipe').hidden = true; // no WebGL: the drawing underneath stands in, fully visible
+}
+// Split screen (re-cut of library lay-07, driven by the page's own scroll): services climb as the scoreboard falls
+{
+  const sec = document.querySelector('.split'), track = sec.querySelector('.track'), stage = sec.querySelector('.stage');
+  const [left, right] = sec.querySelectorAll('.col'), flat = matchMedia('(max-width: 599px), (prefers-reduced-motion: reduce)');
+  const offsets = (p, tl, tr) => [-(1 - p) * tl, -p * tr]; // left starts at its bottom and moves down; right starts at its top and moves up
+  console.assert(offsets(0, 100, 80)[0] === -100 && offsets(1, 100, 80)[0] === 0 && offsets(1, 100, 80)[1] === -80, 'split: opposite offsets');
+  let tl = 0, tr = 0;
+  const place = () => {
+    if (flat.matches) return;
+    const span = track.offsetHeight - stage.clientHeight, p = span > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / span)) : 0;
+    const [l, r] = offsets(p, tl, tr); left.style.transform = `translateY(${l}px)`; right.style.transform = `translateY(${r}px)`;
+  };
+  const measure = () => {
+    if (flat.matches) { track.style.height = left.style.transform = right.style.transform = ''; return; }
+    tl = Math.max(0, left.offsetHeight - stage.clientHeight); tr = Math.max(0, right.offsetHeight - stage.clientHeight);
+    track.style.height = stage.clientHeight + Math.max(tl, tr, stage.clientHeight * .6) + 'px'; place();
+  };
+  addEventListener('scroll', place, {passive: true}); flat.addEventListener('change', measure);
+  new ResizeObserver(measure).observe(stage); measure();
+}
+</script>
+</body>
+</html>

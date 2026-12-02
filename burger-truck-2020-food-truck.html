@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger Truck 2020 (Food Truck) · Hamburger restaurant · Houston, TX (preview)</title>
+<meta name="description" content="Burger Truck 2020 (Food Truck), a hamburger restaurant at 12365 Bissonnet St, Houston, TX. Call (832) 335-8017.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* A recipe card texted from a truck window. Pastel candy, four colours: pink ground, plum ink, mint (truck), butter (you, stickers).
+   Five sizes: 14 / 17 / 22 / 32 / display. Unit 8px. One screen: nothing outside the chat scrolls. */
+:root{--pink:#FFD6E8;--ink:#3B1F3A;--mint:#BDF2DE;--butter:#FFF2A8;--tape:#FFFFFF8C;--u:8px;--f:'Special Elite','American Typewriter','Courier New',monospace}
+*{box-sizing:border-box}
+html{background:var(--pink);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.45 var(--f)}
+html.js,html.js body{height:100%;overflow:hidden}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+.app{height:100dvh;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:calc(var(--u)*2) calc(var(--u)*5);padding:calc(var(--u)*3) clamp(16px,4vw,56px)}
+html:not(.js) .app{height:auto}
+/* stickers and tape */
+.stk{position:relative;display:inline-block;padding:var(--u) calc(var(--u)*2);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink)}
+.tape::before{content:'';position:absolute;top:-12px;left:calc(50% - 36px);width:72px;height:22px;background:var(--tape);rotate:-4deg;clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,24% 8%,100% 0,100% 92%,94% 100%,88% 90%,82% 100%,76% 92%,0 100%)}
+.pre{grid-column:1;margin:calc(var(--u)*1) 0 0;padding:var(--u) calc(var(--u)*2);background:var(--butter);font-size:14px;line-height:1.35;rotate:-1deg}
+header{grid-column:1}
+h1{margin:0;font-size:clamp(36px,5.2vw,58px);line-height:1;font-weight:400;background:var(--mint);rotate:-2deg;padding:calc(var(--u)*1.5) calc(var(--u)*2)}
+h1 small{display:block;font-size:22px}
+.kind{margin:calc(var(--u)*2) 0 var(--u);font-size:22px}
+.call{background:var(--butter);text-decoration:none;font-size:22px;rotate:1.5deg;margin-top:var(--u)}
+.call:hover{background:var(--mint)}
+.app>nav{grid-column:1}
+.say{margin:0;font-size:22px;line-height:1.5;text-wrap:pretty}
+.say a{padding:0 2px;text-decoration:underline 2px dotted}
+.say a[aria-current]{background:var(--ink);color:var(--pink);text-decoration:none}
+.facts{grid-column:1;margin:0;font-size:14px}
+.facts a{white-space:nowrap}
+/* the chat: panels swap in place inside one screen */
+.screen{grid-column:2;grid-row:1/-1;display:grid;min-height:0;border:3px solid var(--ink);border-radius:28px;background:var(--pink);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.panel{grid-area:1/1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*2);padding:calc(var(--u)*3);scrollbar-color:var(--ink) var(--pink)}
+.panel[hidden]{display:none}
+.who{margin:0 0 -12px;font-size:14px}
+.msg{position:relative;max-width:min(560px,92%);margin:0;padding:calc(var(--u)*1.5) calc(var(--u)*2);border:2px solid var(--ink);border-radius:18px 18px 18px 4px;background:var(--mint)}
+.msg.you{align-self:flex-end;border-radius:18px 18px 4px 18px;background:var(--butter)}
+.who.you{align-self:flex-end}
+.msg h2{margin:0 0 var(--u);font-size:22px;font-weight:400;text-decoration:underline 2px}
+.msg ul,.msg ol{margin:0;padding-left:1.2em}
+.msg li{margin:4px 0}
+.note{display:inline-block;margin-top:var(--u);font-size:14px;background:var(--butter);padding:0 6px;border:1px solid var(--ink)}
+.right{float:right;margin-left:var(--u)}
+.menu li{overflow:hidden}
+/* the game */
+.game canvas{display:block;width:100%;height:240px;border:2px solid var(--ink);border-radius:12px;background:var(--pink);touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--u);margin-top:var(--u)}
+button{min-height:44px;padding:var(--u) calc(var(--u)*2);border:2px solid var(--ink);border-radius:999px;background:var(--butter);color:var(--ink);font:400 17px var(--f);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+button:hover{background:var(--pink)}
+button:disabled{opacity:.5;cursor:default}
+/* coupons with perforations */
+.coupons{display:grid;gap:calc(var(--u)*2);padding-left:var(--u)}
+.coupon{position:relative;display:grid;grid-template-columns:auto 1fr;max-width:520px}
+.stub,.body{padding:calc(var(--u)*1.5) calc(var(--u)*2);background:var(--butter);border:2px solid var(--ink)}
+.stub{display:grid;align-content:space-between;justify-items:start;border-right:0;border-radius:10px 0 0 10px}
+.body{border-left:3px dotted var(--ink);border-radius:0 10px 10px 0;transition:transform .5s cubic-bezier(.3,1.6,.5,1);-webkit-mask:radial-gradient(circle 8px at 0 50%,#0000 98%,#000) ;mask:radial-gradient(circle 8px at 0 50%,#0000 98%,#000)}
+.body b{display:block;font-size:22px;font-weight:400}
+.coupon.torn .body{transform:translate(28px,10px) rotate(6deg)}
+.coupon.torn .stub{opacity:.6}
+.tiny{font-size:14px}
+@media (max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:var(--u);padding:var(--u) 12px}
+ .pre,header,.app>nav{grid-column:1;grid-row:auto}
+ .screen{grid-column:1;grid-row:4}
+ .facts{grid-column:1;grid-row:5}
+ header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(var(--u)*2)}
+ h1{font-size:30px;padding:var(--u) calc(var(--u)*1.5)}
+ h1 small{font-size:17px}
+ .kind{margin:0;font-size:17px;flex:1 1 100%}
+ .call{font-size:17px;margin:0}
+ .say{font-size:17px;line-height:1.4}
+ .panel{padding:calc(var(--u)*2)}
+ .game canvas{height:170px}
+ .panel{gap:12px}
+ .msg{padding:var(--u) calc(var(--u)*1.5)}
+ .screen{border-radius:20px}
+}
+@media (max-height:560px){html.js,html.js body{height:auto;overflow:auto}.app{height:auto}.screen{min-height:480px}}
+@media (prefers-reduced-motion:reduce){.body{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="app">
+  <p class="pre stk tape">Free preview made for Burger Truck 2020 (Food Truck). Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <header>
+    <h1 class="stk tape">Burger Truck 2020 <small>(Food Truck)</small></h1>
+    <p class="kind">Hamburger restaurant · Houston, Texas</p>
+    <a class="call stk" href="tel:+18323358017">Call (832) 335-8017</a>
+  </header>
+  <nav aria-label="Sections">
+    <p class="say">Hungry? <a href="#stack">Stack a burger</a>, <a href="#menu">read the ingredients</a>, <a href="#coupons">tear off a coupon</a> or <a href="#find">find the truck</a>.</p>
+  </nav>
+  <p class="facts"><a href="https://www.google.com/maps/search/?api=1&amp;query=Burger%20Truck%202020%20%28Food%20Truck%29%2012365%20Bissonnet%20St%2C%20Houston%2C%20TX%2077099" target="_blank" rel="noopener">★ 4.8 from 92 Google reviews</a> · 12365 Bissonnet St, Houston, TX 77099 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Burger%20Truck%202020%20%28Food%20Truck%29%2012365%20Bissonnet%20St%2C%20Houston%2C%20TX%2077099" target="_blank" rel="noopener">Get directions ↗</a></p>
+
+  <main class="screen" aria-label="Chat with the truck">
+    <section class="panel" id="stack" aria-label="Stack a burger">
+      <p class="who you">You</p><p class="msg you">What's the recipe?</p>
+      <p class="who">Burger Truck 2020</p>
+      <div class="msg"><h2>Recipe no. 1: the stack</h2><p style="margin:0">Method: press <b>Drop</b> (or Space, or tap) when the marker on the line sits over the bun. Serves one.</p></div>
+      <div class="msg game">
+        <canvas role="img" aria-label="Burger stacking game"></canvas>
+        <div class="ctl"><button type="button" class="play">Play</button><button type="button" class="drop" disabled>Drop</button></div>
+      </div>
+      <p class="msg out" aria-live="polite">Here's one stacked already. Press Play to build your own.</p>
+      <span class="tiny">A game, not an order: scores are just for fun.</span>
+    </section>
+    <section class="panel" id="menu" aria-label="Ingredients">
+      <p class="who you">You</p><p class="msg you">What goes in?</p>
+      <p class="who">Burger Truck 2020</p>
+      <div class="msg"><h2>Ingredients</h2><span class="note">Sample services — the owner confirms the real list</span>
+        <ul class="menu"><li>Cheeseburger <span class="right">call for price</span></li><li>Bacon cheeseburger <span class="right">call for price</span></li><li>Double burger <span class="right">call for price</span></li><li>Fries <span class="right">call for price</span></li><li>Cold drinks <span class="right">call for price</span></li></ul></div>
+      <p class="msg">Method: <a href="tel:+18323358017">call (832) 335-8017</a> and ask what's on the grill.</p>
+    </section>
+    <section class="panel" id="coupons" aria-label="Coupons">
+      <p class="who you">You</p><p class="msg you">Any deals?</p>
+      <p class="who">Burger Truck 2020</p>
+      <p class="msg">No real deals yet. These are sample coupons to show the idea: tear one off, then the price is a phone call.</p>
+      <div class="coupons">
+        <div class="coupon"><div class="stub"><span class="tiny">No. 01</span><button type="button" aria-pressed="false">Tear off</button></div><div class="body"><b>Burger + fries</b>Price: <a href="tel:+18323358017">call for price</a><br><span class="tiny">Sample coupon — not a real offer</span></div></div>
+        <div class="coupon"><div class="stub"><span class="tiny">No. 02</span><button type="button" aria-pressed="false">Tear off</button></div><div class="body"><b>Double burger</b>Price: <a href="tel:+18323358017">call for price</a><br><span class="tiny">Sample coupon — not a real offer</span></div></div>
+        <div class="coupon"><div class="stub"><span class="tiny">No. 03</span><button type="button" aria-pressed="false">Tear off</button></div><div class="body"><b>Fries + a drink</b>Price: <a href="tel:+18323358017">call for price</a><br><span class="tiny">Sample coupon — not a real offer</span></div></div>
+      </div>
+    </section>
+    <section class="panel" id="find" aria-label="Find the truck">
+      <p class="who you">You</p><p class="msg you">Where's the truck?</p>
+      <p class="who">Burger Truck 2020</p>
+      <div class="msg"><h2>Serving suggestion</h2>12365 Bissonnet St<br>Houston, TX 77099<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Burger%20Truck%202020%20%28Food%20Truck%29%2012365%20Bissonnet%20St%2C%20Houston%2C%20TX%2077099" target="_blank" rel="noopener">Get directions ↗</a></div>
+      <p class="msg"><a href="https://www.google.com/maps/search/?api=1&amp;query=Burger%20Truck%202020%20%28Food%20Truck%29%2012365%20Bissonnet%20St%2C%20Houston%2C%20TX%2077099" target="_blank" rel="noopener">★ 4.8 from 92 Google reviews</a></p>
+      <p class="msg">Questions? <a href="tel:+18323358017">Call (832) 335-8017</a>.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PINK = '#FFD6E8', INK = '#3B1F3A', MINT = '#BDF2DE', BUTTER = '#FFF2A8';
+// One screen, swapped in place (re-cut of library lay-02): each phrase of the sentence swaps the chat panel
+{
+  const links = [...document.querySelectorAll('.say a')], panels = links.map(a => document.querySelector(a.hash));
+  const show = id => { panels.forEach(p => { p.hidden = p.id !== id; }); links.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); show(a.hash.slice(1)); history.replaceState(null, '', a.hash);
+    const p = document.querySelector(a.hash); p.scrollTop = 0; p.tabIndex = -1; p.focus({preventScroll: true});
+    if (!reduce) p.animate([{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}], 240);
+  }));
+  show(panels.some(p => '#' + p.id === location.hash) ? location.hash.slice(1) : 'stack');
+}
+// Coupons to detach
+document.querySelectorAll('.coupon button').forEach(b => b.addEventListener('click', () => {
+  const torn = b.closest('.coupon').classList.toggle('torn'); b.setAttribute('aria-pressed', torn); b.textContent = torn ? 'Put it back' : 'Tear off';
+}));
+// The game: a marker runs along a line; drop each layer over the bun
+{
+  const root = document.querySelector('.game'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d'), out = document.querySelector('#stack .out');
+  const play = root.querySelector('.play'), dropB = root.querySelector('.drop');
+  const LAYERS = [['patty', 16], ['cheese', 8], ['lettuce', 10], ['tomato', 9], ['top bun', 26]], DT = 1 / 60, G = 1800;
+  const tidy = (dx, w) => Math.max(0, 1 - Math.abs(dx) / w); // 1 when centred, 0 when a whole bun-width off
+  const score = list => Math.round(list.reduce((a, b) => a + b, 0) / list.length * 100);
+  console.assert(tidy(0, 100) === 1 && tidy(100, 100) === 0 && tidy(-50, 100) === .5 && tidy(150, 100) === 0, 'game: tidiness');
+  console.assert(score([1, .5]) === 75 && score([1, 1, 1, 1, 1]) === 100, 'game: score is the mean, as a percentage');
+  let W = 0, H = 0, dpr = 1, state = 'idle', stack = LAYERS.map(() => 0), k = 0, phase = 0, fall = null, raf = 0, last = 0, acc = 0, tick2 = 0;
+  const BW = () => Math.min(200, W * .5), amp = () => (W - BW()) / 2 - 8, mx = () => W / 2 + amp() * Math.sin(phase);
+  const layer = (name, x, y, w) => { // y is the layer's top
+    ctx.lineWidth = 2; ctx.strokeStyle = INK;
+    const r = (h, fill, rad = 6) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x - w / 2, y, w, h, rad); ctx.fill(); ctx.stroke(); };
+    if (name === 'bun') r(22, BUTTER, [4, 4, 12, 12]);
+    else if (name === 'patty') r(16, INK, 8);
+    else if (name === 'cheese') { ctx.fillStyle = BUTTER; ctx.beginPath(); ctx.moveTo(x - w / 2 - 4, y); ctx.lineTo(x + w / 2 + 4, y); ctx.lineTo(x + w / 2 + 4, y + 6); for (let i = 4; i >= 0; i--) { const px = x - w / 2 + w * i / 4; ctx.lineTo(px + 10, y + 6); ctx.lineTo(px + 4, y + 14); ctx.lineTo(px - 2, y + 6); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    else if (name === 'lettuce') { ctx.fillStyle = MINT; ctx.beginPath(); ctx.moveTo(x - w / 2 - 6, y + 5); for (let i = 0; i <= 12; i++) ctx.lineTo(x - w / 2 - 6 + (w + 12) * i / 12, y + (i % 2 ? 0 : 10)); ctx.lineTo(x + w / 2, y + 10); ctx.lineTo(x - w / 2, y + 10); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    else if (name === 'tomato') r(9, PINK, 4);
+    else { ctx.fillStyle = BUTTER; ctx.beginPath(); ctx.moveTo(x - w / 2, y + 26); ctx.bezierCurveTo(x - w / 2, y - 6, x + w / 2, y - 6, x + w / 2, y + 26); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; for (const [sx, sy] of [[-.25, 10], [0, 6], [.25, 10], [-.1, 15], [.12, 15]]) { ctx.beginPath(); ctx.ellipse(x + sx * w, y + sy, 3, 1.6, 0, 0, 7); ctx.fill(); } }
+  };
+  const tops = () => { let y = H - 14 - 22; const out = []; LAYERS.forEach(([, h]) => { y -= h; out.push(y); }); return out; };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const w = BW(), ys = tops(), railY = 26;
+    ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(12, railY); ctx.lineTo(W - 12, railY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(W / 2, railY - 8); ctx.lineTo(W / 2, railY + 8); ctx.stroke();
+    layer('bun', W / 2, H - 14 - 22, w);
+    const n = state === 'idle' ? LAYERS.length : k;
+    for (let i = 0; i < n; i++) layer(LAYERS[i][0], W / 2 + stack[i], ys[i], w);
+    if (state === 'run' || fall) {
+      const x = fall ? fall.x : mx(), y = fall ? fall.y : railY + 30;
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(fall ? fall.x : x, railY, 7, 0, 7); ctx.fill();
+      if (!fall) { ctx.beginPath(); ctx.moveTo(x, railY); ctx.lineTo(x, y); ctx.stroke(); }
+      layer(LAYERS[k][0], x, y, w);
+    }
+  };
+  const land = () => {
+    stack[k] = fall.x - W / 2; fall = null; k++;
+    if (k < LAYERS.length) out.textContent = `Next: the ${LAYERS[k][0]}.`;
+    if (k === LAYERS.length) {
+      state = 'done'; dropB.disabled = true; play.textContent = 'Play again';
+      const s = score(stack.map(dx => tidy(dx, BW())));
+      out.textContent = `Recipe complete: your stack is ${s}% tidy. For a real one, call (832) 335-8017.`;
+    }
+  };
+  const step = () => {
+    if (fall) { fall.v += G * DT; fall.y += fall.v * DT; if (fall.y >= fall.to) { fall.y = fall.to; land(); } }
+    else if (state === 'run') phase += (1.5 + k * .35) * DT;
+  };
+  const loop = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((state === 'run' || fall) && cv.offsetParent) raf = requestAnimationFrame(loop); };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  const drop = () => {
+    if (state !== 'run' || fall) return;
+    fall = {x: mx(), y: 56, v: 0, to: tops()[k]};
+    if (reduce) { land(); return draw(); } // reduced motion: the layer lands in one step
+  };
+  play.addEventListener('click', () => {
+    state = 'run'; k = 0; stack = LAYERS.map(() => 0); phase = 0; fall = null; dropB.disabled = false; play.textContent = 'Restart';
+    out.textContent = 'Go! Drop the patty over the bun.'; dropB.focus();
+    if (reduce) { clearInterval(tick2); tick2 = setInterval(() => { if (state !== 'run') return clearInterval(tick2); phase += .7; draw(); }, 600); draw(); } // reduced motion: the marker steps instead of gliding
+    else wake();
+  });
+  dropB.addEventListener('click', drop);
+  cv.addEventListener('pointerdown', drop);
+  addEventListener('keydown', e => { if (e.code === 'Space' && state === 'run' && e.target.tagName !== 'BUTTON' && !document.getElementById('stack').hidden) { e.preventDefault(); drop(); } });
+  const fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); if (state === 'run' && !reduce) wake(); };
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

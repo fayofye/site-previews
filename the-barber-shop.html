@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Barber Shop · Barber shop · Detroit, MI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Art Deco, strictly: black and gold, stepped symmetrical forms, sunbursts, tall geometric capitals.
+   The page is a tower read from the street up; an elevator dial shows the floor. */
+:root{--black:#0B0B0B;--gold:#D4AF37;--ivory:#F3E9D2;--dim:#6E5A1E;--u:8px;--step:56px;
+  --deco:'Poiret One','Futura','Century Gothic','Avenir Next',sans-serif;
+  --caps:'Josefin Sans','Futura','Century Gothic','Avenir Next',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100svh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;background:var(--black);color:var(--ivory);
+  font:600 16px/1.5 var(--caps);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+a{color:var(--gold);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);font:600 13px/1.45 var(--caps);letter-spacing:.06em;text-transform:none;border-bottom:4px double var(--gold)}
+/* the elevator floor indicator: the only navigation */
+.dial{position:relative;width:240px;margin:var(--u) auto 0;padding-bottom:var(--u)}
+.dial svg{display:block;width:240px;height:132px}
+.needle{transform-box:view-box;transform-origin:120px 120px;transform:rotate(-72deg)}
+.dial ol{margin:0;padding:0;list-style:none}
+.dial li{position:absolute;left:120px;top:120px;width:0;height:0}
+.dial a{position:absolute;left:-16px;top:-16px;width:32px;height:32px;display:grid;place-items:center;font:700 16px/1 var(--caps);letter-spacing:0;text-decoration:none;
+  transform:rotate(var(--a)) translateY(-100px) rotate(calc(var(--a) * -1))}
+.dial a[aria-current]{background:var(--gold);color:var(--black);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.where{margin:0;font:700 14px/1.2 var(--caps)}
+/* the tower: column-reverse, so it opens at the street and reads upward */
+.tower{display:flex;flex-direction:column-reverse;align-items:center;overflow-y:auto;padding:0 calc(var(--u)*2);scrollbar-color:var(--gold) var(--black)}
+.floor{--k:0;flex:0 0 auto;position:relative;width:calc(100% - var(--step) * 2 * var(--k));max-width:1040px;padding:0 calc(var(--u)*3) calc(var(--u)*7);border-inline:4px double var(--gold)}
+.floor::before{content:"";display:block;height:30px;margin:0 calc(var(--u)*-3) calc(var(--u)*4);
+  background:linear-gradient(var(--gold),var(--gold)) center 0/28% 2px no-repeat,linear-gradient(var(--gold),var(--gold)) center 9px/52% 2px no-repeat,
+  linear-gradient(var(--gold),var(--gold)) center 18px/76% 2px no-repeat,linear-gradient(var(--gold),var(--gold)) center 27px/100% 3px no-repeat}
+.no{display:inline-block;margin:0 0 calc(var(--u)*2);padding:2px calc(var(--u)*2);border:2px solid var(--gold);color:var(--gold);font-size:14px}
+h1,h2{margin:0 0 calc(var(--u)*3);font:400 44px/1 var(--deco);color:var(--gold);letter-spacing:.1em;text-wrap:balance}
+h1{font-size:80px;line-height:.98;letter-spacing:.12em}
+p{margin:0 0 calc(var(--u)*2)}
+.lobby{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--u)*3)}
+.door{position:relative;margin:0 auto;width:min(100%,640px);padding:calc(var(--u)*11) calc(var(--u)*4) calc(var(--u)*3)}
+.door>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.door::before{content:"";position:absolute;inset:0 0 40% 0;z-index:-1;
+  background:repeating-conic-gradient(from -90deg at 50% 100%,var(--dim) 0 2deg,transparent 2deg 9deg);
+  -webkit-mask:radial-gradient(circle at 50% 100%,transparent 0 46%,#000 72%);mask:radial-gradient(circle at 50% 100%,transparent 0 46%,#000 72%);
+  clip-path:polygon(0 100%,0 36%,10% 36%,10% 23%,20% 23%,20% 12%,32% 12%,32% 0,68% 0,68% 12%,80% 12%,80% 23%,90% 23%,90% 36%,100% 36%,100% 100%)}
+.kind{color:var(--ivory);font-size:14px}
+.addr{font-size:18px}
+.call{display:inline-block;margin:var(--u) 0 calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*3);background:var(--gold);color:var(--black);text-decoration:none;font:700 18px/1.2 var(--caps);
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.call:hover{background:var(--ivory)}
+.cue{margin:calc(var(--u)*2) 0 0;font-size:14px;color:var(--gold)}
+.board{display:grid;gap:var(--u);margin:0 auto calc(var(--u)*3);padding:calc(var(--u)*3);max-width:560px;list-style:none;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px}
+.board li{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2);font-size:18px}
+.board li::before,.board li::after{content:"";width:18px;height:10px;background:var(--gold);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}
+.label{display:inline-block;padding:2px var(--u);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:13px;letter-spacing:.08em}
+.fan{width:200px;height:100px;margin:0 auto calc(var(--u)*2);background:repeating-conic-gradient(from -90deg at 50% 100%,var(--gold) 0 3deg,transparent 3deg 12deg);clip-path:ellipse(50% 100% at 50% 100%)}
+.big{font:400 44px/1.05 var(--deco);color:var(--gold);letter-spacing:.08em}
+.wings{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:calc(var(--u)*3);align-items:center;margin-bottom:calc(var(--u)*2)}
+.wings>:first-child{text-align:right}.wings>:last-child{text-align:left}
+.shaft{align-self:stretch;border-inline:2px solid var(--gold)}
+.wings p{margin:0 0 var(--u)}
+.spire{padding-bottom:calc(var(--u)*5)}
+.spire .fan{width:280px;height:140px}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){
+  :root{--step:10px}
+  body{font-size:14px;letter-spacing:.1em}
+  h1{font-size:60px}
+  h2,.big{font-size:28px}
+  .floor{padding:0 calc(var(--u)*2) calc(var(--u)*5)}
+  .floor::before{margin:0 calc(var(--u)*-2) calc(var(--u)*3)}
+  .door{padding:calc(var(--u)*8) calc(var(--u)*2) calc(var(--u)*2)}
+  .board li{font-size:14px;gap:var(--u)}
+  .wings{grid-template-columns:1fr;gap:var(--u)}
+  .wings>:first-child,.wings>:last-child{text-align:center}
+  .shaft{height:24px;width:12px;margin:0 auto}
+  .dial{transform:scale(.86);margin:-8px auto -14px}
+}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for The Barber Shop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<nav class="dial" aria-label="Floors">
+ <svg viewBox="0 0 240 132" aria-hidden="true">
+  <g stroke="#6E5A1E" stroke-width="2"><path d="M120 120L22 92M120 120L35 60M120 120L58 37M120 120L88 22M120 120L120 18M120 120L152 22M120 120L182 37M120 120L205 60M120 120L218 92"/></g>
+  <path d="M14 120A106 106 0 0 1 226 120" fill="none" stroke="#D4AF37" stroke-width="3"/>
+  <path d="M30 120A90 90 0 0 1 210 120" fill="none" stroke="#D4AF37" stroke-width="1"/>
+  <path d="M0 126H240" stroke="#D4AF37" stroke-width="3"/>
+  <g class="needle"><path d="M120 120V40" stroke="#F3E9D2" stroke-width="3"/><path d="M114 52L120 34L126 52Z" fill="#F3E9D2"/></g>
+  <circle cx="120" cy="120" r="9" fill="#D4AF37"/>
+ </svg>
+ <ol>
+  <li style="--a:-72deg"><a href="#lobby" aria-label="Lobby">L</a></li>
+  <li style="--a:-36deg"><a href="#f2" aria-label="Floor 2, directory">2</a></li>
+  <li style="--a:0deg"><a href="#f3" aria-label="Floor 3, tariff">3</a></li>
+  <li style="--a:36deg"><a href="#f4" aria-label="Floor 4, address">4</a></li>
+  <li style="--a:72deg"><a href="#f5" aria-label="Floor 5, top floor">5</a></li>
+ </ol>
+ <p class="where" id="where">Lobby</p>
+</nav>
+
+<main class="tower" tabindex="0" aria-label="The Barber Shop, read from the street up">
+
+ <section class="floor lobby" id="lobby" aria-labelledby="t1">
+  <div class="door">
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2" vector-effect="non-scaling-stroke">
+    <path vector-effect="non-scaling-stroke" d="M0 100V36H10V23H20V12H32V0H68V12H80V23H90V36H100V100"/>
+    <path vector-effect="non-scaling-stroke" d="M3 100V39H13V26H23V15H35V3H65V15H77V26H87V39H97V100"/></g></svg>
+   <p class="kind">Barber shop · Detroit, Michigan</p>
+   <h1 id="t1">The<br>Barber<br>Shop</h1>
+   <p class="addr">17643 Grand River Ave</p>
+   <a class="call" href="tel:+13139007710">Telephone <span class="nw">(313) 900-7710</span></a>
+   <p><a href="https://www.google.com/maps/search/?api=1&query=The%20Barber%20Shop%2017643%20Grand%20River%20Ave%2C%20Detroit%2C%20MI%2048227" target="_blank" rel="noopener">★ 4.5 from 82 Google reviews</a></p>
+  </div>
+  <p class="cue">↑ Scroll up to ride to the top floor · or press a floor on the dial</p>
+ </section>
+
+ <section class="floor" id="f2" style="--k:1" aria-labelledby="t2">
+  <p class="no">Floor 2</p>
+  <h2 id="t2">Directory</h2>
+  <p class="label">Sample services — the owner confirms the real list</p>
+  <ul class="board">
+   <li>Haircuts</li><li>Fades &amp; tapers</li><li>Beard trim &amp; line-up</li><li>Hot towel shave</li><li>Children's cuts</li>
+  </ul>
+  <p>Kindly state the service required when telephoning.</p>
+ </section>
+
+ <section class="floor" id="f3" style="--k:2" aria-labelledby="t3">
+  <p class="no">Floor 3</p>
+  <h2 id="t3">Tariff</h2>
+  <div class="fan" aria-hidden="true"></div>
+  <p class="big">Call for price</p>
+  <p>No prices are posted in this preview.<br>Patrons are invited to ask by telephone.</p>
+  <a class="call" href="tel:+13139007710">(313) 900-7710</a>
+ </section>
+
+ <section class="floor" id="f4" style="--k:3" aria-labelledby="t4">
+  <p class="no">Floor 4</p>
+  <h2 id="t4">Address</h2>
+  <div class="wings">
+   <div><p>17643 Grand River Ave</p><p>Detroit, MI 48227</p></div>
+   <div class="shaft" aria-hidden="true"></div>
+   <div><p><a href="https://www.google.com/maps/search/?api=1&query=The%20Barber%20Shop%2017643%20Grand%20River%20Ave%2C%20Detroit%2C%20MI%2048227" target="_blank" rel="noopener">Get directions</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=The%20Barber%20Shop%2017643%20Grand%20River%20Ave%2C%20Detroit%2C%20MI%2048227" target="_blank" rel="noopener">★ 4.5 · 82 Google reviews</a></p></div>
+  </div>
+  <p>Hours are not posted. Telephone before calling in.</p>
+ </section>
+
+ <section class="floor spire" id="f5" style="--k:4" aria-labelledby="t5">
+  <p class="no">Floor 5</p>
+  <div class="fan" aria-hidden="true"></div>
+  <h2 id="t5">Top floor</h2>
+  <p>The drawings in this building stand in for photographs.<br>The owner's own words go here.</p>
+  <p>— The owner <span class="label">The owner adds their own words</span></p>
+  <p><a href="#lobby">↓ Return to the lobby</a></p>
+ </section>
+</main>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tower = document.querySelector('.tower'), floors = [...tower.querySelectorAll('.floor')];
+const links = [...document.querySelectorAll('.dial a')], needle = document.querySelector('.needle'), where = document.getElementById('where');
+const NAMES = ['Lobby', 'Floor 2 · Directory', 'Floor 3 · Tariff', 'Floor 4 · Address', 'Floor 5 · Top'], ANGLE = [-72, -36, 0, 36, 72];
+console.assert(tower.scrollHeight > tower.clientHeight, 'Barber: the tower overflows, so it opens at the street');
+// the needle: a damped spring on a fixed timestep; it settles in under a second and the loop stops at rest
+const K = 90, C = 11, DT = 1 / 120;
+const step = s => { const f = -K * (s.a - s.t) - C * s.v; s.v += f * DT; s.a += s.v * DT; };
+{ const s = {a: -72, v: 0, t: 72}; for (let i = 0; i < 240; i++) step(s); console.assert(Math.abs(s.a - 72) < .5 && Math.abs(s.v) < 1, 'Barber: needle settles within 2 s'); }
+const n = {a: -72, v: 0, t: -72};
+let raf = 0, last = 0, acc = 0;
+const draw = () => { needle.style.transform = `rotate(${n.a.toFixed(2)}deg)`; };
+function tick() {
+  const now = performance.now();
+  acc += Math.min(.05, (now - last) / 1000); last = now;
+  while (acc >= DT) { step(n); acc -= DT; }
+  if (Math.abs(n.a - n.t) < .05 && Math.abs(n.v) < .05) { n.a = n.t; n.v = 0; draw(); raf = 0; return; }
+  draw(); raf = requestAnimationFrame(tick);
+}
+function aim(i) {
+  n.t = ANGLE[i];
+  links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  where.textContent = NAMES[i];
+  if (still) { n.a = n.t; n.v = 0; draw(); return; }
+  if (!raf) { last = performance.now(); acc = 0; raf = requestAnimationFrame(tick); }
+}
+// the floor is the one that holds the middle of the tower's view
+function floorNow() {
+  const r = tower.getBoundingClientRect(), mid = r.top + r.height / 2;
+  let best = 0, gap = Infinity;
+  floors.forEach((f, i) => { const b = f.getBoundingClientRect(), d = mid < b.top ? b.top - mid : mid > b.bottom ? mid - b.bottom : 0; if (d < gap) { gap = d; best = i; } });
+  return best;
+}
+let queued = false, shown = -1;
+tower.addEventListener('scroll', () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; const i = floorNow(); if (i !== shown) aim(shown = i); }); }, {passive: true});
+aim(shown = floorNow());
+</script>
+</body>
+</html>

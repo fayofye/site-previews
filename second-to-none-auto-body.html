@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second To None Auto Body · Auto body shop · Cleveland, OH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* An architect's sheet on pale blue graph paper. One grotesk, two sizes: giant and small. Black ink only. */
+:root{--paper:#E6F1FA;--minor:#C9DEF0;--major:#A6C6E3;--ink:#0B0B0B;--u:8px;
+  --small:15px;--giant:clamp(44px,6.4vw,88px);--f:'Archivo','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 var(--small)/1.55 var(--f);
+  background:linear-gradient(var(--major) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--major) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(var(--minor) 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,var(--minor) 1px,transparent 1px) 0 0/12px 12px,var(--paper)}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p{margin:0}
+.giant{font-size:var(--giant);font-weight:800;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.caps{text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.notice{margin:0;padding:var(--u) calc(3*var(--u));border-bottom:1px solid var(--ink);background:var(--paper);font-weight:600}
+
+/* the sheet: zone letters A–F across, numbers 1–8 down */
+.sheet{position:relative;margin:calc(2*var(--u));padding:calc(3*var(--u));border:2px solid var(--ink)}
+.zone{position:absolute;display:flex;font-weight:600}
+.zone span{flex:1;display:grid;place-items:center;border-left:1px solid var(--ink)}
+.zone span:first-child{border:0}
+.zone.h{left:calc(3*var(--u));right:calc(3*var(--u));height:calc(3*var(--u))}.zone.h.t{top:0}.zone.h.b{bottom:0}
+.zone.v{top:calc(3*var(--u));bottom:calc(3*var(--u));width:calc(3*var(--u));flex-direction:column}.zone.v.l{left:0}.zone.v.r{right:0}
+.zone.v span{border-left:0;border-top:1px solid var(--ink)}.zone.v span:first-child{border:0}
+.field{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(250px,1.4fr);column-gap:calc(3*var(--u));border:1px solid var(--ink);padding:calc(3*var(--u))}
+
+/* title block, right-hand strip */
+.title{grid-column:6;grid-row:1/span 12;align-self:start;position:sticky;top:calc(2*var(--u));display:grid;border:2px solid var(--ink);background:var(--paper)}
+.title>*{padding:var(--u) calc(1.5*var(--u));border-top:1px solid var(--ink)}
+.title>*:first-child{border-top:0}
+.title dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px calc(2*var(--u))}
+.title dt{font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.title dd{margin:0}
+.btn{display:block;padding:var(--u) calc(1.5*var(--u));border:2px solid var(--ink);font-weight:800;text-decoration:none;text-align:center}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.fill:focus-visible{outline-offset:4px}
+.title .acts{display:grid;gap:var(--u)}
+.idx{display:flex;gap:var(--u);flex-wrap:wrap}
+.idx a{min-width:32px;min-height:32px;display:grid;place-items:center;border:1px solid var(--ink);text-decoration:none;font-weight:600}
+/* tex-10 blind emboss: the shop's monogram pressed into the sheet, no ink */
+.seal{justify-self:center;display:grid;place-items:center;width:132px;aspect-ratio:1;margin:calc(2*var(--u)) 0;border-radius:50%;background:var(--paper);color:var(--paper);
+  font:800 var(--giant)/1 var(--f);
+  text-shadow:-1px -1px 1px rgba(255,255,255,.95),1px 1px 1px rgba(30,60,90,.38);
+  box-shadow:-1.5px -1.5px 2px rgba(255,255,255,.95),1.5px 1.5px 2px rgba(30,60,90,.32),inset -1.5px -1.5px 2px rgba(30,60,90,.32),inset 1.5px 1.5px 2px rgba(255,255,255,.95)}
+.title .sealrow{border-top:0;display:grid;padding:0}
+
+/* the entry: questions down the left, answers down the right */
+.head{grid-column:1/6;display:grid;gap:calc(2*var(--u));padding-bottom:calc(4*var(--u))}
+.head p{max-width:62ch}
+.row{grid-column:1/6;display:grid;grid-template-columns:subgrid;padding:calc(3*var(--u)) 0;position:relative}
+.num{grid-column:1;text-decoration:none;align-self:start}
+.num:hover{text-decoration:underline}
+.q{grid-column:2;font-weight:600;align-self:start;padding-top:calc(1.5*var(--u))}
+.a{grid-column:3/6;display:grid;gap:calc(2*var(--u));align-content:start;padding-top:calc(1.5*var(--u));max-width:70ch}
+.a ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.a li{padding:var(--u) 0;border-bottom:1px solid var(--ink)}
+
+/* rules that draw themselves once */
+.rule{grid-column:1/6;height:2px;background:var(--ink);transform-origin:left center}
+.js .rule{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .rule.drawn{transform:none}
+.row>.rule{position:absolute;left:0;right:0;top:0;height:1px}
+.pull{grid-column:2/6;padding:calc(3*var(--u)) 0;margin:0}
+.pull a{text-decoration:none}
+
+/* the hero: a sum set out on paper, and the calculator inside it */
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:calc(3*var(--u));font-variant-numeric:tabular-nums}
+.sum .lab{padding-bottom:calc(1.5*var(--u))}
+.sum .fig{text-align:right;font-size:var(--giant);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.sum .rule{grid-column:1/-1;margin:var(--u) 0}
+.sum input[type=number]{width:6ch;font:600 var(--small) var(--f);padding:4px 6px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.sum input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);vertical-align:-4px}
+.sum label{display:inline-flex;gap:var(--u);align-items:center;cursor:pointer}
+.tag{font-weight:600;border:1px solid var(--ink);padding:0 6px;white-space:nowrap}
+
+@media (max-width:800px){
+  .sheet{margin:var(--u);padding:calc(3*var(--u)) calc(3*var(--u))}
+  .field{grid-template-columns:minmax(0,3fr) minmax(0,5fr);padding:calc(2*var(--u)) calc(1.5*var(--u));column-gap:calc(2*var(--u))}
+  .head,.title,.rule,.pull{grid-column:1/-1}
+  .title{grid-row:auto;position:static;margin-bottom:calc(3*var(--u))}
+  .row{grid-column:1/-1;grid-template-columns:subgrid;grid-template-rows:auto 1fr}
+  .num{grid-column:1;grid-row:1}.q{grid-column:1;grid-row:2;padding-top:0}.a{grid-column:2;grid-row:1/span 2;padding-top:0}
+  .sum{grid-template-columns:minmax(0,1fr)}
+  .sum .lab{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.js .rule{transform:none;transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Second To None Auto Body. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="sheet">
+  <div class="zone h t" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <div class="zone h b" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <div class="zone v l" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zone v r" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <main class="field">
+    <header class="head">
+      <p class="caps">Entry · auto body shop · Cleveland, Ohio</p>
+      <h1 class="giant" style="margin:0">Second To None Auto Body</h1>
+      <p><b>Second To None Auto Body</b> (noun): an auto body shop in Cleveland, Ohio, listed at 3931 W 150th St, Cleveland, OH 44111. See also: collision repair; refinishing.</p>
+    </header>
+
+    <aside class="title" aria-label="Title block">
+      <p class="caps">Title block</p>
+      <div><p style="font-weight:800">Second To None Auto Body</p><p>Auto body shop</p><p>3931 W 150th St, Cleveland, OH 44111</p></div>
+      <div class="acts">
+        <a class="btn fill" href="tel:+12162517772">Call (216) 251-7772</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Second%20To%20None%20Auto%20Body%203931%20W%20150th%20St%2C%20Cleveland%2C%20OH%2044111" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Second%20To%20None%20Auto%20Body%203931%20W%20150th%20St%2C%20Cleveland%2C%20OH%2044111" target="_blank" rel="noopener">★ 4.7 from 152 Google reviews</a></p>
+      <dl><dt>Sheet</dt><dd>1 of 1</dd><dt>Date</dt><dd class="today">—</dd><dt>Status</dt><dd>Preview, not issued</dd></dl>
+      <nav class="idx" aria-label="Sections"><span class="caps" style="align-self:center">Sections</span><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a></nav>
+      <div class="sealrow"><div class="seal" aria-hidden="true">S</div></div>
+    </aside>
+
+    <section class="row" id="s1" aria-labelledby="q1">
+      <div class="rule" aria-hidden="true"></div>
+      <a class="num giant" href="#s1" aria-label="Section 1">1</a>
+      <h2 class="q" id="q1" style="font-size:inherit;margin:0">What would a repair cost?</h2>
+      <div class="a">
+        <p>No prices are published. The sum below is a worked example: change the panels and the paint, and the total follows. <span class="tag">Sample prices — not real</span></p>
+        <form class="sum" aria-label="Sample repair estimate" onsubmit="return false">
+          <p class="lab"><label>Panel work: <input type="number" id="panels" min="1" max="12" value="2" inputmode="numeric"> panels × $250</label></p><output class="fig" id="f-panels" for="panels">500</output>
+          <p class="lab"><label><input type="checkbox" id="paint" checked> Paint blend, flat $150</label></p><output class="fig" id="f-paint" for="paint">+150</output>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="lab">Sample estimate, US dollars. Not a quote: <a href="tel:+12162517772">call (216) 251-7772</a> for the real one.</p><output class="fig" id="f-total" aria-live="polite">650</output>
+        </form>
+      </div>
+    </section>
+
+    <section class="row" id="s2" aria-labelledby="q2">
+      <div class="rule" aria-hidden="true"></div>
+      <a class="num giant" href="#s2" aria-label="Section 2">2</a>
+      <h2 class="q" id="q2" style="font-size:inherit;margin:0">What is it?</h2>
+      <div class="a"><p>An auto body shop in Cleveland, Ohio. It is listed on Google at 3931 W 150th St, where it holds a rating of 4.7 from 152 reviews.</p></div>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+    <blockquote class="pull giant"><a href="https://www.google.com/maps/search/?api=1&amp;query=Second%20To%20None%20Auto%20Body%203931%20W%20150th%20St%2C%20Cleveland%2C%20OH%2044111" target="_blank" rel="noopener">★ 4.7 from 152 Google reviews</a></blockquote>
+    <div class="rule" aria-hidden="true"></div>
+
+    <section class="row" id="s3" aria-labelledby="q3">
+      <a class="num giant" href="#s3" aria-label="Section 3">3</a>
+      <h2 class="q" id="q3" style="font-size:inherit;margin:0">What does it repair?</h2>
+      <div class="a">
+        <p class="tag" style="justify-self:start">Sample services — the owner confirms the real list</p>
+        <ul><li>Collision repair</li><li>Dent and scratch repair</li><li>Paint and refinishing</li><li>Bumper repair</li></ul>
+      </div>
+    </section>
+
+    <section class="row" id="s4" aria-labelledby="q4">
+      <div class="rule" aria-hidden="true"></div>
+      <a class="num giant" href="#s4" aria-label="Section 4">4</a>
+      <h2 class="q" id="q4" style="font-size:inherit;margin:0">Where is it?</h2>
+      <div class="a"><p>3931 W 150th St, Cleveland, OH 44111.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Second%20To%20None%20Auto%20Body%203931%20W%20150th%20St%2C%20Cleveland%2C%20OH%2044111" target="_blank" rel="noopener">Get directions</a></p></div>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+    <blockquote class="pull giant">3931 W 150th St.</blockquote>
+    <div class="rule" aria-hidden="true"></div>
+
+    <section class="row" id="s5" aria-labelledby="q5">
+      <a class="num giant" href="#s5" aria-label="Section 5">5</a>
+      <h2 class="q" id="q5" style="font-size:inherit;margin:0">How is it reached?</h2>
+      <div class="a"><p>By telephone: <a href="tel:+12162517772">(216) 251-7772</a>.</p><p>Owner's note: the owner adds their own words here. — The owner</p></div>
+    </section>
+  </main>
+</div>
+<script>
+// the calculator: enter your use, see your price (sample figures only)
+const RATE = 250, PAINT = 150;
+const estimate = (panels, paint) => Math.max(0, Math.round(panels)) * RATE + (paint ? PAINT : 0);
+console.assert(estimate(2, true) === 650 && estimate(3, false) === 750 && estimate(0, true) === 150, 'sum: sample estimate adds up');
+const panels = document.getElementById('panels'), paint = document.getElementById('paint');
+const fmt = v => v.toLocaleString('en-US');
+const update = () => {
+  const p = Math.min(12, Math.max(1, Math.round(+panels.value || 1)));
+  document.getElementById('f-panels').textContent = fmt(p * RATE);
+  document.getElementById('f-paint').textContent = paint.checked ? '+' + PAINT : '+0';
+  document.getElementById('f-total').textContent = fmt(estimate(p, paint.checked));
+  console.assert(p * RATE + (paint.checked ? PAINT : 0) === estimate(p, paint.checked), 'sum: lines add to the total');
+};
+panels.addEventListener('input', update); paint.addEventListener('change', update); update();
+// a true date for the title block
+document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'});
+// rules draw themselves once, when they come into view
+const rules = document.querySelectorAll('.rule');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), {threshold: 0});
+  rules.forEach(r => io.observe(r));
+} else rules.forEach(r => r.classList.add('drawn'));
+</script>
+</body>
+</html>

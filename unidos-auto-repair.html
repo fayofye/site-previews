@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unidos Auto Repair · Auto repair shop · Memphis, TN</title>
+<meta name="description" content="Unidos Auto Repair, auto repair shop at 5704 Mt Moriah Rd, Memphis, TN 38115. Call (901) 249-2345.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<style>
+/* One monospace, black on white; the only colour on the page is Fig. 1. Pencil lines stay in. */
+:root{--ink:#111;--paper:#fff;--soft:#555;--pencil:#b4b4b4;--u:8px;
+  --mono:'Spline Sans Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --s1:12px;--s2:15px;--s3:20px;--s4:32px;--s5:clamp(34px,6.4vw,68px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--u)*7)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--s2)/1.6 var(--mono);overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+.k{font-size:var(--s1);letter-spacing:.08em;text-transform:uppercase}
+.soft{color:var(--soft)}
+
+/* running heads: section name top left, page number top right */
+.rh{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:calc(var(--u)*2);padding:var(--u) calc(var(--u)*4);background:var(--paper);border-bottom:1px solid var(--ink)}
+.notice{padding:var(--u) calc(var(--u)*4);font-size:var(--s1);border-bottom:1px dashed var(--pencil)}
+main{padding:0 calc(var(--u)*4) calc(var(--u)*10)}
+.page{padding-top:calc(var(--u)*6)}
+.page+.page{margin-top:calc(var(--u)*8);border-top:1px solid var(--ink)}
+.page>h2{font:700 var(--s4)/1.2 var(--mono);margin:calc(var(--u)*1) 0 calc(var(--u)*2)}
+.lead{max-width:64ch;text-wrap:pretty}
+
+/* pencil construction lines: guides overshoot every corner they define */
+.cl{position:relative}
+.cl::before,.cl::after{content:"";position:absolute;pointer-events:none}
+.cl::before{inset:calc(var(--u)*-1) calc(var(--u)*-3);border-block:1px solid var(--pencil)}
+.cl::after{inset:calc(var(--u)*-3) calc(var(--u)*-1);border-inline:1px solid var(--pencil)}
+
+/* page 1: the first page of a repair order */
+.ro{border:2px solid var(--ink);margin-top:calc(var(--u)*3)}
+.ro-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--u) calc(var(--u)*4);padding:calc(var(--u)*3);border-bottom:2px solid var(--ink)}
+.ro h1{font:700 var(--s5)/1.05 var(--mono);letter-spacing:-.02em;text-wrap:balance}
+.ro-sub{font-size:var(--s3);margin-top:var(--u)}
+.ro-no{text-align:right}
+.ro-fields{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:1fr}
+.ro-fields>div{padding:calc(var(--u)*2) calc(var(--u)*3);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ro-fields>div:nth-child(n+7){border-right:0}
+.ro-fields dt{color:var(--soft)}
+.ro-fields dd{margin-top:var(--u)}
+.call{display:inline-block;padding:var(--u) calc(var(--u)*2);background:var(--ink);color:var(--paper);font:700 var(--s3)/1.3 var(--mono);text-decoration:none}
+.call:hover{background:#333}
+.line{display:block;border-bottom:1px solid var(--ink);height:calc(var(--u)*3)}
+#clock{font-variant-numeric:tabular-nums;font-weight:500}
+.plate{padding:calc(var(--u)*3)}
+.plate svg{display:block;width:100%;height:auto;max-height:300px}
+figcaption{font-size:var(--s1);margin-top:var(--u);max-width:72ch}
+
+/* page 2: the timetable, rows of times, columns of places */
+.wrap{overflow-x:auto;margin-top:calc(var(--u)*3);border:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.tt{min-width:760px}
+th,td{border:1px solid var(--ink);padding:var(--u) calc(var(--u)*2);text-align:left;vertical-align:top;font-weight:400}
+.tt thead th{vertical-align:bottom;width:20%}
+.tt thead th:first-child{width:auto}
+.tt tbody th{position:sticky;left:0;background:var(--paper);font-weight:500;min-width:12rem}
+.tt td:empty::before{content:"·";color:var(--soft)}
+.fig svg{display:block;width:100%;max-width:150px;height:auto;margin-bottom:var(--u)}
+.fig figcaption{margin:0}
+.label{margin-top:calc(var(--u)*2);padding:var(--u) calc(var(--u)*2);border:1px dashed var(--ink);display:inline-block;font-size:var(--s1)}
+
+/* page 3: one line per job, like a timetable row */
+.fares{min-width:600px}
+.fares th{font-size:var(--s1);letter-spacing:.08em;text-transform:uppercase}
+.fares td:last-child,.fares th:last-child{text-align:right;white-space:nowrap}
+.fares tbody tr:nth-child(odd){background:#f2f2f2}
+
+/* page 4: newspaper columns, down one then the next */
+.cols{columns:3 17rem;column-gap:calc(var(--u)*6);column-rule:1px solid var(--pencil);margin-top:calc(var(--u)*3)}
+.cols>*{break-inside:avoid;margin-bottom:calc(var(--u)*2)}
+.cols h3{font:700 var(--s3)/1.3 var(--mono)}
+.terminus{border:2px solid var(--ink);padding:calc(var(--u)*2)}
+
+@media (max-width:760px){
+  .rh,.notice{padding-inline:calc(var(--u)*2)}
+  main{padding-inline:calc(var(--u)*3)}
+  .ro-fields{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr}
+  .ro-fields>div{border-right:0}
+  .ro-head{padding:calc(var(--u)*2)}
+  .ro-no{text-align:left}
+  .plate{padding:calc(var(--u)*2)}
+}
+a[href^="tel:"]{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="rh k" aria-label="Running head">
+  <span id="rh-sec">Repair order</span>
+  <span>Unidos Auto Repair · p. <span id="rh-page">1</span>/4</span>
+</header>
+<p class="notice" role="note">Free preview made for Unidos Auto Repair. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<main>
+<section class="page" id="order" data-sec="Repair order" data-page="1" aria-labelledby="name">
+  <div class="ro cl">
+    <div class="ro-head">
+      <div>
+        <h1 id="name">Unidos Auto Repair</h1>
+        <p class="ro-sub">Auto repair shop · Memphis, TN</p>
+      </div>
+      <p class="ro-no k">Repair order<br>page 1 of 4</p>
+    </div>
+    <dl class="ro-fields">
+      <div><dt class="k">01 Phone</dt><dd><a class="call" href="tel:+19012492345">(901) 249-2345</a></dd></div>
+      <div><dt class="k">02 Shop</dt><dd>5704 Mt Moriah Rd, Memphis, TN 38115<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Unidos%20Auto%20Repair%205704%20Mt%20Moriah%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">Get directions</a></dd></div>
+      <div><dt class="k">03 Record</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Unidos%20Auto%20Repair%205704%20Mt%20Moriah%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">★ 4.8 from 361 Google reviews</a></dd></div>
+      <div><dt class="k">04 Date in</dt><dd><time id="clock">today</time><br><span class="soft">your device's clock</span></dd></div>
+      <div><dt class="k">05 Customer</dt><dd>You</dd></div>
+      <div><dt class="k">06 Vehicle</dt><dd>Year · make · model · miles<span class="line" aria-hidden="true"></span></dd></div>
+      <div><dt class="k">07 Concern</dt><dd>Say it on the phone: the noise, the light, the smell, the pull.</dd></div>
+      <div><dt class="k">08 Estimate</dt><dd>Call for price</dd></div>
+      <div><dt class="k">09 Contents</dt><dd><a href="#timetable">p. 2 Timetable</a><br><a href="#fares">p. 3 Fares</a><br><a href="#notes">p. 4 Notes &amp; terminus</a></dd></div>
+    </dl>
+    <figure class="plate">
+      <p class="k soft">10 Vehicle diagram</p>
+      <svg viewBox="0 0 800 250" role="img" aria-labelledby="f1">
+        <title id="f1">A car drawn side-on in colour, with the pencil construction lines left in</title>
+        <g fill="none" stroke="#b4b4b4">
+          <path d="M0 212H800M186 16V246M606 16V246"/><path d="M0 64H800M120 138Q400-38 690 128" stroke-dasharray="3 6"/>
+          <circle cx="186" cy="170" r="60"/><circle cx="606" cy="170" r="60"/><path d="M186 236H606M60 100V246M744 100V246"/>
+        </g>
+        <path d="M186 236l12-5v10zM606 236l-12-5v10z" fill="#b4b4b4"/>
+        <text x="396" y="230" fill="#555" font-size="13" text-anchor="middle" font-family="ui-monospace,monospace">wheelbase</text>
+        <path d="M60 184V150Q62 132 98 126L238 112Q292 70 352 64H500Q556 66 602 108L702 122Q742 130 744 156V184Z" fill="#1f5fae"/>
+        <path d="M60 170H744V184H60Z" fill="#163f7a"/>
+        <path d="M252 112Q298 78 352 74H420V112ZM434 74H496Q548 78 588 112H434Z" fill="#bfe3f5"/>
+        <path d="M427 74V176M300 140h22M466 140h22" stroke="#163f7a" stroke-width="4"/>
+        <rect x="722" y="134" width="20" height="10" fill="#ffd23f"/><rect x="60" y="132" width="14" height="14" fill="#e4322b"/>
+        <g><circle cx="186" cy="170" r="48" fill="#0b2a4f"/><circle cx="186" cy="170" r="42" fill="#1b1b1b"/><circle cx="186" cy="170" r="24" fill="#cfd3d6"/><circle cx="186" cy="170" r="7" fill="#555"/></g>
+        <g><circle cx="606" cy="170" r="48" fill="#0b2a4f"/><circle cx="606" cy="170" r="42" fill="#1b1b1b"/><circle cx="606" cy="170" r="24" fill="#cfd3d6"/><circle cx="606" cy="170" r="7" fill="#555"/></g>
+        <path d="M60 212H800" stroke="#e07a1f" stroke-width="4"/>
+      </svg>
+      <figcaption>Fig. 1 — The only colour on this page. A drawing stands in for the photograph of your car in the bay until the owner sends a real one.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="page" id="timetable" data-sec="Timetable" data-page="2" aria-labelledby="h-tt">
+  <p class="k soft">p. 2</p>
+  <h2 id="h-tt">Timetable</h2>
+  <p class="lead">Rows are times. Columns are places on the car. Read down one column, then the next. Intervals are typical figures — your owner's manual has the real ones for your car.</p>
+  <p class="label">Sample services — the owner confirms the real list</p>
+  <div class="wrap" role="region" aria-label="Maintenance timetable" tabindex="0">
+    <table class="tt">
+      <thead><tr>
+        <th scope="col" class="k">Time ↓<br>Place →</th>
+        <th scope="col"><figure class="fig"><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#b4b4b4"><path d="M60 0V80" stroke-dasharray="3 4"/><rect x="32" y="4" width="56" height="72"/></g><g fill="none" stroke="#111" stroke-width="2"><rect x="38" y="16" width="44" height="56" rx="6"/><rect x="45" y="8" width="30" height="8"/><path d="M38 32H82M38 56H82"/></g></svg><figcaption><b>Fig. 2</b> Engine bay — the oil filter</figcaption></figure></th>
+        <th scope="col"><figure class="fig"><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#b4b4b4"><circle cx="56" cy="40" r="37"/><path d="M12 40H104M56 0V80"/></g><g fill="none" stroke="#111" stroke-width="2"><circle cx="56" cy="40" r="30"/><circle cx="56" cy="40" r="11"/></g><path d="M88 20A36 36 0 0 1 88 60" fill="none" stroke="#111" stroke-width="8"/><g fill="#111"><circle cx="56" cy="33" r="2"/><circle cx="63" cy="38" r="2"/><circle cx="60" cy="46" r="2"/><circle cx="52" cy="46" r="2"/><circle cx="49" cy="38" r="2"/></g></svg><figcaption><b>Fig. 3</b> Brakes — disc and caliper</figcaption></figure></th>
+        <th scope="col"><figure class="fig"><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#b4b4b4"><path d="M60 0V80M16 40H104"/></g><rect x="36" y="4" width="48" height="72" rx="10" fill="none" stroke="#111" stroke-width="2"/><path d="M50 4V76M70 4V76" stroke="#111" stroke-width="2"/><path d="M36 18l14 6 10-6 10 6 14-6M36 36l14 6 10-6 10 6 14-6M36 54l14 6 10-6 10 6 14-6" fill="none" stroke="#111"/></svg><figcaption><b>Fig. 4</b> Wheels — the tread, head-on</figcaption></figure></th>
+        <th scope="col"><figure class="fig"><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#b4b4b4"><path d="M18 78L102 4" stroke-dasharray="3 4"/><path d="M20 4V80M100 4V80"/></g><g fill="none" stroke="#111" stroke-width="2"><rect x="24" y="22" width="72" height="52"/><rect x="34" y="12" width="12" height="10"/><rect x="74" y="12" width="12" height="10"/><path d="M35 44H47M41 38V50M73 44H85"/></g></svg><figcaption><b>Fig. 5</b> Electrical — the battery</figcaption></figure></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Every visit</th><td>Oil level, leaks</td><td>Pads looked over</td><td>Pressure, tread depth</td><td>Warning lamps, lights</td></tr>
+        <tr><th scope="row">3–6 months<br>3,000–7,500 mi</th><td>Oil and filter change</td><td></td><td>Tire rotation</td><td></td></tr>
+        <tr><th scope="row">12 months<br>15,000 mi</th><td>Air filter</td><td>Brake inspection</td><td>Alignment check</td><td>Battery test</td></tr>
+        <tr><th scope="row">24–36 months<br>30,000 mi</th><td>Coolant, spark plugs (by car)</td><td>Brake fluid</td><td>Balance</td><td>Charging system</td></tr>
+        <tr><th scope="row">When a light comes on</th><td>Check-engine diagnosis</td><td>Brake / ABS light</td><td>Tire-pressure light</td><td>Battery light</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="page" id="fares" data-sec="Fares" data-page="3" aria-labelledby="h-fares">
+  <p class="k soft">p. 3</p>
+  <h2 id="h-fares">Fares</h2>
+  <p class="lead">One line per job. No fares are printed: every car is different, so ring for the price on yours.</p>
+  <div class="wrap" role="region" aria-label="Fares" tabindex="0">
+    <table class="fares">
+      <thead><tr><th scope="col">Job</th><th scope="col">Every</th><th scope="col">Calls at</th><th scope="col">Fare</th></tr></thead>
+      <tbody>
+        <tr><td>Oil and filter change</td><td>3–6 mo</td><td>Engine bay</td><td>Call for price</td></tr>
+        <tr><td>Brake inspection</td><td>12 mo</td><td>Brakes</td><td>Call for price</td></tr>
+        <tr><td>Tire rotation</td><td>3–6 mo</td><td>Wheels</td><td>Call for price</td></tr>
+        <tr><td>Check-engine diagnosis</td><td>When lit</td><td>Engine · Electrical</td><td>Call for price</td></tr>
+        <tr><td>Battery test</td><td>12 mo</td><td>Electrical</td><td>Call for price</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="label">Sample services — the owner confirms the real list</p>
+</section>
+
+<section class="page" id="notes" data-sec="Notes &amp; terminus" data-page="4" aria-labelledby="h-notes">
+  <p class="k soft">p. 4</p>
+  <h2 id="h-notes">Notes &amp; terminus</h2>
+  <div class="cols">
+    <p><b>a.</b> The clock on page 1 is the time on your own device. Opening hours are not printed here; ring before you drive over.</p>
+    <p><b>b.</b> Intervals on page 2 are typical figures, not this shop's rule. Your owner's manual governs.</p>
+    <p><b>c.</b> No fares are printed. Ring <span style="white-space:nowrap">(901) 249-2345</span> for a price on your car.</p>
+    <p><b>d.</b> Services shown are samples. The owner confirms the real list before this page goes live.</p>
+    <p><b>e.</b> Drawings stand in for photographs until the owner sends real ones.</p>
+    <div class="terminus">
+      <h3>Terminus</h3>
+      <p>5704 Mt Moriah Rd<br>Memphis, TN 38115</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Unidos%20Auto%20Repair%205704%20Mt%20Moriah%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">Get directions</a></p>
+    </div>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Unidos%20Auto%20Repair%205704%20Mt%20Moriah%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">★ 4.8 from 361 Google reviews</a></p>
+    <p><a class="call" href="tel:+19012492345">Call (901) 249-2345</a></p>
+    <p class="soft"><a href="#order">Back to p. 1</a></p>
+  </div>
+</section>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Live date: the "Date in" field of the repair order reads the visitor's own clock.
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pad = n => String(n).padStart(2, '0');
+const stamp = (d, secs) => `${DAYS[d.getDay()]} ${pad(d.getDate())} ${MONTHS[d.getMonth()]} ${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}${secs ? ':' + pad(d.getSeconds()) : ''}`;
+console.assert(stamp(new Date(2026, 11, 2, 9, 5, 7), true) === 'Wed 02 Dec 2026 · 09:05:07', 'clock: stamp format with seconds');
+console.assert(stamp(new Date(2027, 0, 1, 23, 59, 0), false) === 'Fri 01 Jan 2027 · 23:59', 'clock: stamp format without seconds');
+const clock = document.getElementById('clock');
+const tick = () => { const d = new Date(); clock.textContent = stamp(d, !reduce); clock.dateTime = d.toISOString(); };
+tick();
+if (!reduce) setInterval(tick, 1000); // reduced motion: the settled time, no ticking seconds
+
+// Running heads follow the page you are on.
+const sec = document.getElementById('rh-sec'), pg = document.getElementById('rh-page');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { sec.textContent = e.target.dataset.sec; pg.textContent = e.target.dataset.page; }
+}), {rootMargin: '-15% 0px -80% 0px'});
+document.querySelectorAll('[data-sec]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

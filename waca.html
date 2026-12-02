@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waca · Mexican restaurant · San Antonio, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* An old sepia photograph of a terminal, running a field guide. Read it from the bottom up. */
+:root{--bg:#2B1E14;--ink:#EAD9B5;--rust:#D29A5E;--pencil:#B5A88F;--u:8px;
+  --px:'Silkscreen','Press Start 2P','Courier New',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1E150E;color:var(--ink)}
+body{display:flex;flex-direction:column;font:400 16px/1.6 var(--px)}
+a{color:var(--rust);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p,h1,h2{margin:0}
+h1,h2{font-weight:700;line-height:1.15}
+h1{font-size:32px}h2{font-size:24px}
+.s24{font-size:24px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--bg);font-family:ui-monospace,'Courier New',monospace;font-size:14px;font-weight:700}
+
+/* the terminal window, printed like a banknote: microtext rails and a guilloché rosette */
+.term{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin:calc(2*var(--u));border:2px solid var(--rust);background:var(--bg);
+  box-shadow:inset 0 0 120px #0009}
+.term::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .5 0 0 0 1.2 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/180px}
+.micro{font:400 8px/12px var(--px);letter-spacing:.1em;white-space:nowrap;overflow:hidden;color:var(--rust);opacity:.85}
+.bar{display:flex;justify-content:space-between;gap:var(--u);padding:4px calc(2*var(--u));border-bottom:1px solid var(--rust);font-size:16px}
+.log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;scrollbar-color:var(--rust) transparent}
+.entries{margin:0;padding:0;list-style:none;display:flex;flex-direction:column-reverse}
+.entry{position:relative;display:grid;grid-template-columns:minmax(0,62ch) minmax(0,1fr);gap:var(--u) calc(4*var(--u));padding:calc(2*var(--u));border-top:1px dashed #6B5038}
+.entry>.body{display:grid;gap:var(--u);align-content:start}
+.entry[hidden]{display:none}
+.cmd{color:var(--rust)}
+.cmd::before{content:'waca:~$ ';color:var(--pencil)}
+.ln{opacity:1}
+.js .typing .ln{opacity:0}
+.js .typing .ln.on{opacity:1}
+.caret::after{content:'▌';animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* margin notes in pencil */
+.note{align-self:start;justify-self:start;max-width:30ch;color:var(--pencil);font-size:16px;line-height:1.5;transform:rotate(-2deg);padding-left:calc(3*var(--u));position:relative}
+.note::before{content:'←';position:absolute;left:0;top:0}
+.note u{text-decoration-style:wavy;text-decoration-color:var(--pencil)}
+
+/* the start: a sighting report, filled in before anything else prints */
+.start{background:radial-gradient(circle at 50% 50%,#3A2918,var(--bg) 70%)}
+.start .body{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--u)} /* bottom to top, even inside the first entry */
+.rosette{position:absolute;right:calc(2*var(--u));top:50%;width:260px;height:260px;transform:translateY(-50%);opacity:.5;pointer-events:none}
+.form{display:grid;gap:var(--u);max-width:62ch;position:relative}
+.form label{display:grid;grid-template-columns:14ch minmax(0,1fr);gap:var(--u);align-items:center}
+.form input,.form select{font:400 16px var(--px);padding:6px var(--u);background:#1E150E;color:var(--ink);border:1px solid var(--rust);min-height:40px}
+.row{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+button,.go{font:700 16px var(--px);min-height:44px;padding:0 calc(2*var(--u));background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+.menu{display:grid;gap:2px;max-width:46ch;font-variant-numeric:tabular-nums}
+.menu p{display:flex;gap:var(--u)}
+.menu p::after{content:'';order:1;flex:1;border-bottom:2px dotted #6B5038;margin-bottom:6px}
+.menu p span:last-child{order:2}
+.menu .pick{color:var(--rust)}
+
+/* the command line: type where to go, with the links listed under it */
+.prompt{border-top:1px solid var(--rust);padding:var(--u) calc(2*var(--u)) calc(1.5*var(--u));display:grid;gap:4px}
+.prompt form{display:flex;gap:var(--u);align-items:center}
+.prompt label{color:var(--pencil);white-space:nowrap}
+.prompt input{flex:1;min-width:0;font:400 16px var(--px);background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--rust);padding:4px 0;min-height:40px}
+.prompt nav{display:flex;flex-wrap:wrap;gap:0 calc(2*var(--u))}
+.prompt nav a{display:inline-block;min-height:32px;line-height:32px}
+.said{color:var(--pencil);font-size:16px;min-height:1.6em}
+@media (max-width:820px){
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .note{margin-top:var(--u)}
+  .rosette{width:180px;height:180px;top:0;transform:none;opacity:.3}
+  .start .note{order:-1;margin:0 0 var(--u)}
+  .form label{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){.caret::after{animation:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Waca. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="term">
+  <div class="micro" aria-hidden="true"></div>
+  <p class="bar"><span>waca — field guide</span><span aria-hidden="true">tty1</span></p>
+  <div class="log" role="region" aria-label="Field guide session, read from the bottom up" tabindex="0">
+    <ol class="entries">
+      <li class="entry start" id="start">
+        <svg class="rosette" viewBox="0 0 300 300" aria-hidden="true"><path fill="none" stroke="#D29A5E" stroke-width=".5"/><path fill="none" stroke="#B5A88F" stroke-width=".45"/></svg>
+        <div class="body">
+          <p class="cmd">field-guide --new-sighting</p>
+          <p class="s24">▲ Start here, then read upward.</p>
+          <h1>WACA</h1>
+          <p>Mexican restaurant · San Antonio, TX</p>
+          <p>1804 W Martin St, San Antonio, TX 78207 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Waca%201804%20W%20Martin%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Waca%201804%20W%20Martin%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">★ 4.6 from 10 Google reviews</a></p>
+          <form class="form" id="sighting">
+            <p>Sighting report. Fill it in to open the entry:</p>
+            <label>Observer <input name="who" value="a hungry visitor" autocomplete="off"></label>
+            <label>Party size <input name="party" type="number" min="1" max="20" value="2" inputmode="numeric"></label>
+            <label>Craving <select name="crave"><option>Birria tacos</option><option>Quesabirria</option><option>Consomé</option><option>Horchata</option></select></label>
+            <div class="row"><button type="submit">Log it ⏎</button><a href="#entry">Skip the form, show the entry ▲</a></div>
+          </form>
+        </div>
+        <p class="note">already filled in for you. <u>press enter</u>, or skip.</p>
+      </li>
+      <li class="entry typing" id="entry" hidden>
+        <div class="body">
+          <p class="cmd ln">field-guide --species waca</p>
+          <h2 class="ln">WACA (Mexican restaurant)</h2>
+          <p class="ln">RANGE: one known site. 1804 W Martin St, San Antonio, TX 78207. <a href="https://www.google.com/maps/search/?api=1&amp;query=Waca%201804%20W%20Martin%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a></p>
+          <p class="ln">FIELD MARKS: <a href="https://www.google.com/maps/search/?api=1&amp;query=Waca%201804%20W%20Martin%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">★ 4.6 from 10 Google reviews</a></p>
+          <p class="ln">CALL: no phone number recorded yet.</p>
+        </div>
+        <p class="note">the owner adds a phone number here, and it becomes a call button.</p>
+      </li>
+      <li class="entry typing" id="menu" hidden>
+        <div class="body">
+          <p class="cmd ln">field-guide --diet</p>
+          <h2 class="ln">DIET</h2>
+          <div class="menu ln"></div>
+          <p class="ln sum"></p>
+        </div>
+        <p class="note">Sample services — the owner confirms the real list.<br><u>Sample prices — not real.</u></p>
+      </li>
+      <li class="entry typing" id="habitat" hidden>
+        <div class="body">
+          <p class="cmd ln">field-guide --habitat</p>
+          <h2 class="ln">HABITAT</h2>
+          <p class="ln">W Martin St, San Antonio, ZIP 78207. To observe it yourself:</p>
+          <p class="ln"><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=Waca%201804%20W%20Martin%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none">Get directions ↗</a></p>
+          <p class="ln">NOTES FROM THE OWNER: — The owner</p>
+        </div>
+        <p class="note">the owner writes their own words here.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="prompt">
+    <form id="cd" role="search" aria-label="Go to a section">
+      <label for="where">waca:~$ cd</label>
+      <input id="where" list="places" placeholder="menu" autocomplete="off" spellcheck="false">
+      <datalist id="places"><option value="entry"><option value="menu"><option value="habitat"><option value="start"></datalist>
+      <button type="submit">Go</button>
+    </form>
+    <p class="said" aria-live="polite"></p>
+    <nav aria-label="Sections"><a href="#entry">entry</a><a href="#menu">menu</a><a href="#habitat">habitat</a><a href="#start">start</a></nav>
+  </div>
+  <div class="micro" aria-hidden="true"></div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// guilloché (from the security-print element): rings whose radius wobbles on two sine waves
+const ring = (c, R, A, n, B, m, ph, steps) => { let d = ''; for (let s = 0; s <= steps; s++) { const th = s / steps * Math.PI * 2, rr = R + A * Math.sin(n * th + ph) + B * Math.sin(m * th - 2 * ph); d += (s ? ' ' : 'M') + (c + rr * Math.cos(th)).toFixed(1) + ',' + (c + rr * Math.sin(th)).toFixed(1); } return d; };
+const rosette = (c, {R, A, n, B, m, k, steps}) => { let d = ''; for (let i = 0; i < k; i++) d += ring(c, R, A, n, B, m, i * 2 * Math.PI / (n * k), steps) + ' '; return d; };
+const [p1, p2] = document.querySelectorAll('.rosette path');
+p1.setAttribute('d', rosette(150, {R: 120, A: 16, n: 18, B: 5, m: 7, k: 12, steps: 260}));
+p2.setAttribute('d', rosette(150, {R: 70, A: 14, n: 10, B: 4, m: 3, k: 10, steps: 180}));
+document.querySelectorAll('.micro').forEach(el => el.textContent = 'WACA · MEXICAN RESTAURANT · 1804 W MARTIN ST · SAN ANTONIO TX 78207 · FIELD GUIDE · '.repeat(30));
+
+// the diet: a menu with sample prices that add up
+const MENU = [['Birria tacos (3)', 12], ['Quesabirria', 13], ['Consomé, cup', 4], ['Horchata', 3.5]];
+const price = name => MENU.find(m => m[0].startsWith(name))[1];
+console.assert(price('Birria') + price('Consomé') === 16 && MENU.length === 4, 'menu: the sample order adds up');
+const money = v => '$' + v.toFixed(2);
+const menu = document.querySelector('.menu');
+menu.innerHTML = MENU.map(([n, v]) => `<p><span>${n}</span><span>${money(v)}</span></p>`).join('');
+document.querySelector('.sum').textContent = `Sample order: birria tacos + consomé = ${money(price('Birria') + price('Consomé'))}`;
+
+// the session: the form opens it, the entries type out upward
+const log = document.querySelector('.log'), entries = [...document.querySelectorAll('.entry[hidden]')], said = document.querySelector('.said');
+let opened = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const type = async el => { // type a command line one character at a time
+  const text = el.textContent; el.textContent = ''; el.classList.add('on', 'caret');
+  for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(28); }
+  el.classList.remove('caret');
+};
+const open = async instant => {
+  if (opened) return; opened = true;
+  for (const e of entries) {
+    e.hidden = false;
+    const lines = [...e.querySelectorAll('.ln')];
+    if (instant || reduce) { lines.forEach(l => l.classList.add('on')); continue; }
+    for (const l of lines) { if (l.classList.contains('cmd')) await type(l); else { l.classList.add('on'); await wait(120); } }
+  }
+};
+const go = async (id, instant) => {
+  const el = document.getElementById(id);
+  if (!el) { said.textContent = `cd: ${id}: no such section. Try one of the links below.`; return; }
+  if (id !== 'start') await open(instant);
+  said.textContent = `→ ${id}`;
+  el.scrollIntoView({block: 'nearest', behavior: reduce || instant ? 'auto' : 'smooth'});
+  el.setAttribute('tabindex', '-1'); el.focus({preventScroll: true});
+};
+document.getElementById('sighting').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), crave = f.get('crave');
+  menu.querySelectorAll('p').forEach(p => p.classList.toggle('pick', p.textContent.startsWith(crave)));
+  said.textContent = `sighting logged: ${f.get('who')}, party of ${f.get('party')}, after ${crave.toLowerCase()}.`;
+  open(false);
+});
+document.getElementById('cd').addEventListener('submit', e => { e.preventDefault(); const v = document.getElementById('where').value.trim().toLowerCase().replace(/^cd\s+/, ''); go(v || 'menu'); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.getAttribute('href').slice(1)); } });
+if (location.hash.length > 1) go(location.hash.slice(1), true);
+// the pre-filled form types itself in, like a terminal
+if (!reduce && !opened) {
+  const who = document.querySelector('[name=who]'), text = who.value;
+  who.value = '';
+  (async () => { for (let i = 1; i <= text.length; i++) { if (document.activeElement === who) { who.value = text; break; } who.value = text.slice(0, i); await wait(45); } })();
+}
+log.scrollTop = log.scrollHeight;
+</script>
+</body>
+</html>

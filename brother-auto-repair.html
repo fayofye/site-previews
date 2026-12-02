@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brother Auto Repair · Auto repair shop · Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* Two inks on white: blue does the reading, red is the second plate, printed a hair off. */
+:root{--paper:#fff;--blue:#1D3A9E;--red:#C4161C;--u:8px;
+  --head:'Darker Grotesque','Franklin Gothic Medium','Arial Narrow',sans-serif;
+  --text:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--blue);font:18px/1.6 var(--text);
+  background:var(--paper) radial-gradient(rgba(29,58,158,.18) 1px,transparent 1.3px) 0 0/16px 16px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*3) var(--u) calc(var(--u)*4);border-bottom:1px solid var(--blue);background:#fff;font:14px/1.45 var(--text)}
+/* progress rule along the left edge: how far through the book you are */
+.rule{position:fixed;left:0;top:0;bottom:0;width:6px;z-index:2;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(100%/6 - 1px),var(--blue) calc(100%/6 - 1px) calc(100%/6)),rgba(29,58,158,.12)}
+.rule i{display:block;height:100%;background:var(--red);transform-origin:top;transform:scaleY(var(--p,.1667));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.book{max-width:1120px;margin:0;padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*4)}
+.page{display:none;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:calc(var(--u)*3);row-gap:calc(var(--u)*2);align-content:start;min-height:calc(100svh - 96px)}
+#p0,.page:target{display:grid}
+body:has(.page:target:not(#p0)) #p0{display:none}
+.crumbs,.status,.page h2,.folio,.full{grid-column:1/-1}
+.crumbs ol{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;font:600 18px/1.2 var(--head);letter-spacing:.02em}
+.crumbs li+li::before{content:"/";margin:0 var(--u);color:var(--red)}
+.crumbs [aria-current]{color:var(--red)}
+.crumbs a{display:inline-block;padding:4px 0}
+h1,h2,h3{font-family:var(--head);font-weight:900;margin:0;text-wrap:balance;text-shadow:1px .5px 0 rgba(196,22,28,.85)}
+h1{font-size:40px;line-height:1;grid-column:1/7}
+h2{font-size:40px;line-height:1;padding-top:var(--u);border-top:3px solid var(--blue)}
+h3{font-size:24px;line-height:1.1}
+p{margin:0 0 calc(var(--u)*2);text-wrap:pretty}
+.status{margin:0;padding:var(--u) 0 calc(var(--u)*2);border-top:3px solid var(--blue);border-bottom:1px solid var(--blue);font:600 72px/1.2 var(--head);text-wrap:pretty}
+.status b{display:block;margin-bottom:var(--u);font:900 18px/1.2 var(--head);color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.status .call{padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--blue);color:#fff;text-decoration:none;box-shadow:3px 2px 0 var(--red);white-space:nowrap}
+.status .call:hover{background:var(--red);color:#fff}
+.kind{grid-column:7/13;align-self:end;font:600 24px/1.2 var(--head);margin:0}
+.toc{grid-column:4/13;margin:0;padding:0;list-style:none;counter-reset:none}
+.toc a{display:flex;gap:var(--u);align-items:baseline;padding:var(--u) 0;text-decoration:none;border-bottom:1px solid rgba(29,58,158,.3)}
+.toc .t{font:600 24px/1.2 var(--head)}
+.toc .d{flex:1;border-bottom:2px dotted var(--blue);transform:translateY(-6px)}
+.toc .n{font:900 24px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--red)}
+.cap{grid-column:1/4;font-size:14px;line-height:1.45;font-style:italic;border-top:1px solid var(--blue);padding-top:var(--u)}
+.body{grid-column:4/10}
+.pull{grid-column:10/13;align-self:start;margin:0;padding:var(--u) 0;border-top:3px solid var(--red);border-bottom:1px solid var(--red);font:900 24px/1.1 var(--head);color:var(--red)}
+.lede::first-letter{float:left;font:900 72px/.8 var(--head);margin:8px var(--u) 0 0;color:var(--red);text-shadow:-1.5px -1px 0 var(--blue)}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{padding:var(--u) 0;border-top:1px solid rgba(29,58,158,.3)}
+.rules b{font:900 24px/1 var(--head);margin-right:var(--u)}
+.say{display:block;font-size:14px}
+.label{display:inline-block;margin:0 0 var(--u);padding:2px var(--u);border:1px solid var(--red);color:var(--red);font-size:14px;font-style:normal}
+.chart{grid-column:4/13;margin:0}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:600 15px var(--head);fill:var(--blue)}
+.steps{grid-column:4/13;margin:0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.steps li{display:grid;grid-template-columns:4ch 1fr auto;gap:var(--u);padding:var(--u) 0;border-top:1px solid rgba(29,58,158,.3)}
+.steps .m{font-size:14px}
+.big{font:900 40px/1 var(--head);margin:0 0 var(--u)}
+.folio{display:flex;justify-content:space-between;gap:var(--u);align-self:end;margin-top:calc(var(--u)*4);padding-top:var(--u);border-top:1px solid var(--blue);font:600 18px/1.2 var(--head)}
+.folio .n{font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .book{padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*3)}
+  h1,.kind,.toc,.cap,.body,.pull,.chart,.steps{grid-column:1/-1}
+  .status{font-size:40px}
+  .pull{order:2}
+  .chart text{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rule i{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Brother Auto Repair. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="rule" aria-hidden="true"><i></i></div>
+<main class="book">
+
+<section class="page" id="p0" aria-labelledby="t0">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li aria-current="page">Brother Auto Repair</li></ol></nav>
+  <p class="status"><b>Status · read 2 December 2026</b><a href="https://www.google.com/maps/search/?api=1&query=Brother%20Auto%20Repair%204520%20Millbranch%20Rd%2C%20Memphis%2C%20TN%2038116" target="_blank" rel="noopener">★ 4.5 from 430 Google reviews</a>. Phone <a class="call" href="tel:+19013967974">(901) 396-7974</a>. Shop at 4520 Millbranch Rd, Memphis.</p>
+  <h1 id="t0">Brother Auto Repair</h1>
+  <p class="kind">Auto repair shop · Memphis, Tennessee</p>
+  <h2 id="toc">Contents</h2>
+  <p class="cap">The house style of Brother Auto Repair: how to tell the shop what your car is doing, in five short pages.</p>
+  <ol class="toc">
+    <li><a href="#p1"><span class="t">How to describe the trouble</span><span class="d"></span><span class="n">1</span></a></li>
+    <li><a href="#p2"><span class="t">The work, entry by entry</span><span class="d"></span><span class="n">2</span></a></li>
+    <li><a href="#p3"><span class="t">Price against miles</span><span class="d"></span><span class="n">3</span></a></li>
+    <li><a href="#p4"><span class="t">Where to find the shop</span><span class="d"></span><span class="n">4</span></a></li>
+    <li><a href="#p5"><span class="t">Colophon</span><span class="d"></span><span class="n">5</span></a></li>
+  </ol>
+  <footer class="folio"><span>Brother Auto Repair · House style</span><span class="n">i</span></footer>
+</section>
+
+<section class="page" id="p1" aria-labelledby="t1">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#p0">Brother Auto Repair</a></li><li><a href="#toc">Contents</a></li><li aria-current="page">1 · How to describe the trouble</li></ol></nav>
+  <h2 id="t1">How to describe the trouble</h2>
+  <p class="cap">Rule set 1. Applies to every call to (901) 396-7974.</p>
+  <div class="body">
+    <p class="lede">Write down what the car does, not what you think is broken. A sound, a smell, a light on the dash, a pull to one side: each is a fact a mechanic can test. “The transmission is going” is a guess. “It slips between second and third when cold” is a fact. A sound is a fact; a guess is a rumour.</p>
+    <ol class="rules">
+      <li><b>Say where.</b> Front left, back right, under the seat, behind the dash.</li>
+      <li><b>Say when.</b> Cold start, at highway speed, only when braking, only when turning.</li>
+      <li><b>Say how often.</b> Every time, once a week, once and never again.</li>
+      <li><b>Use your own words.</b> Grind, clunk, whine, tick and shudder are all correct usage.</li>
+    </ol>
+  </div>
+  <p class="pull">A sound is a fact; a guess is a rumour.</p>
+  <footer class="folio"><span>House style · How to describe the trouble · <a href="#p2">continued on p. 2</a></span><span class="n">1</span></footer>
+</section>
+
+<section class="page" id="p2" aria-labelledby="t2">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#p0">Brother Auto Repair</a></li><li><a href="#toc">Contents</a></li><li aria-current="page">2 · The work</li></ol></nav>
+  <h2 id="t2">The work, entry by entry</h2>
+  <p class="cap"><span class="label">Sample services — the owner confirms the real list</span><br>Each entry gives the preferred way to say it on the phone.</p>
+  <div class="body">
+    <p class="lede">Five entries are typical for an auto repair shop. Read each one as a usage note: the term, then the words that get your car looked at fastest.</p>
+    <ol class="rules">
+      <li><b>Brakes.</b> <span class="say">Say: “squeals when I stop” or “the pedal goes soft.”</span></li>
+      <li><b>Engine light.</b> <span class="say">Say whether it is steady or flashing, and when it came on.</span></li>
+      <li><b>Oil and filter.</b> <span class="say">Say the mileage on the windshield sticker, if there is one.</span></li>
+      <li><b>Suspension and steering.</b> <span class="say">Say: “clunks over bumps” or “pulls to the right.”</span></li>
+      <li><b>Air conditioning.</b> <span class="say">Say: “blows warm” or “smells damp.”</span></li>
+    </ol>
+  </div>
+  <p class="pull">Say where, say when, say how often.</p>
+  <footer class="folio"><span>House style · The work · <a href="#p3">continued on p. 3</a></span><span class="n">2</span></footer>
+</section>
+
+<section class="page" id="p3" aria-labelledby="t3">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#p0">Brother Auto Repair</a></li><li><a href="#toc">Contents</a></li><li aria-current="page">3 · Price against miles</li></ol></nav>
+  <h2 id="t3">Price against miles</h2>
+  <p class="cap"><span class="label">Sample prices — not real</span><br>Each plan is the one before it plus a little more work. For a real price, call (901) 396-7974.</p>
+  <figure class="chart">
+    <svg viewBox="0 0 600 320" role="img" aria-label="Step chart of sample prices against miles driven: 45 dollars at 5,000 miles, 75 at 15,000, 170 at 30,000, 400 at 60,000. Sample prices, not real.">
+      <g stroke="rgba(29,58,158,.35)" stroke-width="1"><path d="M60 40H580M60 100H580M60 160H580M60 220H580"/></g>
+      <path d="M60 20V280H580" fill="none" stroke="#1D3A9E" stroke-width="2"/>
+      <path d="M60 280H101.7V253H185V235H310V178H560V40H580" fill="none" stroke="#C4161C" stroke-width="4" transform="translate(1.5 1)"/>
+      <path d="M60 280H101.7V253H185V235H310V178H560V40H580" fill="none" stroke="#1D3A9E" stroke-width="4"/>
+      <g><text x="108" y="245">1 · $45</text><text x="191" y="227">2 · $75</text><text x="316" y="170">3 · $170</text><text x="470" y="32">4 · $400</text></g>
+      <g><text x="56" y="302">0</text><text x="88" y="302">5k</text><text x="172" y="302">15k</text><text x="297" y="302">30k</text><text x="528" y="302">60k mi</text></g>
+      <text x="0" y="16">sample $</text>
+    </svg>
+  </figure>
+  <ol class="steps">
+    <li data-price="45" data-add="45"><b>1</b><span>Oil and filter <span class="m">· about every 5,000 miles</span></span><span>$45</span></li>
+    <li data-price="75" data-add="30"><b>2</b><span>Plan 1 + tire rotation and brake check <span class="m">· 15,000</span></span><span>$75</span></li>
+    <li data-price="170" data-add="95"><b>3</b><span>Plan 2 + fluids and filters <span class="m">· 30,000</span></span><span>$170</span></li>
+    <li data-price="400" data-add="230"><b>4</b><span>Plan 3 + plugs and belts inspected <span class="m">· 60,000</span></span><span>$400</span></li>
+  </ol>
+  <footer class="folio"><span>House style · Price against miles · sample prices — not real · <a href="#p4">continued on p. 4</a></span><span class="n">3</span></footer>
+</section>
+
+<section class="page" id="p4" aria-labelledby="t4">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#p0">Brother Auto Repair</a></li><li><a href="#toc">Contents</a></li><li aria-current="page">4 · Where to find the shop</li></ol></nav>
+  <h2 id="t4">Where to find the shop</h2>
+  <p class="cap">Write the address like this, with the zip code. Hours are not printed in this edition: call before you come.</p>
+  <div class="body">
+    <p class="big lede">4520 Millbranch Rd, Memphis, TN 38116</p>
+    <ol class="rules">
+      <li><b>Directions.</b> <a href="https://www.google.com/maps/search/?api=1&query=Brother%20Auto%20Repair%204520%20Millbranch%20Rd%2C%20Memphis%2C%20TN%2038116" target="_blank" rel="noopener">Get directions</a> (opens Google Maps)</li>
+      <li><b>Telephone.</b> <a href="tel:+19013967974">(901) 396-7974</a></li>
+      <li><b>Reviews.</b> <a href="https://www.google.com/maps/search/?api=1&query=Brother%20Auto%20Repair%204520%20Millbranch%20Rd%2C%20Memphis%2C%20TN%2038116" target="_blank" rel="noopener">★ 4.5 from 430 Google reviews</a></li>
+    </ol>
+  </div>
+  <p class="pull">Call first. Then bring the facts.</p>
+  <footer class="folio"><span>House style · Where to find the shop · <a href="#p5">continued on p. 5</a></span><span class="n">4</span></footer>
+</section>
+
+<section class="page" id="p5" aria-labelledby="t5">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#p0">Brother Auto Repair</a></li><li><a href="#toc">Contents</a></li><li aria-current="page">5 · Colophon</li></ol></nav>
+  <h2 id="t5">Colophon</h2>
+  <p class="cap">Set in Darker Grotesque over plain text. Two inks, blue and red, a hair out of register on purpose.</p>
+  <div class="body">
+    <p class="lede">This edition is a free preview. The services and prices in it are samples, and the drawings stand in for photographs. The owner adds their own words here before it goes live.</p>
+    <p>— The owner <span class="label">The owner adds their own words</span></p>
+  </div>
+  <footer class="folio"><span>House style · Colophon · <a href="#p0">back to the cover</a></span><span class="n">5</span></footer>
+</section>
+
+</main>
+<script>
+const pages = [...document.querySelectorAll('.page')], fill = document.querySelector('.rule i');
+function mark() {
+  const t = document.querySelector('.page:target'), i = t ? pages.indexOf(t) : 0;
+  fill.style.setProperty('--p', (i + 1) / pages.length);
+}
+addEventListener('hashchange', mark); mark();
+// self-check: each plan costs the plan before it plus its own additions
+const steps = [...document.querySelectorAll('.steps [data-price]')].map(li => [+li.dataset.price, +li.dataset.add]);
+console.assert(steps.length === 4 && steps.every(([p, a], i) => p === (i ? steps[i - 1][0] : 0) + a), 'Brother: sample plan prices add up');
+</script>
+</body>
+</html>

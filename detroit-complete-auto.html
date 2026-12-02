@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detroit Complete Auto · Auto repair shop · Detroit, MI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* A proof of one specimen sheet: warm grey paper, one safety orange. The page opens zoomed in on its first sentence. */
+:root{--desk:#BDB6AB;--sheet:#E6E1D8;--ink:#26221E;--orange:#FF5F00;--u:8px;
+  --slab:'Bitter','Rockwell','Roboto Slab','Courier New',serif;
+  --ix:136px;--s0:2.5;--pp:24px;--sp:40px;--mm:4px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 var(--slab);overflow-x:clip}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--orange)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice{margin:0 0 0 var(--ix);padding:var(--u) var(--pp);font:13px/1.45 var(--slab);background:var(--sheet);border-bottom:1px solid var(--ink)}
+/* fixed index in the margin, set small */
+.index{position:fixed;z-index:3;left:0;top:0;bottom:0;width:var(--ix);padding:calc(var(--u)*3) var(--u) 0 calc(var(--u)*2);background:var(--desk);border-right:1px solid var(--ink);font:13px/1.3 var(--slab)}
+.index p{margin:0 0 var(--u);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.index ol{margin:0;padding:0;list-style:none}
+.index a{display:flex;gap:var(--u);min-height:32px;align-items:center;text-decoration:none}
+.index a b{font-variant-numeric:tabular-nums}
+.index a:hover span,.index a[aria-current] span{text-decoration:underline 2px var(--orange)}
+.zoom{margin-left:var(--ix);overflow:clip}
+.plane{position:sticky;top:0;transform-origin:0 0;padding:calc(var(--pp) + 8px) var(--pp) calc(var(--pp) + 16px);will-change:transform}
+.slug{position:absolute;top:6px;left:calc(var(--pp) + 28px);right:var(--pp);margin:0;font:13px/1.3 var(--slab);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet{position:relative;background:var(--sheet);padding:var(--sp);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--u)*5) calc(var(--u)*3)}
+/* crop and registration marks, after library tex-08 */
+.c{position:absolute;width:0;height:0}
+.c::before,.c::after{content:'';position:absolute;background:var(--ink)}
+.c::before{width:18px;height:1px}.c::after{width:1px;height:18px}
+.tl{top:0;left:0}.tr{top:0;right:0}.bl{bottom:0;left:0}.br{bottom:0;right:0}
+.tl::before,.bl::before{right:6px}.tr::before,.br::before{left:6px}
+.tl::after,.tr::after{bottom:6px}.bl::after,.br::after{top:6px}
+.reg{position:absolute;top:calc(50% - 8px);width:16px;height:16px}
+.reg.l{left:-20px}.reg.r{right:-20px}
+.bar{position:absolute;bottom:-22px;left:50%;display:flex;translate:-50% 0}
+.bar i{width:16px;height:10px}
+.top{grid-column:1/-1;display:flex;gap:calc(var(--u)*4);align-items:flex-start}
+.sentence{flex:0 0 auto;width:calc((100vw - var(--ix)) / var(--s0) - var(--pp) - var(--sp) - 8px);margin:0;font:800 32px/1.12 var(--slab);text-wrap:balance}
+.sentence a{white-space:nowrap}
+.spec{flex:1;margin:0;min-width:0}
+.sockets{display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--u)*2);margin:0;padding:0;list-style:none}
+.sockets li{display:grid;justify-items:center;gap:4px;font:700 13px/1 var(--slab);font-variant-numeric:tabular-nums}
+.sockets svg{width:calc(var(--mm) * var(--o));height:auto;overflow:visible}
+.sockets circle{fill:var(--sheet);stroke:var(--ink);stroke-width:.4}
+.sockets .k{fill:none;stroke-width:.2;stroke-dasharray:.6 .5}
+.sockets polygon{fill:var(--ink)}
+.sockets .ten circle:first-child{fill:var(--orange)}
+figcaption,.note{font-size:13px;line-height:1.45;margin-top:var(--u);max-width:60ch}
+.half{grid-column:span 5;min-width:0}
+.big{grid-column:span 7;font-size:22px}
+.small{font-size:13px}
+h2{margin:0 0 calc(var(--u)*2);font:800 22px/1.2 var(--slab);padding-bottom:var(--u);border-bottom:2px solid var(--ink)}
+h2 b{display:inline-block;min-width:2.2em;font-variant-numeric:tabular-nums}
+.label{display:inline-block;margin:0 0 var(--u);padding:2px var(--u);background:var(--orange);color:var(--ink);font:700 13px/1.4 var(--slab)}
+dl{display:grid;grid-template-columns:minmax(0,10ch) minmax(0,1fr);margin:0}
+dt,dd{margin:0;padding:var(--u) 0;border-bottom:1px solid rgba(38,34,30,.35)}
+dt{font-weight:700;padding-right:calc(var(--u)*2)}
+dd{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u)}
+.calc input{width:5.5em;min-height:40px;padding:0 var(--u);font:700 17px var(--slab);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0}
+.calc output{display:inline-block;min-width:6ch;padding:0 4px;font-weight:800}
+.tick{animation:tick .7s steps(1,end)}
+@keyframes tick{0%{background:var(--orange)}100%{background:transparent}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:760px){
+  :root{--ix:44px;--s0:1.7;--pp:12px;--sp:16px;--mm:2.4px}
+  body{font-size:16px}
+  .notice{margin:0 var(--ix) 0 0}
+  .index{left:auto;right:0;padding:calc(var(--u)*2) 0 0;border-right:0;border-left:1px solid var(--ink);text-align:center}
+  .index p{font-size:0}.index p::after{content:"§";font-size:16px}
+  .index a{justify-content:center}.index a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .zoom{margin:0 var(--ix) 0 0}
+  .slug{left:calc(var(--pp) + 4px)}
+  .reg{display:none}
+  .sentence{font-size:20px;line-height:1.15}
+  .top{gap:calc(var(--u)*2)}
+  .sockets{gap:var(--u)}
+  .half{grid-column:1/-1}
+  .big{font-size:20px}
+  .small{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Detroit Complete Auto. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<nav class="index" aria-label="Index">
+  <p>Index</p>
+  <ol>
+    <li><a href="#s1"><b>1</b><span>Sentence</span></a></li>
+    <li><a href="#s2"><b>2</b><span>Specimens</span></a></li>
+    <li><a href="#s3"><b>3</b><span>Services</span></a></li>
+    <li><a href="#s4"><b>4</b><span>Unit price</span></a></li>
+    <li><a href="#s5"><b>5</b><span>Abstract</span></a></li>
+    <li><a href="#s6"><b>6</b><span>Find the shop</span></a></li>
+  </ol>
+</nav>
+<div class="zoom">
+ <main class="plane">
+  <p class="slug" aria-hidden="true">SPECIMEN SHEET · detroit-complete-auto · proof 1 · 2 Dec 2026</p>
+  <div class="sheet">
+   <i class="c tl" aria-hidden="true"></i><i class="c tr" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i><i class="c br" aria-hidden="true"></i>
+   <svg class="reg l" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="none" stroke="#26221E"/><path d="M8 0V16M0 8H16" stroke="#26221E"/></svg>
+   <svg class="reg r" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="none" stroke="#26221E"/><path d="M8 0V16M0 8H16" stroke="#26221E"/></svg>
+   <div class="bar" aria-hidden="true"><i style="background:#26221E"></i><i style="background:#BDB6AB"></i><i style="background:#E6E1D8"></i><i style="background:#FF5F00"></i></div>
+
+   <div class="top">
+    <h1 class="sentence" id="s1" tabindex="-1">Detroit Complete Auto is an auto repair shop at 13963 Greenfield Rd in Detroit, Michigan. Call <a href="tel:+13138361355">(313) 836-1355</a>.</h1>
+    <figure class="spec" id="s2" tabindex="-1">
+     <ul class="sockets" aria-label="Sockets from 19 to 8 millimetres, drawn to scale against each other">
+<li style="--o:27"><svg viewBox="-13.5 -13.5 27 27" aria-hidden="true"><circle r="13.1"/><circle class="k" r="11.5"/><polygon points="10.97,0.00 5.48,9.50 -5.48,9.50 -10.97,0.00 -5.48,-9.50 5.48,-9.50"/></svg><span>19</span></li>
+<li style="--o:25"><svg viewBox="-12.5 -12.5 25 25" aria-hidden="true"><circle r="12.1"/><circle class="k" r="10.5"/><polygon points="9.81,0.00 4.91,8.50 -4.91,8.50 -9.81,0.00 -4.91,-8.50 4.91,-8.50"/></svg><span>17</span></li>
+<li style="--o:22"><svg viewBox="-11.0 -11.0 22 22" aria-hidden="true"><circle r="10.6"/><circle class="k" r="9.0"/><polygon points="8.08,0.00 4.04,7.00 -4.04,7.00 -8.08,0.00 -4.04,-7.00 4.04,-7.00"/></svg><span>14</span></li>
+<li style="--o:21"><svg viewBox="-10.5 -10.5 21 21" aria-hidden="true"><circle r="10.1"/><circle class="k" r="8.5"/><polygon points="7.51,0.00 3.75,6.50 -3.75,6.50 -7.51,0.00 -3.75,-6.50 3.75,-6.50"/></svg><span>13</span></li>
+<li style="--o:20"><svg viewBox="-10.0 -10.0 20 20" aria-hidden="true"><circle r="9.6"/><circle class="k" r="8.0"/><polygon points="6.93,0.00 3.46,6.00 -3.46,6.00 -6.93,0.00 -3.46,-6.00 3.46,-6.00"/></svg><span>12</span></li>
+<li style="--o:18" class="ten"><svg viewBox="-9.0 -9.0 18 18" aria-hidden="true"><circle r="8.6"/><circle class="k" r="7.0"/><polygon points="5.77,0.00 2.89,5.00 -2.89,5.00 -5.77,0.00 -2.89,-5.00 2.89,-5.00"/></svg><span>10</span></li>
+<li style="--o:16"><svg viewBox="-8.0 -8.0 16 16" aria-hidden="true"><circle r="7.6"/><circle class="k" r="6.0"/><polygon points="4.62,0.00 2.31,4.00 -2.31,4.00 -4.62,0.00 -2.31,-4.00 2.31,-4.00"/></svg><span>8</span></li>
+     </ul>
+     <figcaption><b>§2 Specimens.</b> Sockets, 19 to 8 mm, drawn to scale against each other. A drawing, not a photo of the shop's tools. Orange: the 10 mm.</figcaption>
+    </figure>
+   </div>
+
+   <section class="half big" id="s3" tabindex="-1" aria-labelledby="h3">
+    <h2 id="h3"><b>§3</b>Services</h2>
+    <span class="label">Sample services — the owner confirms the real list</span>
+    <dl>
+     <dt>Brakes</dt><dd>Pads, rotors and brake fluid, checked and replaced.</dd>
+     <dt>Diagnosis</dt><dd>The check-engine light read and traced to its cause.</dd>
+     <dt>Oil</dt><dd>Oil and filter changed; levels topped up.</dd>
+     <dt>Suspension</dt><dd>Shocks, struts and ball joints; the clunk over bumps.</dd>
+     <dt>Cooling</dt><dd>Radiator, hoses and thermostat; the needle that climbs.</dd>
+    </dl>
+   </section>
+
+   <section class="half" id="s4" tabindex="-1" aria-labelledby="h4">
+    <h2 id="h4"><b>§4</b>Unit price</h2>
+    <span class="label">Sample prices — not real</span>
+    <dl>
+     <dt>Unit</dt><dd>Labour by the hour, parts on top. Sample rate <span class="num">$100.00 / h</span>. Call <a href="tel:+13138361355">(313) 836-1355</a> for the shop's real rate.</dd>
+     <dt>Example 1</dt><dd>Oil and filter: <span class="num">0.5 h × $100.00 = <span data-h="0.5">$50.00</span></span> + parts</dd>
+     <dt>Example 2</dt><dd>Engine-light diagnosis: <span class="num">1.0 h × $100.00 = <span data-h="1">$100.00</span></span></dd>
+     <dt>Example 3</dt><dd>Front brake pads: <span class="num">1.5 h × $100.00 = <span data-h="1.5">$150.00</span></span> + parts</dd>
+     <dt><label for="hrs">Your job</label></dt><dd class="calc"><input id="hrs" type="number" min="0.5" max="12" step="0.5" value="2" inputmode="decimal"> <span class="num">h × $100.00 =</span> <output id="sum" for="hrs" class="num">$200.00</output></dd>
+    </dl>
+    <p class="note">The figure moves only when you change the hours. All sample figures, labour only.</p>
+   </section>
+
+   <section class="half small" id="s5" tabindex="-1" aria-labelledby="h5">
+    <h2 id="h5"><b>§5</b>Abstract</h2>
+    <dl>
+     <dt>Objective</dt><dd>Find what is wrong with a car, then fix it.</dd>
+     <dt>Method</dt><dd>Call <a href="tel:+13138361355">(313) 836-1355</a>, describe the fault, bring the car to 13963 Greenfield Rd.</dd>
+     <dt>Result</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Detroit%20Complete%20Auto%2013963%20Greenfield%20Rd%2C%20Detroit%2C%20MI%2048227" target="_blank" rel="noopener">★ 4.6 from 203 Google reviews</a> <span class="num">(mean 4.6 of 5, n = 203, read 2 Dec 2026)</span>.</dd>
+     <dt>Limits</dt><dd>Services and prices on this sheet are samples until the owner confirms them. Opening hours are not stated: call first.</dd>
+    </dl>
+   </section>
+
+   <section class="half big" id="s6" tabindex="-1" aria-labelledby="h6">
+    <h2 id="h6"><b>§6</b>Find the shop</h2>
+    <dl>
+     <dt>Address</dt><dd>13963 Greenfield Rd, Detroit, MI 48227</dd>
+     <dt>Route</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Detroit%20Complete%20Auto%2013963%20Greenfield%20Rd%2C%20Detroit%2C%20MI%2048227" target="_blank" rel="noopener">Get directions</a> (Google Maps)</dd>
+     <dt>Phone</dt><dd><a class="num" href="tel:+13138361355">(313) 836-1355</a></dd>
+     <dt>Rating</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Detroit%20Complete%20Auto%2013963%20Greenfield%20Rd%2C%20Detroit%2C%20MI%2048227" target="_blank" rel="noopener">★ 4.6 from 203 Google reviews</a></dd>
+    </dl>
+   </section>
+  </div>
+ </main>
+ <div class="runway" aria-hidden="true"></div>
+</div>
+<script>
+const zoom = document.querySelector('.zoom'), plane = document.querySelector('.plane'), runway = document.querySelector('.runway');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let s0 = 1, Z = 0, queued = false;
+// Zoom out to read: scroll moves the scale from s0 down to 1, evenly in ratio, then the sheet scrolls as paper.
+function setup() {
+  s0 = still.matches ? 1 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s0')) || 1;
+  Z = s0 > 1 ? Math.round(innerHeight * 1.1) : 0;
+  runway.style.height = Z + 'px';
+  draw();
+}
+function draw() {
+  queued = false;
+  const p = Z ? Math.min(1, Math.max(0, (scrollY - zoom.offsetTop) / Z)) : 1;
+  const s = Math.pow(s0, 1 - p);
+  plane.style.transform = s > 1.001 ? `scale(${s.toFixed(4)})` : '';
+}
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, {passive: true});
+addEventListener('resize', setup); still.addEventListener('change', setup); setup();
+// index links land on the settled (zoomed-out) sheet
+document.querySelector('.index').addEventListener('click', e => {
+  const a = e.target.closest('a'), el = a && document.querySelector(a.hash);
+  if (!el) return;
+  e.preventDefault();
+  let y = 0;
+  for (let n = el; n && n !== plane; n = n.offsetParent) y += n.offsetTop;
+  scrollTo({top: a.hash === '#s1' ? 0 : zoom.offsetTop + Z + y - 16, behavior: still.matches ? 'auto' : 'smooth'});
+  history.replaceState(null, '', a.hash);
+  el.focus({preventScroll: true});
+});
+// numbers change only when the data does
+const RATE = 100, cost = h => Math.round(h * RATE * 100) / 100, money = n => '$' + n.toFixed(2);
+const hrs = document.getElementById('hrs'), sum = document.getElementById('sum');
+console.assert(cost(0.5) === 50 && cost(1) === 100 && cost(1.5) === 150 && cost(2) === 200, 'Detroit: unit price × hours');
+document.querySelectorAll('[data-h]').forEach(el => console.assert(el.textContent === money(cost(+el.dataset.h)), 'Detroit: printed example', el.dataset.h));
+console.assert(sum.textContent === money(cost(+hrs.value)), 'Detroit: starting output matches the input');
+hrs.addEventListener('input', () => {
+  const h = +hrs.value;
+  if (!(h > 0 && h <= 24)) return;
+  const next = money(cost(h));
+  if (next === sum.textContent) return;
+  sum.textContent = next;
+  sum.classList.remove('tick'); void sum.offsetWidth; sum.classList.add('tick');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 hr mobile Tire service · Tire repair shop · San Antonio, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Two inks only: hazard yellow and black, plus the yellow customer copy of a carbon work order. */
+:root{--k:#0E0E0E;--y:#FFD100;--paper:#FFE24D;--u:8px;
+  --cap:'Six Caps',Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;
+  --body:'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--k);color:var(--y)}
+body{font:400 17px/1.5 var(--body);font-stretch:condensed}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--k)}
+.notice{margin:0;padding:var(--u) calc(2*var(--u));background:var(--y);color:var(--k);font:700 14px/1.4 var(--body)}
+.cap{font-family:var(--cap);font-weight:400;letter-spacing:.05em;text-transform:uppercase;line-height:.92;margin:0}
+.s3{font-size:30px}.s4{font-size:clamp(48px,4.4vw,56px)}.s5{font-size:clamp(150px,13vw,170px)}
+main{display:grid;justify-items:center;padding:calc(2*var(--u)) calc(2*var(--u)) calc(4*var(--u))}
+
+/* the book: lay-10 re-cut as a stapled roadside service agreement */
+.book{position:relative;width:min(100%,1160px);height:clamp(520px,calc(100svh - 210px),720px);perspective:2400px}
+.endpaper{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,var(--y) 0 26px,var(--k) 26px 52px);border:3px solid var(--y)}
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;overflow:auto;isolation:isolate;padding:calc(4*var(--u)) calc(4*var(--u)) calc(13*var(--u));-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.board{background:var(--k);border:3px solid var(--y)}
+.paper{color:var(--k)}
+/* tex-03: grain in the paper layer only; the paper runs past three sides so only the bottom edge tears */
+.paper::before{content:'';position:absolute;inset:-30px -30px 0 -30px;z-index:-1;filter:url(#tear);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 0 .9 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px 220px,var(--paper)}
+.folio{position:absolute;right:calc(4*var(--u));bottom:calc(2*var(--u));margin:0;font-size:14px}
+.clause{margin:0 0 calc(2*var(--u));max-width:52ch;text-wrap:pretty}
+.clause b{font-family:var(--cap);font-weight:400;font-size:30px;letter-spacing:.05em;margin-right:var(--u);vertical-align:-3px}
+.face h2{margin:0 0 calc(2*var(--u))}
+.small{font-size:14px}
+
+/* the cover: dark lot, one flashlight, twenty lug nuts (phy-02 re-cut) */
+.cover{touch-action:pan-y}
+.lot{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.dark{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 120px at var(--lx,70%) var(--ly,85%),rgba(14,14,14,0) 50%,rgba(14,14,14,.94))}
+.cover-text{display:grid;gap:calc(2*var(--u));justify-items:start}
+.cover-text .row{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+.cover h1 span{display:block}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u)) 4px;background:var(--y);color:var(--k);text-decoration:none;font-size:clamp(48px,4.4vw,56px)}
+.call:focus-visible{outline-offset:4px}
+.kick{font:700 14px var(--body);min-height:44px;padding:0 calc(2*var(--u));background:transparent;color:var(--y);border:2px dashed var(--y);cursor:pointer}
+
+/* notes clipped to a line, at angles */
+.wire{position:relative;display:flex;flex-wrap:wrap;gap:calc(3*var(--u)) calc(2*var(--u));padding-top:calc(2*var(--u));margin-bottom:calc(3*var(--u));
+  background:linear-gradient(var(--k),var(--k)) 0 calc(2*var(--u))/100% 2px no-repeat}
+.tag{position:relative;width:calc(50% - var(--u));max-width:200px;margin-top:calc(2*var(--u));padding:calc(2*var(--u)) calc(2*var(--u)) var(--u);background:var(--k);color:var(--y);transform-origin:50% -16px;transform:rotate(var(--r))}
+.tag::before{content:'';position:absolute;left:50%;top:-22px;width:18px;height:26px;margin-left:-9px;background:var(--k);border:3px solid var(--paper);border-radius:3px 3px 0 0}
+.tag p{margin:0}
+.label{display:inline-block;margin:0 0 calc(2*var(--u));padding:2px var(--u);border:2px solid var(--k);font-weight:700;font-size:14px}
+
+/* Schedule A: the fee schedule */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:var(--u) 4px;border-bottom:2px solid var(--k);vertical-align:baseline}
+th{font-family:var(--cap);font-weight:400;font-size:30px;letter-spacing:.05em}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.sig{display:grid;gap:4px;margin-top:calc(3*var(--u))}
+.sig .line{border-bottom:2px solid var(--k);min-height:calc(5*var(--u));font-family:var(--cap);font-size:30px;padding-left:var(--u)}
+.btn{display:inline-block;padding:var(--u) calc(2*var(--u));border:2px solid currentColor;font-weight:700;text-decoration:none}
+.btn.fill{background:var(--k);color:var(--paper)}
+.board .btn.fill{background:var(--y);color:var(--k)}
+
+/* the dial: a tire you turn; sidewall lettering names the sections */
+.dial{display:grid;justify-items:center;margin-top:-120px;position:relative;z-index:5}
+.tire{width:240px;height:240px;touch-action:pan-y;cursor:grab;overflow:visible}
+.spin{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.tire text{font-family:var(--cap);font-size:22px;letter-spacing:.08em;fill:var(--y);text-transform:uppercase}
+.tire a rect{fill:transparent}
+.tire a:focus{outline:none}
+.tire a:focus-visible rect{stroke:var(--y);stroke-width:2}
+.tire a[aria-current] text{fill:var(--k)}
+.tire a[aria-current] rect{fill:var(--y)}
+.bar{display:flex;gap:calc(2*var(--u));align-items:center;flex-wrap:wrap;justify-content:center;margin-top:var(--u)}
+.bar button{font:400 30px var(--cap);letter-spacing:.05em;min-height:48px;padding:4px calc(2*var(--u)) 0;border:2px solid var(--y);background:var(--k);color:var(--y);cursor:pointer}
+.bar button[aria-disabled=true]{opacity:.45;cursor:default}
+.where{font-size:14px;font-weight:700;min-width:20ch;text-align:center}
+
+@media (max-width:699px){
+  .book{height:auto;perspective:none}
+  .endpaper{display:none}
+  .leaf{display:contents}
+  .face{display:none;transform:none;-webkit-backface-visibility:visible;backface-visibility:visible;padding:calc(3*var(--u)) calc(2*var(--u)) calc(9*var(--u))}
+  .cover{padding-bottom:calc(4*var(--u))}
+  .face.on{display:block;position:relative;min-height:560px}
+  .dial{margin-top:-60px}.tire{width:210px;height:210px}
+}
+html:not(.js) .book{height:auto;perspective:none}
+html:not(.js) .endpaper,html:not(.js) .dial{display:none}
+html:not(.js) .leaf{display:contents}
+html:not(.js) .face{position:relative;min-height:520px;transform:none;-webkit-backface-visibility:visible;backface-visibility:visible;margin-bottom:calc(2*var(--u))}
+@media (prefers-reduced-motion:reduce){.leaf,.spin{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for 24 hr mobile Tire service. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main>
+  <div class="book" id="book" role="region" aria-label="Roadside service agreement; the left and right arrow keys turn the pages" tabindex="0">
+    <div class="endpaper" aria-hidden="true"></div>
+    <div class="leaf">
+      <section class="face board cover" id="cover" aria-labelledby="h-cover">
+        <canvas class="lot" role="img" aria-label="Lug nuts lying on a dark road beside a yellow lane line, lit by a flashlight that follows your pointer or finger. Moving through them knocks them around."></canvas>
+        <div class="dark" aria-hidden="true"></div>
+        <div class="cover-text">
+          <p class="cap s3">Roadside service agreement · customer's copy</p>
+          <h1 class="cap" id="h-cover"><span class="s5">24 hr</span><span class="s4">mobile Tire service</span></h1>
+          <p>Tire repair shop · San Antonio, Texas</p>
+          <a class="call cap" href="tel:+12108033760">Call (210) 803-3760</a>
+          <p class="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=24%20hr%20mobile%20Tire%20service%20631%20S%20Mesquite%20St%2C%20San%20Antonio%2C%20TX%2078203" target="_blank" rel="noopener">★ 4.3 from 639 Google reviews</a>
+          <button class="kick" type="button">Kick the lug nuts</button></p>
+        </div>
+      </section>
+      <section class="face paper back" id="parties" aria-labelledby="h-parties">
+        <h2 class="cap s4" id="h-parties">§1 The parties</h2>
+        <p class="clause"><b>Whereas</b> you, the driver (“the Driver”), have a tire that will not take you any further;</p>
+        <p class="clause"><b>1.1</b> This agreement is made between the Driver and 24 hr mobile Tire service, a tire repair shop (“the Shop”).</p>
+        <p class="clause"><b>1.2</b> The Shop's address of record is 631 S Mesquite St, San Antonio, TX 78203. <a href="https://www.google.com/maps/search/?api=1&amp;query=24%20hr%20mobile%20Tire%20service%20631%20S%20Mesquite%20St%2C%20San%20Antonio%2C%20TX%2078203" target="_blank" rel="noopener">Get directions</a>.</p>
+        <p class="clause"><b>1.3</b> The Shop may be reached by telephone at <a href="tel:+12108033760">(210) 803-3760</a>.</p>
+        <p class="clause"><b>1.4</b> The Shop's standing, as recorded by Google: <a href="https://www.google.com/maps/search/?api=1&amp;query=24%20hr%20mobile%20Tire%20service%20631%20S%20Mesquite%20St%2C%20San%20Antonio%2C%20TX%2078203" target="_blank" rel="noopener">★ 4.3 from 639 Google reviews</a>.</p>
+        <p class="folio">Page 2</p>
+      </section>
+    </div>
+    <div class="leaf">
+      <section class="face paper" id="services" aria-labelledby="h-services">
+        <h2 class="cap s4" id="h-services">§2 Work covered</h2>
+        <p class="label">Sample services — the owner confirms the real list</p>
+        <div class="wire">
+          <div class="tag" style="--r:-6deg"><p class="cap s3">Flat tire repair</p><p class="small">Plug or patch, item A-1</p></div>
+          <div class="tag" style="--r:4deg"><p class="cap s3">Spare tire put on</p><p class="small">Item A-2</p></div>
+          <div class="tag" style="--r:-3deg"><p class="cap s3">Tire replacement</p><p class="small">Item A-3</p></div>
+          <div class="tag" style="--r:7deg"><p class="cap s3">Valve stem</p><p class="small">Item A-4</p></div>
+          <div class="tag" style="--r:-5deg"><p class="cap s3">Wheel balancing</p><p class="small">Item A-5</p></div>
+        </div>
+        <p class="clause"><b>2.1</b> The Shop's fees for each item are set out in Schedule A, overleaf.</p>
+        <p class="folio">Page 3</p>
+      </section>
+      <section class="face paper back" id="fees" aria-labelledby="h-fees">
+        <h2 class="cap s4" id="h-fees">Schedule A · Fees</h2>
+        <table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Service</th><th scope="col">Fee</th></tr></thead>
+          <tbody>
+            <tr><td>A-1</td><td>Flat tire repair</td><td>Call for price</td></tr>
+            <tr><td>A-2</td><td>Spare tire put on</td><td>Call for price</td></tr>
+            <tr><td>A-3</td><td>Tire replacement</td><td>Call for price</td></tr>
+            <tr><td>A-4</td><td>Valve stem</td><td>Call for price</td></tr>
+            <tr><td>A-5</td><td>Wheel balancing</td><td>Call for price</td></tr>
+          </tbody>
+        </table>
+        <p class="clause small" style="margin-top:calc(2*var(--u))">Sample services — the owner confirms the real list. No fee is set in this schedule; the Shop quotes it on the call to <a href="tel:+12108033760">(210) 803-3760</a>.</p>
+        <p class="folio">Page 4</p>
+      </section>
+    </div>
+    <div class="leaf">
+      <section class="face paper" id="sign" aria-labelledby="h-sign">
+        <h2 class="cap s4" id="h-sign">§3 Acceptance</h2>
+        <p class="clause"><b>3.1</b> The Driver accepts this agreement by calling <a href="tel:+12108033760">(210) 803-3760</a> and saying where the vehicle is.</p>
+        <p class="clause"><b>3.2</b> This document is a free preview. It binds no one and quotes nothing.</p>
+        <div class="sig">
+          <span class="small">Signed for the Shop</span>
+          <span class="line">— The owner</span>
+          <span class="small">The owner adds their own words here.</span>
+        </div>
+        <p class="folio">Page 5</p>
+      </section>
+      <section class="face board back" id="directions" aria-labelledby="h-dir">
+        <h2 class="cap s4" id="h-dir">Exhibit B · Where the Shop is</h2>
+        <p class="clause">631 S Mesquite St<br>San Antonio, TX 78203</p>
+        <p class="clause"><a class="btn fill" href="https://www.google.com/maps/search/?api=1&amp;query=24%20hr%20mobile%20Tire%20service%20631%20S%20Mesquite%20St%2C%20San%20Antonio%2C%20TX%2078203" target="_blank" rel="noopener">Get directions</a></p>
+        <p class="clause"><a class="call cap" href="tel:+12108033760">Call (210) 803-3760</a></p>
+        <p class="clause"><a href="https://www.google.com/maps/search/?api=1&amp;query=24%20hr%20mobile%20Tire%20service%20631%20S%20Mesquite%20St%2C%20San%20Antonio%2C%20TX%2078203" target="_blank" rel="noopener">★ 4.3 from 639 Google reviews</a></p>
+        <p class="folio">Page 6</p>
+      </section>
+    </div>
+  </div>
+  <nav class="dial" aria-label="Sections: turn the tire">
+    <svg class="tire" viewBox="-150 -150 300 300">
+      <polygon points="0,-122 -12,-146 12,-146" fill="#FFD100" stroke="#0E0E0E" stroke-width="3"/>
+      <g class="spin">
+        <circle r="120" fill="#0E0E0E" stroke="#FFD100" stroke-width="3"/>
+        <circle r="113" fill="none" stroke="#FFD100" stroke-width="10" stroke-dasharray="6 12" opacity=".35"/>
+        <circle r="64" fill="#FFD100" stroke="#0E0E0E" stroke-width="4"/>
+        <g fill="#0E0E0E"><circle cx="0" cy="-38" r="7"/><circle cx="36" cy="-12" r="7"/><circle cx="22" cy="31" r="7"/><circle cx="-22" cy="31" r="7"/><circle cx="-36" cy="-12" r="7"/><circle r="15"/></g>
+      </g>
+    </svg>
+    <div class="bar"><button type="button" data-step="-1">‹ Back</button><span class="where" aria-live="polite">Cover</span><button type="button" data-step="1">Turn ›</button></div>
+  </nav>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=24%20hr%20mobile%20Tire%20service%20631%20S%20Mesquite%20St%2C%20San%20Antonio%2C%20TX%2078203';
+// ---- the book (lay-10) ----
+const book = document.getElementById('book'), leaves = [...book.querySelectorAll('.leaf')], faces = [...book.querySelectorAll('.face')];
+const NAMES = ['Cover', '§1 Parties', '§2 Work', 'Schedule A', '§3 Accept', 'Directions'];
+const where = document.querySelector('.where'), [backBtn, fwdBtn] = document.querySelectorAll('.bar button');
+const phone = matchMedia('(max-width: 699px)'), n = leaves.length, last = faces.length - 1, STEP = 360 / faces.length;
+const spread = f => Math.ceil(f / 2), first = k => Math.max(2 * k - 1, 0);
+console.assert(spread(0) === 0 && spread(1) === 1 && spread(2) === 1 && spread(last) === n && first(spread(3)) === 3, 'book: faces to spreads');
+console.assert(NAMES.length === faces.length && STEP === 60, 'dial: one sidewall label per page');
+// sidewall lettering: one link per page, set around the tire
+const spin = document.querySelector('.spin'), SVGNS = 'http://www.w3.org/2000/svg';
+const links = faces.map((face, i) => {
+  const a = document.createElementNS(SVGNS, 'a'), r = document.createElementNS(SVGNS, 'rect'), t = document.createElementNS(SVGNS, 'text');
+  a.setAttribute('href', '#' + face.id);
+  a.setAttribute('transform', `rotate(${i * STEP}) translate(0,-92)`);
+  Object.entries({x: -42, y: -16, width: 84, height: 30, rx: 3}).forEach(([k, v]) => r.setAttribute(k, v));
+  t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', 8); t.textContent = NAMES[i];
+  a.append(r, t); spin.append(a); return a;
+});
+let f = 0, rot = 0;
+const turning = new Set();
+const show = () => {
+  const k = spread(f);
+  leaves.forEach((leaf, i) => {
+    leaf.classList.toggle('turned', i < k);
+    const stack = i < k ? i : n - i;
+    leaf.style.zIndex = turning.has(i) ? n + 1 + stack : stack;
+  });
+  const seen = (phone.matches ? [f] : [2 * k - 1, 2 * k]).filter(i => i >= 0 && i <= last);
+  faces.forEach((face, i) => { const on = seen.includes(i); face.classList.toggle('on', on); face.inert = !on; });
+  where.textContent = `${NAMES[f]} · ${seen.length > 1 ? `pages ${seen[0] + 1}–${seen[1] + 1}` : `page ${seen[0] + 1}`} of ${faces.length}`;
+  backBtn.setAttribute('aria-disabled', f === 0);
+  fwdBtn.setAttribute('aria-disabled', phone.matches ? f === last : k === n);
+  links.forEach((a, i) => i === f ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  rot += (((-f * STEP - rot) % 360) + 540) % 360 - 180; // turn the short way round
+  spin.style.transform = `rotate(${rot}deg)`;
+};
+const goTo = t => {
+  t = Math.max(0, Math.min(last, t));
+  if (!phone.matches && !reduce) { const a = spread(f), b = spread(t); for (let i = Math.min(a, b); i < Math.max(a, b); i++) turning.add(i); }
+  f = t; show();
+};
+const go = d => goTo(phone.matches ? f + d : first(Math.max(0, Math.min(n, spread(f) + d))));
+leaves.forEach((leaf, i) => {
+  const land = e => { if (e.target === leaf && e.propertyName === 'transform') { turning.delete(i); show(); } };
+  leaf.addEventListener('transitionend', land); leaf.addEventListener('transitioncancel', land);
+});
+document.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && b.getAttribute('aria-disabled') !== 'true') go(+b.dataset.step); });
+book.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); go(d); } });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), i = a ? faces.findIndex(fc => '#' + fc.id === a.getAttribute('href')) : -1;
+  if (i < 0) return;
+  e.preventDefault(); goTo(i); history.replaceState(null, '', '#' + faces[i].id);
+});
+// turning the tire by hand snaps to the nearest page
+const tire = document.querySelector('.tire');
+let grab = null;
+const angle = e => { const r = tire.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+tire.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; grab = {a: angle(e), rot}; tire.setPointerCapture(e.pointerId); spin.style.transition = 'none'; });
+tire.addEventListener('pointermove', e => { if (grab) spin.style.transform = `rotate(${grab.rot + angle(e) - grab.a}deg)`; });
+const release = e => {
+  if (!grab) return;
+  const now = grab.rot + angle(e) - grab.a; grab = null; spin.style.transition = ''; rot = now;
+  goTo((((Math.round(-now / STEP)) % faces.length) + faces.length) % faces.length);
+};
+tire.addEventListener('pointerup', release); tire.addEventListener('pointercancel', release);
+phone.addEventListener('change', () => { turning.clear(); show(); });
+const start = faces.findIndex(fc => '#' + fc.id === location.hash);
+f = start > 0 ? start : 0;
+spin.style.transition = 'none'; show(); spin.getBoundingClientRect(); spin.style.transition = '';
+
+// ---- the cover: a flashlight and twenty lug nuts (phy-02 re-cut) ----
+const cover = document.getElementById('cover'), cv = cover.querySelector('canvas'), ctx = cv.getContext('2d');
+const DT = 1 / 60, G = 1500;
+const separate = (a, b, e) => {
+  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+  if (o <= 0) return;
+  const nx = dx / d, ny = dy / d;
+  a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+  const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+  if (vn < 0) { const j = -(1 + e) * vn / 2, vt = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; a.w += vt / a.r * .3; b.w += vt / b.r * .3; }
+};
+{ const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0, w: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0, w: 0}; separate(a, b, .4);
+  console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0 && Math.abs(a.vx + b.vx) < 1e-9, 'lug nuts: overlapping nuts separate and keep their momentum'); }
+let W = 0, H = 0, dpr = 1, nuts = [], quiet = 0, idle = 0, cur = null, lt = 0;
+const light = (x, y) => { cover.style.setProperty('--lx', x + 'px'); cover.style.setProperty('--ly', y + 'px'); };
+const fill = () => {
+  const count = W < 500 ? 10 : 20; nuts = []; // five per wheel
+  for (let i = 0; i < count; i++) { const r = (W < 500 ? 13 : 17) + (i * 7 % 3) * 1.5; nuts.push({x: W * .35 + (i * 37 % 100) / 100 * W * .6, y: H * .5 - i * 22, r, vx: 0, vy: 0, a: i, w: 0, px: 0, py: 0}); }
+};
+const step = () => {
+  for (const b of nuts) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.w * DT; b.w *= .985; }
+  if (cur && cur.on) for (const b of nuts) {
+    const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 26 + b.r;
+    if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny; b.x = cur.x + nx * R; b.y = cur.y + ny * R;
+      if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; b.w += (cur.vx * -ny + cur.vy * nx) / b.r * .4; } }
+  }
+  const floor = H - 6;
+  for (let k = 0; k < 4; k++) {
+    for (let i = 0; i < nuts.length; i++) for (let j = i + 1; j < nuts.length; j++) separate(nuts[i], nuts[j], .3);
+    for (const b of nuts) {
+      if (b.y > floor - b.r) { b.y = floor - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; b.w += (b.vx / b.r - b.w) * .2; }
+      if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; }
+      if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; }
+    }
+  }
+  let move = 0;
+  for (const b of nuts) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; b.w *= .7; } }
+  quiet = move < .12 ? quiet + 1 : 0;
+  if (++idle > 240) quiet = Math.max(quiet, 40); // settles within four seconds of the last push
+  if (quiet >= 40) for (const b of nuts) b.vx = b.vy = b.w = 0;
+  if (cur) cur.on = false;
+};
+const draw = () => {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#0E0E0E'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#FFD100'; // the lane line the nuts rolled onto
+  for (let x = 12; x < W; x += 70) ctx.fillRect(x, H - 26, 40, 6);
+  for (const b of nuts) {
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+    ctx.beginPath(); for (let k = 0; k < 6; k++) ctx.lineTo(Math.cos(k * Math.PI / 3) * b.r, Math.sin(k * Math.PI / 3) * b.r); ctx.closePath();
+    ctx.fillStyle = '#FFD100'; ctx.fill(); ctx.strokeStyle = '#0E0E0E'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, b.r * .62, 0, Math.PI * 2); ctx.fillStyle = '#0E0E0E'; ctx.fill(); // the closed dome, seen from above
+    ctx.beginPath(); ctx.arc(-b.r * .18, -b.r * .18, b.r * .22, 0, Math.PI * 2); ctx.fillStyle = '#FFD100'; ctx.fill();
+    ctx.restore();
+  }
+};
+let raf = 0, last2 = 0, acc = 0, seen = false;
+const tick = now => { raf = 0; acc = Math.min(acc + (now - last2) / 1000, .1); last2 = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+const wake = () => { if (!raf && seen) { last2 = performance.now(); raf = requestAnimationFrame(tick); } };
+const settle = () => { quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+const fit = () => {
+  const r = cv.getBoundingClientRect(); if (r.width < 10) return;
+  W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  fill(); settle(); light(W * .72, H - 50);
+};
+cover.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, c = v => Math.max(-2500, Math.min(2500, v));
+  light(x, y);
+  cur = cur && lt ? {x, y, vx: c((x - cur.x) / dt), vy: c((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false};
+  lt = e.timeStamp;
+  if (!reduce) { quiet = 0; idle = 0; wake(); }
+});
+cover.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); light(e.clientX - r.left, e.clientY - r.top); });
+cover.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+cover.querySelector('.kick').addEventListener('click', () => {
+  for (const b of nuts) { b.vx += (Math.random() - .5) * 900; b.vy -= 300 + Math.random() * 500; b.w += (Math.random() - .5) * 20; }
+  light(W * .6, H - 60); quiet = 0; idle = 0; reduce ? settle() : wake();
+});
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+new ResizeObserver(fit).observe(cv);
+console.assert(document.querySelectorAll('a[href^="tel:+12108033760"]').length >= 1 && document.querySelector(`a[href="${MAPS}"]`), 'page: call and directions links present');
+</script>
+</body>
+</html>

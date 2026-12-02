@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In &amp; out auto repair · Auto repair shop · Detroit, MI</title>
+<meta name="description" content="In &amp; out auto repair, auto repair shop at 3711 E Vernor Hwy, Detroit, MI 48207. Call (313) 922-2200.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,800&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>
+/* The browser's own colours: black ink, link blue, visited purple, on white. */
+:root{--u:8px;--gut:11rem;
+  --wide:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;
+  --book:'Crimson Pro','Iowan Old Style',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:400 19px/1.55 var(--book)}
+a:link{color:#0000EE}
+a:visited{color:#551A8B}
+h1,h2,h3,p,ol,figure{margin:0}
+.caps{font-family:var(--wide);font-stretch:125%;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:13px;line-height:1.5}
+.notice{padding:var(--u) calc(var(--u)*3);border-bottom:1px solid #000;font-size:15px}
+
+/* the ruled timeline: one rule down the left edge, every block hangs off a date */
+.letter{position:relative;padding:calc(var(--u)*6) calc(var(--u)*3) calc(var(--u)*10) calc(var(--u)*3)}
+.letter::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--u)*3 + var(--gut) + 20px);border-left:1px solid #000}
+.pg{display:grid;grid-template-columns:var(--gut) minmax(0,38rem);column-gap:40px;padding-bottom:calc(var(--u)*10);scroll-margin-top:var(--u)}
+.date{position:relative;text-align:right;padding-top:calc(var(--u)*2)}
+.date::after{content:"";position:absolute;right:-25px;top:calc(var(--u)*2 + 6px);width:9px;height:9px;border-radius:50%;background:#000}
+.date b{display:block;font-size:22px;font-weight:800}
+.blk{position:relative;border-top:1px solid #000;padding-top:calc(var(--u)*5)}
+.blk::before{content:"";position:absolute;left:-20px;top:-1px;width:20px;border-top:1px solid #000}
+.ref{position:absolute;top:var(--u);right:0}
+
+/* letterhead: wide caps, letterpress bite with the second ink a hair off register */
+h1{font:800 clamp(30px,5vw,56px)/1.08 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;filter:url(#bite);text-shadow:2px 1px 0 #0000EE}
+.what{margin-top:calc(var(--u)*2);font-size:22px;font-style:italic}
+.call{display:inline-block;margin-top:calc(var(--u)*2);font:800 22px/1.3 var(--wide);font-stretch:125%;letter-spacing:.02em}
+.meta{margin-top:var(--u)}
+.meta a{margin-right:calc(var(--u)*2)}
+
+/* hero: one detail, cropped hard */
+.crop{margin-bottom:calc(var(--u)*4)}
+.crop svg{display:block;width:100%;height:240px;background:#141414}
+figcaption{margin-top:var(--u);font-size:16px;font-style:italic;max-width:60ch;text-wrap:pretty}
+
+h2{font:800 22px/1.25 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:.02em;margin-bottom:calc(var(--u)*2);text-wrap:balance}
+.blk p+p,.blk p+ul,.blk ul+p{margin-top:calc(var(--u)*2)}
+.notes{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0}
+.notes li{display:grid;grid-template-columns:7.5rem 1fr;gap:var(--u) calc(var(--u)*2);padding:var(--u) 0;border-bottom:1px dotted #000}
+.notes li>span:first-child{padding-top:3px}
+.label{display:inline-block;margin-top:calc(var(--u)*2);border:1px solid #000;padding:2px var(--u)}
+
+/* old values struck through as new ones replace them */
+.js .was{text-decoration:none;background:linear-gradient(#000,#000) no-repeat 0 60%/0 2px;transition:background-size .5s ease}
+.js .now{opacity:0;transition:opacity .4s ease .45s}
+.js .on .was{background-size:100% 2px}
+.js .on .now{opacity:1}
+
+/* rates: dotted leaders to each price, like a contents page */
+.toc{list-style:none;padding:0;margin-top:calc(var(--u)*2)}
+.toc li{display:flex;align-items:baseline;gap:var(--u);padding:calc(var(--u)/2) 0}
+.toc i{flex:1;border-bottom:2px dotted #000;transform:translateY(-5px);min-width:2rem}
+.toc .pr{white-space:nowrap}
+
+.sig{margin-top:calc(var(--u)*4);font-size:30px;font-style:italic}
+.ownernote{margin-top:var(--u);border-left:3px solid #0000EE;padding-left:calc(var(--u)*2);font-size:16px}
+.turn{display:flex;justify-content:space-between;gap:calc(var(--u)*2);margin-top:calc(var(--u)*5);padding-top:calc(var(--u)*2);border-top:1px dotted #000}
+.turn a:only-child{margin-left:auto}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+
+@media (max-width:720px){
+  .letter{padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*8) 0}
+  .letter::before{left:14px}
+  .pg{grid-template-columns:minmax(0,1fr);padding-left:40px}
+  .date{text-align:left;padding:0 0 var(--u)}
+  .date::after{right:auto;left:-30px;top:5px}
+  .date b{display:inline;font-size:18px;margin-right:var(--u)}
+  .blk::before{left:-26px;width:26px}
+  .blk{padding-top:calc(var(--u)*4)}
+  .crop svg{height:170px}
+  .notes li{grid-template-columns:1fr;gap:0}
+}
+a[href^="tel:"]{white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="bite"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice" role="note">Free preview made for In &amp; out auto repair. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<main class="letter">
+<section class="pg" id="p1" aria-labelledby="name">
+  <p class="date caps"><b data-d="0">2 Dec 2026</b>Today</p>
+  <div class="blk">
+    <span class="ref caps" data-ref="0">Ref. IO/01 · 2026-12-02</span>
+    <figure class="crop">
+      <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="cropt">
+        <title id="cropt">Close crop of a tire sidewall, showing its moulded date code</title>
+        <defs><path id="arc" d="M-160 352A1440 1440 0 0 1 1160 352"/></defs>
+        <g fill="none" stroke="#2c2c2c" stroke-width="3"><circle cx="500" cy="1650" r="1500"/><circle cx="500" cy="1650" r="1520"/><circle cx="500" cy="1650" r="1340"/></g>
+        <circle cx="500" cy="1650" r="1300" fill="#0c0c0c"/>
+        <g stroke="#262626" stroke-width="4"><path d="M120 196l-6-40M220 172l-4-40M320 158l-2-40M420 151v-40M580 151v-40M680 158l2-40M780 172l4-40M880 196l6-40"/></g>
+        <ellipse cx="500" cy="182" rx="150" ry="54" fill="none" stroke="#3a3a3a" stroke-width="5"/><ellipse cx="500" cy="185" rx="150" ry="54" fill="none" stroke="#050505" stroke-width="3"/>
+        <g font-family="Archivo,'Arial Black',sans-serif" font-weight="800" font-size="70" letter-spacing="8">
+          <text fill="#4a4a4a" dy="-2"><textPath href="#arc" startOffset="530" text-anchor="end">DOT U2LL LMLR</textPath></text>
+          <text fill="#1e1e1e" dy="2"><textPath href="#arc" startOffset="530" text-anchor="end">DOT U2LL LMLR</textPath></text>
+          <text fill="#2f2f2f"><textPath href="#arc" startOffset="530" text-anchor="end">DOT U2LL LMLR</textPath></text>
+          <text fill="#5a5a5a" dy="-2"><textPath href="#arc" startOffset="50%" text-anchor="middle" class="dot">4926</textPath></text>
+          <text fill="#1e1e1e" dy="2"><textPath href="#arc" startOffset="50%" text-anchor="middle" class="dot">4926</textPath></text>
+          <text fill="#383838"><textPath href="#arc" startOffset="50%" text-anchor="middle" class="dot">4926</textPath></text>
+        </g>
+      </svg>
+      <figcaption>Fig. 1 — A tire's sidewall, cropped hard to its date code. The last four digits, <span class="dot">4926</span>, mean the tire was made in week <span id="wk">49</span> of <span id="yr">2026</span>: this week. Drawn, not photographed — a placeholder until the owner sends a real picture.</figcaption>
+    </figure>
+    <h1 id="name">In &amp; out auto repair</h1>
+    <p class="what">Auto repair shop · 3711 E Vernor Hwy, Detroit, MI 48207</p>
+    <a class="call" href="tel:+13139222200">Call (313) 922-2200</a>
+    <p class="meta"><a href="https://www.google.com/maps/search/?api=1&amp;query=In%20%26%20out%20auto%20repair%203711%20E%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">Get directions</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=In%20%26%20out%20auto%20repair%203711%20E%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">★ 4.5 from 197 Google reviews</a></p>
+    <p style="margin-top:40px">Dear driver,</p>
+    <p>These are the release notes for one car: yours. Each entry hangs off a date counted from today. The dates are typical intervals, not rules — your owner's manual has the real ones.</p>
+    <ul class="notes">
+      <li><span class="caps">Added</span><span>A phone number you can tap: <a href="tel:+13139222200">(313) 922-2200</a>.</span></li>
+      <li><span class="caps">Added</span><span>Directions to 3711 E Vernor Hwy, Detroit.</span></li>
+      <li><span class="caps">Changed</span><span><s class="was">No website</s> <span class="now">A one-page preview.</span></span></li>
+      <li><span class="caps">Known issue</span><span>Services and pictures are placeholders until the owner confirms them.</span></li>
+    </ul>
+    <nav class="turn caps" aria-label="Turn the page"><a href="#p2" rel="next">Next page →</a></nav>
+  </div>
+</section>
+
+<section class="pg" id="p2" aria-labelledby="h2">
+  <p class="date caps"><b data-d="xmas">25 Dec 2026</b>Christmas</p>
+  <div class="blk">
+    <span class="ref caps" data-ref="xmas">Ref. IO/02 · 2026-12-25</span>
+    <h2 id="h2">Before the drive for Christmas</h2>
+    <p>Fixes in this release, old symptom struck through, new state beside it.</p>
+    <p class="label caps">Sample services — the owner confirms the real list</p>
+    <ul class="notes">
+      <li><span class="caps">Fixed</span><span><s class="was">A squeal every time you brake</s> <span class="now">Brakes inspected.</span></span></li>
+      <li><span class="caps">Fixed</span><span><s class="was">Check-engine light, nobody knows why</s> <span class="now">Code read and explained.</span></span></li>
+      <li><span class="caps">Fixed</span><span><s class="was">Slow start on a cold morning</s> <span class="now">Battery tested.</span></span></li>
+      <li><span class="caps">Fixed</span><span><s class="was">Pulls to one side on the freeway</s> <span class="now">Alignment checked.</span></span></li>
+    </ul>
+    <nav class="turn caps" aria-label="Turn the page"><a href="#p1" rel="prev">← Previous page</a><a href="#p3" rel="next">Next page →</a></nav>
+  </div>
+</section>
+
+<section class="pg" id="p3" aria-labelledby="h3">
+  <p class="date caps"><b data-d="3">2 Mar 2027</b>+3 months</p>
+  <div class="blk">
+    <span class="ref caps" data-ref="3">Ref. IO/03 · 2027-03-02</span>
+    <h2 id="h3">A typical next oil change</h2>
+    <p>Rates, set out like a contents page. No prices are published yet.</p>
+    <ol class="toc">
+      <li><span>Oil and filter change</span><i aria-hidden="true"></i><span class="pr">Call for price</span></li>
+      <li><span>Brake inspection</span><i aria-hidden="true"></i><span class="pr">Call for price</span></li>
+      <li><span>Check-engine diagnosis</span><i aria-hidden="true"></i><span class="pr">Call for price</span></li>
+      <li><span>Battery test</span><i aria-hidden="true"></i><span class="pr">Call for price</span></li>
+      <li><span>Alignment check</span><i aria-hidden="true"></i><span class="pr">Ask for a quote</span></li>
+    </ol>
+    <ul class="notes">
+      <li><span class="caps">Changed</span><span><s class="was">Price unknown</s> <span class="now">Ask for a quote: <a href="tel:+13139222200">(313) 922-2200</a>.</span></span></li>
+    </ul>
+    <nav class="turn caps" aria-label="Turn the page"><a href="#p2" rel="prev">← Previous page</a><a href="#p4" rel="next">Next page →</a></nav>
+  </div>
+</section>
+
+<section class="pg" id="p4" aria-labelledby="h4">
+  <p class="date caps"><b data-d="12">2 Dec 2027</b>+1 year</p>
+  <div class="blk">
+    <span class="ref caps" data-ref="12">Ref. IO/04 · 2027-12-02</span>
+    <h2 id="h4">One year on</h2>
+    <p>Until then, the shop is at 3711 E Vernor Hwy, Detroit, MI 48207. <a href="https://www.google.com/maps/search/?api=1&amp;query=In%20%26%20out%20auto%20repair%203711%20E%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">Get directions</a>, or <a href="tel:+13139222200">call (313) 922-2200</a>.</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=In%20%26%20out%20auto%20repair%203711%20E%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048207" target="_blank" rel="noopener">★ 4.5 from 197 Google reviews</a></p>
+    <p style="margin-top:32px">Yours,</p>
+    <p class="sig">— The owner</p>
+    <p class="ownernote">The owner adds their own words to this letter before the page goes live.</p>
+    <nav class="turn caps" aria-label="Turn the page"><a href="#p3" rel="prev">← Previous page</a><a href="#p1">First page ↑</a></nav>
+  </div>
+</section>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const p2 = n => String(n).padStart(2, '0');
+// Add months, clamping to the last day (30 Nov + 3 months is 28 Feb, not 2 Mar).
+const addMonths = (d, n) => { const r = new Date(d.getFullYear(), d.getMonth() + n, 1); r.setDate(Math.min(d.getDate(), new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate())); return r; };
+// shortcut: after 25 Dec the Christmas entry lands after the +3 month one; reorder or swap the date then.
+const xmas = d => { const x = new Date(d.getFullYear(), 11, 25); return d > x ? new Date(d.getFullYear() + 1, 11, 25) : x; };
+const isoWeek = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = t.getUTCFullYear(); return [Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7), y]; };
+console.assert(addMonths(new Date(2026, 11, 2), 3).toDateString() === new Date(2027, 2, 2).toDateString(), 'dates: +3 months');
+console.assert(addMonths(new Date(2026, 10, 30), 3).toDateString() === new Date(2027, 1, 28).toDateString(), 'dates: month end clamps');
+console.assert(xmas(new Date(2026, 11, 2)).getFullYear() === 2026 && xmas(new Date(2026, 11, 26)).getFullYear() === 2027, 'dates: next Christmas');
+console.assert(isoWeek(new Date(2026, 11, 2)).join() === '49,2026' && isoWeek(new Date(2021, 0, 1)).join() === '53,2020', 'dates: ISO week');
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const when = k => k === 'xmas' ? xmas(today) : addMonths(today, +k);
+const long = d => `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`, iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+document.querySelectorAll('[data-d]').forEach(el => { el.textContent = long(when(el.dataset.d)); });
+document.querySelectorAll('[data-ref]').forEach(el => { el.textContent = el.textContent.replace(/\d{4}-\d\d-\d\d/, iso(when(el.dataset.ref))); });
+const [w, y] = isoWeek(today);
+document.querySelectorAll('.dot').forEach(el => { el.textContent = p2(w) + String(y).slice(2); });
+document.getElementById('wk').textContent = w; document.getElementById('yr').textContent = y;
+
+// Strike the old value, then let the new one in, once each line is read.
+const lines = document.querySelectorAll('.notes li');
+if (reduce || !('IntersectionObserver' in window)) lines.forEach(li => li.classList.add('on'));
+else {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: 1, rootMargin: '0px 0px -10% 0px'});
+  lines.forEach(li => io.observe(li));
+}
+</script>
+</body>
+</html>

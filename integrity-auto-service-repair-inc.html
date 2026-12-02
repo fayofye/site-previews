@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrity Auto Service &amp; Repair, Inc · Auto repair shop · Memphis, TN</title>
+<meta name="description" content="Integrity Auto Service &amp; Repair, Inc, auto repair shop at 2822 Whitten Rd, Memphis, TN 38133. Call (901) 207-7166.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
+<style>
+/* Fountain-pen blue on white, one Didone whose hairlines only show at large sizes (optical sizing), on a 24px baseline grid. */
+:root{--paper:#fff;--pen:#1F3FA0;--grid:rgba(31,63,160,.14);--deep:#0E1F5C;--u:8px;--lh:24px;--ruler:56px;
+  --serif:'Bodoni Moda','Bodoni 72','Didot','Bodoni MT',Georgia,serif;
+  --s1:13px;--s2:16px;--s3:24px;--s4:clamp(30px,3.6vw,44px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--lh)}
+body{margin:0;background:var(--paper);color:var(--pen);font:400 var(--s2)/var(--lh) var(--serif);font-optical-sizing:auto;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+h1,h2,p,dl,dd,ol,ul{margin:0}
+.lab{font-size:var(--s1);letter-spacing:.1em;text-transform:uppercase}
+
+/* navigation: a ruler down the left edge, the sections are its marks, the sun travels down it */
+.ruler{position:fixed;left:0;top:0;bottom:0;width:var(--ruler);z-index:5;background:var(--paper);box-shadow:inset -1px 0 0 var(--pen);
+  background-image:repeating-linear-gradient(transparent 0 calc(var(--lh)*4 - 1px),var(--pen) 0 calc(var(--lh)*4)),repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--grid) 0 var(--lh));
+  background-size:16px 100%,32px 100%;background-position:right top;background-repeat:repeat-y}
+.ruler ol{list-style:none;padding:0}
+.ruler a{position:absolute;left:4px;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--pen);border-radius:50%;background:var(--paper);font-size:var(--s1);text-decoration:none;transform:translateY(-50%)}
+.ruler a:hover{background:var(--pen);color:var(--paper)}
+.sun{position:absolute;right:-6px;top:0;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--pen)}
+
+.page{margin-left:var(--ruler);padding:var(--lh) calc(var(--u)*5) calc(var(--lh)*4)}
+.notice{font-size:var(--s1);margin-bottom:var(--lh)}
+.formhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 calc(var(--u)*3);max-width:46rem}
+
+/* the form: numbered boxes on a visible baseline grid; half the content hangs in the margin as sidenotes */
+.r{display:grid;grid-template-columns:minmax(0,46rem) minmax(0,18rem);column-gap:calc(var(--u)*5)}
+.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));outline:1px solid var(--pen);background:linear-gradient(var(--grid) 0 1px,transparent 1px) 0 var(--off,0px)/100% var(--lh),var(--paper)}
+.box{position:relative;grid-column:span 6;padding:var(--lh) calc(var(--u)*3);outline:1px solid var(--pen);outline-offset:-1px;scroll-margin-top:var(--lh)}
+.half{grid-column:span 3}.wide{grid-column:span 4}.slim{grid-column:span 2}
+.no{position:absolute;left:var(--u);top:0;font-size:var(--s1);line-height:var(--lh)}
+.box>.lab{display:block}
+.box h1{font:500 var(--s4)/calc(var(--lh)*2) var(--serif);text-wrap:balance}
+.call{font-size:var(--s3);font-weight:600}
+.fig{font:400 216px/calc(var(--lh)*9) var(--serif);color:var(--deep);letter-spacing:-.02em}
+.side{font-style:italic;padding-top:var(--lh);text-wrap:pretty}
+.side p+p{margin-top:var(--lh)}
+.side .lab{font-style:normal}
+.work{font-style:normal;font-variant-numeric:tabular-nums}
+
+/* rows ruled by hairlines, numbers hanging in the margin */
+.rows{list-style:none;padding:0;margin:var(--lh) 0 0 calc(var(--u)*2)}
+.rows li{position:relative;box-shadow:inset 0 -1px 0 var(--pen);padding-left:calc(var(--u)*2)}
+.rows li::before{content:attr(data-n);position:absolute;right:100%;font-size:var(--s1);font-variant-numeric:tabular-nums;padding-right:var(--u)}
+.rows li:first-child{box-shadow:inset 0 1px 0 var(--pen),inset 0 -1px 0 var(--pen)}
+/* rate card: one column, prices right-aligned so the decimals line up */
+.rates li{display:flex;justify-content:space-between;gap:calc(var(--u)*2)}
+.amt{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.tag{display:inline-block;margin-top:var(--lh);outline:1px solid var(--pen);padding:0 var(--u)}
+.sig{font-size:var(--s3);line-height:calc(var(--lh)*2);font-style:italic}
+
+@media (max-width:900px){
+  :root{--ruler:36px}
+  .ruler{background-size:10px 100%,20px 100%}
+  .ruler a{left:2px;width:24px;height:24px;font-size:12px}
+  .page{padding:var(--lh) calc(var(--u)*2) calc(var(--lh)*3)}
+  .r{grid-template-columns:minmax(0,1fr)}
+  .half,.wide,.slim{grid-column:span 6}
+  .box{padding:var(--lh) calc(var(--u)*2) var(--lh) calc(var(--u)*4)}
+  .fig{font-size:132px;line-height:calc(var(--lh)*6)}
+  .side{padding:var(--lh) 0 var(--lh) calc(var(--u)*2);box-shadow:inset 2px 0 0 var(--pen);margin:var(--lh) 0}
+}
+a[href^="tel:"]{white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="ruler" aria-label="Ruler: jump to a box">
+  <ol>
+    <li><a href="#b1" data-to="b1" aria-label="Box 1, the business">1</a></li>
+    <li><a href="#b3" data-to="b3" aria-label="Box 3, the key figure">3</a></li>
+    <li><a href="#b6" data-to="b6" aria-label="Box 6, services">6</a></li>
+    <li><a href="#b7" data-to="b7" aria-label="Box 7, rate card">7</a></li>
+    <li><a href="#b8" data-to="b8" aria-label="Box 8, the letter">8</a></li>
+    <li><a href="#b9" data-to="b9" aria-label="Box 9, directions">9</a></li>
+  </ol>
+  <i class="sun" aria-hidden="true"></i>
+</nav>
+
+<main class="page">
+  <p class="notice" role="note">Free preview made for Integrity Auto Service &amp; Repair, Inc. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <p class="formhead lab"><span>Form 2822 · Customer's copy</span><span>Fill in by telephone</span></p>
+
+  <div class="r">
+    <div class="form" id="form">
+      <section class="box wide" id="b1"><span class="no">1</span><span class="lab">Name of business</span><h1>Integrity Auto Service &amp; Repair, Inc</h1><p>Auto repair shop · Memphis, TN</p></section>
+      <section class="box slim" id="b2"><span class="no">2</span><span class="lab">Telephone</span><p><a class="call" href="tel:+19012077166">(901) 207-7166</a></p><p>Tap to call</p></section>
+      <section class="box" id="b3" aria-label="Key figure"><span class="no">3</span><span class="lab">Key figure</span><p class="fig" id="fig" aria-describedby="working">4.8</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Integrity%20Auto%20Service%20%26%20Repair%2C%20Inc%202822%20Whitten%20Rd%2C%20Memphis%2C%20TN%2038133" target="_blank" rel="noopener">★ 4.8 from 77 Google reviews</a></p></section>
+      <section class="box wide" id="b4"><span class="no">4</span><span class="lab">Address</span><p>2822 Whitten Rd, Memphis, TN 38133</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Integrity%20Auto%20Service%20%26%20Repair%2C%20Inc%202822%20Whitten%20Rd%2C%20Memphis%2C%20TN%2038133" target="_blank" rel="noopener">Get directions</a></p></section>
+      <section class="box slim" id="b5"><span class="no">5</span><span class="lab">Date</span><p id="today">2 Dec 2026</p></section>
+    </div>
+    <aside class="side" aria-label="Margin notes to boxes 1 to 5">
+      <p class="lab">Margin notes — a draft in the owner's voice; the owner rewrites them in their own words</p>
+      <p>Box 2 rings here at the shop. Tell me what the car is doing: the noise, the light, the smell.</p>
+      <p id="working" class="work">Working for box 3: a Google rating, out of 5.0 · averaged over 77 reviews · 4.8 ÷ 5.0 = 0.96. That number isn't mine to set; the people who left reviews set it.</p>
+    </aside>
+  </div>
+
+  <div class="r">
+    <div class="form">
+      <section class="box" id="b6"><span class="no">6</span><span class="lab">Services</span><p class="tag lab">Sample services — the owner confirms the real list</p>
+        <ul class="rows">
+          <li data-n="6.1">Engine diagnostics and check-engine light</li>
+          <li data-n="6.2">Brakes: pads, rotors, fluid</li>
+          <li data-n="6.3">Oil and filter change</li>
+          <li data-n="6.4">Suspension and steering</li>
+          <li data-n="6.5">Air conditioning</li>
+        </ul>
+      </section>
+      <section class="box" id="b7"><span class="no">7</span><span class="lab">Rate card</span><p class="tag lab">Sample prices — not real</p>
+        <ul class="rows rates">
+          <li data-n="7.1"><span>Diagnostic check</span><span class="amt">$95.00</span></li>
+          <li data-n="7.2"><span>Oil and filter change</span><span class="amt">$49.99</span></li>
+          <li data-n="7.3"><span>Brake pads, one axle</span><span class="amt">$189.00</span></li>
+          <li data-n="7.4"><span>Tire rotation</span><span class="amt">$25.00</span></li>
+          <li data-n="7.5"><span>Battery replacement</span><span class="amt">$159.00</span></li>
+        </ul>
+      </section>
+    </div>
+    <aside class="side" aria-label="Margin notes to boxes 6 and 7">
+      <p>Box 6 is a placeholder list. I'll cross out what we don't do and write in what we do.</p>
+      <p>Every figure in box 7 is made up to show the layout. For a real price on your car, call me at <a href="tel:+19012077166">(901) 207-7166</a>.</p>
+    </aside>
+  </div>
+
+  <div class="r">
+    <div class="form">
+      <section class="box" id="b8"><span class="no">8</span><span class="lab">Letter</span>
+        <p style="margin-top:var(--lh)">Dear neighbour,</p>
+        <p>You found the shop at 2822 Whitten Rd. The rest of this letter is the owner's to write. Until it is, the quickest answer to any question about your car is a phone call.</p>
+        <p class="sig" style="margin-top:var(--lh)">— The owner</p>
+        <p class="tag lab">The owner adds their own words here</p>
+      </section>
+      <section class="box" id="b9"><span class="no">9</span><span class="lab">Directions &amp; signature</span>
+        <p style="margin-top:var(--lh)">2822 Whitten Rd, Memphis, TN 38133 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Integrity%20Auto%20Service%20%26%20Repair%2C%20Inc%202822%20Whitten%20Rd%2C%20Memphis%2C%20TN%2038133" target="_blank" rel="noopener">Get directions</a></p>
+        <p><a class="call" href="tel:+19012077166">Call (901) 207-7166</a></p>
+      </section>
+    </div>
+    <aside class="side" aria-label="Margin notes to boxes 8 and 9">
+      <p>Box 8 is mine to write, and I will. Until then the phone is quicker.</p>
+      <p>I haven't printed opening hours here. Ring before you drive over.</p><p>— The owner</p>
+    </aside>
+  </div>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], now = new Date();
+document.getElementById('today').textContent = `${now.getDate()} ${M[now.getMonth()]} ${now.getFullYear()}`;
+
+// Rate card self-check: every sample price has two decimals and the decimals line up.
+const amts = [...document.querySelectorAll('.amt')];
+console.assert(amts.every(a => /^\$\d{1,3}(,\d{3})*\.\d\d$/.test(a.textContent)), 'rates: two decimals each');
+console.assert(new Set(amts.map(a => Math.round(a.getBoundingClientRect().right))).size === 1, 'rates: decimals aligned');
+
+// Baseline grid: measure where body text sits and draw the grid lines on its baselines.
+const grid = () => document.querySelectorAll('.form').forEach(f => {
+  const p = f.querySelector('.box p:not(.fig)'), mark = document.createElement('span');
+  mark.style.cssText = 'display:inline-block;width:0;height:0';
+  p.prepend(mark);
+  f.style.setProperty('--off', `${(mark.getBoundingClientRect().bottom - f.getBoundingClientRect().top) % 24}px`);
+  mark.remove();
+});
+
+// Ruler: each box becomes a mark at its place down the page.
+const marks = [...document.querySelectorAll('.ruler a')], sun = document.querySelector('.sun');
+const layout = () => {
+  const H = document.documentElement.scrollHeight, h = innerHeight;
+  marks.forEach(a => { a.style.top = `${Math.min(96, Math.max(4, document.getElementById(a.dataset.to).offsetTop / H * 100))}%`; });
+  grid();
+};
+
+// Sundial: the scroll is the day; the sun crosses the ruler and every shadow swings round. The words never move.
+const fig = document.getElementById('fig'), forms = [...document.querySelectorAll('.form')];
+const angle = p => -70 + 140 * p;
+const cast = deg => { const a = deg * Math.PI / 180, len = 4 + 26 * Math.abs(Math.sin(a)); return [-Math.sin(a) * len, len * .35 + 2]; };
+console.assert(angle(0) === -70 && angle(1) === 70 && Math.abs(cast(40)[0] + cast(-40)[0]) < 1e-9 && cast(40)[1] === cast(-40)[1], 'sundial: the shadow mirrors at noon');
+const layers = (dx, dy, n, a) => Array.from({length: n}, (_, i) => { const t = (i + 1) / n; return `${(dx * t).toFixed(1)}px ${(dy * t).toFixed(1)}px 0 rgba(31,63,160,${a})`; }).join(',');
+const draw = p => {
+  const [dx, dy] = cast(angle(p));
+  fig.style.textShadow = layers(dx * 2.4, dy * 2.4, 24, .03);
+  forms.forEach(f => { f.style.boxShadow = layers(dx * 1.4, dy * 1.4, 12, .025); });
+  sun.style.top = `${p * 100}%`;
+};
+const progress = () => { const span = document.documentElement.scrollHeight - innerHeight; return span > 0 ? Math.min(1, Math.max(0, scrollY / span)) : 0; };
+layout();
+if (reduce) draw(.25);
+else {
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(progress()); }); }, {passive: true});
+  draw(progress());
+}
+addEventListener('resize', () => { layout(); if (!reduce) draw(progress()); });
+document.fonts && document.fonts.ready.then(layout);
+</script>
+</body>
+</html>

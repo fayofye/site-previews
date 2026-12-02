@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodriguez Shop · Tire shop · San Antonio, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* A blueprint assembly manual: cyan line work on prussian blue. Comic Neue shouts, Times does the fine print. */
+:root{--pr:#062A4A;--cy:#7FE3FF;--pale:#D9F7FF;--u:8px;
+  --comic:'Comic Neue','Comic Sans MS','Chalkboard SE',cursive;--times:'Times New Roman',Times,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pr);color:var(--cy)}
+body{font:400 18px/1.5 var(--times);
+  background:linear-gradient(#7FE3FF14 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#7FE3FF14 1px,transparent 1px) 0 0/24px 24px,var(--pr)}
+a{color:var(--pale);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pale);outline-offset:3px}
+h1,h2,h3,.c{font-family:var(--comic);font-weight:700;color:var(--pale);margin:0;line-height:1.05;text-wrap:balance}
+.s1{font-size:14px}.s3{font-size:24px}.s4{font-size:40px}.s5{font-size:clamp(44px,7vw,88px)}
+.top{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center;justify-content:space-between;padding:var(--u) calc(2*var(--u));border-bottom:1px solid var(--cy)}
+.notice{margin:0;font:400 14px/1.4 var(--times);color:var(--pale);max-width:80ch}
+button{font:700 18px var(--comic);min-height:44px;padding:0 calc(2*var(--u));border:2px solid var(--cy);background:var(--pr);color:var(--cy);cursor:pointer}
+button[aria-pressed=true]{background:var(--cy);color:var(--pr)}
+.pause{font-size:14px;min-height:36px}
+
+/* marquee tickers everywhere */
+.ticker{overflow:hidden;border-block:1px solid var(--cy);white-space:nowrap;font:700 14px/32px var(--comic);text-transform:uppercase;letter-spacing:.08em}
+.ticker>div{display:inline-flex;animation:run 38s linear infinite}
+.ticker.rev>div{animation-direction:reverse;animation-duration:52s}
+.ticker span{padding-right:calc(4*var(--u))}
+.paused .ticker>div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.dust{display:block;width:100%;height:clamp(110px,16vw,200px);touch-action:pan-y}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:calc(3*var(--u));padding:calc(3*var(--u)) calc(2*var(--u));max-width:1320px;margin:0 auto;align-items:start}
+
+/* hero: the contents card you can turn over */
+.cardwrap{perspective:1600px}
+.card{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.card.over{transform:rotateY(180deg)}
+.side{grid-area:1/1;display:grid;gap:calc(2*var(--u));align-content:start;padding:calc(3*var(--u));border:2px solid var(--cy);background:var(--pr);-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  outline:1px dashed var(--cy);outline-offset:-10px}
+.side.back{transform:rotateY(180deg)}
+.side p{margin:0}
+.kick{font:400 14px var(--times);letter-spacing:.12em;text-transform:uppercase}
+.call{display:inline-block;justify-self:start;padding:var(--u) calc(2*var(--u));background:var(--cy);color:var(--pr);font:700 24px var(--comic);text-decoration:none}
+.toc{margin:0;padding:0;list-style:none;border-top:2px solid var(--cy)}
+.toc a{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:var(--u);align-items:baseline;padding:var(--u) 0;border-bottom:1px solid var(--cy);text-decoration:none;color:var(--pale);font:700 24px var(--comic)}
+.toc a span:first-child,.toc a span:last-child{font:400 14px var(--times);color:var(--cy)}
+.toc a:hover span:nth-child(2){text-decoration:underline}
+
+/* zoom to read (lay-05 re-cut): the street, the shop, the tire, the sidewall */
+.zoom{display:grid;gap:calc(2*var(--u))}
+.view{display:grid;overflow:hidden;min-height:460px;border:2px solid var(--cy);background:var(--pr)}
+.level[hidden]{display:none}
+.level{grid-area:1/1;position:relative;padding:calc(3*var(--u));display:grid;gap:calc(2*var(--u));align-content:start}
+.level p{margin:0;max-width:60ch;text-wrap:pretty}
+.fig{font:400 14px var(--times);letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
+.in{font:700 1em/1 var(--comic);color:var(--pale);background:none;border:0;border-bottom:3px solid var(--pale);padding:0 2px;min-height:0;cursor:zoom-in}
+.in::after{content:" ⊕";font-size:.8em}
+.zbar{display:flex;align-items:center;gap:calc(2*var(--u));flex-wrap:wrap}
+.zbar [aria-disabled=true]{opacity:.45;cursor:default}
+.where{font:700 14px var(--comic)}
+.note{font-size:14px;color:var(--cy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* blocks sized by the numbers */
+.blocks{display:flex;gap:4px;align-items:stretch}
+.blocks>*{flex:var(--v) 1 0;min-width:max-content;border:2px solid var(--cy);padding:var(--u);display:grid;align-content:space-between;gap:var(--u);min-height:calc(14*var(--u))}
+.blocks b{font:700 40px/1 var(--comic);color:var(--pale);font-variant-numeric:tabular-nums}
+.blocks small{font:400 14px/1.3 var(--times)}
+.blocks .rest{border-style:dashed;opacity:.6}
+.sum{font-variant-numeric:tabular-nums;border-top:2px solid var(--cy);padding-top:var(--u)}
+
+/* ledger rows */
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger th,.ledger td{text-align:left;padding:6px var(--u);border-bottom:1px solid var(--cy);vertical-align:baseline}
+.ledger th{font:400 14px var(--times);letter-spacing:.12em;text-transform:uppercase}
+.ledger td:first-child{font:700 24px var(--comic);color:var(--pale);width:3ch}
+.ledger td:last-child{text-align:right;white-space:nowrap;font-size:14px}
+.label{font-size:14px;border:1px solid var(--cy);padding:2px var(--u);justify-self:start}
+footer{padding:calc(2*var(--u));font-size:14px}
+footer p{margin:0 0 var(--u)}
+
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}.view{min-height:0}}
+@media (max-width:480px){.blocks{flex-wrap:wrap}.side{padding:calc(2*var(--u))}}
+@media (prefers-reduced-motion:reduce){.ticker>div{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <p class="notice">Free preview made for Rodriguez Shop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <button class="pause" type="button" aria-pressed="false">Pause the tickers</button>
+</div>
+<div class="ticker" aria-hidden="true"><div><span>Rodriguez Shop · Tire shop · 1918 McCullough Ave · San Antonio TX 78212 · (210) 263-9961 · ★ 4.7 from 259 Google reviews ·</span><span>Rodriguez Shop · Tire shop · 1918 McCullough Ave · San Antonio TX 78212 · (210) 263-9961 · ★ 4.7 from 259 Google reviews ·</span></div></div>
+<canvas class="dust" role="img" aria-label="The word RODRIGUEZ drawn in a few thousand grains of tire dust. The grains blow away from your pointer and drift back into the letters."></canvas>
+<div class="ticker rev" aria-hidden="true"><div><span>Assembly manual for one fixed tire · Read before calling · Zoom in to read · Do not force the tire · Turn the card over ·</span><span>Assembly manual for one fixed tire · Read before calling · Zoom in to read · Do not force the tire · Turn the card over ·</span></div></div>
+<main>
+  <section class="cardwrap" aria-label="Contents card">
+    <div class="card">
+      <div class="side front">
+        <p class="kick">Assembly manual · Fig. 0, contents</p>
+        <h1 class="s5">Rodriguez Shop</h1>
+        <p class="c s3">Tire shop · San Antonio, TX</p>
+        <a class="call" href="tel:+12102639961">Call (210) 263-9961</a>
+        <ol class="toc">
+          <li><a href="#lv-1"><span>1</span><span>The street</span><span>Fig. 1</span></a></li>
+          <li><a href="#lv-2"><span>2</span><span>The shop: parts list</span><span>Fig. 2</span></a></li>
+          <li><a href="#lv-3"><span>3</span><span>The tire: what it costs</span><span>Fig. 3</span></a></li>
+          <li><a href="#lv-4"><span>4</span><span>The sidewall: your size</span><span>Fig. 4</span></a></li>
+          <li><a href="#back"><span>5</span><span>Where to bring it</span><span>Reverse</span></a></li>
+        </ol>
+        <button class="flip" type="button">Turn the card over ↻</button>
+      </div>
+      <div class="side back" id="back">
+        <p class="kick">Fig. 0, reverse · where to bring it</p>
+        <h2 class="s4">1918 McCullough Ave, San Antonio, TX 78212</h2>
+        <p><a class="call" href="https://www.google.com/maps/search/?api=1&amp;query=Rodriguez%20Shop%201918%20McCullough%20Ave%2C%20San%20Antonio%2C%20TX%2078212" target="_blank" rel="noopener">Get directions</a></p>
+        <p>Caution: call ahead before you drive on a flat. <a href="tel:+12102639961">(210) 263-9961</a></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rodriguez%20Shop%201918%20McCullough%20Ave%2C%20San%20Antonio%2C%20TX%2078212" target="_blank" rel="noopener">★ 4.7 from 259 Google reviews</a></p>
+        <button class="flip" type="button">Turn the card back ↺</button>
+      </div>
+    </div>
+  </section>
+  <section class="zoom" aria-label="The manual: zoom in to read">
+    <div class="view">
+      <section class="level" id="lv-1" aria-labelledby="h1x">
+        <p class="fig">Fig. 1 · scale: the street</p>
+        <h2 class="s4" id="h1x" tabindex="-1">The street</h2>
+        <p>Rodriguez Shop is a tire shop at 1918 McCullough Ave, San Antonio, TX 78212. This manual covers one job, from the curb to the <button type="button" class="in" data-to="1"><span class="sr">Zoom into </span>shop</button>.</p>
+        <div class="blocks" aria-label="Rating, drawn to scale out of five">
+          <a style="--v:4.7" href="https://www.google.com/maps/search/?api=1&amp;query=Rodriguez%20Shop%201918%20McCullough%20Ave%2C%20San%20Antonio%2C%20TX%2078212" target="_blank" rel="noopener"><b>★ 4.7</b><small>from 259 Google reviews · this block is 4.7 of 5 wide</small></a>
+          <span class="rest" style="--v:.3" aria-hidden="true"></span>
+        </div>
+        <p>Step 1. Locate the shop. <a href="https://www.google.com/maps/search/?api=1&amp;query=Rodriguez%20Shop%201918%20McCullough%20Ave%2C%20San%20Antonio%2C%20TX%2078212" target="_blank" rel="noopener">Get directions</a>. Step 2. Call ahead: <a href="tel:+12102639961">(210) 263-9961</a>.</p>
+      </section>
+      <section class="level" id="lv-2" aria-labelledby="h2x">
+        <p class="fig">Fig. 2 · scale: the shop</p>
+        <h2 class="s4" id="h2x" tabindex="-1">Parts list</h2>
+        <p class="label">Sample services — the owner confirms the real list</p>
+        <table class="ledger">
+          <thead><tr><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Ref.</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>New tires, fitted</td><td>Call for price</td></tr>
+            <tr><td>B</td><td>Used tires, fitted</td><td>Call for price</td></tr>
+            <tr><td>C</td><td>Flat repair, patch or plug</td><td>Call for price</td></tr>
+            <tr><td>D</td><td>Mount and balance</td><td>Call for price</td></tr>
+            <tr><td>E</td><td>Tire rotation</td><td>Call for price</td></tr>
+          </tbody>
+        </table>
+        <p>Every part above fits one <button type="button" class="in" data-to="2"><span class="sr">Zoom into </span>tire</button>.</p>
+      </section>
+      <section class="level" id="lv-3" aria-labelledby="h3x">
+        <p class="fig">Fig. 3 · scale: one tire</p>
+        <h2 class="s4" id="h3x" tabindex="-1">What it costs</h2>
+        <p class="label">Sample prices — not real. Each block is as wide as its sample price.</p>
+        <div class="blocks prices"></div>
+        <p class="sum"></p>
+        <p>Real prices: call <a href="tel:+12102639961">(210) 263-9961</a>. Each one depends on the size printed on the <button type="button" class="in" data-to="3"><span class="sr">Zoom into </span>sidewall</button>.</p>
+      </section>
+      <section class="level" id="lv-4" aria-labelledby="h4x">
+        <p class="fig">Fig. 4 · scale: the sidewall lettering</p>
+        <h2 class="s4" id="h4x" tabindex="-1">Read your size</h2>
+        <p>Find the code moulded into the side of your tire and read it out on the phone. An example code, each block as wide as its number:</p>
+        <div class="blocks" aria-label="Example tire size 225/60R16">
+          <span style="--v:225"><b>225</b><small>width, millimetres</small></span>
+          <span style="--v:60"><b>60</b><small>height, % of width</small></span>
+          <span style="--v:16"><b>R16</b><small>rim, inches</small></span>
+        </div>
+        <p class="note">Example only: your tire's code will differ.</p>
+        <p><a class="call" href="tel:+12102639961">Call (210) 263-9961</a></p>
+      </section>
+    </div>
+    <div class="zbar"><button type="button" class="out" aria-disabled="true">Zoom out</button><span class="where" aria-live="polite">Level 1 of 4: The street</span></div>
+  </section>
+</main>
+<div class="ticker" aria-hidden="true"><div><span>Do not drive on a flat · Call (210) 263-9961 · 1918 McCullough Ave · Rodriguez Shop · Tire shop · San Antonio ·</span><span>Do not drive on a flat · Call (210) 263-9961 · 1918 McCullough Ave · Rodriguez Shop · Tire shop · San Antonio ·</span></div></div>
+<footer><p>Rodriguez Shop · Tire shop · 1918 McCullough Ave, San Antonio, TX 78212 · <a href="tel:+12102639961">(210) 263-9961</a></p></footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// tickers: one button pauses them all
+const pause = document.querySelector('.pause');
+pause.addEventListener('click', () => pause.setAttribute('aria-pressed', document.body.classList.toggle('paused')));
+
+// the card you can turn over
+const card = document.querySelector('.card'), [front, back] = card.querySelectorAll('.side');
+const turn = over => { card.classList.toggle('over', over); front.inert = over; back.inert = !over; (over ? back : front).querySelector('.flip').focus({preventScroll: true}); };
+back.inert = true;
+card.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => turn(!card.classList.contains('over'))));
+
+// sample prices: blocks sized by price, and the sum they make
+const PRICES = [['Flat repair', 15], ['Rotation', 20], ['Mount & balance', 25], ['Used tire', 45]];
+const total = (...names) => names.reduce((s, n) => s + PRICES.find(p => p[0] === n)[1], 0);
+console.assert(total('Used tire', 'Mount & balance') === 70 && total('Flat repair') === 15, 'prices: the sample sum adds up');
+document.querySelector('.prices').innerHTML = PRICES.map(([n, v]) => `<span style="--v:${v}"><b>$${v}</b><small>${n}</small></span>`).join('');
+document.querySelector('.sum').textContent = `Sample: one used tire, mounted and balanced = $45 + $25 = $${total('Used tire', 'Mount & balance')}. Not a quote.`;
+
+// zoom to read (lay-05)
+const levels = [...document.querySelectorAll('.level')], out = document.querySelector('.out'), where = document.querySelector('.where');
+console.assert([...document.querySelectorAll('[data-to]')].every(b => levels[+b.dataset.to] && b.closest('.level') === levels[b.dataset.to - 1]), 'zoom: each zoom word opens the next level');
+const K = 4, origins = [];
+let level = 0, busy = false;
+const go = (to, origin = '50% 50%', focus = true) => {
+  if (busy || to < 0 || to === level) return;
+  const from = levels[level], next = levels[to], deeper = to > level;
+  level = to;
+  out.setAttribute('aria-disabled', to === 0);
+  where.textContent = `Level ${to + 1} of ${levels.length}: ${next.querySelector('h2').textContent}`;
+  next.hidden = false;
+  const done = () => { from.hidden = true; busy = false; if (focus) next.querySelector('h2').focus({preventScroll: true}); };
+  if (reduce) return done();
+  busy = true;
+  from.style.transformOrigin = next.style.transformOrigin = origin;
+  next.animate([{transform: `scale(${deeper ? 1 / K : K})`, opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 480, easing: 'ease-out'});
+  const a = from.animate([{transform: 'scale(1)', opacity: 1}, {transform: `scale(${deeper ? K : 1 / K})`, opacity: 0}], {duration: 480, easing: 'ease-in', fill: 'forwards'});
+  a.onfinish = () => { done(); a.cancel(); };
+};
+levels.forEach((l, i) => l.hidden = i > 0);
+document.querySelector('.view').addEventListener('click', e => {
+  const b = e.target.closest('.in'); if (!b) return;
+  const to = +b.dataset.to;
+  origins[to] = `${b.offsetLeft + b.offsetWidth / 2}px ${b.offsetTop + b.offsetHeight / 2}px`;
+  go(to, origins[to]);
+});
+const zoomOut = () => level > 0 && go(level - 1, origins[level]);
+out.addEventListener('click', zoomOut);
+document.querySelector('.view').addEventListener('keydown', e => { if (e.key === 'Escape' && level > 0) { e.preventDefault(); zoomOut(); } });
+// the contents card is the navigation: each line zooms straight to its figure
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1), i = levels.findIndex(l => l.id === id);
+  if (id === 'back') { e.preventDefault(); return turn(true); }
+  if (i < 0) return;
+  e.preventDefault(); go(i); document.querySelector('.zoom').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+});
+const hash = levels.findIndex(l => '#' + l.id === location.hash);
+if (hash > 0) go(hash, '50% 50%', false);
+
+// the name in tire dust (phy-03 re-cut)
+{
+  const cv = document.querySelector('.dust'), ctx = cv.getContext('2d');
+  const DT = 1 / 60, SPR = 70, DAMP = .86, R = 70, PUSH = 9000, BG = 0xFF4A2A06, GRAIN = 0xFFFFE37F; // ABGR: #062A4A and #7FE3FF
+  const spring = (p, v, h) => { v = (v + (h - p) * SPR * DT) * DAMP; return [p + v * DT, v]; };
+  { let p = 20, v = 0; for (let i = 0; i < 90; i++) [p, v] = spring(p, v, 0); console.assert(Math.abs(p) < .5, 'dust: a displaced grain springs home within a second and a half'); }
+  let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img = null, buf = null, cur = null, still = 99;
+  const build = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const g = off.getContext('2d', {willReadFrequently: true}), font = s => `700 ${s}px 'Comic Neue', 'Comic Sans MS', cursive`;
+    let size = H * .82; g.font = font(size);
+    const w = g.measureText('RODRIGUEZ').width; if (w > W * .94) { size *= W * .94 / w; g.font = font(size); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RODRIGUEZ', W / 2, H / 2 + size * .04);
+    const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2600 : 7000;
+    let pts = [];
+    for (let gap = 2; ; gap++) { pts = []; for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j); if (pts.length / 2 <= max) break; }
+    n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+    for (let k = 0; k < n; k++) { hx[k] = x[k] = pts[2 * k] + (k * 7919 % 100) / 100; hy[k] = y[k] = pts[2 * k + 1] + (k * 104729 % 100) / 100; }
+    still = 99; draw();
+  };
+  const step = () => {
+    let far = 0;
+    for (let k = 0; k < n; k++) {
+      let ax = (hx[k] - x[k]) * SPR, ay = (hy[k] - y[k]) * SPR;
+      if (cur) { const dx = x[k] - cur.x, dy = y[k] - cur.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f; } }
+      vx[k] = (vx[k] + ax * DT) * DAMP; vy[k] = (vy[k] + ay * DT) * DAMP; x[k] += vx[k] * DT; y[k] += vy[k] * DT;
+      const e = Math.abs(hx[k] - x[k]) + Math.abs(hy[k] - y[k]) + (Math.abs(vx[k]) + Math.abs(vy[k])) * DT; if (e > far) far = e;
+    }
+    still = far < .05 ? still + 1 : 0;
+    if (still >= 3 && !cur) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+  };
+  const draw = () => {
+    if (!buf) return;
+    buf.fill(BG);
+    const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.4 * dpr));
+    for (let k = 0; k < n; k++) { const px = x[k] * dpr | 0, py = y[k] * dpr | 0; if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue; for (let j = 0; j < s; j++) buf.fill(GRAIN, (py + j) * cw + px, (py + j) * cw + px + s); }
+    ctx.putImageData(img, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((cur || still < 3) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const leave = () => { cur = null; wake(); };
+  cv.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); cur = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); });
+  cv.addEventListener('pointerleave', leave); cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); }); cv.addEventListener('pointercancel', leave);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  Promise.resolve(document.fonts.load("700 40px 'Comic Neue'")).catch(() => {}).then(() => new ResizeObserver(build).observe(cv));
+}
+</script>
+</body>
+</html>

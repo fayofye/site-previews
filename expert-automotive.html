@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expert Automotive · Auto repair shop · Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* A ledger-bound catalogue, read as facing pages. Green cloth, pale ledger paper, gold tooling. */
+:root{--bind:#143D2B;--paper:#E6EEDD;--ink:#143D2B;--gold:#7D5E14;--gilt:#C9A23C;--hl:#E9D08A;--u:8px;
+  --serif:'Source Serif 4','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --mono:'Source Code Pro',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bind);color:var(--ink);font:17px/1.55 var(--serif)}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*3);color:var(--paper);font:13px/1.45 var(--mono);border-bottom:1px solid var(--gilt)}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1240px;margin:calc(var(--u)*3) auto;padding:0 calc(var(--u)*3)}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--gilt)}
+.pg{position:relative;display:grid;align-content:start;column-gap:calc(var(--u)*3);padding:calc(var(--u)*5) calc(var(--u)*5) calc(var(--u)*8);background:var(--paper)}
+.verso{grid-template-columns:[side] 128px [main] minmax(0,1fr)}
+.recto{grid-template-columns:[main] minmax(0,1fr) [side] 128px}
+.pg>*{grid-column:main}
+.row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start;margin-bottom:calc(var(--u)*3)}
+.row>.m{grid-column:main}.row>.side{grid-column:side;grid-row:1}
+.rh{display:flex;justify-content:space-between;margin:0 0 calc(var(--u)*4);padding-bottom:var(--u);border-bottom:1px solid var(--gold);font:13px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;grid-column:1/-1}
+.folio{position:absolute;bottom:calc(var(--u)*3);font:600 13px var(--mono);color:var(--gold)}
+.verso .folio{left:calc(var(--u)*5)}.recto .folio{right:calc(var(--u)*5)}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:52px;line-height:1;letter-spacing:-.01em}
+h2{font-size:32px;line-height:1.1;margin-bottom:var(--u)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 calc(var(--u)*2);text-wrap:pretty}
+.sub{font-style:italic}
+.nr{display:block;font:600 13px var(--mono);color:var(--gold);letter-spacing:.08em}
+.date{font:13px/1.4 var(--mono);margin-bottom:var(--u)}
+.side{font:13px/1.45 var(--mono)}
+.side p{margin:0 0 var(--u)}
+sup{font:600 11px/0 var(--mono);color:var(--gold)}
+sup a{color:var(--gold);padding:0 2px}
+.label{display:inline-block;padding:1px var(--u);border:1px solid var(--gold);font:13px/1.5 var(--mono)}
+/* hero: a plain table */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:calc(var(--u)*2)}
+caption{text-align:left;font:13px/1.4 var(--mono);padding-bottom:var(--u);caption-side:top}
+th,td{padding:var(--u) 0;border-top:1px solid var(--ink);text-align:left;vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:2px solid var(--ink)}
+th{width:7.5em;font:600 13px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding-right:calc(var(--u)*2)}
+.call{font-weight:700;font-size:24px}
+/* plates: engraved hatching after library tex-07 */
+.plate{position:relative;isolation:isolate;mix-blend-mode:multiply;aspect-ratio:1;clip-path:var(--shape)}
+.plate i{position:absolute;inset:0;background:repeating-linear-gradient(var(--ang,35deg),#fff 0,#888 3px,#fff 6px),var(--tone);background-blend-mode:multiply;filter:contrast(22)}
+.plate::after{content:"";position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen}
+.fig{position:relative;margin:0 0 var(--u);padding:var(--u);border:1px solid var(--gold)}
+.fig svg{position:absolute;left:var(--u);top:var(--u);width:calc(100% - 16px);aspect-ratio:1;height:auto}
+.fig svg *{vector-effect:non-scaling-stroke}
+.fig figcaption{font:13px/1.35 var(--mono);margin-top:4px}
+.clauses,.log{margin:0 0 calc(var(--u)*2);padding:0;list-style:none}
+.clauses li,.log li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:var(--u);padding:var(--u) 0;border-top:1px solid rgba(20,61,43,.4)}
+.clauses b{font:600 24px/1 var(--serif);color:var(--gold)}
+.log time{font:600 13px/1.6 var(--mono)}
+.log li{grid-template-columns:7.5em minmax(0,1fr)}
+.fn{margin:calc(var(--u)*2) 0 0;padding:var(--u) 0 0;border-top:1px solid var(--gold);list-style:none;font:13px/1.45 var(--mono)}
+.fn li{margin-bottom:4px}
+.az{columns:2;column-gap:calc(var(--u)*3);margin:0}
+.az div{break-inside:avoid;margin-bottom:calc(var(--u)*2)}
+.az dt{font:700 24px/1 var(--serif);color:var(--gold);border-bottom:1px solid var(--gold);margin-bottom:4px}
+.az dd{margin:0;padding:2px 0}
+/* the highlight that sweeps across key words */
+mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) 0 90%/100% 64% no-repeat}
+.js mark{background-size:0% 64%;transition:background-size 1.1s cubic-bezier(.3,.6,.2,1)}
+.js mark.on{background-size:100% 64%}
+@media (max-width:820px){
+  .spread{grid-template-columns:1fr;padding:0 var(--u);margin:var(--u) auto}
+  .spread::after{display:none}
+  .verso{border-bottom:2px dashed var(--gilt)}
+  .pg{grid-template-columns:[main side] minmax(0,1fr);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*7)}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row>.m{grid-column:1}
+  .row>.side{grid-column:1;grid-row:auto;padding-left:var(--u);border-left:2px solid var(--gold)}
+  .row>.side .fig{max-width:180px}
+  h1{font-size:40px}
+  .az{columns:1}
+  .verso .folio{left:calc(var(--u)*2)}.recto .folio{right:calc(var(--u)*2)}
+}
+@media (prefers-reduced-motion:reduce){.js mark{transition:none;background-size:100% 64%}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Expert Automotive. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main>
+
+<div class="spread">
+ <article class="pg verso" id="first" aria-labelledby="t-title">
+  <p class="rh"><span>Expert Automotive</span><span>Log &amp; catalogue</span></p>
+  <h1 id="t-title">Expert Automotive</h1>
+  <p class="sub">Auto repair shop, Memphis, Tennessee. A catalogue of repairs, kept as a log.</p>
+  <table>
+   <caption>The first question: who, where, and how to reach them</caption>
+   <tr><th scope="row">Trade</th><td>Auto repair shop</td></tr>
+   <tr><th scope="row">Call</th><td><a class="call" href="tel:+19014339711">(901) 433-9711</a></td></tr>
+   <tr><th scope="row">Position</th><td>3770 S Mendenhall Rd, Memphis, TN 38115<br><a href="https://www.google.com/maps/search/?api=1&query=Expert%20Automotive%203770%20S%20Mendenhall%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">Get directions</a></td></tr>
+   <tr><th scope="row">Rating</th><td><a href="https://www.google.com/maps/search/?api=1&query=Expert%20Automotive%203770%20S%20Mendenhall%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">★ 4.4 from 107 Google reviews</a></td></tr>
+   <tr><th scope="row">Hours</th><td>Not printed here. Call first.</td></tr>
+   <tr><th scope="row">Prices</th><td>Ask for a quote. See the <a href="#charges">schedule of charges</a>.</td></tr>
+  </table>
+  <div class="row"><p class="m">Entries begin overleaf. Each is numbered, drawn as a plate and dated the day this preview was made. The index, A to Z, is at the foot.</p>
+   <aside class="side"><p>Sidenotes sit in the outer margin. Footnotes sit at the foot of the page.</p></aside></div>
+  <span class="folio">2</span>
+ </article>
+
+ <article class="pg recto" aria-labelledby="t-cat">
+  <p class="rh"><span>Catalogue</span><span>Nos. 1–2</span></p>
+  <h2 id="t-cat">Catalogue of repairs</h2>
+  <p><span class="label">Sample services — the owner confirms the real list</span><sup><a href="#fn1" id="r1">1</a></sup></p>
+  <div class="row" id="no-1">
+   <div class="m"><span class="nr">No. 1</span><h3>Brakes</h3><p class="date">Entered 2 Dec 2026 · sample</p>
+    <p>Pads, rotors and fluid. Remarks: note <mark>when the noise starts</mark> and from which wheel, and say so on the phone.</p></div>
+   <aside class="side"><figure class="fig"><div class="plate" style="--shape:circle(48%);--tone:radial-gradient(circle at 34% 30%,#fff 0 6%,#9A9A9A 42%,#3C3C3C 76%,#262626)"><i></i></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#E6EEDD" stroke="#143D2B"><circle cx="50" cy="50" r="15"/><circle cx="50" cy="40" r="3"/><circle cx="59.5" cy="47" r="3"/><circle cx="56" cy="58" r="3"/><circle cx="44" cy="58" r="3"/><circle cx="40.5" cy="47" r="3"/></g></svg>
+    <figcaption>Plate I. A rotor.</figcaption></figure></aside>
+  </div>
+  <div class="row" id="no-2">
+   <div class="m"><span class="nr">No. 2</span><h3>Engine diagnosis</h3><p class="date">Entered 2 Dec 2026 · sample</p>
+    <p>The check-engine light read and traced. Remarks: a <mark>steady light and a flashing light</mark> are two different entries. Say which.</p></div>
+   <aside class="side"><figure class="fig"><div class="plate" style="--ang:0deg;--shape:polygon(43% 2%,57% 2%,57% 14%,64% 14%,64% 44%,79% 44%,79% 58%,68% 58%,68% 84%,54% 84%,54% 96%,46% 96%,46% 84%,32% 84%,32% 58%,21% 58%,21% 44%,36% 44%,36% 14%,43% 14%);--tone:linear-gradient(90deg,#262626 22%,#fff 42%,#9A9A9A 58%,#262626 78%)"><i></i></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#143D2B" stroke-width="1.2"><polygon points="43,2 57,2 57,14 64,14 64,44 79,44 79,58 68,58 68,84 54,84 54,96 46,96 46,84 32,84 32,58 21,58 21,44 36,44 36,14 43,14"/></g></svg>
+    <figcaption>Plate II. A spark plug.</figcaption></figure></aside>
+  </div>
+  <ol class="fn"><li id="fn1"><a href="#r1">1.</a> Sample: these four entries are typical of an auto repair shop. The owner confirms the real list.</li></ol>
+  <span class="folio">3</span>
+ </article>
+</div>
+
+<div class="spread">
+ <article class="pg verso" aria-labelledby="t-cat2">
+  <p class="rh"><span>Expert Automotive</span><span>Nos. 3–4</span></p>
+  <h2 id="t-cat2">Catalogue, continued</h2>
+  <div class="row" id="no-3">
+   <div class="m"><span class="nr">No. 3</span><h3>Oil and filter</h3><p class="date">Entered 2 Dec 2026 · sample</p>
+    <p>Oil drained and refilled, filter changed. Remarks: bring <mark>the mileage from the last sticker</mark>, if there is one.</p></div>
+   <aside class="side"><figure class="fig"><div class="plate" style="--ang:0deg;--shape:inset(10% 24% 8% 24% round 8%);--tone:linear-gradient(90deg,#4A4A4A,#fff 34%,#B4B4B4 62%,#4A4A4A)"><i></i></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#143D2B" stroke-width="1.2"><rect x="24" y="10" width="52" height="82" rx="4"/><path d="M24 20H76M24 82H76"/></g></svg>
+    <figcaption>Plate III. A filter.</figcaption></figure></aside>
+  </div>
+  <div class="row" id="no-4">
+   <div class="m"><span class="nr">No. 4</span><h3>Battery and charging</h3><p class="date">Entered 2 Dec 2026 · sample</p>
+    <p>Battery tested and replaced; the alternator checked. Remarks: say whether the car <mark>clicks, cranks slowly, or does nothing</mark>.</p></div>
+   <aside class="side"><figure class="fig"><div class="plate" style="--ang:20deg;--shape:polygon(8% 30%,22% 30%,22% 20%,34% 20%,34% 30%,66% 30%,66% 20%,78% 20%,78% 30%,92% 30%,92% 88%,8% 88%);--tone:linear-gradient(160deg,#fff 8%,#C4C4C4 45%,#5A5A5A)"><i></i></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#143D2B" stroke-width="1.2"><polygon points="8,30 22,30 22,20 34,20 34,30 66,30 66,20 78,20 78,30 92,30 92,88 8,88"/><path d="M8 40H92"/></g></svg>
+    <figcaption>Plate IV. A battery.</figcaption></figure></aside>
+  </div>
+  <div class="row"><p class="m">All four plates are engravings drawn for this preview. They are not photographs of the shop.</p></div>
+  <span class="folio">4</span>
+ </article>
+
+ <article class="pg recto" id="charges" aria-labelledby="t-ch">
+  <p class="rh"><span>Schedule of charges</span><span>Clauses 1–5</span></p>
+  <h2 id="t-ch">Schedule of charges</h2>
+  <p class="sub">No prices are known yet, so no figure is printed. Every clause reads the same.</p>
+  <ol class="clauses">
+   <li><b>1.</b><span>Brakes, as entered at No. 1. <mark>Ask for a quote.</mark></span></li>
+   <li><b>2.</b><span>Engine diagnosis, No. 2. Ask for a quote.</span></li>
+   <li><b>3.</b><span>Oil and filter, No. 3. Ask for a quote.</span></li>
+   <li><b>4.</b><span>Battery and charging, No. 4. Ask for a quote.</span></li>
+   <li><b>5.</b><span>General. To ask about any clause above, call <a href="tel:+19014339711">(901) 433-9711</a>.</span></li>
+  </ol>
+  <div class="row"><p class="m">The owner writes the real schedule before this page goes live.</p>
+   <aside class="side"><p>Figures left blank on purpose: a blank is truer than a guess.</p></aside></div>
+  <span class="folio">5</span>
+ </article>
+</div>
+
+<div class="spread">
+ <article class="pg verso" id="log" aria-labelledby="t-log">
+  <p class="rh"><span>Expert Automotive</span><span>Log</span></p>
+  <h2 id="t-log">Log</h2>
+  <ol class="log">
+   <li><time datetime="2026-12-02">2 Dec 2026</time><span>Preview drawn up for Expert Automotive. Position: 3770 S Mendenhall Rd, Memphis, TN 38115.</span></li>
+   <li><time datetime="2026-12-02">2 Dec 2026</time><span>Google listing read: <mark>★ 4.4 from 107 reviews</mark>.</span></li>
+   <li><time datetime="2026-12-02">2 Dec 2026</time><span>Four services entered as samples, Nos. 1–4. Owner to confirm.</span></li>
+   <li><time datetime="2026-12-02">2 Dec 2026</time><span>Prices left blank. See the schedule, p. 5.</span></li>
+   <li><time>Next entry</time><span>— The owner <span class="label">The owner adds their own words here</span></span></li>
+  </ol>
+  <div class="row"><p class="m">Every entry above is dated the day this preview was made.</p>
+   <aside class="side"><p>Hours are not logged. Call before you come.</p></aside></div>
+  <span class="folio">6</span>
+ </article>
+
+ <article class="pg recto" id="index" aria-labelledby="t-az">
+  <p class="rh"><span>Index</span><span>A to Z</span></p>
+  <h2 id="t-az">Index, A to Z</h2>
+  <dl class="az">
+   <div><dt>A</dt><dd><a href="#first">Address</a>, p. 2</dd></div>
+   <div><dt>B</dt><dd><a href="#no-4">Battery and charging</a>, No. 4</dd><dd><a href="#no-1">Brakes</a>, No. 1</dd></div>
+   <div><dt>C</dt><dd><a href="tel:+19014339711">Call (901) 433-9711</a></dd><dd><a href="#charges">Charges, schedule of</a>, p. 5</dd></div>
+   <div><dt>D</dt><dd><a href="#no-2">Diagnosis</a>, No. 2</dd><dd><a href="https://www.google.com/maps/search/?api=1&query=Expert%20Automotive%203770%20S%20Mendenhall%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">Directions</a>, Google Maps</dd></div>
+   <div><dt>H</dt><dd><a href="#first">Hours</a>: not printed; call</dd></div>
+   <div><dt>L</dt><dd><a href="#log">Log</a>, p. 6</dd></div>
+   <div><dt>O</dt><dd><a href="#no-3">Oil and filter</a>, No. 3</dd></div>
+   <div><dt>R</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Expert%20Automotive%203770%20S%20Mendenhall%20Rd%2C%20Memphis%2C%20TN%2038115" target="_blank" rel="noopener">Rating: ★ 4.4 from 107 Google reviews</a></dd></div>
+  </dl>
+  <span class="folio">7</span>
+ </article>
+</div>
+
+</main>
+<script>
+document.documentElement.classList.add('js');
+const marks = [...document.querySelectorAll('mark')];
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach((e, k) => {
+    if (!e.isIntersecting) return;
+    e.target.style.transitionDelay = (k * 0.25) + 's';
+    e.target.classList.add('on'); seen.unobserve(e.target);
+  }), {rootMargin: '0px 0px -12% 0px', threshold: 1});
+  marks.forEach(m => seen.observe(m));
+} else marks.forEach(m => m.classList.add('on'));
+console.assert(marks.length >= 5, 'Expert: key words are marked for the sweep');
+</script>
+</body>
+</html>
