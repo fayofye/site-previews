@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taqueria Hay Jalisco · Mexican restaurant · Memphis, TN</title>
+<meta name="description" content="Taqueria Hay Jalisco, Mexican restaurant at Summer Ave at Graham St, Memphis, TN. Call (629) 228-1585.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Vaporwave: deep indigo ground, pale ink, pink and cyan; guilloché like a printed ticket */
+:root{--g:#170A2B;--g2:#22103D;--ink:#FFF4FB;--pk:#FF71CE;--cy:#01CDFE;--u:8px;
+--script:'Pinyon Script','Snell Roundhand','Apple Chancery','Edwardian Script ITC',cursive;--mono:'Space Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--ink);font:15px/1.5 var(--mono)}
+.js body{height:100vh;height:100dvh;overflow:hidden}
+a{color:var(--cy)}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.screen{height:100%;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 40px;padding:16px 32px}
+.contact{display:flex;flex-direction:column;gap:16px;min-height:0;position:relative}
+.notice{margin:0;padding:8px 12px;border:1px solid var(--cy);font-size:12px;line-height:1.45}
+.micro{font:7px/9px var(--mono);letter-spacing:.14em;white-space:nowrap;overflow:hidden;color:var(--cy);opacity:.8}
+h1{margin:0;font:400 clamp(44px,6vw,80px)/1.05 var(--script);color:var(--pk);text-wrap:balance}
+.cat{margin:0;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.big{flex:1;position:relative;display:grid;place-items:center;padding:24px 0;min-height:0}
+.big svg{position:absolute;inset:0;width:100%;height:100%}
+.num{position:relative;display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--g);padding:4px 8px;font:700 min(60px,8.6vw)/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num:hover{color:var(--pk)}
+.big small{position:relative;display:block;margin-top:8px;padding:0 8px;background:var(--g);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cy)}
+.where{margin:0;font-size:13px}
+.foot{display:none;margin:0;font-size:12px}
+/* Right: the tracklist, then the conversation that swaps in place */
+.right{display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;min-height:0;perspective:1400px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:12px 16px;border:2px solid var(--pk);background:var(--g2)}
+.tracks p{grid-column:1/-1;margin:0;font:400 28px/1 var(--script);color:var(--pk)}
+[role=tab]{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px;color:var(--ink);text-decoration:none;font-size:15px;border-bottom:1px dashed #FFF4FB55}
+[role=tab] b{color:var(--cy);font-weight:400}
+[role=tab] i{flex:1}
+[role=tab] span{font-variant-numeric:tabular-nums}
+[role=tab][aria-selected=true]{background:var(--pk);color:var(--g)}
+[role=tab][aria-selected=true] b{color:var(--g)}
+.panels{display:grid;min-height:0}
+[role=tabpanel]{grid-area:1/1;min-height:0;overflow:auto;padding:16px;border:2px solid var(--cy);background:var(--g);transform-origin:0 50%;scrollbar-color:var(--cy) var(--g)}
+.chat{display:flex;flex-direction:column;gap:16px;max-width:640px}
+.who{display:block;font:400 24px/1 var(--script);color:var(--pk)}
+.me{align-self:flex-end;max-width:80%;text-align:right}
+.me p{margin:4px 0 0;padding:8px 16px;border:2px solid var(--pk)}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 56px;position:relative;max-width:92%;border:2px solid var(--cy);background:var(--gl) 0 0/120px 120px,var(--g2)}
+.tk::before,.tk::after{content:'';position:absolute;right:46px;width:20px;height:20px;border-radius:50%;background:var(--g);border:2px solid var(--cy)}
+.tk::before{top:-12px;clip-path:inset(50% 0 0 0)}.tk::after{bottom:-12px;clip-path:inset(0 0 50% 0)}
+.tk>div{padding:12px 16px;min-width:0;background:linear-gradient(#22103DE6,#22103DE6)}
+.tk p{margin:4px 0}
+.tk ul{margin:4px 0;padding:0;list-style:none}
+.tk li{padding:4px 0;border-top:1px dashed #FFF4FB44}
+.tk li b{color:var(--cy)}
+.stub{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;gap:8px;border-left:2px dashed var(--cy);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
+.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pk)}
+.rc{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rc td{padding:4px 0}.rc td:last-child{text-align:right}
+.rc tr.t td{border-top:2px solid var(--ink);font-weight:700;font-size:20px;padding-top:8px}
+@media (max-width:899px){
+  .screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px 12px}
+  .contact{gap:4px}
+  .notice{font-size:11.5px;padding:4px 8px}
+  h1{font-size:44px}
+  .cat{font-size:12px}
+  .big{padding:4px 0}
+  .big small,.micro.bot{display:none}
+  .where{display:none}
+  .right{gap:8px}
+  .tracks{padding:4px 8px;gap:0 12px}
+  .tracks p{display:none}
+  [role=tab]{min-height:36px;font-size:13px;padding:0 4px}
+  [role=tab] span{font-size:11px}
+  [role=tabpanel]{padding:12px}
+  .tk{max-width:100%}
+  .foot{display:block}
+  .big{flex:none}
+}
+</style>
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<div class="screen">
+  <section class="contact" aria-label="Taqueria Hay Jalisco">
+    <p class="notice">Free preview made for Taqueria Hay Jalisco. Not live yet — services and pictures are placeholders until you confirm them.</p>
+    <div class="micro" aria-hidden="true"></div>
+    <h1>Taqueria Hay Jalisco</h1>
+    <p class="cat">Mexican restaurant · Memphis, TN</p>
+    <div class="big">
+      <svg viewBox="0 0 560 200" preserveAspectRatio="none" aria-hidden="true"><path stroke="#01CDFE" fill="none" stroke-width=".7" vector-effect="non-scaling-stroke"/><path stroke="#FF71CE" fill="none" stroke-width=".7" opacity=".8" vector-effect="non-scaling-stroke"/><path stroke="#FFF4FB" fill="none" stroke-width=".5" opacity=".35" vector-effect="non-scaling-stroke"/></svg>
+      <div><a class="num" href="tel:+16292281585" aria-label="Call (629) 228-1585">(629) 228-1585</a><small>Tap the number to call · forecast for <span class="today">today</span></small></div>
+    </div>
+    <div class="micro bot" aria-hidden="true"></div>
+    <p class="where">Summer Ave at Graham St, Memphis, TN 38122 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Taqueria%20Hay%20Jalisco%20Summer%20Ave%20at%20Graham%20St%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/100701711722638" target="_blank" rel="noopener">Facebook</a></p>
+  </section>
+
+  <div class="right">
+    <nav class="tracks" role="tablist" aria-label="Tracklist">
+      <p>Side A · 1:10</p>
+      <a role="tab" id="t1" href="#p-forecast" aria-controls="p-forecast" aria-selected="true"><b>01</b><i>Today's forecast</i><span>0:12</span></a>
+      <a role="tab" id="t2" href="#p-menu" aria-controls="p-menu" aria-selected="false" tabindex="-1"><b>02</b><i>On the radar</i><span>0:30</span></a>
+      <a role="tab" id="t3" href="#p-ticket" aria-controls="p-ticket" aria-selected="false" tabindex="-1"><b>03</b><i>Your ticket</i><span>0:18</span></a>
+      <a role="tab" id="t4" href="#p-find" aria-controls="p-find" aria-selected="false" tabindex="-1"><b>04</b><i>Find us</i><span>0:10</span></a>
+    </nav>
+    <div class="panels">
+      <section role="tabpanel" id="p-forecast" aria-labelledby="t1" tabindex="0"><div class="chat">
+        <div class="me"><span class="who">You</span><p>What's it like at Hay Jalisco today?</p></div>
+        <div class="tk"><div><span class="who">Hay Jalisco</span><p>Forecast for Summer Ave at Graham St, Memphis, <span class="today">today</span>: a warm front of tacos moving in from the grill.</p><p>Visibility good all the way to the counter. Winds light, carrying the smell of onions and cilantro.</p></div><p class="stub" aria-hidden="true">Ticket 01 · Adm. one</p></div>
+        <div class="me"><span class="who">You</span><p>Should I bring an umbrella?</p></div>
+        <div class="tk"><div><span class="who">Hay Jalisco</span><p>Bring an appetite. To check conditions on the ground, call <a href="tel:+16292281585">(629) 228-1585</a>.</p></div><p class="stub" aria-hidden="true">Ticket 02 · Adm. one</p></div>
+      </div></section>
+      <section role="tabpanel" id="p-menu" aria-labelledby="t2" tabindex="0" hidden><div class="chat">
+        <div class="me"><span class="who">You</span><p>What's on the radar?</p></div>
+        <div class="tk"><div><span class="who">Hay Jalisco</span><p class="lab">Sample services — the owner confirms the real list</p>
+          <ul><li><b>Tacos.</b> Scattered across the plate, heavy in places.</li><li><b>Burritos.</b> A slow-moving system, wrapped tight.</li><li><b>Tortas.</b> High pressure building between two halves of bread.</li><li><b>Quesadillas.</b> Cheese, with a high chance of melting.</li><li><b>Aguas frescas.</b> A cool front, poured over ice.</li></ul></div><p class="stub" aria-hidden="true">Ticket 03 · Adm. one</p></div>
+      </div></section>
+      <section role="tabpanel" id="p-ticket" aria-labelledby="t3" tabindex="0" hidden><div class="chat">
+        <div class="me"><span class="who">You</span><p>What would lunch run me?</p></div>
+        <div class="tk"><div><span class="who">Hay Jalisco</span><p class="lab">Sample prices — not real</p>
+          <table class="rc"><tbody>
+            <tr data-c="750"><td>3 × tacos @ $2.50</td><td>$7.50</td></tr>
+            <tr data-c="800"><td>1 × torta</td><td>$8.00</td></tr>
+            <tr data-c="300"><td>1 × agua fresca</td><td>$3.00</td></tr>
+            <tr class="t" data-total="1850"><td>Total</td><td>$18.50</td></tr>
+          </tbody></table>
+          <p>Real prices: call <a href="tel:+16292281585">(629) 228-1585</a>.</p></div><p class="stub" aria-hidden="true">Ticket 04 · Sample</p></div>
+      </div></section>
+      <section role="tabpanel" id="p-find" aria-labelledby="t4" tabindex="0" hidden><div class="chat">
+        <div class="me"><span class="who">You</span><p>Where do I find you?</p></div>
+        <div class="tk"><div><span class="who">Hay Jalisco</span><p>Summer Ave at Graham St, Memphis, TN 38122.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Taqueria%20Hay%20Jalisco%20Summer%20Ave%20at%20Graham%20St%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a> · <a href="tel:+16292281585">(629) 228-1585</a> · <a href="https://www.facebook.com/100701711722638" target="_blank" rel="noopener">Facebook</a></p><p>Outlook: clear skies from your door to ours.</p></div><p class="stub" aria-hidden="true">Ticket 05 · Adm. one</p></div>
+      </div></section>
+    </div>
+    <p class="foot">Summer Ave at Graham St, Memphis, TN 38122 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Taqueria%20Hay%20Jalisco%20Summer%20Ave%20at%20Graham%20St%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a></p>
+  </div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Guilloché: rings whose radius wobbles on two sine waves, each ring shifted in phase
+const ring = (cx, cy, R, A, n, B, m, ph, steps) => { let d = ''; for (let s = 0; s <= steps; s++) { const t = s / steps * Math.PI * 2, r = R + A * Math.sin(n * t + ph) + B * Math.sin(m * t - 2 * ph); d += (s ? ' ' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); } return d; };
+const rosette = (cx, cy, o) => { let d = ''; for (let i = 0; i < o.k; i++) d += ring(cx, cy, o.R, o.A, o.n, o.B, o.m, i * 2 * Math.PI / (o.n * o.k), o.steps) + ' '; return d; };
+// a horizontal band of phase-shifted waves behind the number, like the border of a banknote
+const band = (w, h, lines, f1, f2) => { let d = ''; for (let i = 0; i < lines; i++) { const ph = i * 2 * Math.PI / lines; for (let x = 0; x <= w; x += 5) d += (x ? ' ' : 'M') + x + ',' + (h / 2 + h * .32 * Math.sin(x / f1 + ph) + h * .12 * Math.sin(x / f2 - 2 * ph)).toFixed(1); d += ' '; } return d; };
+[[14, 38, 13], [10, 54, 17], [7, 24, 9]].forEach(([n, a, b], i) => document.querySelectorAll('.big path')[i].setAttribute('d', band(560, 200, n, a, b)));
+const tile = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='${rosette(60, 60, {R: 44, A: 9, n: 10, B: 3, m: 4, k: 8, steps: 140})}' fill='none' stroke='%2301CDFE' stroke-opacity='.35' stroke-width='.5'/></svg>`;
+document.documentElement.style.setProperty('--gl', `url("data:image/svg+xml,${tile.replace(/</g, '%3C').replace(/>/g, '%3E')}")`);
+document.querySelectorAll('.micro').forEach(el => { el.textContent = 'TAQUERIA HAY JALISCO · SUMMER AVE AT GRAHAM ST · MEMPHIS TN 38122 · '.repeat(12); });
+// Today's date, the one true "current" fact the forecast can use
+const today = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'});
+document.querySelectorAll('.today').forEach(el => { el.textContent = today; });
+// Receipt and tracklist must add up
+const rows = [...document.querySelectorAll('.rc tr[data-c]')].reduce((s, r) => s + +r.dataset.c, 0);
+console.assert(rows === +document.querySelector('.rc [data-total]').dataset.total, 'receipt: lines add up to the total');
+console.assert([12, 30, 18, 10].reduce((a, b) => a + b) === 70, 'tracklist: running times add up to 1:10');
+// The giant number: every digit spins through a full turn and lands on the real phone number
+{
+  const el = document.querySelector('.num'), target = el.textContent, digits = target.replace(/\D/g, '');
+  const at = p => target.replace(/\d/g, (d, k) => { const j = target.slice(0, k).replace(/\D/g, '').length, q = Math.min(1, Math.max(0, p * 1.6 - j * .06)); return String(Math.floor(q * (10 + +d)) % 10); });
+  console.assert(at(1) === target && digits.length === 10, 'counter: lands on the phone number');
+  if (!reduce) {
+    const t0 = performance.now(), D = 1800;
+    const run = now => { const p = Math.min(1, (now - t0) / D); el.textContent = at(1 - (1 - p) ** 3); if (p < 1) requestAnimationFrame(run); else el.textContent = target; };
+    requestAnimationFrame(run);
+    setTimeout(() => { el.textContent = target; }, D + 100); // lands even where frames are throttled
+  }
+}
+// Tracklist tabs: the conversation swaps in place, turning like a page
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')], panel = t => document.getElementById(t.getAttribute('aria-controls'));
+  const wrap = i => (i + tabs.length) % tabs.length;
+  console.assert(wrap(-1) === tabs.length - 1 && wrap(tabs.length) === 0, 'tabs: arrow keys wrap');
+  let cur = 0, busy = null;
+  const select = (i, focus) => {
+    if (i === cur) return;
+    const out = panel(tabs[cur]), into = panel(tabs[i]);
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    cur = i;
+    history.replaceState(null, '', tabs[i].getAttribute('href'));
+    if (focus) tabs[i].focus();
+    if (busy) busy.finish();
+    if (reduce) { out.hidden = true; into.hidden = false; into.scrollTop = 0; return; }
+    busy = out.animate([{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)', opacity: .4}], {duration: 220, easing: 'ease-in'});
+    busy.onfinish = () => { out.hidden = true; into.hidden = false; into.scrollTop = 0; busy = into.animate([{transform: 'rotateY(90deg)', opacity: .4}, {transform: 'rotateY(0deg)'}], {duration: 260, easing: 'ease-out'}); busy.onfinish = () => { busy = null; }; };
+  };
+  const list = document.querySelector('[role=tablist]');
+  list.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) { e.preventDefault(); select(tabs.indexOf(t)); } });
+  list.addEventListener('keydown', e => {
+    const to = {ArrowRight: cur + 1, ArrowDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); select(wrap(to), true);
+  });
+  const start = tabs.findIndex(t => t.getAttribute('href') === location.hash);
+  if (start > 0) { panel(tabs[0]).hidden = true; panel(tabs[start]).hidden = false; tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === start); t.tabIndex = j === start ? 0 : -1; }); cur = start; }
+}
+</script>
+</body>
+</html>

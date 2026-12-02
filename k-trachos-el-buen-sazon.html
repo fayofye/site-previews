@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Trachos El Buen Sazon · Honduran restaurant · Houston, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* One giant flour tortilla on a powder-blue tablecloth. Its comal spots are halftone dots; everything is printed on it. Drag to read. */
+:root{--blue:#CFE6FF;--peach:#FFE0C2;--navy:#1E2A5A;--lilac:#D8C6FF;--u:8px;
+  --neon:'Monoton','Impact','Arial Black',sans-serif;--sans:ui-rounded,'Trebuchet MS','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--blue);color:var(--navy);font:16px/1.45 var(--sans)}
+h1,h2,h3,p,ol{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--navy);color:var(--peach);font:700 13px/1.4 var(--sans)}
+.view{flex:1;min-height:0;overflow:auto;cursor:grab;overscroll-behavior:contain;scrollbar-color:var(--navy) var(--blue)}
+.view.drag{cursor:grabbing;user-select:none}
+.table{position:relative;width:1560px;height:1560px}
+.tortilla{position:absolute;left:40px;top:40px;width:1480px;height:1480px;border-radius:49% 51% 50% 50%/51% 49% 51% 49%;background:var(--peach);overflow:hidden}
+/* tex-01 halftone, re-cut: a grey drawing of comal spots times a dot screen, thresholded, then inked toast-brown and multiplied onto the dough */
+.toast{position:absolute;inset:0;isolation:isolate;mix-blend-mode:multiply}
+.toast i{position:absolute;inset:0;filter:contrast(24);background-blend-mode:multiply;background:
+  radial-gradient(closest-side,#888,#fff) 0 0/14px 14px,
+  radial-gradient(circle at 50% 50%,#fff 58%,#7a7a7a 71%),
+  radial-gradient(circle at 18% 36%,#5c5c5c,#fff 7%),radial-gradient(circle at 33% 15%,#6e6e6e,#fff 5%),
+  radial-gradient(circle at 74% 24%,#555,#fff 8%),radial-gradient(circle at 86% 58%,#666,#fff 6%),
+  radial-gradient(circle at 60% 84%,#5a5a5a,#fff 9%),radial-gradient(circle at 24% 74%,#707070,#fff 6%),
+  radial-gradient(circle at 47% 52%,#7a7a7a,#fff 5%),radial-gradient(circle at 12% 56%,#6a6a6a,#fff 4%),
+  radial-gradient(circle at 92% 36%,#777,#fff 4%),radial-gradient(circle at 40% 92%,#6a6a6a,#fff 4%),#fff}
+.toast::after{content:'';position:absolute;inset:0;background:#F0B080;mix-blend-mode:screen}
+.item{position:absolute;left:var(--x);top:var(--y);width:380px;padding:calc(3*var(--u));background:var(--peach);border:3px solid var(--navy);border-radius:8px}
+.item:focus{outline:3px dashed var(--navy);outline-offset:6px}
+.kick{font:700 13px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+h2{font:400 28px/1.1 var(--neon);margin-bottom:var(--u)}
+.horo{font-size:15px;text-wrap:pretty}
+.horo::before{content:'☽ ';font-weight:700}
+.label{display:inline-block;margin:var(--u) 0;padding:2px 8px;background:var(--lilac);font:700 13px var(--sans)}
+
+/* hero: neon sign + the quiz whose answers are the contents */
+.sign{margin:var(--u) 0 calc(2*var(--u));padding:calc(2*var(--u));background:var(--navy);color:var(--lilac);border-radius:6px;text-align:center}
+h1{font:400 38px/1.15 var(--neon);white-space:nowrap}
+.sign p{font:400 22px/1.2 var(--neon);color:var(--blue)}
+.nomono h1,.nomono .sign p,.nomono h2{font-family:Impact,'Arial Black',sans-serif;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.5px currentColor}
+.nomono h1{color:transparent;-webkit-text-stroke-color:var(--lilac)}.nomono .sign p{-webkit-text-stroke-color:var(--blue)}.nomono h2{-webkit-text-stroke-color:var(--navy)}
+.what{font-weight:800;font-size:18px}
+.q{margin:calc(2*var(--u)) 0 var(--u);font-weight:700}
+.answers{display:grid;gap:var(--u);padding:0;list-style:none}
+/* tickets with stubs: the stub is torn off along a perforation */
+.tk{display:flex;min-height:56px;background:var(--lilac);color:var(--navy);text-decoration:none;border-radius:6px;
+  -webkit-mask:radial-gradient(circle 7px at 56px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 56px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 7px at 56px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 56px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk .stub{flex:0 0 56px;display:grid;place-items:center;border-right:2px dashed var(--navy);font:800 20px var(--sans)}
+.tk .body{flex:1;display:flex;align-items:center;padding:6px 12px;font-weight:700;min-width:0}
+a.tk:hover .body{text-decoration:underline}
+.call .tk{background:var(--navy);color:var(--peach)}.call .tk .stub{border-color:var(--peach)}
+
+/* plates: each ticket is as long as its sample price, 28px a dollar */
+.plates{display:grid;gap:calc(2*var(--u));margin-top:var(--u)}
+.plate h3{font-size:15px}.plate h3 span{font-weight:400;font-size:13px}
+.plate .tk{width:calc(var(--p)*28px);margin-top:4px}
+.plate .body{font:800 22px var(--sans);font-variant-numeric:tabular-nums}
+
+/* reels */
+.reels{display:flex;gap:var(--u);margin:var(--u) 0}
+.reel{flex:1;min-width:0}
+.reel small{display:block;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.win{height:60px;overflow:hidden;background:var(--navy);border-radius:6px}
+.strip span{display:grid;place-items:center;height:60px;padding:0 6px;font:800 14px/1.15 var(--sans);text-align:center;color:var(--lilac)}
+.spin{padding:12px calc(3*var(--u));font:800 16px var(--sans);background:var(--navy);color:var(--peach);border:0;border-radius:6px;cursor:pointer}
+.result{margin-top:var(--u);font-weight:800}
+.links{display:grid;gap:var(--u);margin-top:calc(2*var(--u))}
+.nav{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;gap:6px}
+.nav a{padding:10px 14px;background:var(--navy);color:var(--peach);font:800 14px var(--sans);text-decoration:none;border-radius:6px}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for K-Trachos El Buen Sazon. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="view" id="view" tabindex="0" role="region" aria-label="One big tortilla with everything printed on it. Drag, scroll or use the arrow keys to move around">
+<div class="table">
+  <div class="tortilla" aria-hidden="true"><div class="toast"><i></i></div></div>
+
+  <section class="item" id="quiz" tabindex="-1" style="--x:430px;--y:150px" aria-labelledby="t-name">
+    <p class="kick">Tonight's horoscope · a quiz</p>
+    <div class="sign"><h1 id="t-name">K-Trachos</h1><p>El Buen Sazon</p></div>
+    <p class="what">Honduran restaurant · Houston, TX</p>
+    <p class="q">Catrachos of every sign: the moon is over Bellerive Dr. What does your stomach say?</p>
+    <ol class="answers" aria-label="Answers, and the contents of this page">
+      <li><a class="tk" href="#reels"><span class="stub">A</span><span class="body">Let the stars pick my plate</span></a></li>
+      <li><a class="tk" href="#plates"><span class="stub">B</span><span class="body">Show me the plates</span></a></li>
+      <li><a class="tk" href="#visit"><span class="stub">C</span><span class="body">I'm already on my way</span></a></li>
+      <li class="call"><a class="tk" href="tel:+18329498987"><span class="stub">D</span><span class="body">Call (832) 949-8987</span></a></li>
+    </ol>
+  </section>
+
+  <section class="item" id="reels" tabindex="-1" style="--x:870px;--y:250px" aria-labelledby="t-reels">
+    <h2 id="t-reels">Spin your plate</h2>
+    <p class="horo">Your horoscope tonight, in three reels.</p>
+    <div class="reels" aria-hidden="true">
+      <div class="reel"><small>Your plate</small><div class="win"><div class="strip"></div></div></div>
+      <div class="reel"><small>With</small><div class="win"><div class="strip"></div></div></div>
+      <div class="reel"><small>The stars</small><div class="win"><div class="strip"></div></div></div>
+    </div>
+    <button class="spin" type="button">Spin the reels</button>
+    <p class="result" aria-live="polite"></p>
+    <p class="label">For fun — the owner confirms the real menu</p>
+  </section>
+
+  <section class="item" id="plates" tabindex="-1" style="--x:340px;--y:800px;width:520px" aria-labelledby="t-plates">
+    <h2 id="t-plates">The plates</h2>
+    <p class="horo">Read them like a chart: the longer the ticket, the bigger the price. Libra would approve.</p>
+    <p class="label">Sample services — the owner confirms the real list</p>
+    <p class="label">Sample prices — not real · 28px a dollar</p>
+    <div class="plates">
+      <div class="plate" style="--p:4"><h3>Baleada <span>flour tortilla, beans, cheese, mantequilla</span></h3><div class="tk"><span class="stub">01</span><span class="body">$4</span></div></div>
+      <div class="plate" style="--p:6"><h3>Pastelitos de carne <span>fried turnovers, seasoned beef</span></h3><div class="tk"><span class="stub">02</span><span class="body">$6</span></div></div>
+      <div class="plate" style="--p:12"><h3>Pollo con tajadas <span>fried chicken on green plantain chips</span></h3><div class="tk"><span class="stub">03</span><span class="body">$12</span></div></div>
+      <div class="plate" style="--p:14"><h3>Plato típico <span>beef, beans, plantain, rice, cheese, cream</span></h3><div class="tk"><span class="stub">04</span><span class="body">$14</span></div></div>
+      <div class="plate" style="--p:16"><h3>Sopa de caracol <span>conch soup with coconut milk</span></h3><div class="tk"><span class="stub">05</span><span class="body">$16</span></div></div>
+    </div>
+  </section>
+
+  <section class="item" id="visit" tabindex="-1" style="--x:920px;--y:760px" aria-labelledby="t-visit">
+    <h2 id="t-visit">Find us</h2>
+    <p class="horo">Your lucky street: Bellerive Dr. Your lucky number is below.</p>
+    <p class="what" style="margin-top:8px">K-Trachos El Buen Sazon</p>
+    <address style="font-style:normal">7205 Bellerive Dr, Houston, TX 77036</address>
+    <div class="links">
+      <a class="tk" href="https://www.google.com/maps/search/?api=1&amp;query=K-Trachos%20El%20Buen%20Sazon%207205%20Bellerive%20Dr%2C%20Houston%2C%20TX%2077036" target="_blank" rel="noopener"><span class="stub">↗</span><span class="body">Get directions</span></a>
+      <div class="call"><a class="tk" href="tel:+18329498987"><span class="stub">☎</span><span class="body">Call (832) 949-8987</span></a></div>
+      <a class="tk" href="https://www.facebook.com/107515172317752" target="_blank" rel="noopener"><span class="stub">f</span><span class="body">Facebook</span></a>
+    </div>
+  </section>
+</div>
+</main>
+<nav class="nav" aria-label="Back to the quiz"><a href="#quiz">↺ Quiz</a></nav>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = document.getElementById('view');
+document.fonts && document.fonts.load('40px Monoton').then(f => { if (!f.length) document.body.classList.add('nomono'); }).catch(() => document.body.classList.add('nomono'));
+const go = (el, smooth) => { view.scrollTo({left: el.offsetLeft - Math.max(16, (view.clientWidth - el.offsetWidth) / 2), top: el.offsetTop - 16, behavior: smooth && !reduce ? 'smooth' : 'auto'}); el.focus({preventScroll: true}); };
+
+// drag the tablecloth with a mouse (re-cut of lay-06); touch, trackpads and arrow keys scroll natively
+{
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+    e.preventDefault(); view.focus({preventScroll: true});
+    drag = {x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop}; view.setPointerCapture(e.pointerId); view.classList.add('drag');
+  });
+  view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.l - (e.clientX - drag.x); view.scrollTop = drag.t - (e.clientY - drag.y); } });
+  const end = () => { drag = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  const links = [...document.querySelectorAll('a[href^="#"]')];
+  console.assert(links.every(a => document.querySelector(a.hash)), 'every quiz answer leads somewhere on the tortilla');
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(document.querySelector(a.hash), true); }));
+  go(document.getElementById('quiz'), false);
+}
+
+// sample prices: the ticket lengths really are proportional to the price
+{
+  const plates = [...document.querySelectorAll('.plate')];
+  const ok = plates.every(p => Math.abs(p.querySelector('.tk').offsetWidth - 28 * +p.style.getPropertyValue('--p')) < 1 && p.querySelector('.body').textContent === '$' + p.style.getPropertyValue('--p'));
+  console.assert(ok, 'each ticket is 28px per sample dollar and shows its own price');
+}
+
+// spinning reels: three damped springs that land exactly on their pick
+{
+  const R = [['Baleada', 'Plato típico', 'Pollo con tajadas', 'Sopa de caracol', 'Pastelitos'], ['tajadas', 'frijoles', 'mantequilla', 'aguacate', 'queso'], ['Venus approves', 'Jupiter says seconds', 'Mars says more chile', 'Saturn says share', 'Luna says take some home']];
+  const strips = [...document.querySelectorAll('.strip')], out = document.querySelector('.result'), H = 60;
+  strips.forEach((s, i) => { s.innerHTML = [...R[i], R[i][0]].map(t => `<span>${t}</span>`).join(''); });
+  const DT = 1 / 60, K = 80, D = .8;
+  const idx = (p, n) => ((Math.round(p) % n) + n) % n;
+  const goalFrom = (p, n, pick, laps) => Math.round(p) + n * laps + ((pick - idx(p, n)) % n + n) % n;
+  console.assert(idx(12, 5) === 2 && idx(-1, 5) === 4, 'reel index wraps both ways');
+  console.assert(idx(goalFrom(3, 5, 1, 2), 5) === 1, 'a spin lands on its pick');
+  { let p = 0, v = 0; for (let i = 0; i < 100; i++) { v = (v + (17 - p) * K * DT) * D; p += v * DT; } console.assert(Math.abs(p - 17) < .02, 'a reel settles within about 1.7s'); }
+  const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  let pick = R.map((r, i) => (day * (i + 2)) % r.length), p = pick.slice(), v = [0, 0, 0], goal = p.slice(), wait = [0, 0, 0], raf = 0, last = 0, acc = 0;
+  const draw = () => strips.forEach((s, i) => { const n = R[i].length; s.style.transform = `translateY(${-(((p[i] % n) + n) % n) * H}px)`; });
+  const say = () => { out.textContent = `The stars say: ${R[0][pick[0]]} with ${R[1][pick[1]]}. ${R[2][pick[2]]}.`; };
+  const tick = now => {
+    raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now;
+    while (acc >= DT) { for (let i = 0; i < 3; i++) { if (wait[i] > 0) { wait[i]--; continue; } v[i] = (v[i] + (goal[i] - p[i]) * K * DT) * D; p[i] += v[i] * DT; } acc -= DT; }
+    draw();
+    if (p.some((x, i) => wait[i] > 0 || Math.abs(goal[i] - x) > .002 || Math.abs(v[i]) > .01)) raf = requestAnimationFrame(tick);
+    else { p = goal.slice(); draw(); console.assert(p.every((x, i) => idx(x, R[i].length) === pick[i]), 'reels show the pick'); say(); }
+  };
+  document.querySelector('.spin').addEventListener('click', () => {
+    pick = R.map(r => Math.floor(Math.random() * r.length));
+    goal = p.map((x, i) => goalFrom(x, R[i].length, pick[i], reduce ? 0 : 2 + i));
+    if (reduce) { p = goal.slice(); draw(); say(); return; }
+    out.textContent = 'Spinning…'; wait = [0, 12, 24];
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  });
+  draw(); say();
+}
+</script>
+</body>
+</html>

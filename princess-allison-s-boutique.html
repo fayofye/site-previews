@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princess Allison's Boutique · Clothing store · Atlanta, GA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A boarding pass for a runway: violet ground, pale ink, pink accent, cyan signal. Unit 8px. Sizes 7 / 14 / 18 / 24 / display. */
+:root{--gd:#24093F;--ink:#FBEFFF;--pk:#FF8AD8;--cy:#7DF9FF;--u:8px}
+*{box-sizing:border-box}
+html{background:var(--gd);color:var(--ink);font:18px/1.5 ui-monospace,Menlo,Consolas,monospace}
+body{margin:0}
+a{color:var(--cy)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,.px{font-family:Silkscreen,'Courier New',monospace;font-weight:400;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+h1{font-size:clamp(32px,6vw,56px)}
+h2{font-size:24px}
+.lbl{font:700 14px/1.5 Silkscreen,'Courier New',monospace;color:var(--pk);text-transform:uppercase;letter-spacing:.04em}
+.small{font-size:14px}
+.notice{padding:var(--u) calc(var(--u) * 2);background:var(--ink);color:var(--gd);font-size:14px}
+.micro{font:7px/9px ui-monospace,monospace;letter-spacing:.14em;white-space:nowrap;overflow:hidden;color:var(--pk)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 calc(var(--u) * 2)}
+.call{justify-self:start;display:inline-block;padding:calc(var(--u) * 2) calc(var(--u) * 3);background:var(--cy);color:var(--gd);font:700 18px/1 ui-monospace,Menlo,monospace;text-decoration:none}
+.btn{justify-self:start;min-height:48px;padding:var(--u) calc(var(--u) * 2);background:var(--gd);color:var(--ink);border:2px solid var(--pk);font:400 14px Silkscreen,'Courier New',monospace;cursor:pointer}
+/* rubber stamps: double rule, a tilt, speckled ink */
+.stamp{display:inline-block;justify-self:start;padding:var(--u) calc(var(--u) * 2);border:4px double currentColor;color:var(--pk);font:700 14px/1 Silkscreen,'Courier New',monospace;text-transform:uppercase;transform:rotate(var(--r,-7deg));-webkit-mask-image:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.55) 2px 3px);mask-image:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.55) 2px 3px)}
+.stamp.cy{color:var(--cy)}
+/* hero: a spotlight under the cursor; the rail of clothes waits in the dark */
+.spot{position:relative;overflow:hidden;touch-action:pan-y;--x:72%;--y:78%}
+.decor{position:absolute;inset:0;pointer-events:none}
+.decor .rose{position:absolute;right:-120px;top:-80px;width:560px;height:560px}
+.decor .rail{position:absolute;left:0;bottom:0;width:100%;height:300px}
+.decor .rail path{fill:none;stroke-width:2;stroke-linejoin:round}
+.dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),rgba(125,249,255,.10) 0 64px,transparent 96px,rgba(10,2,20,.95) 176px)}
+.spot.lit .dark{opacity:0}
+.pass{position:relative;display:grid;gap:calc(var(--u) * 2);padding:calc(var(--u) * 4) 0 calc(var(--u) * 2);max-width:720px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--u) calc(var(--u) * 2);margin:0;border-block:2px dashed var(--pk);padding:var(--u) 0}
+.fields dt{font:700 14px Silkscreen,'Courier New',monospace;color:var(--pk)}
+.fields dd{margin:0}
+.runway{height:300px}
+/* glitter: the name in grains (library/physics.html#phy-03) */
+.glitter{display:grid;gap:calc(var(--u) * 2);padding:calc(var(--u) * 5) 0}
+canvas{display:block;width:100%;max-width:960px;aspect-ratio:12/4;min-height:140px;touch-action:pan-y}
+/* the chat transcript lies on a surface you drag around (library/layouts.html#lay-06) */
+.board{display:grid;gap:calc(var(--u) * 3);padding:calc(var(--u) * 5) 0}
+.row{display:grid;gap:calc(var(--u) * 3)}
+@media (min-width:900px){.row{grid-template-columns:288px minmax(0,1fr);align-items:start}}
+.dial{display:grid;gap:calc(var(--u) * 2);justify-items:center}
+.face{--a:0deg;position:relative;width:256px;height:256px;border-radius:50%;border:3px solid var(--cy);box-shadow:inset 0 0 0 24px var(--gd),inset 0 0 0 26px var(--pk)}
+.face a{position:absolute;left:50%;top:50%;width:104px;margin:-16px 0 0 -52px;line-height:32px;text-align:center;font:400 14px/32px Silkscreen,'Courier New',monospace;color:var(--ink);text-decoration:none;background:var(--gd);transform:rotate(calc(var(--k) * 90deg)) translateY(-92px) rotate(calc(var(--k) * -90deg))}
+.face a[aria-current]{background:var(--pk);color:var(--gd)}
+.needle{position:absolute;left:50%;top:50%;width:4px;height:56px;margin:-56px 0 0 -2px;background:var(--cy);transform-origin:50% 100%;transform:rotate(var(--a));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.face::after{content:'';position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:var(--cy)}
+.turns{display:flex;gap:var(--u)}
+.view{height:min(72svh,600px);overflow:auto;border:3px solid var(--pk);cursor:grab;scrollbar-color:var(--pk) var(--gd)}
+.view.drag{cursor:grabbing;user-select:none}
+.plane{position:relative;width:1600px;height:1120px;background:radial-gradient(circle,rgba(125,249,255,.22) 1px,transparent 1.5px) 0 0/32px 32px}
+.plane > svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plane > svg path{fill:none;stroke:var(--cy);stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round}
+.chat{position:absolute;width:368px;display:grid;gap:var(--u)}
+.chat:focus{outline:3px solid var(--cy);outline-offset:8px}
+.b{padding:var(--u) calc(var(--u) * 2);font-size:18px}
+.b .who{display:block;font:700 14px Silkscreen,'Courier New',monospace}
+.me{margin-left:48px;background:var(--cy);color:var(--gd)}
+.shop{margin-right:48px;border:2px solid var(--pk)}
+.shop .who{color:var(--pk)}
+.shop ul{margin:var(--u) 0 0;padding-left:calc(var(--u) * 2)}
+table{border-collapse:collapse;width:100%;margin-top:var(--u);font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:var(--u);border-bottom:1px dashed var(--pk);text-align:left}
+th{font:700 14px Silkscreen,'Courier New',monospace;color:var(--pk)}
+footer{display:grid;gap:calc(var(--u) * 2);padding:calc(var(--u) * 5) 0;border-top:2px dashed var(--pk)}
+@media (prefers-reduced-motion:reduce){.needle{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Princess Allison's Boutique. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header class="spot">
+  <div class="decor" aria-hidden="true">
+    <svg class="rose" viewBox="0 0 460 460"><path fill="none" stroke="#FF8AD8" stroke-width=".7"/><path fill="none" stroke="#7DF9FF" stroke-width=".6"/><path fill="none" stroke="#FBEFFF" stroke-width=".5"/></svg>
+    <svg class="rail" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"><path stroke="#FBEFFF" d="M0 30H1200"/><g id="clothes"></g></svg>
+  </div>
+  <div class="dark" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="micro" aria-hidden="true"></div>
+    <div class="pass">
+      <p class="lbl">Boarding pass · Gate 4166</p>
+      <h1>Princess Allison's Boutique</h1>
+      <p><strong>Clothing store · Atlanta, GA</strong></p>
+      <dl class="fields">
+        <div><dt>Passenger</dt><dd>You</dd></div>
+        <div><dt>Destination</dt><dd>4166 Buford Hwy NE</dd></div>
+        <div><dt>City</dt><dd>Atlanta, GA 30345</dd></div>
+        <div><dt>Boarding</dt><dd>When you call</dd></div>
+      </dl>
+      <a class="call" href="tel:+16785154931">Call (678) 515-4931</a>
+      <span class="stamp" style="--r:-6deg">Preview · not yet cleared</span>
+      <button class="btn" type="button" id="lights" aria-pressed="false">Runway lights up</button>
+    </div>
+    <div class="micro" aria-hidden="true"></div>
+  </div>
+  <div class="runway" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section class="glitter" aria-labelledby="h-gl">
+    <p class="lbl">Carry-on: glitter</p>
+    <h2 id="h-gl">Run your finger through the sequins</h2>
+    <canvas role="img" aria-label="The word PRINCESS made of a few thousand pink sequins. They scatter away from your finger or cursor and settle back into the letters."></canvas>
+    <button class="btn" type="button" id="toss">Toss the glitter</button>
+  </section>
+
+  <section class="board" aria-labelledby="h-board">
+    <p class="lbl">Terminal map · drag, scroll or turn the dial</p>
+    <h2 id="h-board">Your chat with the boutique, laid out like a terminal</h2>
+    <p class="small">A sample chat: the boutique's replies are placeholders built from this page's facts. The owner adds their own words.</p>
+    <div class="row">
+      <nav class="dial" aria-label="Turn the dial to pick a section">
+        <div class="face">
+          <a href="#checkin" style="--k:0" aria-current="true">Check-in</a>
+          <a href="#wardrobe" style="--k:1">Wardrobe</a>
+          <a href="#fees" style="--k:2">Fees</a>
+          <a href="#gate" style="--k:3">Gate</a>
+          <span class="needle" aria-hidden="true"></span>
+        </div>
+        <div class="turns"><button class="btn" type="button" data-t="-1">◀ Turn</button><button class="btn" type="button" data-t="1">Turn ▶</button></div>
+      </nav>
+      <div class="view" tabindex="0" role="region" aria-label="Chat map: drag, scroll or use the arrow keys to move around">
+        <div class="plane">
+          <svg viewBox="0 0 1600 1120" aria-hidden="true"><path d="M260 200C520 120 620 300 760 380S1180 120 1240 260 1300 760 1080 760 420 900 300 760"/></svg>
+          <section class="chat" id="checkin" tabindex="-1" style="left:72px;top:96px" aria-label="Check-in">
+            <span class="stamp cy" style="--r:5deg">Check-in · ATL</span>
+            <p class="b me"><span class="who">You</span>Hi! Is this Princess Allison's Boutique?</p>
+            <p class="b shop"><span class="who">Boutique · sample reply</span>Yes: a clothing store at 4166 Buford Hwy NE, Atlanta, GA 30345. Now boarding.</p>
+          </section>
+          <section class="chat" id="wardrobe" tabindex="-1" style="left:600px;top:340px" aria-label="Wardrobe">
+            <span class="stamp" style="--r:-4deg">Sample</span>
+            <p class="b me"><span class="who">You</span>What's on the racks?</p>
+            <div class="b shop"><span class="who">Boutique · sample reply</span>Sample services — the owner confirms the real list.<ul><li>Dresses &amp; gowns</li><li>Tops, jeans &amp; sets</li><li>Shoes &amp; handbags</li><li>Jewelry &amp; accessories</li></ul></div>
+          </section>
+          <section class="chat" id="fees" tabindex="-1" style="left:1120px;top:96px" aria-label="Fee schedule">
+            <span class="stamp cy" style="--r:6deg">Call for price</span>
+            <p class="b me"><span class="who">You</span>What does it cost?</p>
+            <div class="b shop"><span class="who">Boutique · sample reply</span>Fee schedule. No prices are published yet.
+              <table><thead><tr><th scope="col">Item</th><th scope="col">Fee</th></tr></thead><tbody>
+                <tr><td>Dresses &amp; gowns</td><td>Call for price</td></tr>
+                <tr><td>Tops, jeans &amp; sets</td><td>Call for price</td></tr>
+                <tr><td>Shoes &amp; handbags</td><td>Call for price</td></tr>
+                <tr><td>Jewelry &amp; accessories</td><td>Call for price</td></tr>
+              </tbody></table>
+            </div>
+          </section>
+          <section class="chat" id="gate" tabindex="-1" style="left:200px;top:700px" aria-label="Gate and directions">
+            <span class="stamp" style="--r:-6deg">Boarding</span>
+            <p class="b me"><span class="who">You</span>Where's my gate?</p>
+            <p class="b shop"><span class="who">Boutique · sample reply</span>4166 Buford Hwy NE, Atlanta, GA 30345. <a href="https://www.google.com/maps/search/?api=1&amp;query=Princess%20Allison%27s%20Boutique%204166%20Buford%20Hwy%20NE%2C%20Atlanta%2C%20GA%2030345" target="_blank" rel="noopener">Get directions</a> or <a href="tel:+16785154931">call (678) 515-4931</a>.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="lbl">Gate information</p>
+  <p>Princess Allison's Boutique · Clothing store<br>4166 Buford Hwy NE, Atlanta, GA 30345</p>
+  <a class="call" href="tel:+16785154931">Call (678) 515-4931</a>
+  <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Princess%20Allison%27s%20Boutique%204166%20Buford%20Hwy%20NE%2C%20Atlanta%2C%20GA%2030345" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/100796581699156" target="_blank" rel="noopener">Facebook</a> · <a href="#">Back to the pass</a></p>
+  <div class="micro" aria-hidden="true"></div>
+</footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// guilloché and microtext (elements/security-print.html)
+const ring = (c, R, A, n, B, m, ph, steps) => { let d = ''; for (let s = 0; s <= steps; s++) { const th = s / steps * Math.PI * 2, rr = R + A * Math.sin(n * th + ph) + B * Math.sin(m * th - 2 * ph); d += (s ? ' ' : 'M') + (c + rr * Math.cos(th)).toFixed(1) + ',' + (c + rr * Math.sin(th)).toFixed(1); } return d; };
+const rosette = (c, o) => { let d = ''; for (let i = 0; i < o.k; i++) d += ring(c, o.R, o.A, o.n, o.B, o.m, i * 2 * Math.PI / (o.n * o.k), o.steps) + ' '; return d; };
+[{R:196,A:20,n:24,B:6,m:7,k:12,steps:300},{R:140,A:26,n:12,B:8,m:5,k:14,steps:240},{R:94,A:14,n:9,B:4,m:3,k:10,steps:180}].forEach((o, i) => document.querySelectorAll('.rose path')[i].setAttribute('d', rosette(230, o)));
+document.querySelectorAll('.micro').forEach(el => { el.textContent = 'PRINCESS ALLISON\'S BOUTIQUE · 4166 BUFORD HWY NE · ATLANTA GA 30345 · BOARDING PASS · '.repeat(30); });
+// a rail of clothes on hangers, drawn in line
+const kinds = ['M-30 40L-18 40-10 50 10 50 18 40 30 40 24 70 40 180-40 180-24 70Z', 'M-22 40L22 40 18 80 48 250-48 250-18 80Z', 'M-36 40L36 40 44 70 32 74 30 120-30 120-32 74-44 70Z', 'M-30 40L30 40 28 100-28 100ZM-28 106L28 106 40 200-40 200Z'];
+document.getElementById('clothes').innerHTML = Array.from({length: 12}, (_, i) => `<g transform="translate(${50 + i * 100} 30)" stroke="${i % 2 ? '#7DF9FF' : '#FF8AD8'}"><path d="M0 12V2Q0-8 8-6M0 12L-34 40H34Z"/><path d="${kinds[i % 4]}"/></g>`).join('');
+// the spotlight follows the cursor or finger; the button lights the whole runway
+const spot = document.querySelector('.spot'), lights = document.getElementById('lights');
+const aim = e => { const r = spot.getBoundingClientRect(); spot.style.setProperty('--x', e.clientX - r.left + 'px'); spot.style.setProperty('--y', e.clientY - r.top + 'px'); };
+spot.addEventListener('pointermove', aim); spot.addEventListener('pointerdown', aim);
+lights.addEventListener('click', () => { const on = spot.classList.toggle('lit'); lights.setAttribute('aria-pressed', on); lights.textContent = on ? 'Runway lights down' : 'Runway lights up'; });
+
+// drag-around surface + the dial that turns to a section
+const view = document.querySelector('.view'), face = document.querySelector('.face'), links = [...face.querySelectorAll('a')];
+console.assert(links.every(a => document.querySelector(a.hash)), 'every dial stop has a section');
+const centre = item => ({left: item.offsetLeft - (view.clientWidth - item.offsetWidth) / 2, top: item.offsetTop - (view.clientHeight - item.offsetHeight) / 2});
+let drag = null;
+view.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+  e.preventDefault(); view.focus({preventScroll: true});
+  drag = {x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop}; view.setPointerCapture(e.pointerId); view.classList.add('drag');
+});
+view.addEventListener('pointermove', e => { if (!drag) return; view.scrollLeft = drag.left - (e.clientX - drag.x); view.scrollTop = drag.top - (e.clientY - drag.y); });
+const end = () => { drag = null; view.classList.remove('drag'); };
+view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+let k = 0, ang = 0;
+const turnTo = (i, focus) => {
+  const n = links.length; i = (i % n + n) % n; let d = ((i - k) % n + n) % n; if (d > n / 2) d -= n;
+  k = i; ang += d * 90; face.style.setProperty('--a', ang + 'deg');
+  links.forEach((a, j) => a.toggleAttribute('aria-current', j === k));
+  const item = document.querySelector(links[k].hash);
+  view.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  view.scrollTo({...centre(item), behavior: reduce ? 'auto' : 'smooth'});
+  if (focus) item.focus({preventScroll: true});
+};
+console.assert((() => { const n = 4, dd = (a, b) => { let d = ((b - a) % n + n) % n; return d > n / 2 ? d - n : d; }; return dd(3, 0) === 1 && dd(0, 3) === -1 && dd(0, 2) === 2; })(), 'the dial takes the short way round');
+links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); turnTo(i, true); }));
+document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => turnTo(k + +b.dataset.t, false)));
+view.scrollTo(centre(document.getElementById('checkin')));
+
+// glitter: the word in sequins that blow from the cursor or finger and spring home
+{
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+  const DT = 1 / 60, K = 70, DAMP = .86, R = 64, PUSH = 9000, BG = 0xFF3F0924, GRAIN = 0xFFD88AFF; // ABGR: #24093F ground, #FF8AD8 sequin
+  { let p = 20, v = 0; for (let i = 0; i < 90; i++) { v = (v + (0 - p) * K * DT) * DAMP; p += v * DT; } console.assert(Math.abs(p) < .5, 'a displaced sequin springs home within a second and a half'); }
+  let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img = null, buf = null, cur = null, still = 99, apart = false;
+  const build = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const g = off.getContext('2d', {willReadFrequently: true}), font = s => `700 ${s}px Silkscreen, 'Courier New', monospace`;
+    let size = H * .7; g.font = font(size);
+    const w = g.measureText('PRINCESS').width; if (w > W * .94) { size *= W * .94 / w; g.font = font(size); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PRINCESS', W / 2, H / 2);
+    const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2400 : 6500;
+    let pts = [];
+    for (let gap = 2; ; gap++) { pts = []; for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j); if (pts.length / 2 <= max) break; }
+    n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+    for (let q = 0; q < n; q++) { hx[q] = x[q] = pts[2 * q] + (q * 7919 % 100) / 100; hy[q] = y[q] = pts[2 * q + 1] + (q * 104729 % 100) / 100; }
+    apart = false; still = 99; draw();
+  };
+  const step = () => {
+    let far = 0;
+    for (let q = 0; q < n; q++) {
+      let ax = (hx[q] - x[q]) * K, ay = (hy[q] - y[q]) * K;
+      if (cur) { const dx = x[q] - cur.x, dy = y[q] - cur.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f; } }
+      vx[q] = (vx[q] + ax * DT) * DAMP; vy[q] = (vy[q] + ay * DT) * DAMP; x[q] += vx[q] * DT; y[q] += vy[q] * DT;
+      const e = Math.abs(hx[q] - x[q]) + Math.abs(hy[q] - y[q]) + (Math.abs(vx[q]) + Math.abs(vy[q])) * DT; if (e > far) far = e;
+    }
+    still = far < .05 ? still + 1 : 0;
+    if (still >= 3 && !cur) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+  };
+  const draw = () => {
+    if (!buf) return; buf.fill(BG);
+    const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.6 * dpr));
+    for (let q = 0; q < n; q++) { const px = x[q] * dpr | 0, py = y[q] * dpr | 0; if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue; for (let j = 0; j < s; j++) buf.fill(GRAIN, (py + j) * cw + px, (py + j) * cw + px + s); }
+    ctx.putImageData(img, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((cur || still < 3) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const leave = () => { cur = null; wake(); };
+  cv.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); cur = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); });
+  cv.addEventListener('pointerleave', leave); cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); }); cv.addEventListener('pointercancel', leave);
+  document.getElementById('toss').addEventListener('click', () => {
+    if (reduce) { apart = !apart; for (let q = 0; q < n; q++) { x[q] = hx[q] + (apart ? Math.sin(q * 12.9898) * 60 : 0); y[q] = hy[q] + (apart ? Math.cos(q * 78.233) * 40 : 0); } return draw(); }
+    for (let q = 0; q < n; q++) { const dx = hx[q] - W / 2, dy = hy[q] - H / 2, d = Math.hypot(dx, dy) || 1, s = 600 + (q * 7 % 10) * 90; vx[q] += dx / d * s; vy[q] += dy / d * s - 200; }
+    still = 0; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  Promise.resolve(document.fonts.load("700 40px Silkscreen")).catch(() => {}).then(() => new ResizeObserver(build).observe(cv));
+}
+</script>
+</body>
+</html>

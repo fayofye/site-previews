@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDG Contractors Group · Contractor · Columbus, OH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* An encyclopedia entry in fountain-pen blue. Everything hangs off a dated rule down the left; the text keeps left of centre; one engraved plate breaks across. Unit 8px. */
+:root{--w:#FFFFFF;--ink:#1C3F94;--hl:#D6E1F7;--rule:#8FA3D6;--u:8px;--serif:'Literata','Iowan Old Style','Palatino Linotype',Georgia,serif;--rail:160px}
+*{box-sizing:border-box}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--w);color:var(--ink);font:400 17px/1.6 var(--serif);font-optical-sizing:auto}
+h1,h2,p,ol,figure,table{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sc{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums}
+.rh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*6);background:var(--w);border-bottom:1px solid var(--rule)}
+.rh a{text-decoration:none}
+.note{padding:calc(var(--u)*2) calc(var(--u)*6) 0;font-size:13px;max-width:calc(50vw);min-width:min(100%,360px)}
+/* the sheet: rail | text column ending left of centre | the rest, used once by the plate */
+.sheet{display:grid;grid-template-columns:var(--rail) minmax(0,calc(50vw - 256px)) 1fr;column-gap:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*12);background:linear-gradient(var(--ink),var(--ink)) calc(var(--u)*6 + var(--rail) + 12px) 0/1px 100% no-repeat}
+.sec{display:contents}
+.date{grid-column:1;position:relative;margin-top:calc(var(--u)*12);text-align:right;font-size:13px;line-height:1.4;font-style:italic}
+.date::after{content:"";position:absolute;right:-24px;top:.7em;width:24px;height:1px;background:var(--ink)}
+.date::before{content:"";position:absolute;right:-16px;top:calc(.7em - 3.5px);width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.body{grid-column:2;margin-top:calc(var(--u)*12);display:grid;gap:calc(var(--u)*2)}
+.sec:first-child .date,.sec:first-child .body{margin-top:0}
+h1{font-size:clamp(40px,4.6vw,60px);font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1 a{text-decoration-thickness:2px;text-underline-offset:6px}
+h2{font-size:22px;font-weight:600;line-height:1.3}
+h2 .n{font-weight:400;margin-right:var(--u)}
+p{text-wrap:pretty}
+mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) 0 88%/0% 62% no-repeat;transition:background-size 1.4s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+.seen mark{background-size:100% 62%}
+.toc{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:var(--u) 0}
+.toc ol{padding-left:calc(var(--u)*3);columns:2;column-gap:calc(var(--u)*3)}
+.spec{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums lining-nums}
+.spec caption{text-align:left;font-style:italic;padding-bottom:var(--u)}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:var(--u) var(--u) var(--u) 0;border-bottom:1px solid var(--rule)}
+.spec thead th{border-bottom:1px solid var(--ink);font-weight:600}
+.spec tbody th{font-weight:400;white-space:nowrap}
+.clauses{list-style:none;padding:0;counter-reset:c;display:grid;gap:var(--u)}
+.clauses li{counter-increment:c;display:grid;grid-template-columns:4ch minmax(0,1fr)}
+.clauses li::before{content:"4." counter(c);font-variant-numeric:tabular-nums lining-nums}
+/* Plate I: engraved hatching (re-cut from tex-07), a gabled house drawn in tone, thresholded into lines, inked blue */
+.plate{grid-column:2/-1;margin-top:calc(var(--u)*12);display:grid;gap:var(--u)}
+.eng{--ang:0deg;--s:6px;position:relative;isolation:isolate;mix-blend-mode:multiply;aspect-ratio:16/7;clip-path:polygon(0 42%,20% 25.2%,20% 6%,27% 6%,27% 19.3%,50% 0,100% 42%,95% 42%,95% 100%,5% 100%,5% 42%)}
+.eng .lines{position:absolute;inset:0;filter:contrast(22);background-blend-mode:multiply;background:repeating-linear-gradient(var(--ang),#fff 0,#888 calc(var(--s)/2),#fff var(--s)),linear-gradient(#222,#222) 50% 100%/9% 40% no-repeat,linear-gradient(#444,#444) 22% 76%/12% 26% no-repeat,linear-gradient(#444,#444) 78% 76%/12% 26% no-repeat,linear-gradient(100deg,#d0d0d0,#3a3a3a) 0 0/100% 42% no-repeat,linear-gradient(90deg,#f2f2f2,#7a7a7a) 0 100%/100% 58% no-repeat}
+.eng::after{content:"";position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen}
+.plate figcaption{font-size:13px;font-style:italic;max-width:60ch}
+.foot{grid-column:2;margin-top:calc(var(--u)*12);padding-top:calc(var(--u)*2);border-top:1px solid var(--ink);font-size:13px}
+@media (max-width:760px){
+  html{scroll-padding-top:48px}
+  .rh{padding:var(--u) calc(var(--u)*2)}
+  .note{padding:calc(var(--u)*2) calc(var(--u)*2) 0 calc(var(--u)*5);max-width:none}
+  .sheet{grid-template-columns:minmax(0,1fr);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*8) calc(var(--u)*5);background-position:20px 0}
+  .date,.body,.plate,.foot{grid-column:1}
+  .date{text-align:left;margin-top:calc(var(--u)*8)}
+  .body{margin-top:var(--u)}
+  .date::after{left:-20px;right:auto;width:14px}
+  .date::before{left:-23.5px;right:auto}
+  .toc ol{columns:1}
+}
+@media (prefers-reduced-motion:reduce){mark{transition:none;background-size:100% 62%}}
+</style>
+</head>
+<body>
+<header class="rh sc" aria-label="Running head"><span class="rh-sec">Entry</span><a class="rh-pg" href="#contents">p. 1 of 6</a></header>
+<p class="note">Free preview made for MDG Contractors Group. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="sheet">
+  <section class="sec" id="entry" data-head="Entry" aria-label="Entry">
+    <p class="date">Written<br>2 Dec 2026</p>
+    <div class="body"><h1>MDG Contractors Group is a <mark>contractor</mark> in <mark style="--d:.5s">Columbus, Ohio</mark>, reached at <a href="tel:+16142846392">(614) 284-6392</a>.</h1></div>
+  </section>
+  <section class="sec" id="contact" data-head="Contact" aria-labelledby="h-contact">
+    <p class="date">Today<br><time class="today" datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
+    <div class="body">
+      <h2 id="h-contact"><span class="n">1.</span>Contact</h2>
+      <p><b>MDG Contractors Group</b> is a contractor located at <mark>1672 Windsor Ave, Columbus, OH 43219</mark>. It is reached by telephone at <a href="tel:+16142846392">(614) 284-6392</a>. See also: <a href="https://www.google.com/maps/search/?api=1&amp;query=MDG%20Contractors%20Group%201672%20Windsor%20Ave%2C%20Columbus%2C%20OH%2043219" target="_blank" rel="noopener">Get directions</a>; <a href="https://www.facebook.com/102083238436830" target="_blank" rel="noopener">Facebook</a>.</p>
+      <nav class="toc" id="contents" aria-label="Contents">
+        <p class="sc">Contents</p>
+        <ol><li><a href="#entry">Entry</a></li><li><a href="#contact">Contact</a></li><li><a href="#scope">Scope of work</a></li><li><a href="#charges">Schedule of charges</a></li><li><a href="#plate">Plate I</a></li><li><a href="#revision">Revision</a></li></ol>
+      </nav>
+    </div>
+  </section>
+  <section class="sec" id="scope" data-head="Scope of work" aria-labelledby="h-scope">
+    <p class="date">At the site visit<br>date set by phone</p>
+    <div class="body">
+      <h2 id="h-scope"><span class="n">2.</span>Scope of work</h2>
+      <p>The scope of a job is fixed at the site visit. The work typical of a general contractor is tabulated below; <mark>the owner confirms the real list</mark>.</p>
+      <table class="spec">
+        <caption>Table 1. Sample services — the owner confirms the real list.</caption>
+        <thead><tr><th scope="col">Ref.</th><th scope="col">Work</th><th scope="col">Covers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2.1</th><td>Remodeling</td><td>Kitchens, bathrooms, basements</td></tr>
+          <tr><th scope="row">2.2</th><td>Additions</td><td>Rooms, porches, decks</td></tr>
+          <tr><th scope="row">2.3</th><td>Interior finish</td><td>Drywall, paint, trim</td></tr>
+          <tr><th scope="row">2.4</th><td>Flooring</td><td>Tile, wood, laminate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="sec" id="charges" data-head="Schedule of charges" aria-labelledby="h-charges">
+    <p class="date">With the quote<br>date set by phone</p>
+    <div class="body">
+      <h2 id="h-charges"><span class="n">3.</span>Schedule of charges</h2>
+      <p>No charges are published. The clauses below set out how each one is obtained.</p>
+      <ol class="clauses">
+        <li><span><b>Estimates.</b> <mark>Ask for a quote.</mark> Whether a visit carries a charge is stated by phone, before the visit.</span></li>
+        <li><span><b>Labour.</b> Priced per job, once the site is seen. <mark style="--d:.3s">Call for price.</mark></span></li>
+        <li><span><b>Materials.</b> Listed on the quote, item by item. Ask for a quote.</span></li>
+        <li><span><b>Changes.</b> Ask, before work begins, how a change to the scope is priced.</span></li>
+      </ol>
+    </div>
+  </section>
+  <figure class="plate sec-like" id="plate" data-head="Plate I">
+    <div class="eng" role="img" aria-label="Engraving of a gabled house: roof, chimney, two windows and a door, shaded in fine blue lines."><div class="lines"></div></div>
+    <figcaption><b>Plate I.</b> Elevation of a gabled house, engraved for this entry, 2 Dec 2026. A drawing, not a photograph of MDG's work.</figcaption>
+  </figure>
+  <section class="sec" id="revision" data-head="Revision" aria-labelledby="h-rev">
+    <p class="date">Revised<br>when the owner confirms</p>
+    <div class="body">
+      <h2 id="h-rev"><span class="n">4.</span>Revision</h2>
+      <p>This entry is a free preview and is <mark>not live yet</mark>. Its services and its plate are placeholders until the owner replaces them with the real list and pictures of real work.</p>
+    </div>
+  </section>
+  <p class="foot">MDG Contractors Group · 1672 Windsor Ave, Columbus, OH 43219 · <a href="tel:+16142846392">(614) 284-6392</a></p>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Today's date on the rail, from the reader's own clock
+{
+  const el = document.querySelector('.today'), d = new Date();
+  el.dateTime = d.toISOString().slice(0, 10);
+  el.textContent = d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).replace(',', ',');
+}
+// Running heads: the section in view on the left, its page number on the right
+{
+  const secs = [...document.querySelectorAll('[data-head]')], sec = document.querySelector('.rh-sec'), pg = document.querySelector('.rh-pg');
+  const label = i => `p. ${i + 1} of ${secs.length}`;
+  console.assert(label(0) === 'p. 1 of 6' && secs.length === 6, 'running head: six pages');
+  const firstBox = el => el.firstElementChild && getComputedStyle(el).display === 'contents' ? el.firstElementChild : el; // display:contents sections have no box of their own
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const i = secs.findIndex(s => firstBox(s) === e.target);
+    if (e.isIntersecting && i >= 0) { sec.textContent = secs[i].dataset.head; pg.textContent = label(i); }
+  }), {rootMargin: '-15% 0px -70% 0px'});
+  secs.forEach(s => io.observe(firstBox(s)));
+}
+// The highlighter sweeps across the key words of each part as it comes into view
+{
+  const parts = [...document.querySelectorAll('.body')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {threshold: .4});
+  parts.forEach(p => reduce ? p.classList.add('seen') : io.observe(p));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natalias Restaurant · Mexican restaurant · El Paso, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* One enamel pot on a red tablecloth: the surface of the soup, a fall into the pot, the classifieds at the bottom.
+   Pure primaries only: red #FF0000, green #00FF00, blue #0000FF, plus white. White on red only at 24px and up. Unit 8px. */
+:root{--r:#FF0000;--g:#00FF00;--b:#0000FF;--w:#FFFFFF;--u:8px;--bl:'UnifrakturCook','Old English Text MT','Luminari',fantasy,serif;--se:'Times New Roman',Times,serif}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:var(--r);color:var(--b);font:400 17px/1.5 var(--se)}
+h1,h2,p,ol,dl,dd{margin:0}
+h1,h2{font-family:var(--bl);font-weight:700;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--g);outline-offset:2px}
+.note{padding:var(--u) calc(var(--u)*2);background:var(--w);font-size:13px;line-height:1.45}
+.tick{overflow:hidden;white-space:nowrap;background:var(--g);color:var(--b);font:700 28px/1.6 var(--bl);border-block:4px solid var(--b)}
+.tick.red{background:var(--r);color:var(--w)}
+.tick span{display:inline-block;padding-right:1em}
+@media (prefers-reduced-motion:no-preference){.tick span{animation:tk 38s linear infinite}.tick.rev span{animation-direction:reverse}}
+@keyframes tk{to{transform:translateX(-100%)}}
+.olla{position:relative;max-width:1040px;margin:calc(var(--u)*3) auto;padding:0 calc(var(--u)*3)}
+.rim{position:relative;z-index:2;height:32px;background:var(--b);border-radius:16px}
+.ear{position:absolute;top:64px;width:56px;height:96px;border:12px solid var(--b);border-radius:50%}
+.ear.l{left:0}.ear.r{right:0}
+.pot{position:relative;z-index:1;margin:-8px var(--u) 0;background:var(--w);border:8px solid var(--b);border-top:0;border-radius:0 0 50% 50%/0 0 120px 120px;overflow:clip;padding-bottom:120px}
+/* the surface: 3D liquid (re-cut from elements/liquid-3d.html), red with a blue rim light */
+.hero{position:relative;min-height:min(86svh,640px);padding:calc(var(--u)*2);background:repeating-radial-gradient(circle at 60% 40%,var(--r) 0 18px,var(--b) 18px 24px)}
+.liquid{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{position:relative;max-width:560px;display:grid;gap:calc(var(--u)*2);padding:calc(var(--u)*3);background:var(--b);color:var(--w)}
+h1{font-size:clamp(56px,11vw,112px)}
+h1 span{display:block;font-size:.5em}
+.what{font-size:28px;font-family:var(--bl)}
+.call{justify-self:start;display:inline-grid;place-items:center;min-height:48px;padding:0 calc(var(--u)*2);background:var(--g);color:var(--b);font-weight:700;text-decoration:none}
+.sent a{color:var(--g);font-weight:700}
+/* the fall into the pot (re-cut from scr-04) */
+.tun{height:260vh}
+.tun-frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:500px;background:var(--b)}
+.tunnel{--r:300px;--gap:260px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r)*.54);height:var(--gap);margin:calc(var(--gap)/-2) 0 0 calc(var(--r)*-.27);padding:10px;display:grid;align-content:end;opacity:var(--fog,1);border:1px solid var(--b);font:700 13px/1.2 var(--se);text-transform:uppercase;letter-spacing:.06em;overflow:hidden;transform:rotateZ(calc(var(--i)*30deg)) translateY(calc(var(--r)*-1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile::after{content:"";position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,var(--w) 0 1px,transparent 1px 9px)}
+.tile:nth-child(3n+1){background:var(--r);color:var(--w)}
+.tile:nth-child(3n+2){background:var(--b);color:var(--g)}
+.tile:nth-child(3n){background:var(--g);color:var(--b)}
+.tile b{font:700 28px var(--bl);text-transform:none}
+.centre{position:absolute;left:50%;top:50%;width:min(380px,82%);transform:translate(-50%,-50%);padding:calc(var(--u)*2);background:var(--w);border:4px solid var(--r);text-align:center;font:700 28px/1.1 var(--bl)}
+.centre span{display:block;margin-top:var(--u);font:400 13px/1.4 var(--se)}
+/* the classifieds at the bottom of the pot: zoom in to read (re-cut from lay-05) */
+.zoom{padding:calc(var(--u)*4) calc(var(--u)*3) 0;display:grid;gap:calc(var(--u)*2);max-width:800px}
+.view{display:grid;overflow:hidden;min-height:340px;border:4px double var(--b)}
+.lvl{grid-area:1/1;position:relative;padding:calc(var(--u)*3);display:grid;align-content:start;gap:calc(var(--u)*2)}
+.lvl h2{font-size:48px;outline-offset:4px}
+.ad{max-width:52ch}
+.ad b{font-family:var(--bl);font-size:28px}
+.in{font:700 17px var(--se);color:var(--b);background:var(--g);border:0;border-bottom:3px solid var(--b);padding:0 4px;cursor:zoom-in}
+.in::after{content:" ⊕"}
+.lbl{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.ledger{list-style:none;padding:0;border-top:2px solid var(--b);font-variant-numeric:tabular-nums}
+.ledger li{display:flex;gap:var(--u);align-items:baseline;padding:var(--u) 0;border-bottom:1px solid var(--b)}
+.ledger i{flex:1;border-bottom:2px dotted var(--b)}
+.ledger span:first-child{font-size:13px;min-width:2.5ch}
+.classes{display:grid;gap:var(--u)}
+.classes div{display:flex;gap:calc(var(--u)*2);align-items:center;padding:var(--u) 0;border-bottom:1px solid var(--b)}
+.classes dt{font:700 48px/1 var(--bl);color:var(--r);min-width:1.2em}
+.addr{font:700 48px/1 var(--bl)}
+.row{display:flex;flex-wrap:wrap;gap:var(--u);align-items:center}
+.btn{display:inline-grid;place-items:center;min-height:44px;padding:0 calc(var(--u)*2);background:var(--b);color:var(--w);font-weight:700;text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*2)}
+.out{font:700 17px var(--se);min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--b);background:var(--w);color:var(--b);cursor:zoom-out}
+.out[aria-disabled=true]{opacity:.45;cursor:default}
+.where{font-size:13px}
+.foot{padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*4);color:var(--w);font:700 28px/1.3 var(--bl);text-align:center}
+@media (max-width:599px){.tunnel{--r:180px;--gap:200px}.lvl{padding:calc(var(--u)*2)}.lvl h2,.addr{font-size:40px}.olla{padding:0 var(--u)}.ear{top:72px;width:40px;height:80px;border-width:10px}}
+@media (prefers-reduced-motion:reduce){.tun{height:auto}.tun-frame{position:relative;height:560px}}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for Natalias Restaurant. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="tick" aria-hidden="true"><span>Natalias Restaurant ✶ Mexican restaurant ✶ El Paso, Texas ✶ (915) 300-0444 ✶</span><span>Natalias Restaurant ✶ Mexican restaurant ✶ El Paso, Texas ✶ (915) 300-0444 ✶</span></div>
+<div class="olla">
+  <div class="rim" aria-hidden="true"></div>
+  <span class="ear l" aria-hidden="true"></span><span class="ear r" aria-hidden="true"></span>
+  <div class="pot">
+    <header class="hero">
+      <canvas class="liquid" aria-hidden="true"></canvas>
+      <div class="card">
+        <h1>Natalias <span>Restaurant</span></h1>
+        <p class="what">Mexican restaurant · El Paso, TX</p>
+        <a class="call" href="tel:+19153000444">Call (915) 300-0444</a>
+        <nav class="sent" aria-label="Sections">Zoom into <a href="#plates">the plates</a>, <a href="#seats">the seats</a> or <a href="#find">the address on Delta Dr</a>, or read <a href="#ad">the classifieds</a> from the top.</nav>
+      </div>
+    </header>
+    <div class="tick red rev" aria-hidden="true"><span>1017 E Delta Dr ✶ El Paso, TX 79901 ✶ Sample menu, the owner confirms ✶</span><span>1017 E Delta Dr ✶ El Paso, TX 79901 ✶ Sample menu, the owner confirms ✶</span></div>
+    <section class="tun" aria-label="A fall into the pot; scroll on to the classifieds">
+      <div class="tun-frame">
+        <div class="tunnel" aria-hidden="true"></div>
+        <p class="centre">Into the pot<span>Scroll on, faster if you like: the walls stretch. The classifieds wait at the bottom.</span></p>
+      </div>
+    </section>
+    <div class="tick" aria-hidden="true"><span>Classifieds ✶ Plates ✶ Seats ✶ Delta Dr ✶ Call (915) 300-0444 ✶</span><span>Classifieds ✶ Plates ✶ Seats ✶ Delta Dr ✶ Call (915) 300-0444 ✶</span></div>
+    <section class="zoom" id="classifieds" aria-label="Classifieds">
+      <div class="view">
+        <section class="lvl" id="ad" aria-labelledby="h-ad">
+          <h2 id="h-ad" tabindex="-1">Classifieds</h2>
+          <p class="ad"><b>Found —</b> one Mexican restaurant at 1017 E Delta Dr, El Paso. Hungry parties inquire within. Ask about the <button type="button" class="in" data-to="1">plates</button>.</p>
+          <p class="lbl">Each green word zooms in one level closer.</p>
+        </section>
+        <section class="lvl" id="plates" aria-labelledby="h-plates">
+          <h2 id="h-plates" tabindex="-1">For sale: plates</h2>
+          <p class="lbl">Sample services — the owner confirms the real list</p>
+          <ol class="ledger">
+            <li><span>01</span><b>Tacos</b><i></i><span>Call for price</span></li>
+            <li><span>02</span><b>Enchiladas</b><i></i><span>Call for price</span></li>
+            <li><span>03</span><b>Chiles rellenos</b><i></i><span>Call for price</span></li>
+            <li><span>04</span><b>Menudo</b><i></i><span>Call for price</span></li>
+            <li><span>05</span><b>Combination plates</b><i></i><span>Call for price</span></li>
+          </ol>
+          <p class="ad">Every plate is eaten in one of three <button type="button" class="in" data-to="2">seats</button>.</p>
+        </section>
+        <section class="lvl" id="seats" aria-labelledby="h-seats">
+          <h2 id="h-seats" tabindex="-1">Seats available</h2>
+          <p class="lbl">Sample classes — the owner confirms them</p>
+          <dl class="classes">
+            <div><dt>F</dt><dd><b>First class.</b> A table inside. Call for price.</dd></div>
+            <div><dt>B</dt><dd><b>Business.</b> Takeout, eaten wherever you like. Call for price.</dd></div>
+            <div><dt>C</dt><dd><b>Charter.</b> Food for a party. Ask for a quote.</dd></div>
+          </dl>
+          <p class="ad">Boarding at the <button type="button" class="in" data-to="3">address</button>.</p>
+        </section>
+        <section class="lvl" id="find" aria-labelledby="h-find">
+          <h2 id="h-find" tabindex="-1">Where</h2>
+          <p class="addr">1017 E Delta Dr<br>El Paso, TX 79901</p>
+          <p class="row">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Natalias%20Restaurant%201017%20E%20Delta%20Dr%2C%20El%20Paso%2C%20TX%2079901" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn" href="tel:+19153000444">Call (915) 300-0444</a>
+            <a href="https://www.facebook.com/111532055302493" target="_blank" rel="noopener">Facebook</a>
+          </p>
+          <p class="lbl">No photos yet: the pot and the soup are drawn. The owner adds real pictures.</p>
+        </section>
+      </div>
+      <div class="bar"><button type="button" class="out" aria-disabled="true">Zoom out</button><span class="where" aria-live="polite">Level 1 of 4: Classifieds</span></div>
+    </section>
+  </div>
+</div>
+<div class="tick red" aria-hidden="true"><span>Natalias Restaurant ✶ 1017 E Delta Dr ✶ (915) 300-0444 ✶</span><span>Natalias Restaurant ✶ 1017 E Delta Dr ✶ (915) 300-0444 ✶</span></div>
+<p class="foot">Natalias Restaurant · El Paso</p>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The surface of the soup: one model of the 3D liquid, ripples in a red gel lit blue at the rim
+{
+  const FRAG = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+vec2 hs(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(hs(i),f),dot(hs(i+vec2(1.,0.)),f-vec2(1.,0.)),u.x),mix(dot(hs(i+vec2(0.,1.)),f-vec2(0.,1.)),dot(hs(i+vec2(1.,1.)),f-vec2(1.,1.)),u.x),u.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float field(vec2 p){float h=0.;for(int i=0;i<3;i++){float fi=float(i);vec2 c=.6*vec2(sin(t*.3+fi*2.1),cos(t*.25+fi*1.7));float d=length(p-c);h+=.22*sin(d*14.-t*2.)/(1.+d*5.);}return h+.12*fb(p*.8+.05*t);}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;vec2 p=uv*1.35+(m-.5)*.25;float e=1.5/r.y;
+float h=field(p),hx=field(p+vec2(e,0.)),hy=field(p+vec2(0.,e));vec3 n=normalize(vec3(h-hx,h-hy,e));
+vec3 L=normalize(vec3(-.5,.6,.8));float fr=pow(1.-clamp(n.z,0.,1.),2.),dif=max(dot(n,L),0.),sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),60.);
+vec3 col=vec3(1.,0.,0.)*(.3+.7*dif)*(1.-.35*fr)+vec3(0.,0.,1.)*fr*.6+vec3(sp*.7);
+gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(.9)),1.);}`;
+  const cv = document.querySelector('.liquid'), gl = cv.getContext('webgl', {antialias: false});
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl && gl.createProgram();
+  if (prog) { gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); }
+  if (prog && gl.getProgramParameter(prog, gl.LINK_STATUS)) { // without WebGL the striped CSS rings behind the canvas stand in
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const ur = gl.getUniformLocation(prog, 'r'), ut = gl.getUniformLocation(prog, 't'), um = gl.getUniformLocation(prog, 'm');
+    let mouse = [.5, .5], sm = [.5, .5], raf = 0, on = false;
+    const t0 = performance.now();
+    cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; });
+    const draw = now => {
+      raf = 0;
+      const w = Math.max(1, Math.round(cv.clientWidth * .6)), h = Math.max(1, Math.round(cv.clientHeight * .6));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      sm = sm.map((s, i) => s + (mouse[i] - s) * .04);
+      gl.viewport(0, 0, w, h); gl.uniform2f(ur, w, h); gl.uniform1f(ut, reduce ? 20 : 20 + (now - t0) / 1000); gl.uniform2f(um, sm[0], sm[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (on && !reduce) raf = requestAnimationFrame(draw);
+    };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (!raf) raf = requestAnimationFrame(draw); }).observe(cv);
+    addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(draw); });
+  }
+}
+// The fall into the pot: rings of tiles fly past as the page scrolls; speed stretches them into streaks
+{
+  const track = document.querySelector('.tun'), frame = track.querySelector('.tun-frame'), tunnel = track.querySelector('.tunnel');
+  const WORDS = ['Tacos', 'Enchiladas', 'Menudo', 'Delta Dr', 'Se busca hambre', 'El Paso', 'Chiles rellenos', 'Sample menu'], BIG = ['1017', '915', '79901', 'TX'];
+  const RINGS = 12, SIDES = 12, rings = [];
+  for (let k = 0; k < RINGS; k++) {
+    const ring = document.createElement('div'); ring.className = 'ring';
+    for (let i = 0; i < SIDES; i++) {
+      const t = document.createElement('div'), n = k * SIDES + i;
+      t.className = 'tile'; t.style.setProperty('--i', i);
+      t.innerHTML = i % 3 === 0 ? `<b>${BIG[n % BIG.length]}</b>` : WORDS[n % WORDS.length];
+      ring.append(t);
+    }
+    tunnel.append(ring); rings.push(ring);
+  }
+  const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap)); // a ring that passes the eye goes to the far end
+  console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'tunnel: rings wrap');
+  const place = (cam, stretch) => {
+    const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+    tunnel.style.setProperty('--stretch', stretch.toFixed(3));
+    tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+    rings.forEach((ring, k) => { const z = depth(k, cam, gap) + gap * .3; ring.style.transform = `translateZ(${z}px)`; ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3)); });
+  };
+  if (reduce) place(0, 1);
+  else {
+    let on = false, raf = 0, lastCam = null, stretch = 1, v = 0;
+    const tick = () => {
+      const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      const cam = p * 6000, d = lastCam === null ? 0 : Math.abs(cam - lastCam); lastCam = cam;
+      v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; stretch = Math.max(1, Math.min(2.5, stretch + v));
+      place(cam, stretch);
+      raf = on && (d > .1 || stretch > 1.002 || Math.abs(v) > .002) ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(tick); }, {passive: true});
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastCam = null; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(track);
+  }
+}
+// The classifieds: each green word zooms the page into itself; the hero sentence lands on a level directly
+{
+  const root = document.querySelector('.zoom'), levels = [...root.querySelectorAll('.lvl')], out = root.querySelector('.out'), where = root.querySelector('.where');
+  console.assert([...root.querySelectorAll('[data-to]')].every(b => levels[+b.dataset.to] && b.closest('.lvl') === levels[b.dataset.to - 1]), 'zoom: each zoom word opens the next level');
+  const k = 4, origins = [];
+  let level = 0, busy = false;
+  levels.forEach((l, i) => { l.hidden = i > 0; });
+  const go = (to, origin, instant) => {
+    if (busy || to < 0 || to === level) return;
+    const from = levels[level], next = levels[to], deeper = to > level;
+    level = to;
+    out.setAttribute('aria-disabled', to === 0);
+    where.textContent = `Level ${to + 1} of ${levels.length}: ${next.querySelector('h2').textContent}`;
+    next.hidden = false;
+    const done = () => { const keep = root.contains(document.activeElement) || document.activeElement === document.body; from.hidden = true; busy = false; if (keep) next.querySelector('h2').focus(); };
+    if (reduce || instant) return done();
+    busy = true;
+    from.style.transformOrigin = next.style.transformOrigin = origin;
+    next.animate([{transform: `scale(${deeper ? 1 / k : k})`, opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 480, easing: 'ease-out'});
+    const a = from.animate([{transform: 'scale(1)', opacity: 1}, {transform: `scale(${deeper ? k : 1 / k})`, opacity: 0}], {duration: 480, easing: 'ease-in', fill: 'forwards'});
+    a.onfinish = () => { done(); a.cancel(); };
+  };
+  root.querySelector('.view').addEventListener('click', e => {
+    const b = e.target.closest('.in');
+    if (!b) return;
+    const to = +b.dataset.to;
+    origins[to] = `${b.offsetLeft + b.offsetWidth / 2}px ${b.offsetTop + b.offsetHeight / 2}px`;
+    go(to, origins[to]);
+  });
+  const back = () => level > 0 && go(level - 1, origins[level] || 'center');
+  out.addEventListener('click', back);
+  root.addEventListener('keydown', e => { if (e.key === 'Escape' && level > 0) { e.preventDefault(); back(); } });
+  const land = hash => { const i = levels.findIndex(l => '#' + l.id === hash); if (i >= 0) go(i, 'center', true); return i; };
+  document.querySelector('.sent').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    const i = land(a.hash); if (i < 0) return;
+    e.preventDefault(); history.replaceState(null, '', a.hash);
+    root.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+    levels[i].querySelector('h2').focus({preventScroll: true});
+  });
+  if (land(location.hash) > 0) root.scrollIntoView();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Kitchen and Bar · Bar &amp; grill in El Paso, TX</title>
+<meta name="description" content="Texas Kitchen and Bar, a bar and grill at 912 Texas Ave, El Paso, TX 79901. Call (915) 255-7677.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* A night out written as a recipe: the ingredients are a form, the method is the contents, and the cooking is a chat with the kitchen, sloping down the pass like tickets on the rail. Pastel candy, neon tubes. */
+:root{--ground:#E4D7FF;--pink:#FFC2DE;--mint:#B9F0D7;--ink:#2A1F3D;--u:8px;
+  --neon:Monoton,'Rockwell Extra Bold','Arial Black',sans-serif;--body:ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 var(--body);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);font:13px/1.4 var(--body);background:var(--mint)}
+/* hero: ingredients (a form) and method (the contents) */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:calc(var(--u)*3) calc(var(--u)*6);max-width:1200px;margin:0 auto;padding:calc(var(--u)*4) calc(var(--u)*3)}
+.head{grid-column:1/-1;display:grid;gap:var(--u)}
+.word{position:relative;isolation:isolate;margin:0;font:400 clamp(40px,7.4vw,96px)/1.05 var(--neon);word-spacing:.25em;text-wrap:balance}
+.word .ch{position:absolute;inset:0;z-index:-1;mix-blend-mode:multiply;pointer-events:none}
+.word .a{color:#FF8FC4;transform:translate(-4px,2px)}
+.word .b{color:#6FDDB0;transform:translate(4px,-2px)}
+@media (prefers-reduced-motion:no-preference){.word .a{animation:jit 3.6s steps(1) infinite}.word .b{animation:jit 3.6s steps(1) infinite -1.4s}}
+@keyframes jit{0%,84%,100%{clip-path:inset(0);translate:0 0}86%{clip-path:inset(18% 0 58% 0);translate:-8px 0}89%{clip-path:inset(62% 0 12% 0);translate:7px 0}92%{clip-path:inset(38% 0 40% 0);translate:-4px 0}}
+.what{margin:0;font:700 24px var(--body)}
+.call,.btn{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 calc(var(--u)*2.5);background:var(--ink);color:var(--ground);font:700 17px var(--body);text-decoration:none;border:0;border-radius:24px;cursor:pointer}
+.card{padding:calc(var(--u)*3);background:var(--pink);border:3px solid var(--ink)}
+.card h2{margin:0 0 var(--u);font:400 24px var(--neon)}
+form{display:grid;gap:calc(var(--u)*2)}
+label{display:grid;gap:4px;font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase}
+input,select{font:700 24px var(--body);min-height:48px;padding:0 var(--u);color:var(--ink);background:var(--ground);border:2px solid var(--ink);border-radius:0}
+.small{margin:0;font:13px/1.45 var(--body)}
+.toc h2{font:400 24px var(--neon)}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.toc li{counter-increment:s;border-top:2px solid var(--ink)}
+.toc li:last-child{border-bottom:2px solid var(--ink)}
+.toc a{display:flex;align-items:center;gap:calc(var(--u)*2);padding:var(--u) 0;font:700 24px/1.2 var(--body);text-decoration:none}
+.toc a::before{content:counter(s);font:400 64px/1 var(--neon);min-width:1.1em}
+.toc a:hover span{text-decoration:underline}
+.toc p{margin:var(--u) 0 0}
+/* the chat transcript, laid on a slope (lay-09), tilting into a floor as you scroll (scr-01) */
+.track{position:relative;height:320vh}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 8%}
+.page{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(980px,92%);transform-origin:50% 0;will-change:transform}
+.chat{--n:7;--w:min(460px,82%);margin:0;padding:0;list-style:none;display:grid;gap:calc(var(--u)*2)}
+.chat>li{width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / (var(--n) - 1));padding:calc(var(--u)*1.5) calc(var(--u)*2);border:2px solid var(--ink);border-radius:20px 20px 20px 4px;background:var(--pink)}
+.chat>li.you{background:var(--mint);border-radius:20px 20px 4px 20px}
+.chat b.who{display:block;font:700 13px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.chat p{margin:4px 0 0}
+.tag{display:inline-block;margin-top:var(--u);padding:2px 6px;font:700 13px var(--body);background:var(--ground)}
+/* notes clipped to a line, at angles */
+.wire{margin:calc(var(--u)*2) 0 var(--u);padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 var(--u);border-top:3px solid var(--ink)}
+.wire li{position:relative;margin-top:14px;padding:calc(var(--u)*1.5) var(--u) var(--u);background:var(--ground);border:2px solid var(--ink);font:700 17px var(--body);transform:rotate(var(--a));transform-origin:50% -14px}
+.wire li::before{content:"";position:absolute;left:50%;top:-20px;width:10px;height:24px;margin-left:-5px;background:var(--ink);border-radius:2px}
+/* fee schedule */
+.fees{width:100%;margin-top:var(--u);border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fees caption{text-align:left;font:700 13px var(--body);padding-bottom:4px}
+.fees th,.fees td{padding:6px var(--u);border-bottom:1px solid var(--ink);text-align:left}
+.fees th{font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+.fees td:last-child,.fees th:last-child{text-align:right}
+.fees tfoot td{font-weight:700;border-bottom:3px double var(--ink)}
+/* find */
+.find{display:grid;gap:calc(var(--u)*2);max-width:1200px;margin:0 auto;padding:calc(var(--u)*6) calc(var(--u)*3) calc(var(--u)*8)}
+.find h2{margin:0;font:400 clamp(24px,4vw,40px)/1.1 var(--neon)}
+.addr{margin:0;font:700 24px/1.3 var(--body)}
+.row{display:flex;flex-wrap:wrap;gap:var(--u)}
+.btn.ghost{background:var(--mint);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media (max-width:799px){.hero{grid-template-columns:1fr;padding:calc(var(--u)*3) calc(var(--u)*2)}.toc a{font-size:17px}.toc a::before{font-size:40px}.page{width:94%}.chat{--w:88%}}
+@media (prefers-reduced-motion:reduce){.track{height:auto!important}.frame{position:static;height:auto;padding:calc(var(--u)*6) 0}.page{position:static;transform:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Texas Kitchen and Bar. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="hero" id="top">
+  <div class="head">
+    <h1 class="word"><span>Texas Kitchen and Bar</span><span class="ch a" aria-hidden="true">Texas Kitchen and Bar</span><span class="ch b" aria-hidden="true">Texas Kitchen and Bar</span></h1>
+    <p class="what">Bar &amp; grill · El Paso, TX</p>
+    <a class="call" href="tel:+19152557677">Call (915) 255-7677</a>
+  </div>
+  <form class="card" id="order" aria-labelledby="ing">
+    <h2 id="ing">Ingredients</h2>
+    <label>Table for <input type="number" name="n" min="1" max="12" value="2" inputmode="numeric"></label>
+    <label>Craving <select name="crave"><option value="burger">Burgers</option><option value="wings">Wings</option><option value="nachos">Nachos</option></select></label>
+    <button class="btn" type="submit">Start the recipe →</button>
+    <p class="small">Already filled in. <a href="#method">Skip to the method</a>.</p>
+  </form>
+  <nav class="toc" id="method" aria-labelledby="meth">
+    <h2 id="meth" class="card" style="padding:var(--u) calc(var(--u)*2);display:inline-block;background:var(--mint)">Method</h2>
+    <ol>
+      <li><a href="#chat"><span>Talk it over with the kitchen</span></a></li>
+      <li><a href="#rail"><span>Pick a note off the rail</span></a></li>
+      <li><a href="#fees"><span>Check the fee schedule</span></a></li>
+      <li><a href="#find"><span>Find the table at 912 Texas Ave</span></a></li>
+    </ol>
+    <p class="small">Serves: however many you put in the ingredients.</p>
+  </nav>
+</header>
+
+<section class="track" id="chat" aria-label="Step 1: the chat with the kitchen">
+  <div class="frame">
+    <div class="page">
+      <ol class="chat">
+        <li style="--i:0"><b class="who">Kitchen</b><p>Step 1. Take one table at 912 Texas Ave. Add <span class="n">2</span> hungry people. Let rest until the menu arrives.</p></li>
+        <li class="you" style="--i:1"><b class="who">You</b><p id="said">Table for 2. We’re craving burgers.</p></li>
+        <li style="--i:2" id="rail"><b class="who">Kitchen</b><p>Step 2. Pick a note off the rail.</p>
+          <ul class="wire"><li style="--a:-6deg">Burgers</li><li style="--a:4deg">Wings</li><li style="--a:-3deg">Nachos</li><li style="--a:6deg">Drinks at the bar</li></ul>
+          <span class="tag">Sample services — the owner confirms the real list</span></li>
+        <li class="you" style="--i:3"><b class="who">You</b><p>And what does that come to?</p></li>
+        <li style="--i:4" id="fees"><b class="who">Kitchen</b><p>Step 3. Check the fee schedule. Season to taste.</p>
+          <table class="fees"><caption>Fee schedule · Sample prices — not real</caption>
+            <thead><tr><th>Item</th><th>Unit</th><th>Fee</th></tr></thead>
+            <tbody><tr><td>Burger</td><td>each</td><td>$12</td></tr><tr><td>Wings</td><td>basket</td><td>$14</td></tr><tr><td>Nachos</td><td>plate</td><td>$10</td></tr><tr><td>Draft beer</td><td>glass</td><td>$5</td></tr></tbody>
+            <tfoot><tr><td colspan="2" id="ex-l">Example for 2: 2 × burger + 2 × draft beer</td><td id="ex">$34</td></tr></tfoot>
+          </table></li>
+        <li class="you" style="--i:5"><b class="who">You</b><p>How do we get there?</p></li>
+        <li style="--i:6"><b class="who">Kitchen</b><p>Step 4. Call ahead, follow the map, and serve hot at 912 Texas Ave. <a href="#find">Directions below</a>.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find" aria-labelledby="find-h">
+  <h2 id="find-h">Step 4 · Serve</h2>
+  <p class="addr">912 Texas Ave<br>El Paso, TX 79901</p>
+  <div class="row">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Texas%20Kitchen%20and%20Bar%20912%20Texas%20Ave%2C%20El%20Paso%2C%20TX%2079901" target="_blank" rel="noopener">Get directions</a>
+    <a class="btn ghost" href="tel:+19152557677">(915) 255-7677</a>
+    <a class="btn ghost" href="https://www.facebook.com/721314974552107" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <p class="small"><a href="#top">Back to the recipe</a></p>
+</section>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+// the ingredients drive the chat and the worked example in the fee schedule
+const FEE = {burger: 12, wings: 14, nachos: 10, draft: 5}, ITEM = {burger: 'burger', wings: 'wings basket', nachos: 'nachos plate'}, CRAVE = {burger: 'burgers', wings: 'wings', nachos: 'nachos'};
+const example = (n, crave) => n * (FEE[crave] + FEE.draft);
+console.assert(example(2, 'burger') === 34 && example(3, 'wings') === 57 && example(1, 'nachos') === 15, 'fee schedule example adds up');
+const form = $('#order');
+const fill = () => {
+  const n = Math.max(1, Math.min(12, Math.round(+form.n.value) || 2)), c = form.crave.value;
+  document.querySelectorAll('.n').forEach(el => el.textContent = n);
+  $('#said').textContent = `Table for ${n}. ${n > 1 ? 'We’re' : 'I’m'} craving ${CRAVE[c]}.`;
+  $('#ex-l').textContent = `Example for ${n}: ${n} × ${ITEM[c]} + ${n} × draft beer`;
+  $('#ex').textContent = '$' + example(n, c);
+};
+fill();
+
+// the transcript lies back into a floor and stands up again at the end (scr-01)
+const track = $('#chat'), frame = track.querySelector('.frame'), page = track.querySelector('.page');
+const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+const tilt = p => 38 * ease(clamp(p / .2)) * (1 - ease(clamp((p - .8) / .2)));
+console.assert(tilt(0) === 0 && tilt(1) === 0 && Math.abs(tilt(.5) - 38) < 1e-9, 'tilt: flat at both ends');
+const span = () => track.offsetHeight - frame.offsetHeight;
+const travelFor = p => p * Math.max(0, page.offsetHeight - frame.offsetHeight * .45);
+let draw = () => {};
+if (!reduce) {
+  let raf = 0;
+  const size = () => { track.style.height = page.offsetHeight + innerHeight * 1.2 + 'px'; };
+  draw = () => {
+    raf = 0;
+    const r = track.getBoundingClientRect(), H = frame.offsetHeight, s = span(), p = s > 0 ? clamp(-r.top / s) : 0, pivot = H * .62;
+    page.style.transform = `translateY(${pivot}px) rotateX(${tilt(p)}deg) translateY(${H * .2 - pivot - travelFor(p)}px)`;
+  };
+  // one transform per frame while scrolling; nothing runs at rest
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, {passive: true});
+  addEventListener('resize', () => { size(); draw(); });
+  size(); draw();
+  // links into the transcript land where that message reads near the top of the floor
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#chat"],a[href="#rail"],a[href="#fees"]');
+    if (!a) return;
+    e.preventDefault();
+    const el = $(a.hash), H = frame.offsetHeight, top = el === track ? 0 : el.offsetTop - H * .05;
+    const p = clamp(top / Math.max(1, page.offsetHeight - H * .45));
+    scrollTo({top: track.offsetTop + p * span(), behavior: 'smooth'});
+  });
+}
+form.addEventListener('submit', e => { e.preventDefault(); fill(); scrollTo({top: track.offsetTop, behavior: reduce ? 'auto' : 'smooth'}); });
+</script>
+</body>
+</html>

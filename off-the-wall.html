@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off The Wall · Party and event planning · Orlando, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* A party, broadcast live like a match and seen through a thermal camera: the hot spots are the decor.
+   One screen. Flip channels; the match clock along the bottom runs off both edges. */
+:root{--bg:#14021F;--ink:#FFF3D9;--hot:#FF8A1F;--mag:#E0249A;--u:8px;
+  --comic:'Comic Neue','Comic Sans MS','Chalkboard SE',cursive;--times:'Times New Roman',Times,'Liberation Serif',serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.45 var(--comic)}
+h1,h2,p{margin:0}
+a{color:var(--hot);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--bg);font-size:14px}
+.js body{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+
+.side{display:grid;gap:calc(1.5*var(--u));padding:calc(2*var(--u)) calc(2*var(--u)) var(--u);align-content:start}
+/* tex-04 re-cut: the name splits into magenta and orange channels; it jitters only on a channel change */
+h1{position:relative;font:700 36px/1 var(--times);letter-spacing:.01em}
+h1 .ch{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+h1 .a{color:var(--mag);transform:translateX(-3px)}
+h1 .b{color:var(--hot);transform:translateX(3px)}
+.jit h1 .ch{animation:jit .4s steps(4)}
+@keyframes jit{0%{clip-path:inset(10% 0 60% 0);translate:-6px 0}33%{clip-path:inset(55% 0 20% 0);translate:7px 0}66%{clip-path:inset(30% 0 40% 0);translate:-4px 0}100%{clip-path:inset(0);translate:0}}
+.what{font:italic 22px/1.2 var(--times)}
+.call{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 calc(2*var(--u));background:var(--hot);color:var(--bg);font:700 17px var(--comic);text-decoration:none}
+
+/* the remote: a channel number on a spinning reel, flip up or down */
+.remote{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(1.5*var(--u))}
+.chno{display:flex;align-items:center;gap:4px;padding:0 var(--u);border:2px solid var(--ink);font:700 36px/1 var(--times);font-variant-numeric:tabular-nums;height:52px}
+.chno small{font-size:14px;margin-right:4px}
+.reel{display:inline-block;height:1em;overflow:hidden}
+.strip{display:flex;flex-direction:column}
+.strip span{height:1em;line-height:1}
+.remote button{min-width:44px;min-height:44px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 17px var(--comic);cursor:pointer}
+.chans{display:flex;flex-wrap:wrap;gap:4px var(--u);margin:0;padding:0;list-style:none;font:14px var(--times)}
+.chans a{display:inline-block;padding:10px 4px;color:var(--ink)}
+.chans a[aria-current=true]{color:var(--hot);font-weight:700}
+
+/* the screen: one panel at a time, swapped in place; a thermal viewfinder's corner marks */
+.screen{position:relative;display:grid;min-height:0;margin:0 calc(2*var(--u)) var(--u);border:2px solid var(--ink);
+  background:linear-gradient(var(--ink),var(--ink)) 6px 6px/18px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 6px 6px/2px 18px no-repeat,
+  linear-gradient(var(--ink),var(--ink)) right 6px bottom 6px/18px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right 6px bottom 6px/2px 18px no-repeat}
+.panel{grid-area:1/1;min-height:0;overflow:auto;padding:calc(3*var(--u)) calc(2*var(--u));display:grid;gap:calc(2*var(--u));align-content:start;scrollbar-color:var(--hot) var(--bg)}
+.panel[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kick{font:italic 14px var(--times);letter-spacing:.06em;color:var(--hot)}
+h2{font:700 36px/1.05 var(--times);text-wrap:balance}
+.cast{font-size:22px;font-weight:700;max-width:40ch;text-wrap:pretty}
+.label{justify-self:start;padding:2px var(--u);border:1px solid var(--mag);font:italic 14px var(--times)}
+form{display:grid;gap:calc(2*var(--u));max-width:420px}
+label{display:grid;gap:4px;font:700 14px var(--times);letter-spacing:.06em;text-transform:uppercase}
+select,input{font:700 22px var(--comic);min-height:48px;padding:0 var(--u);background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center}
+.go button{min-height:48px;padding:0 calc(3*var(--u));background:var(--hot);color:var(--bg);border:0;font:700 22px var(--comic);cursor:pointer}
+.fine{font-size:14px;max-width:52ch}
+
+/* the board: specimens pinned up, each with a typed slip */
+.pinned{display:flex;flex-wrap:wrap;gap:calc(3*var(--u)) calc(2*var(--u));margin:0;padding:calc(2*var(--u)) 0 0;list-style:none}
+.pinned li{position:relative;width:150px;display:grid;gap:var(--u);justify-items:center;text-align:center}
+.pinned li:nth-child(even){margin-top:calc(3*var(--u))}
+.pinned li::before{content:'';position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}
+.pinned svg{width:96px;height:96px}
+.slip{padding:4px var(--u);background:var(--ink);color:var(--bg);font:14px/1.3 var(--times)}
+.slip i{display:block}
+
+table{border-collapse:collapse;width:100%;max-width:520px;font-variant-numeric:tabular-nums}
+td,th{padding:var(--u) 4px;border-bottom:1px dashed #FFF3D966;text-align:left;font-weight:400}
+td:last-child,th:last-child{text-align:right;font-family:var(--times);font-size:22px}
+tfoot th,tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700}
+.addr{font:italic 22px/1.3 var(--times)}
+
+/* the match clock: minutes -30 to 120, the current channel centred, both ends off the screen */
+.clock{--ppm:9px;position:relative;height:72px;overflow:hidden;border-top:2px solid var(--ink)}
+.track{position:absolute;top:0;left:50%;width:calc(150 * var(--ppm));height:100%;transform:translateX(calc(-1 * (var(--m,0) + 30) * var(--ppm)));transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(5 * var(--ppm))) 0 0/100% 10px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 10px/100% 2px no-repeat}
+.track a{position:absolute;top:18px;left:calc((var(--at) + 30) * var(--ppm));transform:translateX(-50%);white-space:nowrap;padding:6px var(--u);color:var(--ink);font:italic 14px var(--times);text-decoration:none}
+.track a b{font:700 17px var(--comic);font-style:normal;margin-right:4px}
+.track a[aria-current=true]{background:var(--hot);color:var(--bg)}
+.now{position:absolute;left:50%;top:0;width:2px;height:16px;background:var(--hot)}
+@media (min-width:900px){
+  .js body{grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .notice{grid-column:1/-1}.clock{grid-column:1/-1;--ppm:14px}
+  .side{padding:calc(4*var(--u)) calc(3*var(--u));gap:calc(3*var(--u))}
+  h1{font-size:56px}.screen{margin:calc(3*var(--u)) calc(3*var(--u)) calc(3*var(--u)) 0}
+  .panel{padding:calc(5*var(--u)) calc(5*var(--u))}h2{font-size:56px}}
+@media (prefers-reduced-motion:reduce){.track{transition:none}.jit h1 .ch{animation:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Off The Wall. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="side">
+  <h1><span class="real">OFF THE WALL</span><span class="ch a" aria-hidden="true">OFF THE WALL</span><span class="ch b" aria-hidden="true">OFF THE WALL</span></h1>
+  <p class="what">Party &amp; event planning · Orlando, FL</p>
+  <a class="call" href="tel:+13105674079">Call (310) 567-4079</a>
+  <nav class="remote" aria-label="Channels">
+    <p class="chno" aria-hidden="true"><small>CH</small><span class="reel"><span class="strip"><span>0</span></span></span><span class="reel"><span class="strip" id="units"></span></span></p>
+    <button type="button" data-flip="-1" aria-label="Previous channel">▲</button>
+    <button type="button" data-flip="1" aria-label="Next channel">▼</button>
+    <ul class="chans">
+      <li><a href="#ch1">01 Pre-game</a></li><li><a href="#ch2">02 The board</a></li><li><a href="#ch3">03 Menu</a></li><li><a href="#ch4">04 Find us</a></li>
+    </ul>
+  </nav>
+  <p class="sr" id="tuned" aria-live="polite"></p>
+</div>
+
+<main class="screen">
+  <section class="panel" id="ch1" aria-labelledby="h-1">
+    <p class="kick">Channel 01 · Pre-game</p>
+    <h2 id="h-1">Before kick-off: what are you throwing?</h2>
+    <form id="pre">
+      <label>Party <select name="kind"><option>birthday</option><option>quinceañera</option><option>baby shower</option><option>wedding</option><option>company party</option></select></label>
+      <label>Guests <input name="guests" type="number" inputmode="numeric" min="1" max="2000" value="50"></label>
+      <p class="go"><button type="submit">Go live →</button><a href="#ch2">Skip the pre-game</a></p>
+    </form>
+    <p class="fine">Already filled in for you. Nothing is sent anywhere: the answers only set up the commentary.</p>
+  </section>
+
+  <section class="panel" id="ch2" aria-labelledby="h-2">
+    <p class="kick">Channel 02 · Live from the board</p>
+    <h2 id="h-2">The board</h2>
+    <p class="cast" id="cast">AND WE'RE LIVE in Orlando! A birthday for 50 guests — and Off The Wall walks up to the board!</p>
+    <p class="label">Sample services — the owner confirms the real list</p>
+    <ul class="pinned">
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="14" width="56" height="76" rx="4" fill="url(#therm)"/><rect x="38" y="8" width="24" height="12" rx="3" fill="#FFF3D9"/></svg><p class="slip"><i>Planna completa</i>Event planning</p></li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="url(#therm)"><circle cx="20" cy="70" r="14"/><circle cx="32" cy="46" r="15"/><circle cx="50" cy="30" r="16"/><circle cx="68" cy="46" r="15"/><circle cx="80" cy="70" r="14"/></g></svg><p class="slip"><i>Balloonia arcuata</i>Balloon garlands &amp; arches</p></li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12h76v80H12z" fill="url(#therm)"/><path d="M12 12h76c0 14-12 20-19 20S50 18 50 18s-12 14-19 14S12 26 12 12z" fill="#14021F"/></svg><p class="slip"><i>Murus photographicus</i>Backdrops &amp; photo walls</p></li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="url(#therm)"><circle cx="34" cy="26" r="12"/><circle cx="54" cy="18" r="12"/><circle cx="70" cy="32" r="12"/><path d="M32 52h36l-8 40H40z"/></g></svg><p class="slip"><i>Centrum mensae</i>Tables &amp; centerpieces</p></li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 22q46 26 92 0" stroke="#FFF3D9" stroke-width="2" fill="none"/><g fill="url(#therm)"><path d="M10 26l14 30 8-24z"/><path d="M38 34l12 32 12-32z"/><path d="M68 32l8 24 14-30z"/></g></svg><p class="slip"><i>Thema festiva</i>Themed setups</p></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="ch3" aria-labelledby="h-3">
+    <p class="kick">Channel 03 · Half-time</p>
+    <h2 id="h-3">The half-time menu</h2>
+    <p class="cast">It's half-time, folks, and here's the menu — every price on it is a practice number!</p>
+    <p class="label">Sample prices — not real. Ask for a quote.</p>
+    <table id="menu">
+      <thead><tr><th>Item</th><th>Sample price</th></tr></thead>
+      <tbody>
+        <tr><td>Balloon garland, 8 ft</td><td data-usd="120">$120</td></tr>
+        <tr><td>Photo backdrop</td><td data-usd="150">$150</td></tr>
+        <tr><td>Centerpieces, set of 5</td><td data-usd="75">$75</td></tr>
+        <tr><td>Day-of coordination, 4 hours</td><td data-usd="200">$200</td></tr>
+      </tbody>
+      <tfoot><tr><th>Sample night, all four</th><td id="total">$545</td></tr></tfoot>
+    </table>
+    <p>Real prices come from the owner: <a href="tel:+13105674079">call (310) 567-4079</a> and ask for a quote.</p>
+  </section>
+
+  <section class="panel" id="ch4" aria-labelledby="h-4">
+    <p class="kick">Channel 04 · Full time</p>
+    <h2 id="h-4">Full time — find us</h2>
+    <p class="cast">That's the final whistle! Here's where you'll find them:</p>
+    <p class="addr">55 W Church St, Orlando, FL 32801</p>
+    <p class="go"><a class="call" href="tel:+13105674079">Call (310) 567-4079</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Off%20The%20Wall%2055%20W%20Church%20St%2C%20Orlando%2C%20FL%2032801" target="_blank" rel="noopener">Get directions</a><a href="https://www.facebook.com/114079392027250" target="_blank" rel="noopener">Facebook</a></p>
+  </section>
+</main>
+
+<nav class="clock" aria-label="Match clock">
+  <span class="now" aria-hidden="true"></span>
+  <div class="track">
+    <a href="#ch1" style="--at:0"><b>0′</b>Kick-off</a><a href="#ch2" style="--at:15"><b>15′</b>The board</a><a href="#ch3" style="--at:45"><b>45′</b>Half-time menu</a><a href="#ch4" style="--at:90"><b>90′</b>Full time</a>
+  </div>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="therm" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FFF3D9"/><stop offset=".25" stop-color="#FFE14A"/><stop offset=".5" stop-color="#FF8A1F"/><stop offset=".78" stop-color="#E0249A"/><stop offset="1" stop-color="#5A1280"/></radialGradient></defs></svg>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const panels = [...document.querySelectorAll('.panel')], N = panels.length, MIN = [0, 15, 45, 90];
+const NAMES = ['Pre-game', 'The board', 'Half-time menu', 'Full time'];
+const wrap = i => (i % N + N) % N;
+console.assert(wrap(-1) === N - 1 && wrap(N) === 0 && wrap(2) === 2, 'channels wrap round at both ends');
+{ // the sample menu must add up
+  const sum = [...document.querySelectorAll('#menu [data-usd]')].reduce((s, td) => s + +td.dataset.usd, 0);
+  console.assert(sum === 545 && document.getElementById('total').textContent === '$' + sum, 'menu: the sample total is the sum of its items');
+}
+const units = document.getElementById('units'), track = document.querySelector('.track'), tuned = document.getElementById('tuned');
+units.innerHTML = Array.from({length: 30}, (_, i) => `<span>${i % 10}</span>`).join('');
+let cur = -1;
+const select = (i, focus) => {
+  i = wrap(i);
+  if (i === cur) return;
+  const prev = cur < 0 ? i : cur;
+  cur = i;
+  panels.forEach((p, j) => { p.hidden = j !== i; });
+  document.querySelectorAll('a[href^="#ch"]').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#ch' + (i + 1)));
+  track.style.setProperty('--m', MIN[i]);
+  tuned.textContent = `Channel ${i + 1} of ${N}: ${NAMES[i]}`;
+  const d = i + 1, from = `translateY(${-(prev + 1)}em)`;
+  units.style.transform = `translateY(${-d}em)`;
+  if (!reduce) { // spin the reel two full turns, then land
+    units.animate([{transform: from}, {transform: `translateY(${-(20 + d)}em)`}], {duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    document.body.classList.remove('jit'); void document.body.offsetWidth; document.body.classList.add('jit');
+  }
+  if (focus) panels[i].querySelector('h2').setAttribute('tabindex', '-1'), panels[i].querySelector('h2').focus();
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#ch"]'), b = e.target.closest('[data-flip]');
+  if (a) { e.preventDefault(); select(+a.getAttribute('href').slice(3) - 1, true); history.replaceState(null, '', a.getAttribute('href')); }
+  if (b) select(cur + +b.dataset.flip);
+});
+document.getElementById('pre').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, n = Math.max(1, Math.min(2000, Math.round(+f.guests.value) || 50));
+  f.guests.value = n;
+  document.getElementById('cast').textContent = `AND WE'RE LIVE in Orlando! A ${f.kind.value} for ${n} guest${n === 1 ? '' : 's'} — and Off The Wall walks up to the board!`;
+  select(1, true);
+});
+const fromHash = () => { const m = /^#ch([1-4])$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+select(fromHash());
+addEventListener('hashchange', () => select(fromHash()));
+</script>
+</body>
+</html>

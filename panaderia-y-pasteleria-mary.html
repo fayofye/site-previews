@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panaderia Y Pasteleria Mary · Bakery · Charlotte, NC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* An old sepia street map of Central Ave, typed up like the classifieds. Every section is a pin on the avenue;
+   the departure board lists the stops; the first stop is a tray of conchas you knock into a box. */
+:root{--paper:#EBDDC3;--ink:#2B1D12;--sepia:#7B5536;--rust:#9A3B17;--u:8px;
+  --tw:'Special Elite','American Typewriter','Courier New',Courier,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--tw)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--rust);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--paper);font-size:13px}
+
+.cls{font-size:13px;letter-spacing:.12em;color:var(--sepia)}
+h1{font-size:44px;letter-spacing:-.01em}
+.ad{max-width:46ch}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u));min-height:44px;background:var(--rust);color:var(--paper);font-size:20px;text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
+.call:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+
+/* departure board: a typed timetable pinned up at the stop */
+.step.board{display:block;background:var(--ink);color:var(--paper);box-shadow:7px 7px 0 var(--rust)}
+.board-h{display:flex;justify-content:space-between;gap:var(--u);padding-bottom:var(--u);border-bottom:2px solid var(--paper);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.board ol{margin:0;padding:0;list-style:none}
+.board a{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:var(--u);align-items:center;min-height:44px;padding:var(--u) 0;border-bottom:1px dashed var(--sepia);color:var(--paper);text-decoration:none;
+  background:linear-gradient(transparent calc(50% - 1px),#ffffff14 calc(50% - 1px) 50%,transparent 50%)}
+.board a:hover .go,.board a:focus-visible .go{background:var(--paper);color:var(--ink)}
+.board .dep{font-size:20px;font-variant-numeric:tabular-nums}
+.board .go{padding:0 var(--u);border:1px solid var(--paper);font-size:13px}
+
+/* the map: a street grid in sepia, Central Ave on the diagonal, pins stepping down it (lay-09 re-cut) */
+.map{--n:5;--w:min(580px,88%);position:relative;display:grid;gap:calc(6*var(--u));padding:calc(5*var(--u)) calc(2*var(--u)) calc(6*var(--u));
+  background:repeating-linear-gradient(40deg,transparent 0 78px,#7B553633 78px 80px),repeating-linear-gradient(-50deg,transparent 0 110px,#7B553633 110px 112px);
+  }
+.ave{position:absolute;top:calc(5*var(--u) + 40px);left:calc(2*var(--u) + var(--w) / 2);width:calc(100% - 4*var(--u) - var(--w));height:calc(100% - 11*var(--u) - 80px);overflow:visible}
+.ave .road{stroke:var(--sepia);stroke-width:22;opacity:.55}
+.ave .mid{stroke:var(--paper);stroke-width:2;stroke-dasharray:10 8}
+.step{position:relative;width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / (var(--n) - 1));padding:calc(3*var(--u)) calc(2*var(--u)) calc(2*var(--u));background:var(--paper);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);display:grid;gap:calc(1.5*var(--u))}
+.pin{position:absolute;top:-22px;left:-14px;width:40px;height:40px;display:grid;place-items:center;background:var(--rust);color:var(--paper);font-size:20px;border:2px solid var(--ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.pin b{transform:rotate(45deg);font-weight:400}
+.kick{font-size:13px;letter-spacing:.12em;color:var(--rust)}
+h2{font-size:28px}
+h3{font-size:20px}
+.label{font-size:13px;padding:2px var(--u);border:1px solid var(--sepia);justify-self:start;color:var(--sepia)}
+
+/* the tray game (phy-02 re-cut: conchas, a box, gravity) */
+canvas{display:block;width:100%;aspect-ratio:16/10;min-height:220px;border:2px solid var(--ink);touch-action:pan-y;cursor:pointer;background:var(--paper)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(2*var(--u))}
+button{font:inherit;min-height:44px;padding:var(--u) calc(2*var(--u));border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.score{font-size:20px;font-variant-numeric:tabular-nums}
+small{font-size:13px;color:var(--sepia)}
+
+/* coupons with perforations */
+.book{margin:0;padding:0;list-style:none}
+.coupon{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);border:2px dashed var(--ink);margin-top:-2px}
+.coupon+.coupon::before{content:'✂';position:absolute;top:-14px;left:calc(2*var(--u));padding:0 4px;background:var(--paper);font-size:20px;line-height:1}
+.stub{display:grid;place-items:center;padding:var(--u);border-right:2px dashed var(--ink);font-size:13px;letter-spacing:.1em;color:var(--rust);
+  background:radial-gradient(circle at 100% 0,var(--ink) 0 7px,transparent 8px),radial-gradient(circle at 100% 100%,var(--ink) 0 7px,transparent 8px)}
+.coupon div{display:grid;gap:4px;padding:calc(1.5*var(--u)) calc(2*var(--u))}
+.val{font-size:13px;letter-spacing:.06em}
+
+/* team sheets */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:20px;padding-bottom:4px}
+th{font-weight:400;font-size:13px;letter-spacing:.1em;text-align:left;border-bottom:2px solid var(--ink);padding:4px}
+td{padding:6px 4px;border-bottom:1px dashed var(--sepia)}
+td:first-child{width:3ch;color:var(--rust)}
+td:last-child,th:last-child{text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center}
+footer{padding:calc(3*var(--u)) calc(2*var(--u));border-top:2px solid var(--ink);font-size:13px}
+@media (min-width:900px){.map{padding-inline:calc(5*var(--u));--w:min(600px,56%)}
+  .ave{left:calc(5*var(--u) + var(--w) / 2);width:calc(100% - 10*var(--u) - var(--w))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Panaderia Y Pasteleria Mary. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="map">
+  <svg class="ave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="road" x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/><line class="mid" x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg>
+
+  <section class="step" id="tray" style="--i:0" aria-labelledby="tray-h">
+    <span class="pin" aria-hidden="true"><b>1</b></span>
+    <p class="cls">Classifieds · Bakery · Charlotte, NC</p>
+    <h1>Panaderia Y Pasteleria Mary</h1>
+    <p class="ad">FOR SALE: pan dulce &amp; pasteles. Bakery at 3100 Central Ave, Charlotte, NC. Inquire by phone.</p>
+    <p><a class="call" href="tel:+17049191640">Call (704) 919-1640</a></p>
+    <p class="kick">WANTED</p>
+    <h2 id="tray-h">Twelve conchas. One box. Apply within.</h2>
+    <p>Run a finger or the cursor through the tray to knock them about, or press Toss.</p>
+    <canvas role="img" aria-label="A tray of twelve drawn conchas that tumble under gravity, with an open bakery box on the right. Moving through them shoves them; any that land in the box are counted."></canvas>
+    <div class="ctl">
+      <button type="button" data-act="toss">Toss one in</button>
+      <button type="button" data-act="unpack">Unpack the box</button>
+      <p class="say" aria-live="polite"><b class="score">0</b> of 12 in the box</p>
+    </div>
+    <small>A game. The conchas are drawings; the real ones are at the counter.</small>
+  </section>
+
+  <nav class="step board" style="--i:1" aria-label="Departures: every section of this page">
+    <span class="pin" aria-hidden="true"><b>i</b></span>
+    <p class="board-h"><span>Departures · Central Ave</span><span>Stop</span></p>
+    <ol>
+      <li><a href="#tray"><span class="dep">1</span><span>The tray — a game</span><span class="go">Go</span></a></li>
+      <li><a href="#coupons"><span class="dep">2</span><span>Coupons — services</span><span class="go">Go</span></a></li>
+      <li><a href="#sheet"><span class="dep">3</span><span>Team sheet — prices</span><span class="go">Go</span></a></li>
+      <li><a href="#visit"><span class="dep">4</span><span>3100 Central Ave</span><span class="go">Go</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="step" id="coupons" style="--i:2" aria-labelledby="cp-h">
+    <span class="pin" aria-hidden="true"><b>2</b></span>
+    <p class="kick">FOR SALE — clip &amp; bring</p>
+    <h2 id="cp-h">Coupons</h2>
+    <p class="label">Sample services — the owner confirms the real list</p>
+    <ul class="book">
+      <li class="coupon"><span class="stub">No.01</span><div><h3>Pan dulce</h3><p>Conchas, orejas, cuernitos. By the piece or by the dozen.</p><p class="val">VALUE: CALL FOR PRICE</p></div></li>
+      <li class="coupon"><span class="stub">No.02</span><div><h3>Custom cakes</h3><p>Pasteles for birthdays, weddings and quinceañeras. Order by phone.</p><p class="val">VALUE: ASK FOR A QUOTE</p></div></li>
+      <li class="coupon"><span class="stub">No.03</span><div><h3>Tres leches</h3><p>By the slice or the whole cake.</p><p class="val">VALUE: CALL FOR PRICE</p></div></li>
+      <li class="coupon"><span class="stub">No.04</span><div><h3>Party trays</h3><p>Pan dulce by the tray for parties, offices and church mornings.</p><p class="val">VALUE: ASK FOR A QUOTE</p></div></li>
+    </ul>
+  </section>
+
+  <section class="step" id="sheet" style="--i:3" aria-labelledby="ts-h">
+    <span class="pin" aria-hidden="true"><b>3</b></span>
+    <p class="kick">NOTICE — team sheet</p>
+    <h2 id="ts-h">The line-up</h2>
+    <p class="label">Sample line-up — the owner confirms the real list</p>
+    <table>
+      <caption>Home side: pan dulce</caption>
+      <thead><tr><th>No.</th><th>Player</th><th>Position</th><th>Price</th></tr></thead>
+      <tbody><tr><td>1</td><td>Polvorón</td><td>Keeper</td><td>Call</td></tr><tr><td>4</td><td>Oreja</td><td>Defence</td><td>Call</td></tr><tr><td>8</td><td>Concha</td><td>Midfield</td><td>Call</td></tr><tr><td>9</td><td>Cuernito</td><td>Striker</td><td>Call</td></tr></tbody>
+    </table>
+    <table>
+      <caption>Away side: pasteles</caption>
+      <thead><tr><th>No.</th><th>Player</th><th>Position</th><th>Price</th></tr></thead>
+      <tbody><tr><td>10</td><td>Tres leches</td><td>Playmaker</td><td>Call</td></tr><tr><td>11</td><td>Custom cake</td><td>Captain</td><td>Quote</td></tr><tr><td>12</td><td>Flan</td><td>Substitute</td><td>Call</td></tr></tbody>
+    </table>
+    <p>No prices are printed here. Every player's price: <a href="tel:+17049191640">call (704) 919-1640</a>.</p>
+  </section>
+
+  <section class="step" id="visit" style="--i:4" aria-labelledby="vi-h">
+    <span class="pin" aria-hidden="true"><b>4</b></span>
+    <p class="kick">LOCATED</p>
+    <h2 id="vi-h">3100 Central Ave</h2>
+    <p>Panaderia Y Pasteleria Mary, 3100 Central Ave, Charlotte, NC 28205.</p>
+    <p class="row"><a class="call" href="tel:+17049191640">Call (704) 919-1640</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Panaderia%20Y%20Pasteleria%20Mary%203100%20Central%20Ave%2C%20Charlotte%2C%20NC%2028205" target="_blank" rel="noopener">Get directions</a> <a href="https://www.facebook.com/2079507932271102" target="_blank" rel="noopener">Facebook</a></p>
+  </section>
+</main>
+<footer>Panaderia Y Pasteleria Mary · Bakery · 3100 Central Ave, Charlotte, NC 28205 · <a href="tel:+17049191640">(704) 919-1640</a>. The map is a drawing, not to scale.</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  const root = document.getElementById('tray'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const say = root.querySelector('.say'), N = 12, DT = 1 / 60, G = 1500;
+  const separate = (a, b, e) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+    if (o <= 0) return;
+    const nx = dx / d, ny = dy / d;
+    a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+    const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (vn < 0) { const j = -(1 + e) * vn / 2; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; }
+  };
+  const inBox = (b, bx) => b.x > bx.x && b.y > bx.top;
+  { const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0}; separate(a, b, .4);
+    console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0, 'tray: overlapping conchas separate and bounce apart');
+    const bx = {x: 200, top: 100};
+    console.assert(inBox({x: 250, y: 150}, bx) && !inBox({x: 150, y: 150}, bx) && !inBox({x: 250, y: 60}, bx), 'tray: only conchas inside the box are counted'); }
+  let W = 0, H = 0, dpr = 1, bodies = [], quiet = 0, idle = 0, cur = null, lt = 0, raf = 0, last = 0, acc = 0, seen = false;
+  const box = () => ({x: W - Math.min(160, W * .36), top: H * .55});
+  const wall = (b, bx) => { // the box's left side is a post from bx.top to the floor
+    const cy = Math.max(bx.top, Math.min(H, b.y)), dx = b.x - bx.x, dy = b.y - cy, d = Math.hypot(dx, dy) || .01;
+    if (d >= b.r) return;
+    const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny;
+    b.x = bx.x + nx * b.r; b.y = cy + ny * b.r;
+    if (vn < 0) { b.vx -= 1.4 * vn * nx; b.vy -= 1.4 * vn * ny; }
+  };
+  const fill = () => {
+    const bx = box(); bodies = [];
+    for (let i = 0; i < N; i++) { const r = W < 500 ? 15 : 20; bodies.push({x: r + (i * 37 % 100) / 100 * (bx.x - 2 * r - 6), y: -i * 30 - r, r, vx: 0, vy: 0, a: i, w: 0, px: 0, py: 0}); }
+  };
+  const step = () => {
+    const bx = box();
+    for (const b of bodies) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.w * DT; b.w *= .985; }
+    if (cur && cur.on) for (const b of bodies) {
+      const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 24 + b.r;
+      if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny;
+        b.x = cur.x + nx * R; b.y = cur.y + ny * R;
+        if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; b.w += (cur.vx * -ny + cur.vy * nx) / b.r * .4; } }
+    }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) separate(bodies[i], bodies[j], .3);
+      for (const b of bodies) {
+        wall(b, bx);
+        if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; b.w += (b.vx / b.r - b.w) * .2; }
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; }
+        if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; }
+      }
+    }
+    let move = 0;
+    for (const b of bodies) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; b.w *= .7; } }
+    quiet = move < .12 ? quiet + 1 : 0;
+    if (++idle > 240) quiet = Math.max(quiet, 40); // anything still jittering four seconds after the last push is put to rest
+    if (quiet >= 40) for (const b of bodies) b.vx = b.vy = b.w = 0;
+    if (cur) cur.on = false;
+  };
+  const disc = r => { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); };
+  let shown = -1;
+  const draw = () => {
+    const bx = box();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#EBDDC3'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(123,85,54,.18)'; ctx.lineWidth = 1; ctx.beginPath(); // the tray's baking-paper ruling
+    for (let x = 16; x < W; x += 16) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); }
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(123,85,54,.22)'; ctx.fillRect(bx.x, bx.top, W - bx.x, H - bx.top); // inside of the box
+    for (const b of bodies) {
+      ctx.fillStyle = 'rgba(43,29,18,.2)'; ctx.beginPath(); ctx.arc(b.x + 2, b.y + 3, b.r, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+      disc(b.r); ctx.fillStyle = '#B9814A'; ctx.fill(); ctx.strokeStyle = '#2B1D12'; ctx.lineWidth = 1; ctx.stroke(); // the bun
+      disc(b.r * .82); ctx.fillStyle = '#F2E4C8'; ctx.fill(); ctx.save(); ctx.clip(); // the sugar shell, scored like a scallop
+      ctx.strokeStyle = '#B9814A'; ctx.lineWidth = Math.max(1.5, b.r * .1);
+      for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(0, b.r * .9); ctx.lineTo(Math.sin(k * .42) * b.r * 1.6, b.r * .9 - Math.cos(k * .42) * b.r * 1.9); ctx.stroke(); }
+      ctx.restore(); ctx.restore();
+    }
+    ctx.strokeStyle = '#2B1D12'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bx.x, bx.top); ctx.lineTo(bx.x, H); ctx.stroke(); // box front
+    ctx.lineWidth = 2; ctx.strokeRect(bx.x, bx.top, W - bx.x - 1, H - bx.top - 1);
+    ctx.fillStyle = '#2B1D12'; ctx.font = `${W < 500 ? 13 : 16}px 'Special Elite','Courier New',monospace`; ctx.fillText('THE BOX', bx.x + 8, bx.top + 18);
+    const n = bodies.filter(b => inBox(b, bx)).length;
+    if (n !== shown) { shown = n; say.innerHTML = n === N ? '<b class="score">12</b> of 12 — box full. Now call for the real ones: <a href="tel:+17049191640">(704) 919-1640</a>' : `<b class="score">${n}</b> of 12 in the box`; }
+  };
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const settle = () => { quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fill(); settle(); };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, c = v => Math.max(-2500, Math.min(2500, v));
+    cur = cur && lt ? {x, y, vx: c((x - cur.x) / dt), vy: c((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false};
+    lt = e.timeStamp;
+    if (!reduce) { quiet = 0; idle = 0; wake(); }
+  });
+  cv.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+  root.querySelector('.ctl').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    if (btn.dataset.act === 'unpack') { fill(); settle(); return; }
+    const bx = box(), out = bodies.filter(b => !inBox(b, bx)).sort((a, b) => b.x - a.x)[0];
+    if (!out) return;
+    const T = .8, tx = bx.x + (W - bx.x) / 2, ty = H - out.r; // aim a lob at the middle of the box
+    out.vx = (tx - out.x) / T; out.vy = (ty - out.y) / T - .5 * G * T; out.w = 6;
+    quiet = 0; idle = 0; reduce ? settle() : wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

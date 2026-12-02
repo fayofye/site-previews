@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gbori Colour Studio · Beauty salon · Dallas, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+/* A colour appointment drawn as a blueprint: a terminal session laid out across one big sheet, read by dragging. */
+:root{--pru:#0B2D4F;--ink:#DFF6FF;--cyan:#48CFFF;--u:8px;
+  --caps:'Six Caps','Bebas Neue','Arial Narrow',Impact,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,'Courier New',monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .18 0 0 0 0 .31 1.3 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px 220px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--pru);color:var(--ink);font:15px/1.5 var(--mono)}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+a{color:var(--cyan);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--pru);font:700 13px/1.4 var(--mono)}
+.view{flex:1;min-height:0;overflow:auto;cursor:grab;overscroll-behavior:contain;scrollbar-color:var(--cyan) var(--pru)}
+.view.drag{cursor:grabbing;user-select:none}
+.sheet{position:relative;width:790px;height:1640px;
+  background:linear-gradient(#48CFFF40 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,#48CFFF40 1px,transparent 1px) 0 0/120px 120px,
+  linear-gradient(#48CFFF1A 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#48CFFF1A 1px,transparent 1px) 0 0/24px 24px}
+.coord{position:absolute;font:700 13px var(--mono);color:var(--cyan)}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.path polyline{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 8}
+.blk{position:absolute;left:var(--x);top:var(--y);width:342px}
+.blk:focus{outline:2px dashed var(--cyan);outline-offset:8px}
+.cmd{margin-bottom:var(--u);font-size:13px;color:var(--cyan);overflow-wrap:anywhere}
+.cmd::before{content:'gbori@dallas:~$ ';color:var(--ink)}
+.term{padding:calc(2*var(--u));border:2px solid var(--cyan);background:var(--pru)}
+.fig{font:400 44px/1 var(--caps);letter-spacing:.04em;text-transform:uppercase;color:var(--cyan)}
+.note{margin-top:var(--u);font-size:13px;color:var(--ink)}
+.paper{position:relative;isolation:isolate;color:var(--pru)}
+.paper::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--grain),var(--ink)}
+.btn{display:inline-block;padding:10px calc(2*var(--u));font:700 15px var(--mono);background:var(--cyan);color:var(--pru);border:0;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cyan);border:2px solid var(--cyan)}
+
+/* the card you can turn over */
+.card{perspective:1400px}
+.card-in{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.35,.5,1)}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;padding:calc(3*var(--u)) calc(2*var(--u));backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;gap:var(--u);align-content:start}
+.back{transform:rotateY(180deg)}
+.part{font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+h1{font:400 168px/.8 var(--caps);text-transform:uppercase}
+h1 small{display:block;font-size:64px;line-height:1}
+.what{font-weight:700}
+.levels{display:flex;margin:var(--u) 0;border:2px solid var(--pru)}
+.levels i{flex:1;height:28px;font:700 12px/28px var(--mono);font-style:normal;text-align:center;background:color-mix(in srgb,var(--pru) calc(100% - var(--l)*10%),var(--cyan));color:var(--ink)}
+.levels i:nth-child(n+7){color:var(--pru)}
+.blank{display:flex;gap:var(--u);align-items:baseline;font-weight:700}
+.blank span{flex:1;border-bottom:2px solid var(--pru);height:1.4em}
+.turn{margin-top:var(--u)}
+
+/* departure board */
+.board table{width:100%;border-collapse:collapse;font-size:13px;text-transform:uppercase}
+.board th{padding:4px;text-align:left;color:var(--cyan);border-bottom:2px solid var(--cyan)}
+.board td{padding:8px 4px;border-bottom:1px solid #48CFFF55;font-variant-numeric:tabular-nums}
+.board td a{font-weight:700;color:var(--ink)}
+.board .now{color:var(--cyan);font-weight:700}
+.parts{display:grid;grid-template-columns:auto 1fr;gap:4px calc(2*var(--u));margin-top:var(--u)}
+.parts dt{color:var(--cyan);font-weight:700}
+canvas{display:block;width:100%;aspect-ratio:12/5;touch-action:pan-y;background:var(--pru)}
+
+/* receipt with a torn bottom edge (the tear is on the paper layer only, never the text) */
+.rclip{overflow:hidden;padding-bottom:20px}
+.receipt{padding:calc(3*var(--u)) calc(2*var(--u)) calc(4*var(--u));font-size:13px}
+.receipt::before{inset:-30px -30px 0 -30px;filter:url(#tear)}
+.receipt table{width:100%;border-collapse:collapse;margin:var(--u) 0;font-variant-numeric:tabular-nums}
+.receipt td{padding:3px 0}.receipt td+td{text-align:right}
+.receipt .tot td{padding-top:var(--u);border-top:2px dashed var(--pru)}
+.big{font:400 72px/1 var(--caps)}
+.c{text-align:center}
+.steps{display:grid;gap:calc(2*var(--u));margin-top:var(--u);padding:0;list-style:none;counter-reset:s}
+.steps li::before{counter-increment:s;content:'STEP ' counter(s) ' · ';color:var(--cyan);font-weight:700}
+@media (min-width:760px){
+  .sheet{width:1900px;height:1320px}
+  .blk{left:var(--dx);top:var(--dy)}
+  .blk.w{width:560px}
+}
+@media (prefers-reduced-motion:reduce){.card-in{transition:none}}
+.nocaps h1{font-size:96px}.nocaps h1 small{font-size:40px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for Gbori Colour Studio. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="view" id="view" tabindex="0" role="region" aria-label="Blueprint sheet. Drag, scroll or use the arrow keys to move around">
+<div class="sheet">
+  <svg class="path" aria-hidden="true"><polyline points=""/></svg>
+
+  <section class="blk" id="card" tabindex="-1" style="--x:24px;--y:40px;--dx:72px;--dy:72px" aria-labelledby="t-name">
+    <p class="cmd">cat card</p>
+    <div class="card">
+      <div class="card-in">
+        <div class="face front paper">
+          <p class="part">Part 01 · appointment card</p>
+          <h1 id="t-name">Gbori <small>Colour Studio</small></h1>
+          <p class="what">Beauty salon · Dallas, TX</p>
+          <div class="levels" role="img" aria-label="A colour level chart, 1 darkest to 10 lightest"><i style="--l:0">1</i><i style="--l:1">2</i><i style="--l:2">3</i><i style="--l:3">4</i><i style="--l:4">5</i><i style="--l:5">6</i><i style="--l:6">7</i><i style="--l:7">8</i><i style="--l:8">9</i><i style="--l:9">10</i></div>
+          <p><a class="btn" style="background:var(--pru);color:var(--ink)" href="tel:+12145785352">Call (214) 578-5352</a></p>
+        </div>
+        <div class="face back paper" inert>
+          <p class="part">Part 02 · back of card</p>
+          <p class="big">Appointment</p>
+          <p class="blank">Date <span></span></p>
+          <p class="blank">Time <span></span></p>
+          <p>Book by phone: <a style="color:var(--pru);font-weight:700" href="tel:+12145785352">(214) 578-5352</a></p>
+          <p>210 S Madison Ave, Dallas, TX 75208 · <a style="color:var(--pru);font-weight:700" href="https://www.google.com/maps/search/?api=1&amp;query=Gbori%20Colour%20Studio%20210%20S%20Madison%20Ave%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+      </div>
+    </div>
+    <button class="btn ghost turn" type="button" aria-pressed="false">Turn the card over</button>
+  </section>
+
+  <section class="blk board w" id="board" tabindex="-1" style="--x:24px;--y:620px;--dx:540px;--dy:72px" aria-labelledby="t-board">
+    <p class="cmd">./departures</p>
+    <div class="term">
+      <h2 class="fig" id="t-board">Departures</h2>
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Destination</th><th scope="col">Gate</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td><a href="#card">The card</a></td><td class="gate">A1</td><td class="st">—</td></tr>
+          <tr><td>02</td><td><a href="#board">This board</a></td><td class="gate">A2</td><td class="st">—</td></tr>
+          <tr><td>03</td><td><a href="#parts">Parts list</a></td><td class="gate">B1</td><td class="st">—</td></tr>
+          <tr><td>04</td><td><a href="#pigment">Pigment</a></td><td class="gate">B2</td><td class="st">—</td></tr>
+          <tr><td>05</td><td><a href="#receipt">Receipt total</a></td><td class="gate">A3</td><td class="st">—</td></tr>
+          <tr><td>06</td><td><a href="#visit">Directions</a></td><td class="gate">B3</td><td class="st">—</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Gates are grid squares on this sheet. Board, then drag.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="parts" tabindex="-1" style="--x:424px;--y:40px;--dx:1180px;--dy:72px" aria-labelledby="t-parts">
+    <p class="cmd">ls ./parts</p>
+    <div class="term">
+      <h2 class="fig" id="t-parts">Parts included</h2>
+      <p class="note">Sample services — the owner confirms the real list</p>
+      <dl class="parts">
+        <dt>A</dt><dd>Colour — all over, root to end</dd>
+        <dt>B</dt><dd>Highlights — lighter strands, placed by hand</dd>
+        <dt>C</dt><dd>Toner and gloss — tone and shine</dd>
+        <dt>D</dt><dd>Cut and style</dd>
+        <dt>E</dt><dd>Treatment — conditioning between colours</dd>
+      </dl>
+      <p class="note">Assembly: one chair, one appointment. Fit parts A to E in the order your colourist sets.</p>
+    </div>
+  </section>
+
+  <section class="blk w" id="pigment" tabindex="-1" style="--x:424px;--y:520px;--dx:540px;--dy:560px" aria-labelledby="t-pig">
+    <p class="cmd">./pigment --word COLOUR</p>
+    <div class="term">
+      <h2 class="fig" id="t-pig">Fig. 3 · pigment</h2>
+      <canvas role="img" aria-label="The word COLOUR drawn in a few thousand grains of cyan pigment. The grains blow away from the cursor or finger and settle back into the letters."></canvas>
+      <p class="note"><button class="btn ghost" type="button">Scatter</button> <span class="count"></span> · pass a hand over it; it returns to shape.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="receipt" tabindex="-1" style="--x:24px;--y:1080px;--dx:1180px;--dy:600px" aria-labelledby="t-total">
+    <p class="cmd">./checkout --sample</p>
+    <div class="rclip"><div class="receipt paper">
+      <p class="c" style="font-weight:700">GBORI COLOUR STUDIO<br>210 S Madison Ave · Dallas, TX 75208</p>
+      <p class="c">Sample ticket · <span class="today">today</span></p>
+      <table>
+        <tbody class="lines">
+          <tr><td>A · Colour</td><td data-p="85">$85.00</td></tr>
+          <tr><td>C · Toner and gloss</td><td data-p="35">$35.00</td></tr>
+          <tr><td>D · Cut and style</td><td data-p="40">$40.00</td></tr>
+          <tr><td>E · Treatment</td><td data-p="25">$25.00</td></tr>
+        </tbody>
+        <tbody><tr class="tot"><td><b>Total</b></td><td><b class="sum">$185.00</b></td></tr></tbody>
+      </table>
+      <p class="big c" id="t-total">Total $185.00</p>
+      <p class="c"><b>Sample prices — not real.</b> For the real price, call <a style="color:var(--pru);font-weight:700" href="tel:+12145785352">(214) 578-5352</a>.</p>
+    </div></div>
+  </section>
+
+  <section class="blk" id="visit" tabindex="-1" style="--x:424px;--y:1080px;--dx:72px;--dy:760px" aria-labelledby="t-visit">
+    <p class="cmd">cat directions.txt</p>
+    <div class="term">
+      <h2 class="fig" id="t-visit">Directions</h2>
+      <ol class="steps">
+        <li>Go to 210 S Madison Ave, Dallas, TX 75208. <a href="https://www.google.com/maps/search/?api=1&amp;query=Gbori%20Colour%20Studio%20210%20S%20Madison%20Ave%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener">Get directions</a></li>
+        <li>Call <a href="tel:+12145785352">(214) 578-5352</a> to book a chair.</li>
+        <li>See the studio on <a href="https://www.facebook.com/785080598247075" target="_blank" rel="noopener">Facebook</a>.</li>
+      </ol>
+      <p class="note">Tools required: none.</p>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = document.getElementById('view'), sheet = view.firstElementChild, blocks = [...sheet.querySelectorAll('.blk')];
+document.fonts && document.fonts.load('40px "Six Caps"').then(f => { if (!f.length) document.body.classList.add('nocaps'); }).catch(() => {});
+
+// drag the sheet with a mouse; touch, trackpads and arrow keys scroll it natively
+{
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button,canvas')) return;
+    e.preventDefault(); view.focus({preventScroll: true});
+    drag = {x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop}; view.setPointerCapture(e.pointerId); view.classList.add('drag');
+  });
+  view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.l - (e.clientX - drag.x); view.scrollTop = drag.t - (e.clientY - drag.y); } });
+  const end = () => { drag = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+}
+
+// the session path, the sheet's grid letters and the board's gates all come from where each block really sits
+{
+  const CELL = 360, gate = b => 'ABCDEF'[Math.floor(b.offsetLeft / CELL)] + (Math.floor(b.offsetTop / CELL) + 1);
+  console.assert(gate({offsetLeft: 24, offsetTop: 40}) === 'A1' && gate({offsetLeft: 1180, offsetTop: 600}) === 'D2', 'gate names follow the 360px grid');
+  const rows = [...document.querySelectorAll('.board tbody tr')], line = sheet.querySelector('polyline');
+  console.assert(rows.every(r => document.querySelector(r.querySelector('a').hash)), 'every departure has a block');
+  const layout = () => {
+    sheet.querySelectorAll('.coord').forEach(c => c.remove());
+    for (let x = 0; x < sheet.offsetWidth; x += CELL) sheet.insertAdjacentHTML('beforeend', `<span class="coord" aria-hidden="true" style="left:${x + 6}px;top:4px">${'ABCDEF'[x / CELL]}</span>`);
+    for (let y = CELL; y < sheet.offsetHeight; y += CELL) sheet.insertAdjacentHTML('beforeend', `<span class="coord" aria-hidden="true" style="left:6px;top:${y + 4}px">${y / CELL + 1}</span>`);
+    rows.forEach(r => { r.querySelector('.gate').textContent = gate(document.querySelector(r.querySelector('a').hash)); });
+    line.setAttribute('points', blocks.map(b => `${b.offsetLeft + b.offsetWidth / 2},${b.offsetTop + 12}`).join(' '));
+  };
+  new ResizeObserver(layout).observe(sheet);
+  rows.forEach(r => r.querySelector('a').addEventListener('click', e => {
+    const b = document.querySelector(e.currentTarget.hash); e.preventDefault();
+    view.scrollTo({left: b.offsetLeft - 16, top: b.offsetTop - 16, behavior: reduce ? 'auto' : 'smooth'}); b.focus({preventScroll: true});
+  }));
+  let raf = 0;
+  const status = () => { raf = 0; const x = view.scrollLeft + view.clientWidth / 2, y = view.scrollTop + view.clientHeight / 3;
+    rows.forEach(r => { const b = document.querySelector(r.querySelector('a').hash), here = x > b.offsetLeft - 40 && x < b.offsetLeft + b.offsetWidth + 40 && y > b.offsetTop - 40 && y < b.offsetTop + b.offsetHeight + 40;
+      const s = r.querySelector('.st'); s.textContent = here ? 'Boarding' : 'On sheet'; s.className = 'st' + (here ? ' now' : ''); }); };
+  view.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(status); }, {passive: true}); status();
+}
+
+// turn the card over: the hidden face is inert so keys never land on it
+{
+  const card = document.querySelector('.card'), btn = document.querySelector('.turn'), [front, back] = card.querySelectorAll('.face');
+  const turn = () => { const f = card.classList.toggle('flip'); front.inert = f; back.inert = !f; btn.setAttribute('aria-pressed', f); btn.textContent = f ? 'Turn back to the front' : 'Turn the card over'; };
+  btn.addEventListener('click', turn);
+  card.addEventListener('click', e => { if (!e.target.closest('a')) turn(); });
+}
+
+// receipt: the sample lines must add up to the printed total
+{
+  const sum = [...document.querySelectorAll('.lines [data-p]')].reduce((a, td) => a + +td.dataset.p, 0);
+  console.assert(sum === 185 && document.querySelector('.sum').textContent === '$' + sum.toFixed(2), 'receipt lines add up to the total');
+  document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US');
+}
+
+// pigment: the word COLOUR in grains that scatter under a cursor or finger and spring home (re-cut of phy-03)
+{
+  const root = document.getElementById('pigment'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d'), count = root.querySelector('.count');
+  const DT = 1 / 60, K = 70, DAMP = .86, R = 60, PUSH = 9000, BG = 0xFF4F2D0B, GRAIN = 0xFFFFCF48; // ABGR of #0B2D4F and #48CFFF
+  { let p = 20, v = 0; for (let i = 0; i < 90; i++) { v = (v + (0 - p) * K * DT) * DAMP; p += v * DT; } console.assert(Math.abs(p) < .5, 'a grain springs home within 1.5s'); }
+  let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img = null, buf = null, cur = null, still = 99, apart = false;
+  const build = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const g = off.getContext('2d', {willReadFrequently: true}), font = s => `${s}px 'Six Caps', 'Arial Narrow', Impact, sans-serif`;
+    let size = H * 1.05; g.font = font(size);
+    const w = g.measureText('COLOUR').width; if (w > W * .9) { size *= W * .9 / w; g.font = font(size); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('COLOUR', W / 2, H / 2 + size * .04);
+    const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2600 : 6000;
+    let pts = [];
+    for (let gap = 2; ; gap++) { pts = []; for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j); if (pts.length / 2 <= max) break; }
+    n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+    for (let k = 0; k < n; k++) { hx[k] = x[k] = pts[2 * k] + (k * 7919 % 100) / 100; hy[k] = y[k] = pts[2 * k + 1] + (k * 104729 % 100) / 100; }
+    count.textContent = n.toLocaleString('en-US') + ' grains'; apart = false; still = 99; draw();
+  };
+  const step = () => {
+    let far = 0;
+    for (let k = 0; k < n; k++) {
+      let ax = (hx[k] - x[k]) * K, ay = (hy[k] - y[k]) * K;
+      if (cur) { const dx = x[k] - cur.x, dy = y[k] - cur.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f; } }
+      vx[k] = (vx[k] + ax * DT) * DAMP; vy[k] = (vy[k] + ay * DT) * DAMP; x[k] += vx[k] * DT; y[k] += vy[k] * DT;
+      const e = Math.abs(hx[k] - x[k]) + Math.abs(hy[k] - y[k]) + (Math.abs(vx[k]) + Math.abs(vy[k])) * DT; if (e > far) far = e;
+    }
+    still = far < .05 ? still + 1 : 0;
+    if (still >= 3 && !cur) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+  };
+  const draw = () => {
+    if (!buf) return; buf.fill(BG);
+    const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.4 * dpr));
+    for (let k = 0; k < n; k++) { const px = x[k] * dpr | 0, py = y[k] * dpr | 0; if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue; for (let j = 0; j < s; j++) buf.fill(GRAIN, (py + j) * cw + px, (py + j) * cw + px + s); }
+    ctx.putImageData(img, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((cur || still < 3) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const point = e => { if (reduce) return; const r = cv.getBoundingClientRect(); cur = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); };
+  const leave = () => { cur = null; wake(); };
+  cv.addEventListener('pointermove', point); cv.addEventListener('pointerleave', leave);
+  cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); }); cv.addEventListener('pointercancel', leave);
+  root.querySelector('button').addEventListener('click', () => {
+    if (reduce) { apart = !apart; for (let k = 0; k < n; k++) { x[k] = hx[k] + (apart ? Math.sin(k * 12.9898) * 50 : 0); y[k] = hy[k] + (apart ? Math.cos(k * 78.233) * 30 : 0); } return draw(); }
+    for (let k = 0; k < n; k++) { const dx = hx[k] - W / 2, dy = hy[k] - H / 2, d = Math.hypot(dx, dy) || 1, s = 500 + (k * 7 % 10) * 80; vx[k] += dx / d * s; vy[k] += dy / d * s - 150; }
+    still = 0; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }, {root: view}).observe(cv);
+  Promise.resolve(document.fonts && document.fonts.load("40px 'Six Caps'")).catch(() => {}).then(() => new ResizeObserver(build).observe(cv));
+}
+</script>
+</body>
+</html>

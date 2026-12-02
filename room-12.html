@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room 12 — gym, El Paso, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* navy ground, hi-vis orange signal, chalk ink; shadows are hard and offset, never soft */
+:root{--n:#13203F;--o:#FF7A1A;--w:#FFF6EC;--u:8px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--n);color:var(--w);font:400 18px/1.45 'Permanent Marker','Marker Felt','Comic Sans MS',cursive}
+h1,h2,h3,p,ol{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{padding:var(--u) 16px;font:14px/1.4 'Permanent Marker',cursive;background:var(--w);color:var(--n)}
+.hero{padding:16px;max-width:1200px;margin:0 auto;display:grid;gap:16px}
+.mic{color:var(--o);font-size:14px;letter-spacing:.06em}
+.reps{display:flex;align-items:flex-end;gap:16px}
+.big{font-size:clamp(180px,52vw,420px);line-height:.8;color:var(--o);text-shadow:8px 8px 0 var(--w);font-variant-numeric:tabular-nums;min-width:1.2em}
+.reps small{font-size:18px;padding-bottom:16px}
+.hero h1{font-size:48px;line-height:1;font-weight:400}
+.what{font-size:24px}
+.comm{min-height:3em;max-width:40ch}
+.caret::after{content:'▌';color:var(--o)}
+.call{justify-self:start;display:grid;place-items:center;min-height:56px;padding:0 24px;background:var(--o);color:var(--n);font-size:24px;text-decoration:none;box-shadow:6px 6px 0 var(--w)}
+.call:active{transform:translate(6px,6px);box-shadow:none}
+.notes{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--u) 24px;font-size:18px}
+.notes a{text-decoration:none;border-bottom:2px solid var(--o)}
+.notes sup{color:var(--o);font-size:14px;margin-right:2px}
+/* split screen (re-cut from lay-07), turned on its side: two timelines slide opposite ways as the page scrolls */
+.split{position:relative}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.half{position:relative;display:flex;align-items:center;overflow:hidden}
+.half.top{background:var(--n)}
+.half.bot{background:var(--o);color:var(--n)}
+.half::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:4px dashed currentColor;opacity:.5}
+.tag{position:absolute;top:var(--u);left:16px;font-size:14px;z-index:1}
+.line{position:relative;display:flex;width:max-content;gap:48px;padding:0 calc(50vw - min(39vw,190px));will-change:transform}
+.bot .line{flex-direction:row-reverse}
+.stop{flex:none;width:min(78vw,380px);padding:16px;background:var(--n);color:var(--w);border:3px solid var(--w);box-shadow:8px 8px 0 var(--o)}
+.bot .stop{background:var(--w);color:var(--n);border-color:var(--n);box-shadow:8px 8px 0 var(--n)}
+.stop h2{font-size:24px;font-weight:400;line-height:1.1;margin-bottom:var(--u)}
+.stop h2 b{color:var(--o);font-weight:400}
+.bot .stop h2 b{color:var(--n);background:var(--o);padding:0 4px}
+.k{font-size:14px;margin-bottom:var(--u)}
+.ledger{display:grid;font-size:16px}
+.ledger div{display:grid;grid-template-columns:3ch 1fr auto;gap:var(--u);padding:4px 0;border-top:2px solid var(--n);font-variant-numeric:tabular-nums}
+.coupon{display:flex;align-items:center;justify-content:space-between;gap:var(--u);padding:var(--u);margin-bottom:var(--u);border:3px dashed var(--n);transition:transform .4s,opacity .4s}
+.coupon.gone{transform:translate(16px,-10px) rotate(-5deg);opacity:.4}
+.coupon button,.btn{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:0;background:var(--n);color:var(--w);cursor:pointer;text-decoration:none;display:inline-grid;place-items:center;box-shadow:4px 4px 0 var(--o)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--u)}
+footer{padding:24px 16px;font-size:14px;text-align:center}
+@media (min-width:800px){.hero{padding:32px;grid-template-columns:auto 1fr;align-items:end;column-gap:48px}.reps{grid-row:span 5}.notes{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.stage{position:static;height:auto;display:block}.half{display:block;overflow-x:auto;padding:48px 0 24px}.line{padding:0 16px;transform:none!important}.bot .line{flex-direction:row}.half::before{display:none}}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for Room 12. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="hero">
+  <div class="reps"><span class="big" aria-hidden="true">12</span><small aria-hidden="true">reps</small></div>
+  <p class="mic">Live from 300 S Florence St, El Paso —</p>
+  <h1>Room 12</h1>
+  <p class="what">Gym · El Paso, TX</p>
+  <p class="comm type">And that's rep twelve! Welcome to Room 12, a gym on South Florence Street in El Paso, Texas!</p>
+  <a class="call" href="tel:+19159204933">Call (915) 920-4933</a>
+  <ol class="notes" aria-label="Notes">
+    <li><a href="#s1"><sup>1</sup>The session</a></li>
+    <li><a href="#s2"><sup>2</sup>The ledger</a></li>
+    <li><a href="#s3"><sup>3</sup>Coupons</a></li>
+    <li><a href="#s4"><sup>4</sup>Where to find it</a></li>
+  </ol>
+</header>
+
+<main class="split">
+  <div class="stage">
+    <div class="half top">
+      <p class="tag">Sample session — the owner confirms the real classes · it runs ←</p>
+      <div class="line">
+        <section class="stop" id="s1"><h2><b>¹ 0:00</b> Warm-up</h2><p class="type">And we're under way! Easy pace, shoulders loose, nobody's in a hurry yet.</p></section>
+        <section class="stop"><h2><b>0:10</b> Strength</h2><p class="type">Bar's loaded. Big breath… up it goes — what a lockout!</p></section>
+        <section class="stop"><h2><b>0:30</b> Conditioning</h2><p class="type">Now the pace picks up — legs, lungs, everything on the line!</p></section>
+        <section class="stop"><h2><b>0:45</b> Cool-down</h2><p class="type">And there's the whistle. Walk it off, champ. Same time next week?</p></section>
+      </div>
+    </div>
+    <div class="half bot">
+      <p class="tag">And the ledger runs the other way →</p>
+      <div class="line">
+        <section class="stop" id="s2"><h2><b>²</b> The ledger</h2><p class="k">Sample services — the owner confirms the real list</p>
+          <div class="ledger"><div><span>01</span><span>Open gym</span><span>Call for price</span></div><div><span>02</span><span>Personal training</span><span>Call for price</span></div><div><span>03</span><span>Group class</span><span>Call for price</span></div><div><span>04</span><span>Day pass</span><span>Call for price</span></div></div></section>
+        <section class="stop" id="s3"><h2><b>³</b> Coupons</h2><p class="k">Sample coupons — not real offers; the owner sets them</p>
+          <div class="coupon"><span>✂ Bring a friend · ask for a quote</span><button type="button">Detach</button></div>
+          <div class="coupon"><span>✂ First visit · ask for a quote</span><button type="button">Detach</button></div>
+          <p class="k kept" aria-live="polite">Detached: 0 of 2</p></section>
+        <section class="stop" id="s4"><h2><b>⁴</b> Where to find it</h2><p>300 S Florence St<br>El Paso, TX 79901</p>
+          <div class="links"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Room%2012%20300%20S%20Florence%20St%2C%20El%20Paso%2C%20TX%2079901" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:+19159204933">Call (915) 920-4933</a><a class="btn" href="https://www.facebook.com/278938839673332" target="_blank" rel="noopener">Facebook</a></div>
+          <p class="k" style="margin-top:var(--u)">Opening hours aren't on this page yet. Call before you come in.</p></section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Room 12 · gym · 300 S Florence St, El Paso, TX 79901 · <a href="tel:+19159204933">(915) 920-4933</a></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Typing, like a terminal: the full line stays readable to screen readers; the visible copy types out
+const prep = el => { el.style.minHeight = el.offsetHeight + 'px'; el.dataset.full = el.textContent.trim(); el.innerHTML = `<span class="sr">${el.dataset.full}</span><span aria-hidden="true" class="caret"></span>`; };
+const typeIn = el => {
+  if (reduce || el.dataset.done) return; el.dataset.done = 1;
+  const full = el.dataset.full, out = el.lastChild;
+  let i = 0; const id = setInterval(() => { out.textContent = full.slice(0, ++i); if (i >= full.length) { clearInterval(id); setTimeout(() => out.classList.remove('caret'), 900); } }, 28);
+};
+if (!reduce) document.querySelectorAll('.type').forEach(prep);
+// a stop's commentary starts typing once it slides into view
+const typeVisible = () => document.querySelectorAll('.stop .type:not([data-done])').forEach(el => { const r = el.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) typeIn(el); });
+
+// One giant number counting: reps 1 to 12, then the call
+{
+  const big = document.querySelector('.big'), comm = document.querySelector('.comm');
+  const reps = Array.from({length: 12}, (_, i) => i + 1);
+  console.assert(reps[0] === 1 && reps.at(-1) === 12 && reps.length === 12, 'reps: count 1 to 12');
+  if (!reduce) { let i = 0; big.textContent = 1; const id = setInterval(() => { big.textContent = reps[++i]; if (i === reps.length - 1) { clearInterval(id); typeIn(comm); } }, 260); }
+}
+
+// Two timelines run off both edges and slide opposite ways with the page's own scroll
+{
+  const split = document.querySelector('.split'), stage = split.querySelector('.stage');
+  const [top, bot] = [...split.querySelectorAll('.line')];
+  const xs = (p, wt, wb) => [-p * wt, -(1 - p) * wb];
+  console.assert(xs(0, 100, 80)[0] === 0 && xs(0, 100, 80)[1] === -80 && xs(1, 100, 80)[0] === -100 && xs(1, 100, 80)[1] === 0, 'timelines: opposite offsets');
+  let wt = 0, wb = 0, raf = 0;
+  const span = () => split.offsetHeight - stage.offsetHeight;
+  const place = () => {
+    raf = 0;
+    const s = span(), p = s > 0 ? Math.min(1, Math.max(0, -split.getBoundingClientRect().top / s)) : 0, [a, b] = xs(p, wt, wb);
+    top.style.transform = `translateX(${a}px)`; bot.style.transform = `translateX(${b}px)`;
+    typeVisible();
+  };
+  const measure = () => {
+    const vw = stage.clientWidth;
+    wt = Math.max(0, top.offsetWidth - vw); wb = Math.max(0, bot.offsetWidth - vw);
+    split.style.height = stage.offsetHeight + Math.max(wt, wb) * .8 + 'px';
+    place();
+  };
+  // the scroll position that brings a stop to the middle of its half
+  const at = el => {
+    const line = el.parentElement, isTop = line === top, w = isTop ? wt : wb, vw = stage.clientWidth;
+    const mid = el.offsetLeft + el.offsetWidth / 2 - vw / 2, x = isTop ? mid : (line.offsetWidth - vw) - mid;
+    return split.getBoundingClientRect().top + scrollY + span() * Math.min(1, Math.max(0, x / (w || 1)));
+  };
+  if (!reduce) {
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(place); }, {passive: true});
+    addEventListener('resize', measure);
+    document.fonts.ready.then(measure); measure();
+    document.querySelectorAll('.notes a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({top: at(document.querySelector(a.hash))}); }));
+    stage.addEventListener('focusin', e => { const s = e.target.closest('.stop'); if (s) scrollTo({top: at(s), behavior: 'instant'}); });
+  }
+}
+
+// Coupons to detach
+{
+  const coupons = [...document.querySelectorAll('.coupon')], out = document.querySelector('.kept');
+  const count = () => coupons.filter(c => c.classList.contains('gone')).length;
+  coupons.forEach(c => c.querySelector('button').addEventListener('click', e => {
+    const gone = c.classList.toggle('gone');
+    e.currentTarget.textContent = gone ? 'Put back' : 'Detach';
+    out.textContent = `Detached: ${count()} of ${coupons.length}`;
+  }));
+  console.assert(count() === 0 && coupons.length === 2, 'coupons: none detached at load');
+}
+</script>
+</body>
+</html>

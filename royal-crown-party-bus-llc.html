@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Crown Party Bus LLC · Party and event planning · Phoenix, AZ</title>
+<meta name="description" content="Royal Crown Party Bus LLC, party and event planning at 1427 N 3rd St, Phoenix, AZ. Call (623) 383-3013.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* Hazard yellow and black; --p is the sticker and tape paper. */
+:root{--y:#FFD100;--k:#0B0B0B;--p:#FFFDF5;--u:8px;
+--neon:Monoton,'Arial Black',Impact,sans-serif;--body:'Courier Prime','Courier New',Courier,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--k);color:var(--p);font:17px/1.55 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.neon{font-family:var(--neon);font-weight:400;letter-spacing:.02em}
+/* Fallback when Monoton fails to load: hollow strokes keep the tube idea */
+.nomono .neon{color:transparent;-webkit-text-stroke:2px var(--y);font-weight:900}
+.hz{height:24px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,var(--k) 18px 36px)}
+.tape{position:absolute;width:104px;height:30px;background:rgba(255,253,245,.6);clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,24% 8%,100% 0,94% 12%,100% 26%,95% 44%,100% 62%,94% 80%,100% 100%,0 100%,5% 84%,0 66%,6% 48%,0 30%);pointer-events:none;z-index:3}
+.sticker{display:inline-block;padding:12px 24px;background:var(--y);color:var(--k);border:5px solid var(--p);border-radius:999px;font:700 24px/1.2 var(--body);text-decoration:none;transform:rotate(-4deg);position:relative;z-index:4}
+.sticker:hover{transform:rotate(-1deg) scale(1.04)}
+/* Hero: the table of contents, lit by a spotlight that follows the cursor or finger */
+.hero{position:relative;padding:16px 16px 64px;--x:50%;--y0:30%;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle 200px at var(--x) var(--y0),transparent 0 50%,rgba(11,11,11,.5) 100%)}
+.notice{position:relative;z-index:4;max-width:560px;margin:8px 0 0 auto;padding:12px 16px;background:var(--p);color:var(--k);font:13px/1.45 var(--body);transform:rotate(1.5deg)}
+.notice .tape{top:-14px;left:40%}
+.made{margin:16px 0 0 6%;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:8px 0 0 2%;font-size:clamp(34px,6vw,80px);line-height:1.05;color:var(--y);text-wrap:balance}
+h1 small{font-size:.4em}
+.deal{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;margin:8px 0 0 18%}
+.cat{margin:0;font-size:17px;line-height:1.4;max-width:44ch}
+.toc{list-style:none;margin:24px 0 0;padding:0;max-width:980px;counter-reset:a}
+.toc li{counter-increment:a;margin:0 0 4px var(--off,0)}
+.toc a{display:flex;align-items:baseline;gap:16px;padding:6px 0;text-decoration:none;font:700 clamp(17px,2.6vw,32px)/1.2 var(--body);text-transform:uppercase;color:var(--p)}
+.toc a::before{content:counter(a,upper-roman);font:400 40px/1 var(--neon);color:var(--y);min-width:2.2em}
+.toc a i{flex:1;border-bottom:2px dotted currentColor;min-width:24px}
+.toc a:hover span{background:var(--y);color:var(--k)}
+.toc .s{font-weight:400}
+/* Sections overlap one another; none shares a left edge */
+.art{margin:0;font-size:clamp(28px,4.4vw,48px);line-height:1.1;color:var(--y)}
+.clause{max-width:62ch}
+.whereas{position:relative;z-index:3;margin:-24px 4% 0 auto;max-width:640px;padding:24px;background:var(--p);color:var(--k);transform:rotate(-1.2deg)}
+.whereas .tape{top:-12px;right:24px;transform:rotate(6deg)}
+.whereas p{margin:8px 0 0}
+/* Article I: the two parties scroll in opposite directions */
+.split{margin-top:-8px}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.half{min-width:0;overflow:hidden}
+.left{background:var(--k);color:var(--y)}
+.right{background:var(--y);color:var(--k);border-left:12px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--y) 0 9px,var(--k) 9px 18px) 12}
+.col{display:flex;flex-direction:column;padding:32px clamp(16px,4vw,48px)}
+.left .col{flex-direction:column-reverse}
+.col h3{margin:0;padding:16px 0;font:700 24px/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em}
+.col p{margin:0;padding:24px 0;border-top:2px solid currentColor;font-size:17px}
+.col p b{display:block;font:400 40px/1.1 var(--neon)}
+.col .lab{border:0;padding:8px 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+/* Article II: Exhibit A */
+.exhibit{position:relative;z-index:3;width:min(900px,92%);margin:-48px 0 0 6%;padding:24px;background:var(--y);color:var(--k);transform:rotate(.8deg)}
+.exhibit .tape{top:-14px;left:16px;transform:rotate(-10deg)}
+canvas{display:block;width:100%;aspect-ratio:16/8;min-height:200px;margin:16px 0;border:3px solid var(--k);touch-action:pan-y;cursor:crosshair;background:var(--y)}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btns button{font:700 17px var(--body);min-height:44px;padding:8px 24px;border:3px solid var(--k);background:var(--k);color:var(--y);cursor:pointer}
+.btns button+button{background:transparent;color:var(--k)}
+.exhibit small{display:block;margin-top:8px;font-size:13px}
+/* Article III: seat classes as perforated coupons */
+.classes{position:relative;padding:96px 16px 64px 12%}
+.classes .lab{margin:8px 0 32px 4%;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.coupon{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 168px;max-width:720px;margin:0 0 -16px var(--off,0);background:var(--p);color:var(--k);transform:rotate(var(--r,0deg));border:2px solid var(--k)}
+.coupon::before,.coupon::after{content:'';position:absolute;right:156px;width:24px;height:24px;border-radius:50%;background:var(--k)}
+.coupon::before{top:-12px}.coupon::after{bottom:-12px}
+.coupon>div{padding:24px}
+.coupon h3{margin:0;font:400 40px/1 var(--neon)}
+.coupon h3 span{display:block;margin-top:8px;font:700 24px/1.2 var(--body)}
+.coupon p{margin:8px 0 0}
+.stub{border-left:3px dashed var(--k);background:var(--y);font-size:13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.stub strong{font-size:17px}
+/* Articles IV and V */
+.pickup{position:relative;z-index:3;width:min(760px,94%);margin:24px 6% 0 auto;padding:32px;background:var(--p);color:var(--k);transform:rotate(-.8deg)}
+.pickup .tape{top:-14px;right:30%}
+.pickup p{margin:16px 0 0}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+.sig p{margin:0;padding-top:40px;border-top:0;background:linear-gradient(var(--k),var(--k)) 0 36px/100% 2px no-repeat;font-size:13px}
+footer{padding:48px 16px 64px 9%;font-size:13px;max-width:80ch}
+@media (max-width:699px){
+  .stage{position:static;height:auto;grid-template-columns:minmax(0,1fr)}
+  .right{border-left:0;border-top:12px solid transparent}
+  .left .col{flex-direction:column}
+  .deal{margin-left:6%}
+  .made{margin-top:24px}
+  .toc{margin-top:32px}
+  .toc a{font-size:17px;gap:8px}
+  .toc a::before{font-size:24px}
+  .toc li{--off:0!important}
+  .classes{padding:72px 16px 48px}
+  .coupon{grid-template-columns:minmax(0,1fr);--off:0!important}
+  .coupon::before,.coupon::after{display:none}
+  .stub{border-left:0;border-top:3px dashed var(--k)}
+  .sig{grid-template-columns:1fr}
+  .pickup{padding:24px 16px}
+}
+@media (prefers-reduced-motion:reduce){.stage{position:static;height:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <p class="notice"><span class="tape" aria-hidden="true"></span>Free preview made for Royal Crown Party Bus LLC. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <p class="made">This agreement is made in Phoenix, Arizona, by and between</p>
+  <h1 class="neon">Royal Crown Party Bus <small>LLC</small></h1>
+  <div class="deal"><p class="cat">(hereinafter "the Bus"), a party and event planning business of Phoenix, AZ, and you.</p>
+  <a class="sticker call" href="tel:+16233833013">Call to sign: (623) 383-3013</a></div>
+  <nav aria-label="Table of contents">
+    <ol class="toc">
+      <li><a href="#parties"><span>The parties</span><i></i><span class="s">§ 1</span></a></li>
+      <li style="--off:9%"><a href="#exhibit"><span>Exhibit A: the vehicle</span><i></i><span class="s">§ 2</span></a></li>
+      <li style="--off:3%"><a href="#classes"><span>Seat classes</span><i></i><span class="s">§ 3</span></a></li>
+      <li style="--off:14%"><a href="#pickup"><span>Place of pickup</span><i></i><span class="s">§ 4</span></a></li>
+      <li style="--off:6%"><a href="#sign"><span>Signatures</span><i></i><span class="s">§ 5</span></a></li>
+    </ol>
+  </nav>
+</header>
+<div class="hz" aria-hidden="true"></div>
+
+<div class="whereas"><span class="tape" aria-hidden="true"></span>
+  <p><b>WHEREAS</b> you have an occasion; and <b>WHEREAS</b> the Bus is named for a party;</p>
+  <p><b>NOW, THEREFORE,</b> the parties agree as follows.</p>
+</div>
+
+<section class="split" id="parties" aria-labelledby="h1-parties">
+  <h2 class="art neon" id="h1-parties" style="padding:48px 16px 24px 4%">Art. I · The parties</h2>
+  <div class="track"><div class="stage">
+    <div class="half left"><div class="col">
+      <h3>The party of the first part</h3>
+      <p>Royal Crown Party Bus LLC, of 1427 N 3rd St, Phoenix, AZ 85004, offers the following, each subject to the owner's word:</p>
+      <p class="lab">Sample services — the owner confirms the real list</p>
+      <p><b>1.1</b>Birthdays. The Bus shall carry the birthday and its guests.</p>
+      <p><b>1.2</b>Weddings and quinceañeras, to the church, the hall and home again.</p>
+      <p><b>1.3</b>Prom and graduation nights.</p>
+      <p><b>1.4</b>Bachelor and bachelorette parties.</p>
+      <p><b>1.5</b>Concerts, games and nights out in Phoenix.</p>
+    </div></div>
+    <div class="half right"><div class="col">
+      <h3>The party of the second part</h3>
+      <p>You (hereinafter "the Guest of Honor"), who agree to bring:</p>
+      <p><b>2.1</b>The occasion, whatever it is.</p>
+      <p><b>2.2</b>The guest list, counted honestly.</p>
+      <p><b>2.3</b>A pickup address and a time.</p>
+      <p><b>2.4</b>One phone call to <a href="tel:+16233833013">(623) 383-3013</a> before anything is final.</p>
+      <p><b>2.5</b>Good company. This clause cannot be waived.</p>
+    </div></div>
+  </div></div>
+</section>
+<div class="hz" aria-hidden="true"></div>
+
+<section class="exhibit" id="exhibit" aria-labelledby="h-ex"><span class="tape" aria-hidden="true"></span>
+  <h2 class="art neon" id="h-ex" style="color:var(--k)">Art. II · Exhibit A</h2>
+  <p class="clause">The vehicle, by day and by night. Run a finger or the cursor across the drawing to turn the lights out; daylight returns by itself after a few seconds.</p>
+  <canvas id="bus" role="img" aria-label="Drawing of a black bus with a yellow crown on its side, parked in daylight. Wiping across it reveals the same bus at night with its windows lit yellow."></canvas>
+  <div class="btns"><button type="button" data-act="out">Lights out</button><button type="button" data-act="on">Lights on</button></div>
+  <small>Exhibit A is a drawing, not a photo. The owner's own pictures go here.</small>
+</section>
+
+<section class="classes" id="classes" aria-labelledby="h-cl">
+  <h2 class="art neon" id="h-cl">Art. III · Seat classes</h2>
+  <p class="lab">Sample seat classes — the owner confirms the real list and prices</p>
+  <div class="coupon" style="--r:-2deg"><span class="tape" aria-hidden="true" style="top:-14px;left:30%"></span><div><h3>C<span>Point to point</span></h3><p>The Bus carries the party from one address to another, and back if so agreed.</p></div><div class="stub"><strong>Ask for a quote</strong><span>Redeem by phone: <a href="tel:+16233833013">(623) 383-3013</a></span><span>Good for one quote. No discount implied.</span></div></div>
+  <div class="coupon" style="--r:1.5deg;--off:10%"><div><h3>B<span>By the hour</span></h3><p>The Bus stays with the party for the hours agreed on the phone.</p></div><div class="stub"><strong>Ask for a quote</strong><span>Redeem by phone: <a href="tel:+16233833013">(623) 383-3013</a></span><span>Good for one quote. No discount implied.</span></div></div>
+  <div class="coupon" style="--r:-1deg;--off:4%"><span class="tape" aria-hidden="true" style="bottom:-12px;right:12%;transform:rotate(-6deg)"></span><div><h3>A<span>The whole night</span></h3><p>From the first pickup to the last drop-off, as agreed in advance.</p></div><div class="stub"><strong>Ask for a quote</strong><span>Redeem by phone: <a href="tel:+16233833013">(623) 383-3013</a></span><span>Good for one quote. No discount implied.</span></div></div>
+</section>
+<div class="hz" aria-hidden="true"></div>
+
+<section class="pickup" id="pickup" aria-labelledby="h-pu"><span class="tape" aria-hidden="true"></span>
+  <h2 class="art neon" id="h-pu" style="color:var(--k)">Art. IV · Place of pickup</h2>
+  <p>Address of record: <strong>1427 N 3rd St, Phoenix, AZ 85004</strong>. <a href="https://www.google.com/maps/search/?api=1&amp;query=Royal%20Crown%20Party%20Bus%20LLC%201427%20N%203rd%20St%2C%20Phoenix%2C%20AZ%2085004" target="_blank" rel="noopener">Get directions</a></p>
+  <p>By telephone: <a href="tel:+16233833013">(623) 383-3013</a> · Notices also by <a href="https://www.facebook.com/286820214505939" target="_blank" rel="noopener">Facebook</a></p>
+  <h2 class="art neon" id="sign" style="color:var(--k);margin-top:40px">Art. V · Signatures</h2>
+  <div class="sig"><p>For the Bus — the owner</p><p>For the Guest of Honor — you</p></div>
+  <p style="font-size:13px">The owner signs here when this page says only what is true.</p>
+</section>
+
+<footer>
+  <p>This page is a free preview, not a contract: nothing on it binds anyone. Services, seat classes and drawings are placeholders until the owner confirms them. Royal Crown Party Bus LLC · 1427 N 3rd St, Phoenix, AZ 85004 · <a href="tel:+16233833013">(623) 383-3013</a> · <a href="#top">Back to the contents</a></p>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = x => Math.min(1, Math.max(0, x));
+document.fonts && document.fonts.ready.then(() => { if (!document.fonts.check('40px Monoton')) document.documentElement.classList.add('nomono'); });
+// Spotlight: follows pointer or finger; keyboard focus pulls it onto the focused entry
+{
+  const hero = document.querySelector('.hero');
+  const aim = (x, y) => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--x', x - r.left + 'px'); hero.style.setProperty('--y0', y - r.top + 'px'); };
+  hero.addEventListener('pointermove', e => aim(e.clientX, e.clientY));
+  hero.addEventListener('pointerdown', e => aim(e.clientX, e.clientY));
+  hero.addEventListener('focusin', e => { const r = e.target.getBoundingClientRect(); aim(r.left + Math.min(r.width / 2, 200), r.top + r.height / 2); });
+}
+// Article I: one page scroll drives both halves; the first party slides down while the second climbs
+{
+  const sec = document.getElementById('parties'), track = sec.querySelector('.track'), stage = sec.querySelector('.stage');
+  const [left, right] = sec.querySelectorAll('.col');
+  const flat = matchMedia('(max-width: 699px), (prefers-reduced-motion: reduce)');
+  const offsets = (p, tl, tr) => [-(1 - p) * tl, -p * tr];
+  console.assert(offsets(0, 100, 80)[0] === -100 && offsets(1, 100, 80)[0] === 0 && offsets(1, 100, 80)[1] === -80, 'split: opposite offsets');
+  let tl = 0, tr = 0, raf = 0;
+  const place = () => {
+    raf = 0;
+    if (flat.matches) return;
+    const max = track.offsetHeight - stage.offsetHeight, p = max > 0 ? clamp(-track.getBoundingClientRect().top / max) : 0;
+    const [l, r] = offsets(p, tl, tr);
+    left.style.transform = `translateY(${l}px)`; right.style.transform = `translateY(${r}px)`;
+  };
+  const measure = () => {
+    if (flat.matches) { track.style.height = left.style.transform = right.style.transform = ''; return; }
+    tl = Math.max(0, left.offsetHeight - stage.clientHeight); tr = Math.max(0, right.offsetHeight - stage.clientHeight);
+    track.style.height = stage.clientHeight + Math.max(tl, tr) + 'px';
+    place();
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(place); }, {passive: true});
+  addEventListener('resize', measure); flat.addEventListener('change', measure);
+  measure();
+}
+// Exhibit A: a liquid under the cursor wipes the day drawing away to show the night one; it heals back
+{
+  const cv = document.getElementById('bus'), ctx = cv.getContext('2d');
+  const C = 4, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'liquid: a full wipe heals within about three seconds'); }
+  const Y = '#FFD100', K = '#0B0B0B', P = '#FFFDF5';
+  const day = document.createElement('canvas'), night = document.createElement('canvas'), layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0;
+  const crown = (g, x, y, s) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - s); g.lineTo(x + s * .5, y - s * .5); g.lineTo(x + s, y - s * 1.1); g.lineTo(x + s * 1.5, y - s * .5); g.lineTo(x + s * 2, y - s); g.lineTo(x + s * 2, y); g.closePath(); g.fill(); };
+  const scene = (g, lit) => {
+    const x0 = W * .08, x1 = W * .92, y0 = H * .2, y1 = H * .72, ww = (x1 - x0 - W * .16) / 7;
+    g.fillStyle = lit ? K : Y; g.fillRect(0, 0, W, H);
+    g.fillStyle = K; g.fillRect(0, H * .84, W, H * .16);
+    g.fillStyle = Y; for (let x = 0; x < W; x += 56) g.fillRect(x, H * .91, 28, 4);
+    g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, H * .06); g.fillStyle = K; g.fill();
+    if (lit) { g.lineWidth = 3; g.strokeStyle = Y; g.stroke(); }
+    else { g.save(); g.clip(); g.fillStyle = Y; for (let x = x0 - 40; x < x1; x += 28) { g.beginPath(); g.moveTo(x, y1); g.lineTo(x + 14, y1); g.lineTo(x + 34, y1 - H * .08); g.lineTo(x + 20, y1 - H * .08); g.fill(); } g.restore(); }
+    for (let i = 0; i < 7; i++) { g.fillStyle = lit ? Y : P; g.fillRect(x0 + W * .04 + i * ww, y0 + H * .07, ww * .78, H * .17); }
+    if (lit) { g.fillStyle = P; for (let i = 0; i < 14; i++) g.fillRect(x0 + W * .05 + i * ww / 2, y0 + H * .1 + (i % 3) * H * .04, 3, 3); }
+    g.fillStyle = Y; crown(g, x0 + (x1 - x0) * .42, y1 - H * .14, H * .06);
+    g.fillStyle = lit ? K : P; g.fillRect(x1 - W * .1, y0 + H * .07, W * .05, y1 - y0 - H * .12);
+    for (const wx of [x0 + W * .14, x1 - W * .16]) { g.beginPath(); g.arc(wx, y1 + H * .02, H * .09, 0, 7); g.fillStyle = K; g.fill(); g.lineWidth = 3; g.strokeStyle = lit ? Y : P; g.stroke(); g.beginPath(); g.arc(wx, y1 + H * .02, H * .03, 0, 7); g.fillStyle = Y; g.fill(); }
+  };
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    for (const [c, lit] of [[day, false], [night, true]]) { c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); scene(g, lit); }
+    layer.width = cv.width; layer.height = cv.height;
+    gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh); drops = []; peak = 0; draw();
+  };
+  const stamp = (x, y, r, k) => {
+    const i0 = Math.max(0, (x - r) / C | 0), i1 = Math.min(gw - 1, (x + r) / C | 0), j0 = Math.max(0, (y - r) / C | 0), j1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(i * C - x, j * C - y) / r; if (d < 1) m[j * gw + i] = Math.min(1, m[j * gw + i] + (1 - d) * (1 - d) * k); }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+    drops = drops.filter(p => p.life > 0 && p.r > 3);
+    peak = 0; for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return;
+    for (let n = 0; n < m.length; n++) { const t = clamp((m[n] - .2) / .25); img.data[n * 4 + 3] = t * t * (3 - 2 * t) * 255; }
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d');
+    g.globalCompositeOperation = 'copy'; g.drawImage(day, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr);
+    g.globalCompositeOperation = 'source-over';
+    ctx.drawImage(night, 0, 0); ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false, lx = null, ly = 0, lt = 0;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((drops.length || peak > 0) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 26, 1); draw(); }
+      else { const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy); stamp(x, y, 16 + Math.min(sp / 60, 20), .6); if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 18 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07}); wake(); }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  document.querySelector('.btns').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'on') { m.fill(0); drops = []; peak = 0; draw(); return; }
+    if (reduce) { for (let a = 0; a < 14; a += .35) stamp(W / 2 + Math.cos(a) * a * W / 30, H / 2 + Math.sin(a) * a * H / 30, 30, 1); draw(); return; }
+    stamp(W / 2, H / 2, 40, 1);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 520, vy: Math.cos(a) * 520, r: 30, life: 1.2, spin: .05}); }
+    wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

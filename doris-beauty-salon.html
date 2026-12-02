@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doris Beauty Salon · beauty salon in Huntington Park, CA</title>
+<meta name="description" content="Doris Beauty Salon, a beauty salon at 2628 Zoe Ave, Huntington Park, CA 90255. Call (213) 706-5173.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* Thermal camera, four temperatures: cold ground, warm accent, hot signal, white-hot ink. Unit 8px. Sizes 13/16/21/28/neon. */
+:root{--cold:#14002E;--warm:#FF2E88;--hot:#FFC21A;--white:#FFF4DC;--u:8px;--neon:'Monoton','Arial Black',Impact,sans-serif;
+--ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23f)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{background:var(--cold);color:var(--white)}
+body{margin:0;font:400 16px/1.5 'Archivo Narrow','Arial Narrow','Helvetica Neue',sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.note{position:relative;z-index:5;margin:0;padding:var(--u) calc(var(--u)*2);background:var(--hot);color:var(--cold);font-size:13px;line-height:1.4}
+.fig{margin:0;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.hero{position:relative;padding:calc(var(--u)*13) calc(var(--u)*2) calc(var(--u)*4);background:radial-gradient(30% 40% at 72% 30%,var(--hot),transparent 70%),radial-gradient(55% 60% at 65% 40%,var(--warm),transparent 75%),var(--cold)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:relative;max-width:600px;padding:calc(var(--u)*3);background:var(--cold);border:3px solid var(--hot);box-shadow:12px 12px 0 var(--warm);transform:rotate(-2deg)}
+.neon{margin:var(--u) 0;font:400 clamp(40px,11.5vw,84px)/1.08 var(--neon);color:var(--hot)}
+.neon span{display:block}
+.neon span:first-child{color:var(--warm)}
+.neon span:nth-child(2){margin-left:.5em}
+.nf .neon{font-family:Impact,'Arial Black',sans-serif;letter-spacing:.06em;color:var(--cold);-webkit-text-stroke:2px var(--hot)}
+.what{margin:0;font-size:21px;font-weight:700}
+.step{margin:var(--u) 0 calc(var(--u)*2);max-width:46ch;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*3);align-items:center;margin:0;font-weight:700}
+.call{display:inline-block;padding:var(--u) calc(var(--u)*2);background:var(--hot);color:var(--cold);font-size:21px;text-decoration:none;border:3px solid var(--cold);box-shadow:6px 6px 0 var(--warm)}
+.reels{position:relative;display:flex;flex-wrap:wrap;gap:var(--u);align-items:center;max-width:470px;margin:calc(var(--u)*-1) 0 0 calc(var(--u)*3);padding:calc(var(--u)*2);background:var(--warm);color:var(--cold);border:3px solid var(--cold);box-shadow:-10px 10px 0 var(--hot);transform:rotate(1.5deg)}
+.reels .fig{flex:1 0 100%}
+.win{flex:1 1 80px;height:40px;overflow:hidden;background:var(--white);border:3px solid var(--cold)}
+.win ul{margin:0;padding:0;list-style:none}
+.win li{height:34px;line-height:34px;text-align:center;font-weight:700;text-transform:uppercase;white-space:nowrap}
+button{font:700 16px 'Archivo Narrow','Arial Narrow',sans-serif;min-height:44px;padding:0 calc(var(--u)*2);border:3px solid var(--cold);background:var(--hot);color:var(--cold);cursor:pointer;box-shadow:4px 4px 0 var(--cold)}
+button:active{transform:translate(4px,4px);box-shadow:none}
+#visit{flex:1 0 100%;margin:0;font-size:16px;font-weight:700}
+.plan{position:relative;z-index:2;max-width:480px;margin:calc(var(--u)*3) calc(var(--u)*2) 0 auto;padding:calc(var(--u)*2);background:var(--white);color:var(--cold);border:3px solid var(--cold);box-shadow:10px 10px 0 var(--hot);transform:rotate(-1.2deg)}
+.rooms{display:grid;grid-template:"d d b" 88px "c m b" 88px / 1fr 1fr 1fr;margin-top:var(--u);border:6px solid var(--cold)}
+.rooms a{display:flex;flex-direction:column;justify-content:flex-end;padding:var(--u);border:2px solid var(--cold);font-weight:700;line-height:1.15;text-decoration:none}
+.rooms a:hover{text-decoration:underline}
+.rooms b{font:400 28px/1 var(--neon)}
+.floor{padding-top:calc(var(--u)*5)}
+.floor>.fig{padding:0 calc(var(--u)*2) var(--u)}
+.view{height:min(78svh,720px);overflow:auto;border-block:3px solid var(--hot);cursor:grab;scrollbar-color:var(--hot) var(--cold)}
+.view.drag{cursor:grabbing;user-select:none}
+.plane{position:relative;width:1480px;height:1100px;background:radial-gradient(230px 200px at 470px 560px,var(--hot),transparent),radial-gradient(420px 330px at 480px 560px,#FF2E88AA,transparent),radial-gradient(300px 260px at 1080px 520px,#FF2E8888,transparent),linear-gradient(#FFF4DC1C 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#FFF4DC1C 1px,transparent 1px) 0 0/64px 64px,var(--cold)}
+.room{position:absolute;width:330px;padding:calc(var(--u)*3);border:3px solid var(--cold);color:var(--cold);transform:rotate(var(--r));box-shadow:10px 10px 0 var(--cold)}
+.room h2{margin:0 0 var(--u);font:400 28px/1.15 var(--neon)}
+.room p{margin:0 0 var(--u)}
+.room .fig{margin-bottom:var(--u)}
+#desk{left:40px;top:40px;--r:-2deg;background:var(--cold);color:var(--white);border-color:var(--hot);box-shadow:10px 10px 0 var(--hot)}
+#basin{left:300px;top:400px;--r:2.5deg;background:var(--warm)}
+#sheet{left:720px;top:90px;width:390px;--r:-1.5deg;background:var(--white)}
+#mirror{left:1010px;top:600px;--r:3deg;background:var(--hot)}
+.stamps{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.5);margin:var(--u) 0 calc(var(--u)*2);padding:0;list-style:none}
+.stamps li{padding:2px 10px;border:4px double var(--cold);font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;transform:rotate(var(--r,-3deg));-webkit-mask:var(--ink);mask:var(--ink)}
+.stamps li:nth-child(2n){--r:2deg}
+.stamps li:nth-child(3n){--r:-1deg}
+.big-stamp{display:inline-block;margin-top:var(--u);padding:2px 10px;border:4px double var(--hot);color:var(--hot);font-size:21px;font-weight:700;text-transform:uppercase;transform:rotate(-6deg);-webkit-mask:var(--ink);mask:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-bottom:var(--u)}
+th,td{padding:6px 4px;border-bottom:2px solid var(--cold);text-align:left;vertical-align:baseline}
+thead th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;border-bottom-width:4px}
+tbody td:first-child{font:400 21px/1 var(--neon);width:2.4em}
+td:last-child{text-align:right;white-space:nowrap}
+.sheet-foot{margin-top:var(--u)!important;font-size:13px}
+@media (min-width:900px){
+  .hero{min-height:620px;padding:calc(var(--u)*8) 6vw calc(var(--u)*4)}
+  .reels{margin:calc(var(--u)*-3) 0 0 calc(var(--u)*45)}
+  .plan{margin:calc(var(--u)*-34) 6vw 0 auto}
+}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for Doris Beauty Salon. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="hero" id="top">
+  <canvas id="heat" aria-hidden="true"></canvas>
+  <div class="tag">
+    <p class="fig">Assembly manual · Fig. 0 — a blow-dry seen by a heat camera (drawn, not a photo)</p>
+    <h1 class="neon"><span>Doris</span> <span>Beauty</span> <span>Salon</span></h1>
+    <p class="what">Beauty salon · Huntington Park, CA</p>
+    <p class="step">Instructions for one hair appointment. Parts needed: you × 1, phone × 1. Step 1: call the salon.</p>
+    <p class="acts"><a class="call" href="tel:+12137065173">Call (213) 706-5173</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Doris%20Beauty%20Salon%202628%20Zoe%20Ave%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions ↗</a></p>
+  </div>
+  <div class="reels" role="group" aria-labelledby="reels-h">
+    <p class="fig" id="reels-h">Fig. 0.1 — Spin a sample visit</p>
+    <div class="win" aria-hidden="true"><ul></ul></div>
+    <div class="win" aria-hidden="true"><ul></ul></div>
+    <div class="win" aria-hidden="true"><ul></ul></div>
+    <button type="button" id="spin">Spin</button>
+    <p id="visit" aria-live="polite">Sample visit: Wash → Cut → Blow-dry. Call for price.</p>
+  </div>
+</header>
+
+<nav class="plan" id="plan" aria-label="Floor plan: each room is a section">
+  <p class="fig">Fig. 1 — Floor plan, drawn for this preview (not the real room). Tap a room.</p>
+  <div class="rooms">
+    <a href="#desk" style="grid-area:d;background:var(--white)"><b>A</b>Front desk: call, address</a>
+    <a href="#basin" style="grid-area:b;background:var(--warm)"><b>B</b>Wash basin: services</a>
+    <a href="#sheet" style="grid-area:c;background:var(--hot)"><b>C</b>Chair: team sheet</a>
+    <a href="#mirror" style="grid-area:m;background:var(--white)"><b>D</b>Mirror: last step</a>
+  </div>
+</nav>
+
+<main class="floor">
+  <p class="fig">Fig. 2 — The salon floor. Drag it, swipe it, or focus it and use the arrow keys.</p>
+  <div class="view" role="region" aria-label="Salon floor; drag, scroll or use the arrow keys to move between rooms" tabindex="0">
+    <div class="plane">
+      <section class="room" id="desk" tabindex="-1" aria-labelledby="desk-h">
+        <p class="fig">Room A</p>
+        <h2 id="desk-h">Front desk</h2>
+        <p><b>Step 1.</b> Call <a href="tel:+12137065173">(213) 706-5173</a> and ask for a time.</p>
+        <p><b>Step 2.</b> Bring yourself to 2628 Zoe Ave, Huntington Park, CA 90255.</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Doris%20Beauty%20Salon%202628%20Zoe%20Ave%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions ↗</a> · <a href="https://www.facebook.com/102699968110027" target="_blank" rel="noopener">Facebook ↗</a></p>
+        <span class="big-stamp" aria-hidden="true">Start here</span>
+      </section>
+      <section class="room" id="basin" tabindex="-1" aria-labelledby="basin-h">
+        <p class="fig">Room B · Parts list</p>
+        <h2 id="basin-h">Wash basin</h2>
+        <p><b>Sample services — the owner confirms the real list</b></p>
+        <ul class="stamps"><li>Haircut</li><li>Color</li><li>Highlights</li><li>Blow-dry</li><li>Treatment</li></ul>
+        <p><b>Step 3.</b> Pick the parts you need. Combine as wanted.</p>
+      </section>
+      <section class="room" id="sheet" tabindex="-1" aria-labelledby="sheet-h">
+        <p class="fig">Room C · Fig. 3</p>
+        <h2 id="sheet-h">Team sheet</h2>
+        <table>
+          <caption>Doris Beauty Salon vs. your hair — line-up</caption>
+          <thead><tr><th scope="col">No.</th><th scope="col">Position</th><th scope="col">Fee</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Haircut</td><td>Call for price</td></tr>
+            <tr><td>2</td><td>Color</td><td>Call for price</td></tr>
+            <tr><td>3</td><td>Highlights</td><td>Call for price</td></tr>
+            <tr><td>4</td><td>Blow-dry</td><td>Call for price</td></tr>
+            <tr><td>5</td><td>Treatment</td><td>Call for price</td></tr>
+          </tbody>
+        </table>
+        <p class="sheet-foot">Sample line-up. Bench: anything not listed — ask on the phone. No prices are on this page; the salon gives them.</p>
+      </section>
+      <section class="room" id="mirror" tabindex="-1" aria-labelledby="mirror-h">
+        <p class="fig">Room D · Final step</p>
+        <h2 id="mirror-h">Mirror</h2>
+        <p><b>Step 4.</b> Check the result. <b>Step 5.</b> Repeat as needed: <a href="tel:+12137065173">(213) 706-5173</a>.</p>
+        <p><a href="#plan">↖ Back to the floor plan</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Monoton missing (offline preview): fall back to outlined Impact, which keeps the tube idea.
+document.fonts && document.fonts.ready.then(() => { if (!document.fonts.check('40px Monoton')) document.documentElement.classList.add('nf'); });
+
+// Spinning reels: each reel lists its words LOOPS+1 times; a spin jumps back to the same word near the top, then rolls down to the pick.
+{
+  const R = [['Wash', 'Treatment', 'Trim'], ['Cut', 'Color', 'Highlights'], ['Blow-dry', 'Curls', 'Updo']], LOOPS = 4;
+  const uls = [...document.querySelectorAll('.win ul')], out = document.getElementById('visit');
+  uls.forEach((ul, i) => R[i].concat(...Array(LOOPS).fill(R[i])).forEach(w => ul.append(Object.assign(document.createElement('li'), {textContent: w}))));
+  const row = (i, p) => LOOPS * R[i].length + p;
+  console.assert(R.every((r, i) => r.every((w, p) => uls[i].children[row(i, p)].textContent === w && uls[i].children[p].textContent === w)), 'reels: start row and landing row show the picked word');
+  const spin = picks => {
+    const H = uls[0].firstElementChild.offsetHeight;
+    uls.forEach((ul, i) => {
+      ul.style.transition = 'none';
+      ul.style.transform = `translateY(${-(+ul.dataset.p || 0) * H}px)`;
+      ul.offsetHeight; // commit the jump before the roll
+      ul.style.transition = reduce ? 'none' : `transform ${0.9 + i * 0.35}s cubic-bezier(.15,.6,.2,1)`;
+      ul.style.transform = `translateY(${-row(i, picks[i]) * H}px)`;
+      ul.dataset.p = picks[i];
+    });
+    setTimeout(() => { out.textContent = `Sample visit: ${picks.map((p, i) => R[i][p]).join(' → ')}. Call for price.`; }, reduce ? 0 : 1700);
+  };
+  document.getElementById('spin').addEventListener('click', () => spin(R.map(r => Math.floor(Math.random() * r.length))));
+  spin([0, 0, 0]);
+}
+
+// Drag-around floor (re-cut from lay-06): mouse drags, touch and trackpads scroll natively, keys scroll once focused.
+{
+  const view = document.querySelector('.view');
+  const centre = el => ({left: el.offsetLeft - (view.clientWidth - el.offsetWidth) / 2, top: el.offsetTop - (view.clientHeight - el.offsetHeight) / 2});
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+    e.preventDefault();
+    view.focus({preventScroll: true});
+    drag = {x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop};
+    view.setPointerCapture(e.pointerId);
+    view.classList.add('drag');
+  });
+  view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.left - (e.clientX - drag.x); view.scrollTop = drag.top - (e.clientY - drag.y); } });
+  const end = () => { drag = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+  const rooms = [...document.querySelectorAll('.rooms a')];
+  console.assert(rooms.every(a => document.querySelector(a.hash)), 'floor plan: every room links to a section');
+  document.querySelector('.rooms').addEventListener('click', e => {
+    const a = e.target.closest('a'), room = a && document.querySelector(a.hash);
+    if (!room) return;
+    e.preventDefault();
+    const behavior = reduce ? 'auto' : 'smooth';
+    view.scrollIntoView({behavior, block: 'start'});
+    view.scrollTo({...centre(room), behavior});
+    room.focus({preventScroll: true});
+    history.replaceState(null, '', a.hash);
+  });
+}
+
+// Hero liquid (re-cut from elements/liquid-3d.html, Blobs form): the height field is read as temperature on a heat-camera ramp.
+{
+  const FRAG = `precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m;
+vec2 hs(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+  return mix(mix(dot(hs(i),f),dot(hs(i+vec2(1.,0.)),f-vec2(1.,0.)),u.x),mix(dot(hs(i+vec2(0.,1.)),f-vec2(0.,1.)),dot(hs(i+vec2(1.,1.)),f-vec2(1.,1.)),u.x),u.y);}
+float field(vec2 p){float f=0.;for(int i=0;i<5;i++){float fi=float(i);vec2 c=.8*vec2(sin(t*.31*(1.+.2*fi)+fi*1.3),cos(t*.27*(1.+.15*fi)+fi*2.));vec2 d=p-c;f+=.02/dot(d,d);}
+  return .3*sqrt(clamp(f-.3,0.,6.))+.05*ns(p*3.+t*.2);}
+vec3 heat(float x){x=clamp(x,0.,1.);
+  if(x<.35)return mix(vec3(.078,0.,.18),vec3(1.,.18,.53),x/.35);
+  if(x<.7)return mix(vec3(1.,.18,.53),vec3(1.,.76,.1),(x-.35)/.35);
+  return mix(vec3(1.,.76,.1),vec3(1.,.96,.86),(x-.7)/.3);}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*r)/r.y; vec2 p=uv*1.4+(m-.5)*.3; float e=1.5/r.y;
+  float h=field(p),hx=field(p+vec2(e,0.)),hy=field(p+vec2(0.,e));
+  vec3 n=normalize(vec3(h-hx,h-hy,e)); vec3 L=normalize(vec3(-.5,.6,.8));
+  float dif=max(dot(n,L),0.),sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),40.);
+  gl_FragColor=vec4(heat((h*1.3+dif*.15+sp*.35)*smoothstep(2.,.5,length(uv))),1.);}`;
+  const cv = document.getElementById('heat'), gl = cv.getContext('webgl', {antialias: false});
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl && gl.createProgram();
+  if (prog) {
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+  }
+  if (prog && gl.getProgramParameter(prog, gl.LINK_STATUS)) { // otherwise the CSS heat gradient behind the canvas stands in
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = {r: gl.getUniformLocation(prog, 'r'), t: gl.getUniformLocation(prog, 't'), m: gl.getUniformLocation(prog, 'm')};
+    let mouse = [.5, .5], sm = [.5, .5], raf = 0, seen = true;
+    const t0 = performance.now();
+    cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; });
+    const draw = now => {
+      raf = 0;
+      const w = Math.max(1, Math.round(cv.clientWidth * .6)), h = Math.max(1, Math.round(cv.clientHeight * .6));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      sm = sm.map((s, i) => s + (mouse[i] - s) * .04);
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(U.r, w, h);
+      gl.uniform1f(U.t, reduce ? 20 : 20 + (now - t0) / 1000);
+      gl.uniform2f(U.m, sm[0], sm[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!reduce && seen) raf = requestAnimationFrame(draw);
+    };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(draw); }).observe(cv);
+    raf = requestAnimationFrame(draw);
+  }
+}
+</script>
+</body>
+</html>

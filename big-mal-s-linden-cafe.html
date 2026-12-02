@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Mal's Linden Cafe · Soul food · Columbus, OH</title>
+<meta name="description" content="Big Mal's Linden Cafe, soul food at 1393 Cleveland Ave, Columbus, OH. Call (614) 670-5969.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* One drawing of the cafe, read from the street up to the sky. Pure primaries: blue sky (ground), white ink, red brick, green signal. Sizes 7(microtext)/16/24/36/xl, unit 8px */
+:root{--b:#0000FF;--w:#FFFFFF;--r:#FF0000;--g:#00FF00;--u:8px;--f:'Special Elite','Courier Prime','American Typewriter','Courier New',monospace;--xl:clamp(40px,7.5vw,88px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--b);color:var(--w);font:16px/1.5 var(--f)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--g);outline-offset:2px;box-shadow:0 0 0 8px var(--b)}
+h1,h2,h3,p,ol{margin:0}
+.micro{font-size:7px;line-height:9px;letter-spacing:.14em;white-space:nowrap;overflow:hidden}
+/* the scroll box opens at the bottom: column-reverse puts the street first in DOM, tab and reading order */
+.town{height:100vh;height:100svh;overflow-y:auto;display:flex;flex-direction:column-reverse;scrollbar-color:var(--g) var(--b)}
+.draw{display:flex;flex-direction:column-reverse;padding:0 clamp(12px,5vw,72px)}
+.brick{background:repeating-linear-gradient(0deg,#FFFFFF66 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,#FFFFFF4D 0 2px,transparent 2px 56px),var(--r);border-inline:6px solid var(--w)}
+.curb{margin:0 calc(-1*clamp(12px,5vw,72px));background:var(--w);color:var(--b);padding:var(--u) calc(2*var(--u)) calc(2*var(--u));display:grid;gap:var(--u);border-top:8px solid var(--b)}
+.ground{padding:calc(3*var(--u)) calc(2*var(--u)) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:calc(2*var(--u));align-items:end}
+.board{grid-column:1/-1;grid-row:1;background:var(--b);border:6px solid var(--w);padding:calc(2*var(--u));text-align:center}
+h1{font-size:var(--xl);line-height:1;font-weight:400;text-wrap:balance}
+.kind{font-size:24px;line-height:1.3}
+.door{display:grid;place-items:center;min-height:160px;padding:calc(2*var(--u));background:var(--g);color:var(--b);border:6px solid var(--w);border-bottom:0;border-radius:80px 80px 0 0;font-size:24px;line-height:1.2;text-align:center;text-decoration:none;position:relative}
+.door::after{content:'';position:absolute;right:16px;top:55%;width:12px;height:12px;border-radius:50%;background:var(--b)}
+.pane{background:var(--w);color:var(--b);border:6px solid var(--w);outline:3px solid var(--b);outline-offset:-10px;padding:calc(3*var(--u))}
+.addr{grid-row:2;grid-column:1;}
+.door{grid-row:2;grid-column:2}
+.pane+.pane,.addr{align-self:stretch;display:grid;align-content:center;gap:var(--u)}
+.wins{padding:calc(3*var(--u)) calc(2*var(--u));display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:calc(2*var(--u));align-items:start}
+/* scoreboard */
+.score{display:grid;grid-template-columns:1fr 1fr;gap:var(--u);background:var(--b);color:var(--g);border:4px solid var(--b);padding:var(--u);text-align:center;font-size:16px}
+.score b{display:block;font-size:36px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.1em}
+.score p:last-child{grid-column:1/-1;color:var(--w);font-size:16px}
+canvas{display:block;width:100%;aspect-ratio:16/10;min-height:220px;margin-top:var(--u);border:3px solid var(--b);touch-action:pan-y;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:var(--u);margin-top:var(--u)}
+.btn{font:16px var(--f);min-height:44px;padding:0 calc(2*var(--u));background:var(--b);color:var(--w);border:0;cursor:pointer}
+/* jukebox tracklist */
+.juke{background:var(--b);border:6px solid var(--w);border-radius:120px 120px 8px 8px;padding:calc(6*var(--u)) calc(2*var(--u)) calc(2*var(--u));display:grid;gap:var(--u)}
+.juke ol{list-style:none;padding:0;display:grid}
+.juke a{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:var(--u);padding:var(--u) 0;border-bottom:2px dotted var(--w);text-decoration:none}
+.juke a:hover{color:var(--g)}
+.juke time{font-variant-numeric:tabular-nums}
+/* awning and its tag on a string */
+.awn{position:relative;height:72px;margin:0 calc(-2*var(--u));background:repeating-linear-gradient(90deg,var(--r) 0 40px,var(--w) 40px 80px);border:6px solid var(--w);-webkit-mask:radial-gradient(circle 20px at 20px 100%,#0000 98%,#000) 0 0/40px 100%;mask:radial-gradient(circle 20px at 20px 100%,#0000 98%,#000) 0 0/40px 100%}
+.tagline{display:flex;justify-content:flex-end;padding:calc(10*var(--u)) 12% calc(3*var(--u))}
+.tag{position:relative;width:220px;transform:rotate(6deg);transform-origin:50% -60px;padding:calc(4*var(--u)) calc(2*var(--u)) calc(2*var(--u));background:var(--w);color:var(--b);border:3px solid var(--b);border-radius:6px 6px 6px 40px;text-align:center}
+.tag::before{content:'';position:absolute;left:50%;top:-64px;height:76px;border-left:2px solid var(--w)}
+.tag::after{content:'';position:absolute;left:calc(50% - 7px);top:12px;width:14px;height:14px;border-radius:50%;border:3px solid var(--b)}
+.tag .micro{margin-top:var(--u)}
+.upper{padding:calc(3*var(--u)) calc(2*var(--u)) calc(3*var(--u));display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:calc(2*var(--u))}
+.upper h2,.upper .note{grid-column:1/-1}
+.upper h3{font-size:24px;font-weight:400;line-height:1.2}
+h2{font-size:36px;line-height:1.1;font-weight:400;text-wrap:balance}
+.cornice{background:var(--w);color:var(--b);padding:4px 0;border-inline:6px solid var(--w)}
+.sky{padding:calc(6*var(--u)) 0 calc(4*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:calc(3*var(--u));align-items:center}
+#sun{width:100%;max-width:300px;justify-self:center}
+.sky .micro{grid-column:1/-1}
+@media (max-width:760px){
+ .ground,.wins,.sky{grid-template-columns:minmax(0,1fr)}
+ .door{min-height:120px}
+ .tag{width:190px}
+ .ground,.wins{display:flex;flex-direction:column-reverse;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<div class="town" id="town" role="region" aria-label="Big Mal's Linden Cafe, drawn as one building: read from the street at the bottom up to the sky" tabindex="-1">
+<div class="draw">
+
+ <div class="curb" id="street">
+  <p>Free preview made for Big Mal's Linden Cafe. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <p class="micro" aria-hidden="true" data-micro="BIG MAL'S LINDEN CAFE · 1393 CLEVELAND AVE · COLUMBUS OH 43211 · "></p>
+  <p>▲ This page reads from the street up. Scroll up to climb the building.</p>
+ </div>
+
+ <div class="ground brick">
+  <a class="door" href="tel:+16146705969">Call<br>(614) 670-5969</a>
+  <div class="pane addr"><p>1393 Cleveland Ave<br>Columbus, OH 43211</p><p><a href="https://www.google.com/maps/search/?api=1&query=Big%20Mal%27s%20Linden%20Cafe%201393%20Cleveland%20Ave%2C%20Columbus%2C%20OH%2043211" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/100490026030876" target="_blank" rel="noopener">Facebook</a></p></div>
+  <div class="board"><h1>Big Mal's Linden Cafe</h1><p class="kind">Soul food · Columbus, OH</p></div>
+ </div>
+
+ <div class="wins brick">
+  <section class="pane" id="game" aria-labelledby="g-h">
+   <h2 id="g-h">Forecast: scattered biscuits.</h2>
+   <p>Knock them onto the plate. Move through them with a cursor or finger, or press Nudge.</p>
+   <div class="score" aria-live="polite"><p>PLATE<b id="on">00</b></p><p>TABLE<b id="off">00</b></p><p id="msg">A game, not a menu. Numbers are just the game.</p></div>
+   <canvas id="cv" role="img" aria-label="A drawing of biscuits and greens on a table beside a blue plate. They tumble under gravity; the cursor knocks them around."></canvas>
+   <div class="btns"><button type="button" class="btn" id="nudge">Nudge toward the plate</button><button type="button" class="btn" id="spill">Spill them</button></div>
+  </section>
+  <nav class="juke" aria-labelledby="j-h">
+   <h2 id="j-h">Side A</h2>
+   <ol>
+    <li><a href="#street"><span>1</span><span>The street</span><time>0:10</time></a></li>
+    <li><a href="#game"><span>2</span><span>Biscuit game</span><time>1:00</time></a></li>
+    <li><a href="#tag"><span>3</span><span>The price tag</span><time>0:05</time></a></li>
+    <li><a href="#menu"><span>4</span><span>Upstairs menu</span><time>0:30</time></a></li>
+    <li><a href="#sky"><span>5</span><span>The forecast</span><time>0:15</time></a></li>
+   </ol>
+   <p>Running times are reading times.</p>
+  </nav>
+ </div>
+
+ <div class="tagline brick">
+  <div class="tag" id="tag" tabindex="-1"><h3 style="font-size:24px;font-weight:400">A plate</h3><p>Call for price</p><p><a href="tel:+16146705969">(614) 670-5969</a></p><p class="micro" aria-hidden="true" data-micro="CALL FOR PRICE · "></p></div>
+ </div>
+ <div class="awn" aria-hidden="true"></div>
+
+ <section class="upper brick" id="menu" aria-labelledby="u-h">
+  <h2 id="u-h" class="pane">Upstairs: the five-plate forecast</h2>
+  <p class="note pane">Sample services — the owner confirms the real list.</p>
+  <div class="pane"><h3>Fried chicken</h3><p>Hot and crisp, clearing to bones by the end.</p></div>
+  <div class="pane"><h3>Mac and cheese</h3><p>Thick cover, heavy in spots.</p></div>
+  <div class="pane"><h3>Collard greens</h3><p>Steady, with pot liquor pooling low.</p></div>
+  <div class="pane"><h3>Cornbread</h3><p>Golden, crumbs drifting toward the plate.</p></div>
+  <div class="pane"><h3>Peach cobbler</h3><p>A warm front moving in after dinner.</p></div>
+ </section>
+ <div class="cornice"><p class="micro" aria-hidden="true" data-micro="BIG MAL'S · LINDEN · SOUL FOOD · COLUMBUS · "></p></div>
+
+ <section class="sky" id="sky" aria-labelledby="s-h">
+  <svg id="sun" viewBox="0 0 300 300" aria-hidden="true"><path fill="none" stroke="#00FF00" stroke-width=".6"/><path fill="none" stroke="#FFFFFF" stroke-width=".5"/><circle cx="150" cy="150" r="44" fill="#0000FF" stroke="#FFFFFF" stroke-width="2"/><text x="150" y="157" text-anchor="middle" fill="#FFFFFF" font-size="20" font-family="Special Elite, monospace">100%</text></svg>
+  <div style="display:grid;gap:calc(2*var(--u))">
+   <h2 id="s-h">Today’s forecast for Linden: a 100% chance of soul food.</h2>
+   <p>Big Mal's Linden Cafe · soul food · 1393 Cleveland Ave, Columbus, OH 43211.</p>
+   <p><a href="tel:+16146705969">Call (614) 670-5969</a> · <a href="#street">Back down to the street ▼</a></p>
+   <p>Special Elite, fallback Courier. A drawing, not a photo.</p>
+  </div>
+  <p class="micro" aria-hidden="true" data-micro="FORECAST · 1393 CLEVELAND AVE · 100% CHANCE OF SOUL FOOD · "></p>
+ </section>
+
+</div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const town = document.getElementById('town');
+town.scrollTop = town.scrollHeight; // engines that open column-reverse at the top jump to the street; the rest clamp to it
+document.querySelectorAll('[data-micro]').forEach(e => e.textContent = e.dataset.micro.repeat(30));
+// guilloché sun (security-print re-cut): rings whose radius wobbles on two sine waves, each shifted in phase
+{ const ring = (c, R, A, n, B, m, ph, steps) => { let d = ''; for (let s = 0; s <= steps; s++) { const t = s / steps * Math.PI * 2, rr = R + A * Math.sin(n * t + ph) + B * Math.sin(m * t - 2 * ph); d += (s ? ' ' : 'M') + (c + rr * Math.cos(t)).toFixed(1) + ',' + (c + rr * Math.sin(t)).toFixed(1); } return d; };
+  const rosette = (c, {R, A, n, B, m, k, steps}) => Array.from({length: k}, (_, i) => ring(c, R, A, n, B, m, i * 2 * Math.PI / (n * k), steps)).join(' ');
+  const [a, b] = document.querySelectorAll('#sun path');
+  a.setAttribute('d', rosette(150, {R: 118, A: 18, n: 18, B: 6, m: 7, k: 12, steps: 260}));
+  b.setAttribute('d', rosette(150, {R: 76, A: 14, n: 10, B: 4, m: 3, k: 10, steps: 180})); }
+// the game: phy-02 re-cut. Biscuits and greens tumble; the cursor knocks them; resting on the plate scores.
+{ const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), DT = 1 / 60, G = 1500, N = 8;
+  const on = document.getElementById('on'), off = document.getElementById('off'), msg = document.getElementById('msg');
+  let W = 0, H = 0, dpr = 1, bodies = [], quiet = 0, idle = 0, cur = null, lt = 0, raf = 0, last = 0, acc = 0, seen = false;
+  const plate = () => [W * .6, W * .94]; // the plate sits on the right of the table
+  const plated = (b, [x0, x1]) => b.x > x0 && b.x < x1;
+  console.assert(plated({x: 70}, [60, 94]) && !plated({x: 50}, [60, 94]), 'game: a piece counts only inside the plate');
+  const sep = (a, b, e) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d; if (o <= 0) return;
+    const nx = dx / d, ny = dy / d; a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+    const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; if (vn < 0) { const j = -(1 + e) * vn / 2; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; } };
+  { const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0}; sep(a, b, .4);
+    console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0, 'game: overlapping pieces separate and bounce'); }
+  const fill = () => { bodies = []; for (let i = 0; i < N; i++) { const r = W < 500 ? 16 : 22; bodies.push({x: r + (i * 37 % 100) / 100 * (W * .5 - 2 * r), y: -i * 40 - r, r, vx: 0, vy: 0, a: i, w: 0, kind: i % 3 ? 'biscuit' : 'greens', px: 0, py: 0}); } };
+  const tally = () => { const n = bodies.filter(b => plated(b, plate())).length; on.textContent = String(n).padStart(2, '0'); off.textContent = String(N - n).padStart(2, '0');
+    msg.textContent = n === N ? 'Full plate. Now call (614) 670-5969 for a real one.' : 'A game, not a menu. Numbers are just the game.'; };
+  const step = () => {
+    for (const b of bodies) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.w * DT; b.w *= .985; }
+    if (cur && cur.on) for (const b of bodies) { const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 24 + b.r;
+      if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny; b.x = cur.x + nx * R; b.y = cur.y + ny * R; if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; b.w += cur.vx / b.r * .2; } } }
+    for (let k = 0; k < 4; k++) { for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) sep(bodies[i], bodies[j], .3);
+      for (const b of bodies) { if (b.y > H - 14 - b.r) { b.y = H - 14 - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; b.w += (b.vx / b.r - b.w) * .2; }
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; } if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; } } }
+    let move = 0; for (const b of bodies) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; b.w *= .7; } }
+    quiet = move < .12 ? quiet + 1 : 0; if (++idle > 240) quiet = Math.max(quiet, 40); if (quiet >= 40) for (const b of bodies) b.vx = b.vy = b.w = 0; if (cur) cur.on = false; };
+  const draw = () => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#FF0000'; ctx.fillRect(0, H - 14, W, 14); // the table edge
+    const [x0, x1] = plate(); ctx.fillStyle = '#0000FF'; ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, H - 14, (x1 - x0) / 2, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, H - 14, (x1 - x0) / 2 - 10, 5, 0, 0, Math.PI * 2); ctx.stroke();
+    for (const b of bodies) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.lineWidth = 3; ctx.strokeStyle = '#0000FF';
+      if (b.kind === 'biscuit') { ctx.beginPath(); ctx.arc(0, 0, b.r - 1.5, 0, 7); ctx.fillStyle = '#FF0000'; ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, b.r * .55, 0, 7); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.ellipse(0, 0, b.r - 1.5, b.r * .7, 0, 0, 7); ctx.fillStyle = '#00FF00'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-b.r * .7, 0); ctx.lineTo(b.r * .7, 0); ctx.stroke(); }
+      ctx.restore(); } tally(); };
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { quiet = 0; idle = 0; if (reduce) { for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); } else if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fill(); quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, c = v => Math.max(-2500, Math.min(2500, v));
+    cur = cur && lt ? {x, y, vx: c((x - cur.x) / dt), vy: c((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false}; lt = e.timeStamp; if (!reduce) wake(); });
+  cv.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+  document.getElementById('nudge').addEventListener('click', () => { const [x0, x1] = plate(), mid = (x0 + x1) / 2;
+    for (const b of bodies) if (!plated(b, [x0, x1])) { b.vx += Math.sign(mid - b.x) * (220 + Math.random() * 260); b.vy -= 380 + Math.random() * 200; } wake(); });
+  document.getElementById('spill').addEventListener('click', () => { for (const b of bodies) { b.vx += -400 - Math.random() * 500; b.vy -= 300 + Math.random() * 400; b.w += (Math.random() - .5) * 20; } wake(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && quiet < 40) wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv); }
+</script>
+</body>
+</html>

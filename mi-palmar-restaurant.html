@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Palmar Restaurant · Mexican restaurant · Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+/* A gallery guide for a restaurant: the night half climbs, the hi-vis half falls, and every plate is pinned on a map that ends at Summer Ave. */
+:root{--navy:#0B1A3A;--white:#F6F7FB;--orange:#FF6B12;--yellow:#E4FF3A;--u:8px;
+  --caps:'Six Caps','Bebas Neue','Arial Narrow',Impact,sans-serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--navy);color:var(--white);font:16px/1.5 var(--sans)}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--yellow);color:var(--navy);font:700 13px/1.4 var(--sans)}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-color:var(--orange) var(--navy)}
+.stage{position:sticky;top:0;height:var(--sh,100vh);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.half{min-width:0;overflow:hidden}
+.left{background:var(--navy)}
+.right{background:var(--orange);color:var(--navy)}
+.col{display:flex;flex-direction:column;gap:calc(6*var(--u));padding:calc(4*var(--u)) clamp(16px,3vw,40px)}
+.left .col{flex-direction:column-reverse}
+.kick{font:700 13px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.cap{font:400 56px/1 var(--caps);text-transform:uppercase;letter-spacing:.03em}
+.small{font-size:13px;max-width:60ch}
+.btn{display:inline-block;padding:12px calc(2*var(--u));background:var(--orange);color:var(--navy);font-weight:700;text-decoration:none}
+.right .btn{background:var(--navy);color:var(--white)}
+button.btn{border:0;font:700 15px var(--sans);cursor:pointer}
+
+/* hero: the table of contents, with the countdown as its first entry */
+.hero{min-height:calc(var(--sh,100vh) - 64px);display:flex;flex-direction:column;justify-content:flex-end;gap:calc(2*var(--u))}
+h1{position:relative;font:400 clamp(110px,15vw,240px)/.85 var(--caps);letter-spacing:.02em;text-transform:uppercase}
+h1 .ch{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+h1 .a{color:var(--orange);transform:translateX(-4px)}
+h1 .b{color:var(--yellow);transform:translateX(4px)}
+@media (prefers-reduced-motion:no-preference){h1 .a{animation:jit 3.6s steps(1) infinite}h1 .b{animation:jit 3.6s steps(1) infinite -1.4s}}
+@keyframes jit{0%,84%,100%{clip-path:inset(0);translate:0 0}86%{clip-path:inset(18% 0 58% 0);translate:-9px 0}89%{clip-path:inset(62% 0 12% 0);translate:8px 0}92%{clip-path:inset(38% 0 40% 0);translate:-4px 0}}
+.place{font-weight:700;font-size:16px}
+.toc{list-style:none;padding:0;border-top:2px solid var(--white)}
+.toc li{border-bottom:2px solid var(--white)}
+.toc a{display:flex;align-items:baseline;gap:calc(2*var(--u));padding:6px 0;text-decoration:none;font:400 56px/1 var(--caps);text-transform:uppercase}
+.toc a:hover{color:var(--yellow)}
+.toc b{width:2.2ch;font:700 13px var(--sans)}
+.toc i{margin-left:auto;font:700 13px var(--sans);font-style:normal;text-transform:none}
+.days{color:var(--orange);font-size:96px}
+.toc .now a{flex-wrap:wrap}
+
+/* map with pins */
+.map svg{display:block;width:100%;height:auto}
+.land{fill:var(--navy)}
+.route{fill:none;stroke:var(--white);stroke-width:2;stroke-dasharray:4 6}
+.pin circle{fill:var(--yellow);stroke:var(--navy);stroke-width:2}
+.pin text{font:700 14px var(--sans);fill:var(--navy);text-anchor:middle;dominant-baseline:central}
+.home circle{fill:var(--white);stroke:var(--navy);stroke-width:3}
+.home text{font:700 14px var(--sans);fill:var(--navy)}
+
+/* wall labels with index tabs down the right edge */
+.labels{display:grid;gap:calc(3*var(--u));padding-right:44px}
+.wl{position:relative;padding:calc(2*var(--u));background:var(--white);color:var(--navy)}
+.wl::after{content:attr(data-n);position:absolute;right:-44px;top:calc(var(--i)*14px);width:44px;padding:6px 0;background:var(--white);font:400 40px/1 var(--caps);text-align:center}
+.wl h3{font:700 16px/1.3 var(--sans)}
+.wl .meta{font-size:13px;font-style:italic;margin-bottom:var(--u)}
+.wl p:last-child{font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:var(--u);font-weight:700}
+th,td{padding:10px 6px 10px 0;text-align:left;border-bottom:2px solid var(--navy);vertical-align:top}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+canvas{display:block;width:100%;aspect-ratio:16/10;touch-action:pan-y;cursor:crosshair;background:var(--navy);border:2px solid var(--white)}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--u);margin:var(--u) 0}
+.links{display:flex;flex-wrap:wrap;gap:var(--u)}
+
+/* phones and reduced motion: one column, one plain scroll */
+@media (max-width:599px),(prefers-reduced-motion:reduce){
+  .stage{position:static;height:auto;grid-template-columns:minmax(0,1fr)}
+  .track{height:auto!important}
+  .col{transform:none!important}
+  .left .col{flex-direction:column}
+  .hero{min-height:0}
+}
+.nocaps h1{font-size:clamp(64px,14vw,150px)}.nocaps .toc a,.nocaps .cap{font-size:34px}.nocaps .days{font-size:56px}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Mi Palmar Restaurant. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Mi Palmar gallery guide. Scroll to move both halves">
+<div class="track">
+<div class="stage">
+  <section class="half left" aria-label="Guide"><div class="col">
+    <div class="hero" id="top">
+      <p class="kick">Gallery guide · 4069 Summer Ave</p>
+      <h1><span class="real">Mi Palmar</span><span class="ch a" aria-hidden="true">Mi Palmar</span><span class="ch b" aria-hidden="true">Mi Palmar</span></h1>
+      <p class="place">Mexican restaurant · Memphis, TN</p>
+      <p><a class="btn" href="tel:+19017469718">Call (901) 746-9718</a></p>
+      <ol class="toc" aria-label="Contents">
+        <li class="now"><a href="#top"><b>I</b><span class="days" id="days">—</span><span>to Nochebuena</span><i id="left">December 24</i></a></li>
+        <li><a href="#map"><b>II</b>Map of the plates<i>Gallery 1</i></a></li>
+        <li><a href="#fees"><b>III</b>Fee schedule<i>Gallery 2</i></a></li>
+        <li><a href="#palmar"><b>IV</b>Palmar, a picture<i>Gallery 3</i></a></li>
+        <li><a href="#visit"><b>V</b>Visit<i>Summer Ave</i></a></li>
+      </ol>
+      <p class="small"><i>Countdown, 2026.</i> Live: days until Nochebuena, the Christmas Eve dinner. Call to ask what the kitchen is cooking.</p>
+    </div>
+    <section id="palmar" aria-labelledby="t-palmar">
+      <h2 class="cap" id="t-palmar">Gallery 3 · Palmar</h2>
+      <canvas role="img" aria-label="A dark navy surface. Stirring it with the cursor or a finger wipes the dark away in swirls and shows a grove of palm trees against a hi-vis orange sunset; the dark settles back after a few seconds."></canvas>
+      <div class="ctl"><button class="btn" type="button" data-act="stir">Stir</button><button class="btn" type="button" data-act="dark">Dark again</button></div>
+      <p class="small"><i>Palmar, 2026. Drawn in code.</i> Spanish for a palm grove. Move across the night to find it.</p>
+    </section>
+    <section id="visit" aria-labelledby="t-visit">
+      <h2 class="cap" id="t-visit">Visit</h2>
+      <p class="place">Mi Palmar Restaurant</p>
+      <address style="font-style:normal">4069 Summer Ave, Memphis, TN 38122</address>
+      <div class="links" style="margin-top:16px">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mi%20Palmar%20Restaurant%204069%20Summer%20Ave%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn" href="tel:+19017469718">Call (901) 746-9718</a>
+        <a class="btn" href="https://www.facebook.com/461226960404662" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="small" style="margin-top:16px"><i>On permanent view.</i> The last pin on the map.</p>
+    </section>
+  </div></section>
+
+  <section class="half right" aria-label="Galleries"><div class="col">
+    <section class="map" id="map" aria-labelledby="t-map">
+      <h2 class="cap" id="t-map">Gallery 1 · Map of the plates</h2>
+      <p class="small" style="font-weight:700">Sample services — the owner confirms the real list</p>
+      <svg viewBox="0 0 580 450" role="img" aria-label="A map of Mexico with five numbered pins where five sample dishes come from: Sonora, Jalisco, Mexico City, Puebla and Yucatán. Dashed lines run from each pin north-east to a sixth pin at Mi Palmar in Memphis, Tennessee.">
+        <path class="land" d="M16 79 46 77 59 76 126 103 177 103 177 94 208 94 225 110 241 124 246 139 273 146 297 134 310 143 317 156 335 180 342 199 357 208 371 212 378 211 368 238 367 255 366 285 375 299 375 311 386 326 396 346 406 356 420 362 427 367 442 362 458 361 474 357 494 343 498 333 500 313 514 304 535 301 556 298 560 298 565 308 561 318 554 326 553 344 548 360 538 360 523 374 490 374 490 385 481 385 499 409 476 409 470 425 467 439 453 430 439 416 424 406 413 407 393 416 379 413 355 404 328 393 308 385 298 377 286 371 268 364 248 349 232 336 223 322 231 318 230 310 230 299 222 280 210 266 192 244 178 230 162 218 152 196 129 172 111 154 96 132 81 104 69 100 59 94 57 110 65 132 81 151 94 170 104 183 112 198 120 210 129 226 139 247 155 260 147 272 141 261 118 244 107 238 107 218 94 204 80 196 72 186 53 173 70 170 67 158 54 142 41 129 35 120 29 110 25 93Z"/>
+        <path class="route" d="M128 149L506 27M265 317L506 27M336 334L506 27M366 356L506 27M514 311L506 27"/>
+        <g class="pin"><circle cx="128" cy="149" r="12"/><text x="128" y="149">1</text></g>
+        <g class="pin"><circle cx="265" cy="317" r="12"/><text x="265" y="317">2</text></g>
+        <g class="pin"><circle cx="336" cy="334" r="12"/><text x="336" y="334">3</text></g>
+        <g class="pin"><circle cx="366" cy="356" r="12"/><text x="366" y="356">4</text></g>
+        <g class="pin"><circle cx="514" cy="311" r="12"/><text x="514" y="311">5</text></g>
+        <g class="home"><circle cx="506" cy="27" r="10"/><text x="490" y="32" text-anchor="end">Mi Palmar · Memphis, TN</text></g>
+      </svg>
+    </section>
+    <div class="labels" id="labels">
+      <article class="wl" data-n="1" style="--i:0"><h3>Carne asada</h3><p class="meta">Sonora, northern Mexico · beef over a hot fire</p><p>Grilled in the cattle country of the north, where the tortilla is more often flour than corn.</p></article>
+      <article class="wl" data-n="2" style="--i:1"><h3>Birria</h3><p class="meta">Jalisco · goat or beef, dried chiles, slow braise</p><p>Stewed for hours and served with its own broth on the side.</p></article>
+      <article class="wl" data-n="3" style="--i:2"><h3>Tacos al pastor</h3><p class="meta">Mexico City, 20th century · pork on a vertical spit</p><p>A descendant of the shawarma brought by Lebanese immigrants, finished with pineapple.</p></article>
+      <article class="wl" data-n="4" style="--i:3"><h3>Mole poblano</h3><p class="meta">Puebla, colonial era · chiles, chocolate, spices, nuts</p><p>Ground into one dark sauce and poured over turkey or chicken.</p></article>
+      <article class="wl" data-n="5" style="--i:4"><h3>Cochinita pibil</h3><p class="meta">Yucatán peninsula · pork, achiote, sour orange</p><p>Wrapped in banana leaf and roasted slowly.</p></article>
+    </div>
+    <section id="fees" aria-labelledby="t-fees">
+      <h2 class="cap" id="t-fees">Gallery 2 · Fee schedule</h2>
+      <table>
+        <caption>Sample services — the owner confirms the real list</caption>
+        <thead><tr><th scope="col">No.</th><th scope="col">Work</th><th scope="col">Origin</th><th scope="col">Fee</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Carne asada</td><td>Sonora</td><td>Call for price</td></tr>
+          <tr><td>2</td><td>Birria</td><td>Jalisco</td><td>Call for price</td></tr>
+          <tr><td>3</td><td>Tacos al pastor</td><td>Mexico City</td><td>Call for price</td></tr>
+          <tr><td>4</td><td>Mole poblano</td><td>Puebla</td><td>Call for price</td></tr>
+          <tr><td>5</td><td>Cochinita pibil</td><td>Yucatán</td><td>Call for price</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><a class="btn" href="tel:+19017469718">Fees on request · (901) 746-9718</a></p>
+    </section>
+  </div></section>
+</div>
+</div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.fonts && document.fonts.load('40px "Six Caps"').then(f => { if (!f.length) document.body.classList.add('nocaps'); }).catch(() => {});
+
+// countdown to the next Nochebuena (December 24, local time)
+{
+  const next = now => { const y = now.getFullYear(); return now >= new Date(y, 11, 25) ? new Date(y + 1, 11, 24) : new Date(y, 11, 24); };
+  console.assert(+next(new Date(2026, 11, 2)) === +new Date(2026, 11, 24), 'countdown: early December points at this year');
+  console.assert(+next(new Date(2026, 11, 25)) === +new Date(2027, 11, 24), 'countdown: after Christmas points at next year');
+  console.assert(next(new Date(2026, 11, 24, 20)) <= new Date(2026, 11, 24, 20), 'countdown: on the night itself it has arrived');
+  const days = document.getElementById('days'), left = document.getElementById('left');
+  const show = () => {
+    const now = new Date(), t = next(now), ms = t - now;
+    if (ms <= 0) { days.textContent = 'Tonight'; left.textContent = 'December 24'; return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    days.textContent = `${d} day${d === 1 ? '' : 's'}`;
+    left.textContent = `+ ${h} h ${String(m).padStart(2, '0')} min · ${t.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'})}`;
+  };
+  show(); setInterval(show, 30000);
+}
+
+// opposite halves (re-cut of lay-07): the guide climbs as the galleries fall
+{
+  const scroller = document.getElementById('scroll'), track = scroller.firstElementChild, stage = track.firstElementChild;
+  const [left, right] = stage.querySelectorAll('.col');
+  const flat = matchMedia('(max-width: 599px), (prefers-reduced-motion: reduce)');
+  const offsets = (p, tl, tr) => [-(1 - p) * tl, -p * tr];
+  console.assert(offsets(0, 100, 80)[0] === -100 && offsets(1, 100, 80)[0] === 0 && offsets(1, 100, 80)[1] === -80, 'opposite offsets');
+  let tl = 0, tr = 0;
+  const place = () => {
+    if (flat.matches) return;
+    const max = scroller.scrollHeight - scroller.clientHeight, [l, r] = offsets(max > 0 ? scroller.scrollTop / max : 0, tl, tr);
+    left.style.transform = `translateY(${l}px)`; right.style.transform = `translateY(${r}px)`;
+  };
+  const measure = () => {
+    document.body.style.setProperty('--sh', scroller.clientHeight + 'px');
+    if (flat.matches) { track.style.height = left.style.transform = right.style.transform = ''; return; }
+    tl = Math.max(0, left.offsetHeight - stage.clientHeight); tr = Math.max(0, right.offsetHeight - stage.clientHeight);
+    track.style.height = stage.clientHeight + Math.max(tl, tr) + 'px'; place();
+  };
+  scroller.addEventListener('scroll', place, {passive: true});
+  flat.addEventListener('change', measure);
+  new ResizeObserver(measure).observe(scroller); new ResizeObserver(measure).observe(left); new ResizeObserver(measure).observe(right);
+  // contents links: find the scroll position that brings the target to the top of its half
+  document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+    if (flat.matches) return;
+    e.preventDefault();
+    const el = document.querySelector(a.hash), onLeft = left.contains(el), col = onLeft ? left : right;
+    const y = el.getBoundingClientRect().top - col.getBoundingClientRect().top - 16, max = scroller.scrollHeight - scroller.clientHeight;
+    const p = onLeft ? (tl ? 1 - y / tl : 0) : (tr ? y / tr : 0);
+    scroller.scrollTo({top: Math.min(1, Math.max(0, p)) * max, behavior: reduce ? 'auto' : 'smooth'});
+  }));
+}
+
+// liquid reveal (re-cut of phy-01): stir the night away to find the palm grove; it heals back
+{
+  const root = document.getElementById('palmar'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const C = 4, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'a full wipe heals within about three seconds'); }
+  const under = document.createElement('canvas'), coat = document.createElement('canvas'), layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0;
+  const palm = (g, x, base, h, lean) => {
+    const tx = x + lean, ty = base - h;
+    g.strokeStyle = '#0B1A3A'; g.lineWidth = Math.max(4, h * .05); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x, base); g.quadraticCurveTo(x + lean * .2, base - h * .5, tx, ty); g.stroke();
+    g.fillStyle = '#0B1A3A';
+    for (let i = 0; i < 9; i++) {
+      const a = -Math.PI / 2 + (i - 4) * .42, L = h * (.42 + (i % 3) * .06), ex = tx + Math.cos(a) * L * 1.15, ey = ty + Math.sin(a) * L * .55 + L * .45;
+      g.beginPath(); g.moveTo(tx, ty);
+      g.quadraticCurveTo(tx + Math.cos(a) * L * .7, ty + Math.sin(a) * L * .9 - L * .12, ex, ey);
+      g.quadraticCurveTo(tx + Math.cos(a) * L * .55, ty + Math.sin(a) * L * .5, tx, ty); g.fill();
+    }
+  };
+  const paint = () => {
+    for (const c of [under, coat, layer]) { c.width = cv.width; c.height = cv.height; }
+    let g = under.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#FF6B12'); sky.addColorStop(.78, '#E4FF3A'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#F6F7FB'; g.beginPath(); g.arc(W * .7, H * .62, H * .16, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#0B1A3A'; g.fillRect(0, H * .82, W, H * .18);
+    [[.12, .62, -14], [.27, .78, 20], [.43, .55, -8], [.58, .7, 26], [.86, .66, -22], [.97, .5, 10]].forEach(([x, h, l]) => palm(g, W * x, H * .84, H * h, l * H / 300));
+    g = coat.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#0B1A3A'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#F6F7FB'; for (let i = 0; i < 70; i++) { const s = (i * 7919) % 997 / 997, t = (i * 104729) % 991 / 991; g.fillRect(s * W, t * H * .8, 1.5, 1.5); }
+  };
+  const stamp = (x, y, r, k) => {
+    const x0 = Math.max(0, (x - r) / C | 0), x1 = Math.min(gw - 1, (x + r) / C | 0), y0 = Math.max(0, (y - r) / C | 0), y1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / r; if (d < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - d) * (1 - d) * k); } }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+    drops = drops.filter(p => p.life > 0 && p.r > 3);
+    peak = 0; for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return;
+    const d = img.data; for (let n = 0; n < m.length; n++) { const t = Math.min(1, Math.max(0, (m[n] - .2) / .25)); d[n * 4 + 3] = t * t * (3 - 2 * t) * 255; }
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(coat, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr); g.globalCompositeOperation = 'source-over';
+    ctx.drawImage(under, 0, 0); ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((drops.length || peak > 0) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh);
+    drops = []; peak = 0; paint(); draw();
+  };
+  let lx = null, ly = 0, lt = 0;
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 22, 1); draw(); }
+      else { const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy);
+        stamp(x, y, 14 + Math.min(sp / 60, 20), .6);
+        if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 16 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07}); wake(); }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  root.querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'dark') { m.fill(0); drops = []; peak = 0; draw(); return; }
+    if (reduce) { for (let a = 0; a < 12; a += .4) stamp(W / 2 + Math.cos(a) * a * 6, H / 2 + Math.sin(a) * a * 4, 26, 1); draw(); return; }
+    stamp(W / 2, H / 2, 34, 1);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 420, vy: Math.cos(a) * 420, r: 24, life: 1.1, spin: .05}); }
+    peak = 1; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

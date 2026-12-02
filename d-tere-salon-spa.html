@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D' Tere Salon &amp; Spa · Beauty salon in Miami, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Blueprint cyan on prussian. Salon side and spa side scroll past each other in opposite directions. */
+:root{--pr:#0B2545;--cy:#8FE6F4;--co:#FF8A6B;--u:8px;--f1:14px;--f2:18px;--f3:26px;--f4:44px}
+*{box-sizing:border-box}
+html{background:var(--pr);color:var(--cy)}
+body{margin:0;font:var(--f2)/1.5 "Times New Roman",Times,serif}
+.hand{font-family:"Comic Neue","Comic Sans MS","Chalkboard SE",cursive;font-weight:700}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notice{padding:var(--u) calc(var(--u)*2);font-size:var(--f1);border-bottom:1px solid var(--cy)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:clip}
+.half{min-width:0;overflow:clip}
+.up{grid-column:2;grid-row:1}
+.down{grid-column:1;grid-row:1;background:var(--cy);color:var(--pr)}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*7);padding:calc(var(--u)*5)}
+.down .col{flex-direction:column-reverse}
+.kick{font-size:var(--f2)}
+h1{font-size:var(--f4);line-height:1.05}
+h2{font-size:var(--f3);line-height:1.15;margin-bottom:var(--u)}
+.what{font-size:var(--f3);font-style:italic}
+.call{display:inline-block;margin-top:calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*3);background:var(--co);color:var(--pr);text-decoration:none;font-size:var(--f3);border-radius:40px 6px 40px 6px}
+.sent{margin-top:calc(var(--u)*3);font-size:var(--f3);line-height:1.35;max-width:24em}
+.sent a{text-decoration-thickness:2px}
+.num{position:relative;display:grid;place-items:center;margin-top:calc(var(--u)*3);aspect-ratio:1;max-width:460px;width:100%}
+.ros{position:absolute;inset:0;width:100%;height:100%}
+.ros path{fill:none;stroke:var(--cy)}
+.ros text{font:7px "Times New Roman",serif;letter-spacing:.14em;fill:var(--cy)}
+.giant{position:relative;font-size:min(30vw,190px);line-height:1;font-variant-numeric:tabular-nums;background:var(--pr);padding:0 calc(var(--u)*2);border-radius:50%}
+.num figcaption{position:absolute;bottom:12%;font-size:var(--f1);background:var(--pr);padding:0 var(--u)}
+.typed{min-height:5.5em;font-size:var(--f2);border-left:3px solid var(--cy);padding-left:calc(var(--u)*2)}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lab{font-size:var(--f1);font-style:italic;margin-bottom:calc(var(--u)*3)}
+.deck{display:grid;perspective:900px;max-width:440px;margin-bottom:calc(var(--u)*5)}
+.card{grid-area:1/1;background:var(--pr);color:var(--cy);padding:calc(var(--u)*3);outline:1px solid var(--cy);outline-offset:-8px;transform-origin:50% 0;transform:translate(calc(var(--i)*7px),calc(var(--i)*7px)) rotate(calc(var(--i)*1.4deg));z-index:calc(9 - var(--i));transition:transform .4s}
+.card h3{font-size:var(--f4);line-height:1.05;margin:var(--u) 0}
+.card .no,.card .q{font-size:var(--f1);letter-spacing:.06em;text-transform:uppercase}
+.card .lat{font-style:italic;margin-bottom:var(--u)}
+.card .q{margin-top:calc(var(--u)*2);color:var(--co)}
+.card.out{animation:flip .55s ease-in forwards}
+@keyframes flip{to{transform:rotateX(-170deg) translateY(-20px);opacity:0}}
+.btn{font:700 var(--f2) "Comic Neue","Comic Sans MS",cursive;min-height:48px;padding:0 calc(var(--u)*3);background:var(--pr);color:var(--cy);border:2px solid var(--pr);border-radius:24px;cursor:pointer}
+.up .btn{background:var(--co);color:var(--pr);border-color:var(--co)}
+.slot{display:flex;flex-wrap:wrap;gap:var(--u);align-items:center;margin:calc(var(--u)*2) 0}
+.reel{box-sizing:content-box;width:min(200px,calc(50% - 8px));height:56px;overflow:hidden;border:2px solid var(--cy);border-radius:28px}
+.strip div{height:56px;padding:0 calc(var(--u)*2);font:700 16px/56px "Comic Neue","Comic Sans MS",cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.plan{font-size:var(--f3);line-height:1.3;min-height:2.6em}
+.plan b{color:var(--co)}
+.line{display:flex;gap:calc(var(--u)*2);border-top:3px solid var(--pr);padding-top:calc(var(--u)*2);margin-top:calc(var(--u)*4)}
+.note{position:relative;flex:1;min-width:0;background:var(--pr);color:var(--cy);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*2);transform-origin:50% -16px;transform:rotate(var(--r))}
+.note::before{content:"";position:absolute;top:-30px;left:calc(50% - 7px);width:14px;height:40px;border:3px solid var(--co);border-radius:7px 7px 3px 3px;background:var(--pr)}
+.note .hand{font-size:var(--f2);margin-bottom:4px}
+.note p,.note a{font-size:var(--f1)}
+.micro{font-size:7px;line-height:9px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;opacity:.8}
+.small{font-size:var(--f1);max-width:60ch}
+@media (max-width:599px),(prefers-reduced-motion:reduce){
+ .stage{position:static;height:auto;display:flex;flex-direction:column}
+ .half,.col{display:contents}
+ .blk{order:var(--o);padding:calc(var(--u)*4) calc(var(--u)*2)}
+ .down .blk{background:var(--cy);color:var(--pr)}
+}
+@media (max-width:599px){.hero{padding-top:calc(var(--u)*2)}.what,.sent{font-size:var(--f2)}.call{font-size:var(--f2)}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for D' Tere Salon &amp; Spa. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="split" id="split"><div class="stage">
+
+<section class="half up" aria-label="Salon side"><div class="col">
+  <header class="blk hero" style="--o:1">
+    <p class="kick hand">A field guide to</p>
+    <h1 class="hand">D' Tere Salon &amp; Spa</h1>
+    <p class="what">Beauty salon · Miami, Florida</p>
+    <a class="call hand" href="tel:+13058592171">Call (305) 859-2171</a>
+    <nav class="sent" aria-label="Sections">Turn <a href="#plates">the field plates</a>, <a href="#spin">spin the reels for a plan</a>, read <a href="#notes">the notes on the line</a>, then <a href="tel:+13058592171">call ahead</a> or <a href="https://www.google.com/maps/search/?api=1&amp;query=D%27%20Tere%20Salon%20%26%20Spa%201465%20SW%208th%20St%2C%20Miami%2C%20FL%2033135" target="_blank" rel="noopener">find the door</a>.</nav>
+    <figure class="num">
+      <svg class="ros" viewBox="0 0 460 460" aria-hidden="true">
+        <path stroke-width=".6" opacity=".9"></path><path stroke-width=".55" opacity=".55"></path><path stroke-width=".5" opacity=".75"></path>
+        <path id="ringpath" d="M230 12a218 218 0 1 1 0 436a218 218 0 1 1 0-436" stroke="none"></path>
+        <text><textPath href="#ringpath" id="ringtext"></textPath></text>
+      </svg>
+      <p class="giant hand" aria-label="1465"><span id="count" aria-hidden="true">1465</span></p>
+      <figcaption>Specimen no. 1465 — the number on the door</figcaption>
+    </figure>
+    <p class="typed hand"><span class="sr" id="full">Entry 1465. D' Tere Salon &amp; Spa. Habitat: 1465 SW 8th St, Miami, FL 33135. Feeds on hair, nails and skin. Easiest to find by phone: (305) 859-2171.</span><span id="type" aria-hidden="true"></span><span class="cur" aria-hidden="true">▌</span></p>
+  </header>
+
+  <section class="blk" id="spin" tabindex="-1" style="--o:3">
+    <h2 class="hand">Spin for a plan</h2>
+    <p class="small">Two reels, one visit. They pick from the sample services below; the price always lands on the same answer.</p>
+    <div class="slot">
+      <div class="reel" aria-hidden="true"><div class="strip"></div></div>
+      <div class="reel" aria-hidden="true"><div class="strip"></div></div>
+      <button type="button" class="btn" id="pull">Pull the lever</button>
+    </div>
+    <p class="plan hand" id="plan" aria-live="polite"></p>
+  </section>
+</div></section>
+
+<section class="half down" aria-label="Spa side"><div class="col">
+  <section class="blk" id="plates" tabindex="-1" style="--o:2">
+    <h2 class="hand">Field plates</h2>
+    <p class="lab">Sample services — the owner confirms the real list</p>
+    <div class="deck">
+      <article class="card"><p class="no">Plate 1 / 5 · Salon</p><h3 class="hand">Cut &amp; blow-dry</h3><p class="lat">Tonsura miamiensis</p><p>Field marks: walks in long, walks out lighter, ends that swing.</p><p class="q">Price: ask for a quote</p></article>
+      <article class="card"><p class="no">Plate 2 / 5 · Salon</p><h3 class="hand">Color &amp; highlights</h3><p class="lat">Tinctura ochoensis</p><p>Field marks: foil seen in the wild; a new shade by the window light.</p><p class="q">Price: ask for a quote</p></article>
+      <article class="card"><p class="no">Plate 3 / 5 · Spa</p><h3 class="hand">Manicure &amp; pedicure</h3><p class="lat">Unguis politus</p><p>Field marks: ten fingers, ten toes, one colour chosen.</p><p class="q">Price: ask for a quote</p></article>
+      <article class="card"><p class="no">Plate 4 / 5 · Spa</p><h3 class="hand">Facial</h3><p class="lat">Facies serena</p><p>Field marks: eyes closed, a warm towel, a quiet room.</p><p class="q">Price: ask for a quote</p></article>
+      <article class="card"><p class="no">Plate 5 / 5 · Spa</p><h3 class="hand">Waxing</h3><p class="lat">Glaber rapidus</p><p>Field marks: brief, then smooth.</p><p class="q">Price: ask for a quote</p></article>
+    </div>
+    <button type="button" class="btn" id="flip">Flip to the next plate ↻</button>
+  </section>
+
+  <section class="blk" id="notes" tabindex="-1" style="--o:4">
+    <h2 class="hand">Notes on the line</h2>
+    <div class="line">
+      <div class="note" style="--r:-4deg"><p class="hand">Habitat</p><p>1465 SW 8th St, Miami, FL 33135</p><a href="https://www.google.com/maps/search/?api=1&amp;query=D%27%20Tere%20Salon%20%26%20Spa%201465%20SW%208th%20St%2C%20Miami%2C%20FL%2033135" target="_blank" rel="noopener">Get directions</a></div>
+      <div class="note" style="--r:3deg"><p class="hand">Call note</p><p>Ring before you visit.</p><a href="tel:+13058592171">(305) 859-2171</a></div>
+    </div>
+    <div class="line">
+      <div class="note" style="--r:2deg"><p class="hand">Also seen on</p><a href="https://www.facebook.com/189848287700110" target="_blank" rel="noopener">Facebook</a></div>
+      <div class="note" style="--r:-3deg"><p class="hand">Field warning</p><p>Plates and plans are placeholders until the owner confirms them.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" style="--o:5">
+    <div class="micro" aria-hidden="true"></div>
+    <p class="small" style="margin:var(--u) 0">How to use this guide: the salon side scrolls one way, the spa side the other. Every plate, note and plan is also reachable from the sentence at the top.</p>
+    <div class="micro" aria-hidden="true"></div>
+  </section>
+</div></section>
+
+</div></div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MICRO = "D' TERE SALON & SPA · 1465 SW 8TH ST · MIAMI FL 33135 · (305) 859-2171 · ";
+// Guilloché rosette (from the security-print element): rings whose radius wobbles on two sine waves.
+const ring = (c, R, A, n, B, m, ph, st) => { let d = ''; for (let s = 0; s <= st; s++) { const t = s / st * Math.PI * 2, r = R + A * Math.sin(n * t + ph) + B * Math.sin(m * t - 2 * ph); d += (s ? ' ' : 'M') + (c + r * Math.cos(t)).toFixed(1) + ',' + (c + r * Math.sin(t)).toFixed(1); } return d; };
+const rosette = (c, o) => { let d = ''; for (let i = 0; i < o.k; i++) d += ring(c, o.R, o.A, o.n, o.B, o.m, i * 2 * Math.PI / (o.n * o.k), o.st) + ' '; return d; };
+[{R:192,A:18,n:22,B:6,m:7,k:12,st:300},{R:140,A:24,n:12,B:8,m:5,k:14,st:240},{R:96,A:12,n:9,B:4,m:3,k:10,st:180}]
+  .forEach((o, i) => document.querySelectorAll('.ros path')[i].setAttribute('d', rosette(230, o)));
+document.getElementById('ringtext').textContent = MICRO.repeat(6);
+document.querySelectorAll('.micro').forEach(el => el.textContent = MICRO.repeat(30));
+
+// Giant number: counts up to the door number.
+const N = 1465, count = document.getElementById('count');
+const val = t => Math.round(N * (1 - Math.pow(1 - t, 3)));
+console.assert(val(0) === 0 && val(1) === N && val(.5) < N, 'counter: starts at 0 and lands on 1465');
+if (!reduce) { let f = 0; const tick = () => { const t = Math.min(1, ++f / 90); count.textContent = val(t); if (t < 1) setTimeout(tick, 20); }; tick(); }
+
+// Typing, like a terminal.
+const full = document.getElementById('full').textContent, out = document.getElementById('type');
+if (reduce) out.textContent = full; else { let i = 0; const step = () => { out.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(step, 16); }; setTimeout(step, 300); }
+
+// The deck: the top plate flips away to the back of the stack.
+const deck = document.querySelector('.deck');
+const order = () => [...deck.children].forEach((c, i) => c.style.setProperty('--i', i));
+order();
+document.getElementById('flip').addEventListener('click', () => {
+  const top = deck.firstElementChild;
+  const done = () => { top.classList.remove('out'); deck.append(top); order(); };
+  if (reduce) return done();
+  top.classList.add('out'); top.addEventListener('animationend', done, {once: true});
+});
+
+// Slot machine: two reels land on a two-service plan. Prices are never invented.
+const SV = ['Cut & blow-dry', 'Color & highlights', 'Manicure & pedicure', 'Facial', 'Waxing'], H = 56;
+const strips = [...document.querySelectorAll('.strip')], plan = document.getElementById('plan');
+strips.forEach(s => s.innerHTML = [...SV, ...SV, ...SV].map(t => `<div>${t.replace('&', '&amp;')}</div>`).join(''));
+const row = i => SV.length * 2 + i;
+console.assert(strips.every(s => SV.every((t, i) => s.children[row(i)].textContent === t)), 'slot: the stop row shows the chosen service');
+const pick = () => { const a = Math.floor(Math.random() * 5); let b = Math.floor(Math.random() * 4); if (b >= a) b++; return [a, b]; };
+for (let k = 0; k < 50; k++) { const [a, b] = pick(); console.assert(a !== b && a >= 0 && b < 5, 'slot: two different services'); }
+let cur = [0, 3];
+const land = anim => strips.forEach((s, k) => { s.style.transition = anim ? 'transform 1.2s cubic-bezier(.2,.8,.2,1)' : 'none'; s.style.transform = `translateY(${-row(cur[k]) * H}px)`; });
+const show = () => plan.innerHTML = `Your plan: ${SV[cur[0]]} + ${SV[cur[1]]}.<br>Price: <b>ask for a quote</b> at (305) 859-2171.`.replace(/ & /g, ' &amp; ');
+land(false); show();
+document.getElementById('pull').addEventListener('click', () => {
+  cur = pick();
+  strips.forEach((s, k) => { s.style.transition = 'none'; s.style.transform = `translateY(${-cur[k] * H}px)`; });
+  strips[0].offsetWidth; land(!reduce); setTimeout(show, reduce ? 0 : 1200);
+});
+
+// Opposite halves (layouts lay-07), driven by the window: the salon side rises, the spa side sinks.
+const track = document.getElementById('split'), stage = track.querySelector('.stage');
+const upC = track.querySelector('.up .col'), dnC = track.querySelector('.down .col');
+const flat = matchMedia('(max-width: 599px), (prefers-reduced-motion: reduce)');
+const offsets = (p, tl, tr) => [-(1 - p) * tl, -p * tr];
+console.assert(offsets(0, 100, 80)[0] === -100 && offsets(1, 100, 80)[0] === 0 && offsets(1, 100, 80)[1] === -80, 'halves: opposite offsets');
+const clamp = x => Math.min(1, Math.max(0, x));
+let tl = 0, tr = 0;
+const span = () => track.offsetHeight - stage.offsetHeight;
+const progress = () => span() > 0 ? clamp(-track.getBoundingClientRect().top / span()) : 0;
+const place = () => { if (flat.matches) return; const [l, r] = offsets(progress(), tl, tr); dnC.style.transform = `translateY(${l}px)`; upC.style.transform = `translateY(${r}px)`; };
+const measure = () => {
+  if (flat.matches) { track.style.height = dnC.style.transform = upC.style.transform = ''; return; }
+  tl = Math.max(0, dnC.offsetHeight - stage.clientHeight); tr = Math.max(0, upC.offsetHeight - stage.clientHeight);
+  track.style.height = stage.clientHeight + Math.max(tl, tr) + 'px'; place();
+};
+// bring a target inside a moving column to 40px below the top of the stage
+const bring = (t, smooth) => {
+  if (flat.matches || !track.contains(t)) return t.scrollIntoView({behavior: smooth && !reduce ? 'smooth' : 'auto'});
+  const col = upC.contains(t) ? upC : dnC, y = t.getBoundingClientRect().top - col.getBoundingClientRect().top - 40;
+  const p = clamp(col === upC ? (tr ? y / tr : 0) : (tl ? 1 - y / tl : 0));
+  scrollTo({top: track.getBoundingClientRect().top + scrollY + p * span(), behavior: smooth && !reduce ? 'smooth' : 'auto'});
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href'));
+  if (!t) return; e.preventDefault(); bring(t, true); t.focus({preventScroll: true});
+});
+track.addEventListener('focusin', e => { if (!flat.matches && e.target.matches(':focus-visible') && !e.target.matches('section[tabindex]')) bring(e.target, false); });
+addEventListener('scroll', place, {passive: true}); addEventListener('resize', measure); flat.addEventListener('change', measure);
+if (document.fonts) document.fonts.ready.then(measure);
+measure();
+</script>
+</body>
+</html>

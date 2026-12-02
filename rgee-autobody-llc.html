@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGEE Autobody LLC · auto body shop · Denver, CO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* The shop's own document: an estimate, set as numbered clauses on one sheet of stone-grey stock, with the car pressed into the paper at every size. */
+:root{--stone:#D6D9DA;--ink:#1F2226;--wine:#74202F;--hair:#8E9397;--u:8px;--dx:.8;--dy:.8;--hi:rgba(255,255,255,.85);--lo:rgba(31,34,38,.34);
+  --serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--mono:'Source Code Pro',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.55 var(--serif)}
+h1,h2,p,ol,dl,dd,figure{margin:0}
+a{color:var(--wine);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));border-bottom:1px solid var(--hair);font:600 13px/1.45 var(--mono)}
+.mono{font:400 13px/1.5 var(--mono);letter-spacing:.02em}
+h1{font-size:32px;line-height:1.1;font-weight:600;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* one plane: everything sits on a single sheet, clause numbers hang in its left margin */
+.sheet{display:grid;gap:calc(5*var(--u)) calc(4*var(--u));padding:calc(3*var(--u)) calc(2*var(--u)) calc(3*var(--u)) 0;max-width:1320px;margin:0 auto}
+.cl{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--u)}
+.cl>.n{grid-column:1;padding-top:4px;text-align:right;font:600 13px/1.6 var(--mono);color:var(--wine)}
+.cl>*:not(.n){grid-column:2}
+.rows{list-style:none;padding:0;display:grid;grid-column:1/-1}
+.rows>li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--u);padding:calc(1.5*var(--u)) 0;border-top:1px solid var(--hair)}
+.rows>li>.n{text-align:right;font:400 13px/1.9 var(--mono);color:var(--wine)}
+.call{font-weight:600}
+
+/* 1: the first page of an estimate, with the shop's seal blind-embossed (tex-10) */
+.lh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(2*var(--u));align-items:center}
+.seal{display:grid;place-items:center;width:96px;aspect-ratio:1;border-radius:50%;color:var(--stone);font:600 22px/1 var(--serif);letter-spacing:.08em;
+  text-shadow:calc(var(--dx)*-1px) calc(var(--dy)*-1px) 1px var(--hi),calc(var(--dx)*1px) calc(var(--dy)*1px) 1px var(--lo);
+  box-shadow:calc(var(--dx)*-1.5px) calc(var(--dy)*-1.5px) 2px var(--hi),calc(var(--dx)*1.5px) calc(var(--dy)*1.5px) 2px var(--lo),inset calc(var(--dx)*-1.5px) calc(var(--dy)*-1.5px) 2px var(--lo),inset calc(var(--dx)*1.5px) calc(var(--dy)*1.5px) 2px var(--hi)}
+.blank{display:inline-block;min-width:9em;border-bottom:1px solid var(--ink)}
+
+/* 2: the specimen sheet, one car pressed in at five sizes on one baseline */
+.specs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(3*var(--u)) calc(4*var(--u));padding:calc(2*var(--u)) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.sp{display:grid;gap:var(--u);width:var(--s)}
+.car{position:relative;aspect-ratio:200/80}
+.car svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.emb{fill:var(--stone);filter:drop-shadow(calc(var(--dx)*-1px) calc(var(--dy)*-1px) .5px var(--hi)) drop-shadow(calc(var(--dx)*1px) calc(var(--dy)*1px) .5px var(--lo)) drop-shadow(calc(var(--dx)*5px) calc(var(--dy)*4px) 3px rgba(31,34,38,.12))}
+.ink{fill:none;stroke:var(--wine);stroke-width:3;stroke-linecap:round}
+.sp figcaption{font-size:13px;line-height:1.4}
+.sp figcaption b{display:block;font:600 17px/1.3 var(--serif)}
+
+/* 3: the itemised estimate */
+.est li{grid-template-columns:56px minmax(0,1fr) auto}
+.amt{font:400 17px var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.est .tot{border-top:3px double var(--ink);font-weight:600}
+.est .tot .amt{font-weight:600}
+.letter{max-width:60ch;display:grid;gap:calc(2*var(--u))}
+.note{padding:var(--u) calc(1.5*var(--u));border-left:3px solid var(--wine)}
+address{font-style:normal}
+.az{display:grid;gap:var(--u)}
+.az h2{padding-left:64px}
+.az dl>div{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--u);break-inside:avoid}
+.az dt{text-align:right;font:600 13px/2 var(--mono);color:var(--wine);border-top:1px solid var(--hair)}
+.az dd{padding:4px 0;border-top:1px solid var(--hair)}
+.az a{display:inline-block;min-height:32px;padding:2px 0}
+@media (min-width:960px){
+  body{font-size:17px}
+  h1{font-size:48px}
+  .sheet{grid-template-columns:repeat(12,minmax(0,1fr));padding:calc(5*var(--u)) calc(4*var(--u)) calc(5*var(--u)) 0}
+  #c1{grid-column:1/6;grid-row:1/3}
+  #c2{grid-column:6/13}
+  #c3{grid-column:6/13}
+  #c4{grid-column:1/6}
+  #c5{grid-column:6/13;align-self:start}
+  .seal{width:150px;font-size:32px}
+  .cl,.rows>li,.az dl>div{grid-template-columns:88px minmax(0,1fr)}
+  .est li{grid-template-columns:88px minmax(0,1fr) auto}
+  .az{grid-column:1/-1}
+  .az dl{columns:3;column-gap:calc(4*var(--u))}
+  .az h2{padding-left:96px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="car" viewBox="0 0 200 80"><path d="M8 60V49c0-6 6-9 20-11l32-4c14-13 26-18 44-18h22c16 0 28 6 40 18l20 4c8 2 10 6 10 12v10z"/><circle cx="50" cy="60" r="13"/><circle cx="156" cy="60" r="13"/></symbol></svg>
+<p class="notice" role="note">Free preview made for RGEE Autobody LLC. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="sheet">
+  <article class="cl" id="c1" aria-labelledby="c1-h">
+    <span class="n">1</span>
+    <div class="lh"><div><p class="mono">Auto body shop · Denver, CO</p><h1 id="c1-h">RGEE Autobody LLC</h1></div><div class="seal" aria-hidden="true">RGEE</div></div>
+    <ol class="rows">
+      <li id="c1-1"><span class="n">1.1</span><p><b>Estimate of repair</b>, first page. No. 0001 (sample).</p></li>
+      <li id="c1-2"><span class="n">1.2</span><p>Date: <span id="today">today</span>.</p></li>
+      <li id="c1-3"><span class="n">1.3</span><p>Shop: RGEE Autobody LLC, 2920 W 9th Avenue, Denver, CO 80204.</p></li>
+      <li id="c1-4"><span class="n">1.4</span><p>Customer: <span class="blank" aria-label="blank"></span><br>Vehicle: <span class="blank" aria-label="blank"></span></p></li>
+      <li id="c1-5"><span class="n">1.5</span><p>To begin, call me: <a class="call" href="tel:+17206786197">(720) 678-6197</a>.</p></li>
+    </ol>
+  </article>
+
+  <section class="cl" id="c2" aria-labelledby="c2-h">
+    <span class="n">2</span>
+    <h2 id="c2-h">Work, at every size</h2>
+    <p class="mono">Sample services — the owner confirms the real list</p>
+    <div class="specs">
+      <figure class="sp" id="c2-1" style="--s:64px"><div class="car"><svg class="emb" aria-hidden="true"><use href="#car"/></svg><svg class="ink" viewBox="0 0 200 80" aria-hidden="true"><path d="M96 44l18-3"/></svg></div><figcaption><b>2.1</b>Scratches, chips</figcaption></figure>
+      <figure class="sp" id="c2-2" style="--s:104px"><div class="car"><svg class="emb" aria-hidden="true"><use href="#car"/></svg><svg class="ink" viewBox="0 0 200 80" aria-hidden="true"><circle cx="110" cy="46" r="7"/></svg></div><figcaption><b>2.2</b>Dents, dings</figcaption></figure>
+      <figure class="sp" id="c2-3" style="--s:150px"><div class="car"><svg class="emb" aria-hidden="true"><use href="#car"/></svg><svg class="ink" viewBox="0 0 200 80" aria-hidden="true"><path d="M190 44v14M184 44h6M184 58h6"/></svg></div><figcaption><b>2.3</b>Bumpers, panels</figcaption></figure>
+      <figure class="sp" id="c2-4" style="--s:220px"><div class="car"><svg class="emb" aria-hidden="true"><use href="#car"/></svg><svg class="ink" viewBox="0 0 200 80" aria-hidden="true"><path d="M172 38l6 6-6 5 6 5-6 5"/></svg></div><figcaption><b>2.4</b>Collision repair</figcaption></figure>
+      <figure class="sp" id="c2-5" style="--s:min(320px,100%)"><div class="car"><svg class="emb" aria-hidden="true"><use href="#car"/></svg><svg class="ink" viewBox="0 0 200 80" aria-hidden="true"><path d="M126 22l8 8M134 22l8 8M142 24l7 7M118 23l8 8" stroke-width="2"/></svg></div><figcaption><b>2.5</b>Paint and refinish</figcaption></figure>
+    </div>
+    <p>One car, five sizes: the small marks first, the big jobs last. The marks in red show where each kind of work happens.</p>
+  </section>
+
+  <section class="cl" id="c3" aria-labelledby="c3-h">
+    <span class="n">3</span>
+    <h2 id="c3-h">A sample estimate</h2>
+    <p class="mono">Sample prices — not real. The real estimate is written for your car.</p>
+    <ol class="rows est" id="est">
+      <li id="c3-1"><span class="n">3.1</span><span>Front bumper, repair and refinish</span><span class="amt" data-v="420">$420.00</span></li>
+      <li id="c3-2"><span class="n">3.2</span><span>Left front door, dent repair</span><span class="amt" data-v="260">$260.00</span></li>
+      <li id="c3-3"><span class="n">3.3</span><span>Paint blend, next panel</span><span class="amt" data-v="180">$180.00</span></li>
+      <li id="c3-4"><span class="n">3.4</span><span>Shop materials</span><span class="amt" data-v="65">$65.00</span></li>
+      <li id="c3-5" class="tot"><span class="n">3.5</span><span>Total (sample)</span><span class="amt" id="total">$925.00</span></li>
+    </ol>
+  </section>
+
+  <section class="cl" id="c4" aria-labelledby="c4-h">
+    <span class="n">4</span>
+    <h2 id="c4-h">A letter</h2>
+    <div class="letter">
+      <p>4.1 Dear driver,</p>
+      <p>4.2 If your car has a scratch, a dent or worse, bring it to 2920 W 9th Avenue, or call (720) 678-6197 first. I will look it over with you and write down what it needs, line by line, the way clause 3 does.</p>
+      <p>— The owner</p>
+      <p class="note mono">Placeholder letter. The owner adds their own words here before the page goes live.</p>
+    </div>
+  </section>
+
+  <section class="cl" id="c5" aria-labelledby="c5-h">
+    <span class="n">5</span>
+    <h2 id="c5-h">Where</h2>
+    <ol class="rows">
+      <li id="c5-1"><span class="n">5.1</span><div><address>2920 W 9th Avenue, Denver, CO 80204</address><a href="https://www.google.com/maps/search/?api=1&amp;query=RGEE%20Autobody%20LLC%202920%20W%209th%20Avenue%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a></div></li>
+      <li id="c5-2"><span class="n">5.2</span><p>Phone: <a class="call" href="tel:+17206786197">(720) 678-6197</a></p></li>
+    </ol>
+  </section>
+
+  <nav class="az" aria-labelledby="az-h">
+    <h2 id="az-h">Index, A to Z</h2>
+    <dl>
+      <div><dt>A</dt><dd><a href="#c5-1">Address, 5.1</a></dd></div>
+      <div><dt>B</dt><dd><a href="#c2-3">Bumpers, 2.3</a></dd></div>
+      <div><dt>C</dt><dd><a href="#c1-5">Call, 1.5</a> · <a href="#c2-1">Chips, 2.1</a> · <a href="#c2-4">Collision, 2.4</a></dd></div>
+      <div><dt>D</dt><dd><a href="#c1-2">Date, 1.2</a> · <a href="#c2-2">Dents, 2.2</a> · <a href="#c5-1">Directions, 5.1</a></dd></div>
+      <div><dt>E</dt><dd><a href="#c1">Estimate, 1</a></dd></div>
+      <div><dt>L</dt><dd><a href="#c4">Letter, 4</a></dd></div>
+      <div><dt>M</dt><dd><a href="#c3-4">Materials, 3.4</a></dd></div>
+      <div><dt>P</dt><dd><a href="#c2-5">Paint, 2.5</a> · <a href="#c5-2">Phone, 5.2</a> · <a href="#c3">Prices, 3</a></dd></div>
+      <div><dt>S</dt><dd><a href="#c2-1">Scratches, 2.1</a> · <a href="#c2">Services, 2</a></dd></div>
+      <div><dt>T</dt><dd><a href="#c3-5">Total, 3.5</a></dd></div>
+      <div><dt>W</dt><dd><a href="#c5">Where, 5</a> · <a href="#c2">Work, 2</a></dd></div>
+    </dl>
+  </nav>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+// the estimate adds up
+{
+  const lines = [...document.querySelectorAll('#est [data-v]')].map(el => +el.dataset.v), sum = lines.reduce((a, b) => a + b, 0);
+  console.assert(sum === 925 && document.getElementById('total').textContent === `$${sum.toFixed(2)}`, 'estimate: the lines add up to the printed total');
+}
+// sundial (scr-10): the page's scroll moves the sun; the emboss light and every shadow swing round, the words never move
+{
+  const root = document.documentElement, h1 = document.querySelector('h1');
+  const angle = p => -70 + 140 * p;
+  const cast = deg => { const a = deg * Math.PI / 180, len = 4 + 26 * Math.abs(Math.sin(a)); return [-Math.sin(a) * len, len * .35 + 2]; };
+  console.assert(angle(0) === -70 && angle(1) === 70 && Math.abs(cast(40)[0] + cast(-40)[0]) < 1e-9 && cast(40)[1] === cast(-40)[1], 'sundial: the shadow mirrors at noon');
+  const layers = (dx, dy, n, alpha) => Array.from({length: n}, (_, i) => { const t = (i + 1) / n; return `${(dx * t).toFixed(1)}px ${(dy * t).toFixed(1)}px 0 rgba(31,34,38,${alpha})`; }).join(',');
+  const draw = p => {
+    const [dx, dy] = cast(angle(p));
+    h1.style.textShadow = layers(dx * .5, dy * .5, 14, .035);
+    root.style.setProperty('--dx', (dx / 12).toFixed(2)); root.style.setProperty('--dy', (dy / 8).toFixed(2));
+  };
+  if (reduce) draw(.25);
+  else {
+    let raf = 0;
+    const frame = () => { raf = 0; const span = document.documentElement.scrollHeight - innerHeight; draw(span > 0 ? Math.min(1, Math.max(0, scrollY / span)) : .25); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, {passive: true});
+    frame();
+  }
+}
+</script>
+</body>
+</html>

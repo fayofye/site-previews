@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapatos El Mago · Shoe store · Huntington Park, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nabla&display=swap" rel="stylesheet">
+<style>
+/* A recipe card printed like a ticket: pink ground, plum ink, mint ticket stock, lemon coupon stock. Unit 8px. Sizes 7 / 14 / 18 / 40 / giant. */
+@font-palette-values --candy{font-family:Nabla;base-palette:1;override-colors:0 #FFF1A8,1 #B8F2DC,2 #FFC2E2,3 #FF8FC8,4 #B8F2DC,5 #FFFFFF,6 #2E1A47,7 #4B2C6F,8 #2E1A47,9 #FFF1A8,10 #FF8FC8,11 #B8F2DC}
+:root{--pink:#FFE3F1;--plum:#2E1A47;--mint:#B8F2DC;--lemon:#FFF1A8;--u:8px}
+*{box-sizing:border-box}
+html{background:var(--pink);color:var(--plum);font:18px/1.5 Georgia,'Times New Roman',serif}
+body{margin:0}
+a{color:var(--plum)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.nabla{font-family:Nabla,'Arial Black',Impact,sans-serif;font-weight:400;font-palette:--candy;line-height:1.05}
+.nf .nabla{color:var(--plum);text-shadow:2px 2px 0 var(--mint),4px 4px 0 var(--plum)}
+.notice{padding:var(--u) calc(var(--u) * 2);background:var(--plum);color:var(--pink);font-size:14px}
+.micro{font:7px/9px ui-monospace,Menlo,monospace;letter-spacing:.14em;white-space:nowrap;overflow:hidden}
+.lathe{background:repeating-radial-gradient(circle at 12% 30%,transparent 0 5px,rgba(46,26,71,.08) 5px 6px),repeating-radial-gradient(circle at 88% 70%,transparent 0 6px,rgba(46,26,71,.06) 6px 7px)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 calc(var(--u) * 2)}
+.lbl{font:700 14px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+/* hero: the recipe's contents page is the whole first screen */
+.hero{padding:calc(var(--u) * 3) 0 calc(var(--u) * 5);display:grid;gap:calc(var(--u) * 2)}
+.hero h1{font-size:40px}
+.door{position:relative;display:grid;place-items:center;padding:calc(var(--u) * 2) 0}
+.door svg{position:absolute;inset:0;margin:auto;height:100%;max-width:100%;opacity:.75}
+.big{position:relative;font-size:clamp(112px,30vw,280px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cap{font-size:14px;font-style:italic}
+.call{justify-self:start;display:inline-block;padding:calc(var(--u) * 2) calc(var(--u) * 3);background:var(--lemon);border:2px solid var(--plum);font:700 18px/1 ui-monospace,Menlo,monospace;text-decoration:none;box-shadow:4px 4px 0 var(--plum)}
+.toc{list-style:none;padding:0;margin:0;border-top:2px solid var(--plum)}
+.toc a{display:flex;align-items:baseline;gap:var(--u);padding:var(--u) 0;border-bottom:1px dashed var(--plum);text-decoration:none;font-size:18px}
+.toc i{flex:1;border-bottom:2px dotted var(--plum);transform:translateY(-4px)}
+.toc b{font:700 14px ui-monospace,Menlo,monospace}
+@media (min-width:860px){
+  .hero h1{font-size:88px}
+  .toc li{margin-left:calc(var(--i) * 12%)} /* the contents already run down the slope */
+}
+section{padding:calc(var(--u) * 5) 0;display:grid;gap:calc(var(--u) * 2)}
+h2{font-size:40px}
+/* ingredients + the magic dust */
+.ingr{list-style:none;padding:0;margin:0;display:grid;gap:var(--u);max-width:60ch}
+.ingr li::before{content:'✶ ';font-family:ui-monospace,Menlo,monospace}
+canvas{display:block;width:100%;max-width:720px;aspect-ratio:12/5;min-height:170px;touch-action:pan-y}
+.btn{justify-self:start;min-height:48px;padding:var(--u) calc(var(--u) * 2);background:var(--pink);color:var(--plum);border:2px solid var(--plum);font:700 14px ui-monospace,Menlo,monospace;letter-spacing:.06em;cursor:pointer}
+/* the slope: each ticket is as wide as a foot of its shoe size, stepping down to the right */
+.slope{position:relative;display:grid;gap:calc(var(--u) * 2)}
+.slope svg.rule{position:absolute;inset:40px 0 40px 0;width:100%;height:calc(100% - 80px);overflow:visible}
+.slope line{stroke:var(--plum);stroke-width:2;stroke-dasharray:4 8}
+.tk{--w:calc(var(--len) / 12 * min(720px, 92%));position:relative;width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / 4);display:grid;grid-template-rows:auto 1fr;background:var(--mint);border:2px solid var(--plum)}
+.tk .stub{position:relative;display:flex;justify-content:space-between;gap:var(--u);padding:var(--u) calc(var(--u) * 2);border-bottom:2px dashed var(--plum);font:700 14px ui-monospace,Menlo,monospace}
+.tk .body{padding:calc(var(--u) * 2);display:grid;gap:var(--u)}
+.tk h3{font-size:18px}
+@media (min-width:700px){
+  .tk{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 112px}
+  .tk .stub{order:2;flex-direction:column;justify-content:center;text-align:center;border-bottom:0;border-left:2px dashed var(--plum)}
+  .tk .stub::before,.tk .stub::after{content:'';position:absolute;left:-10px;width:16px;height:16px;border-radius:50%;background:var(--pink);border:2px solid var(--plum)}
+  .tk .stub::before{top:-10px}.tk .stub::after{bottom:-10px}
+}
+/* coupons: a tear-off pad that keeps stepping down the slope */
+.pad{display:grid}
+.cp{--w:min(560px,92%);width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / 2);position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:calc(var(--u) * 2);padding:calc(var(--u) * 2);background:var(--lemon);border:2px solid var(--plum);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cp+.cp{border-top:2px dashed var(--plum);margin-top:-2px}
+.cp svg{width:64px;height:64px}
+.cp button{grid-column:1 / -1}
+@media (min-width:700px){.cp{grid-template-columns:minmax(0,1fr) 96px;padding:calc(var(--u) * 3)}.cp svg{width:96px;height:96px}.cp button{grid-column:auto}}
+.cp.off{transform:translate(16px,8px) rotate(-3deg);box-shadow:4px 4px 0 var(--plum)}
+.cp .state{font:700 14px ui-monospace,Menlo,monospace}
+.serve{max-width:60ch}
+footer{padding:calc(var(--u) * 3) 0 calc(var(--u) * 5);border-top:2px solid var(--plum)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.cp{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Zapatos El Mago. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="micro" aria-hidden="true"></div>
+<header class="wrap hero lathe">
+  <p class="lbl">Receta · a recipe for one good pair</p>
+  <h1 class="nabla">Zapatos El Mago</h1>
+  <p><strong>Shoe store · Huntington Park, CA</strong><br>6606 Pacific Blvd #101</p>
+  <a class="call" href="tel:+13235870485">Call (323) 587-0485</a>
+  <div class="door">
+    <svg id="rosette" viewBox="0 0 460 460" aria-hidden="true"><path fill="none" stroke="#2E1A47" stroke-width=".6"/><path fill="none" stroke="#FF8FC8" stroke-width=".7"/><path fill="none" stroke="#2E1A47" stroke-width=".5"/></svg>
+    <p class="big nabla" aria-hidden="true" id="count">6606</p>
+    <p class="cap">Recipe Nº 6606: the number on the door at Pacific Blvd.</p>
+  </div>
+  <nav aria-label="Contents">
+    <p class="lbl">Contents · Contenido</p>
+    <ol class="toc">
+      <li style="--i:0"><a href="#ingredients"><span>i. Ingredients &amp; a pinch of magic</span><i></i><b>01</b></a></li>
+      <li style="--i:1"><a href="#method"><span>ii. Method: five sample pairs</span><i></i><b>02</b></a></li>
+      <li style="--i:2"><a href="#coupons"><span>iii. Coupons to cut out</span><i></i><b>03</b></a></li>
+      <li style="--i:3"><a href="#serve"><span>iv. Serve at 6606 Pacific Blvd</span><i></i><b>04</b></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="ingredients" aria-labelledby="h-ing">
+    <p class="lbl">01 · Ingredients</p>
+    <h2 class="nabla" id="h-ing">Ingredients</h2>
+    <ul class="ingr">
+      <li>Two feet, any size. Bring the ones you have.</li>
+      <li>One trip to 6606 Pacific Blvd #101, Huntington Park.</li>
+      <li>One phone call to (323) 587-0485, to ask before you come.</li>
+      <li>A pinch of magic: run your finger or cursor through it.</li>
+    </ul>
+    <canvas role="img" aria-label="The word MAGO drawn in a few thousand grains of magic dust. The grains blow away from your finger or cursor and drift back into the letters."></canvas>
+    <button class="btn" type="button" id="abra">Abracadabra: scatter the dust</button>
+  </section>
+
+  <section id="method" aria-labelledby="h-met">
+    <p class="lbl">02 · Method</p>
+    <h2 class="nabla" id="h-met">Method</h2>
+    <p><strong>Sample services — the owner confirms the real list.</strong> Each ticket is as wide as a foot of the US men's size on its stub (length in inches = (size + 22) ÷ 3), so the pairs grow as you go down.</p>
+    <div class="slope">
+      <svg class="rule" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg>
+      <article class="tk lathe" data-size="6" style="--i:0"><p class="stub"><span>Nº 6</span><span class="in"></span></p><div class="body"><h3>Step 1 · Kids' school shoes</h3><p>Fold in a growing foot. Leave a thumb's width at the toe.</p></div></article>
+      <article class="tk lathe" data-size="8" style="--i:1"><p class="stub"><span>Nº 8</span><span class="in"></span></p><div class="body"><h3>Step 2 · Women's shoes &amp; heels</h3><p>Stir in a heel height you can walk home on.</p></div></article>
+      <article class="tk lathe" data-size="10" style="--i:2"><p class="stub"><span>Nº 10</span><span class="in"></span></p><div class="body"><h3>Step 3 · Men's dress shoes</h3><p>Polish until the light sits on the toe cap.</p></div></article>
+      <article class="tk lathe" data-size="12" style="--i:3"><p class="stub"><span>Nº 12</span><span class="in"></span></p><div class="body"><h3>Step 4 · Work boots</h3><p>Add a sole that stands all day.</p></div></article>
+      <article class="tk lathe" data-size="14" style="--i:4"><p class="stub"><span>Nº 14</span><span class="in"></span></p><div class="body"><h3>Step 5 · Sneakers &amp; sandals</h3><p>Garnish for the weekend. Serve with clean socks.</p></div></article>
+    </div>
+  </section>
+
+  <section id="coupons" aria-labelledby="h-cp">
+    <p class="lbl">03 · Coupons to cut out</p>
+    <h2 class="nabla" id="h-cp">Coupons</h2>
+    <p>These coupons promise no discount: no prices are known yet. The owner replaces them with real offers, or removes them.</p>
+    <div class="pad">
+      <div class="cp" style="--i:0"><div><p class="lbl">Cupón 1 · school shoes</p><p>Good for: the price of a pair of school shoes, read to you over the phone.</p><p class="state">Value: call for price</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><path class="coin" fill="none" stroke="#2E1A47" stroke-width=".6"/></svg><button class="btn" type="button" aria-pressed="false">Detach coupon 1</button></div>
+      <div class="cp" style="--i:1"><div><p class="lbl">Cupón 2 · work boots</p><p>Good for: a quote on boots for work, before you make the trip.</p><p class="state">Value: ask for a quote</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><path class="coin" fill="none" stroke="#2E1A47" stroke-width=".6"/></svg><button class="btn" type="button" aria-pressed="false">Detach coupon 2</button></div>
+      <div class="cp" style="--i:2"><div><p class="lbl">Cupón 3 · party shoes</p><p>Good for: asking what's on the shelf for a party or a quinceañera.</p><p class="state">Value: call for price</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><path class="coin" fill="none" stroke="#2E1A47" stroke-width=".6"/></svg><button class="btn" type="button" aria-pressed="false">Detach coupon 3</button></div>
+    </div>
+  </section>
+
+  <section id="serve" class="serve" aria-labelledby="h-sv">
+    <p class="lbl">04 · Serve</p>
+    <h2 class="nabla" id="h-sv">Serve at</h2>
+    <p>Zapatos El Mago<br>6606 Pacific Blvd #101<br>Huntington Park, CA 90255</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Zapatos%20El%20Mago%206606%20Pacific%20Blvd%20%23101%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a> · <a href="tel:+13235870485">(323) 587-0485</a> · <a href="https://www.facebook.com/492001677594960" target="_blank" rel="noopener">Facebook</a></p>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="micro" aria-hidden="true"></div>
+  <p class="lbl"><a href="#">Back to the contents</a></p>
+</footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Nabla is the idea; without it, a local heavy face with a stacked shadow keeps the 3D candy look
+document.fonts.load("40px Nabla").then(f => { if (!f.length) document.documentElement.classList.add('nf'); }, () => document.documentElement.classList.add('nf'));
+
+// guilloché (from elements/security-print): rings whose radius wobbles on two sine waves
+const ring = (c, R, A, n, B, m, ph, steps) => { let d = ''; for (let s = 0; s <= steps; s++) { const th = s / steps * Math.PI * 2, rr = R + A * Math.sin(n * th + ph) + B * Math.sin(m * th - 2 * ph); d += (s ? ' ' : 'M') + (c + rr * Math.cos(th)).toFixed(1) + ',' + (c + rr * Math.sin(th)).toFixed(1); } return d; };
+const rosette = (c, o) => { let d = ''; for (let i = 0; i < o.k; i++) d += ring(c, o.R, o.A, o.n, o.B, o.m, i * 2 * Math.PI / (o.n * o.k), o.steps) + ' '; return d; };
+[{R:196,A:20,n:24,B:6,m:7,k:12,steps:300},{R:140,A:26,n:12,B:8,m:5,k:14,steps:240},{R:94,A:14,n:9,B:4,m:3,k:10,steps:180}].forEach((o, i) => document.querySelectorAll('#rosette path')[i].setAttribute('d', rosette(230, o)));
+const coin = rosette(60, {R:44,A:8,n:10,B:3,m:4,k:10,steps:160}) + rosette(60, {R:24,A:5,n:7,B:2,m:3,k:6,steps:110});
+document.querySelectorAll('.coin').forEach(p => p.setAttribute('d', coin));
+document.querySelectorAll('.micro').forEach(el => { el.textContent = 'ZAPATOS EL MAGO · 6606 PACIFIC BLVD #101 · HUNTINGTON PARK CA 90255 · (323) 587-0485 · '.repeat(30); });
+
+// the ticket widths come from the size chart: US men's foot length in inches = (size + 22) / 3
+const inches = s => (s + 22) / 3;
+const tks = [...document.querySelectorAll('.tk')];
+tks.forEach(t => { const l = inches(+t.dataset.size); t.style.setProperty('--len', l.toFixed(3)); t.querySelector('.in').textContent = l.toFixed(1) + ' in'; });
+console.assert(inches(14) === 12 && tks.every((t, i) => !i || inches(+t.dataset.size) > inches(+tks[i - 1].dataset.size)), 'tickets grow with the size');
+
+// the giant number counts up to the number on the door
+const END = 6606, val = t => Math.round(END * (1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3)));
+console.assert(val(0) === 0 && val(1) === END && val(2) === END && val(.5) < END, 'count ends on 6606');
+if (!reduce) { const el = document.getElementById('count'), t0 = performance.now(); const f = now => { const t = (now - t0) / 1800; el.textContent = String(val(t)).padStart(4, '0'); if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+
+// coupons tear off and stay readable
+document.querySelectorAll('.cp button').forEach((b, i) => b.addEventListener('click', () => {
+  const on = b.closest('.cp').classList.toggle('off');
+  b.setAttribute('aria-pressed', on); b.textContent = on ? `Coupon ${i + 1} detached: show it when you call` : `Detach coupon ${i + 1}`;
+}));
+
+// magic dust: the word MAGO in grains that blow from the cursor or finger and spring home (library/physics.html#phy-03)
+{
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+  const DT = 1 / 60, K = 70, DAMP = .86, R = 70, PUSH = 9000, BG = 0xFFF1E3FF, GRAIN = 0xFF471A2E; // ABGR: #FFE3F1 ground, #2E1A47 grain
+  { let p = 20, v = 0; for (let i = 0; i < 90; i++) { v = (v + (0 - p) * K * DT) * DAMP; p += v * DT; } console.assert(Math.abs(p) < .5, 'a displaced grain springs home within a second and a half'); }
+  let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img = null, buf = null, cur = null, still = 99, apart = false;
+  const build = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const g = off.getContext('2d', {willReadFrequently: true}), font = s => `${s}px Nabla, 'Arial Black', sans-serif`;
+    let size = H * .8; g.font = font(size);
+    const w = g.measureText('MAGO').width; if (w > W * .9) { size *= W * .9 / w; g.font = font(size); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MAGO', W / 2, H / 2);
+    const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2600 : 7000;
+    let pts = [];
+    for (let gap = 2; ; gap++) { pts = []; for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j); if (pts.length / 2 <= max) break; }
+    n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+    for (let k = 0; k < n; k++) { hx[k] = x[k] = pts[2 * k] + (k * 7919 % 100) / 100; hy[k] = y[k] = pts[2 * k + 1] + (k * 104729 % 100) / 100; }
+    apart = false; still = 99; draw();
+  };
+  const step = () => {
+    let far = 0;
+    for (let k = 0; k < n; k++) {
+      let ax = (hx[k] - x[k]) * K, ay = (hy[k] - y[k]) * K;
+      if (cur) { const dx = x[k] - cur.x, dy = y[k] - cur.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f; } }
+      vx[k] = (vx[k] + ax * DT) * DAMP; vy[k] = (vy[k] + ay * DT) * DAMP; x[k] += vx[k] * DT; y[k] += vy[k] * DT;
+      const e = Math.abs(hx[k] - x[k]) + Math.abs(hy[k] - y[k]) + (Math.abs(vx[k]) + Math.abs(vy[k])) * DT; if (e > far) far = e;
+    }
+    still = far < .05 ? still + 1 : 0;
+    if (still >= 3 && !cur) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+  };
+  const draw = () => {
+    if (!buf) return; buf.fill(BG);
+    const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.4 * dpr));
+    for (let k = 0; k < n; k++) { const px = x[k] * dpr | 0, py = y[k] * dpr | 0; if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue; for (let j = 0; j < s; j++) buf.fill(GRAIN, (py + j) * cw + px, (py + j) * cw + px + s); }
+    ctx.putImageData(img, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((cur || still < 3) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const leave = () => { cur = null; wake(); };
+  cv.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); cur = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); });
+  cv.addEventListener('pointerleave', leave); cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); }); cv.addEventListener('pointercancel', leave);
+  document.getElementById('abra').addEventListener('click', () => {
+    if (reduce) { apart = !apart; for (let k = 0; k < n; k++) { x[k] = hx[k] + (apart ? Math.sin(k * 12.9898) * 60 : 0); y[k] = hy[k] + (apart ? Math.cos(k * 78.233) * 40 : 0); } return draw(); }
+    for (let k = 0; k < n; k++) { const dx = hx[k] - W / 2, dy = hy[k] - H / 2, d = Math.hypot(dx, dy) || 1, s = 600 + (k * 7 % 10) * 90; vx[k] += dx / d * s; vy[k] += dy / d * s - 200; }
+    still = 0; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  Promise.resolve(document.fonts.load("40px Nabla")).catch(() => {}).then(() => new ResizeObserver(build).observe(cv));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jade Boutique — women's clothing store, Denver, CO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* hazard yellow and black; red and cyan live only in the glitch fringe */
+:root{--y:#FFD200;--k:#0D0D0D;--a:#FF2A4F;--c:#1EE3FF;--u:8px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--k);color:var(--y);font:400 16px/1.5 'Special Elite','Courier New',Courier,monospace}
+h1,h2,h3,p,ol,dl{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.note{padding:var(--u) 16px;font-size:13px;border-bottom:4px solid var(--y)}
+.hero{background:var(--y);color:var(--k);padding:24px 16px 32px}
+.wrap{max-width:1100px;margin:0 auto}
+.lead{font-size:20px;line-height:1.3;max-width:36ch}
+/* one giant number counting, split in RGB (re-cut from tex-04: multiply on yellow) */
+.num{position:relative;margin:16px 0 8px;font-size:clamp(132px,40vw,340px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;width:fit-content}
+.ch{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none}
+.ch.a{color:var(--a);transform:translateX(-5px)}
+.ch.b{color:var(--c);transform:translateX(5px)}
+@media (prefers-reduced-motion:no-preference){.ch.a{animation:jit 3.4s steps(1) infinite}.ch.b{animation:jit 3.4s steps(1) infinite -1.3s}}
+@keyframes jit{0%,84%,100%{clip-path:inset(0);translate:0 0}86%{clip-path:inset(18% 0 58% 0);translate:-8px 0}89%{clip-path:inset(62% 0 12% 0);translate:7px 0}92%{clip-path:inset(38% 0 40% 0);translate:-4px 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero h1{display:inline;font-size:40px;font-weight:400;line-height:1.1}
+.parties{font-size:20px;line-height:1.35;max-width:36ch;margin-top:var(--u)}
+sup a{font-size:13px;padding:0 2px;text-decoration:none;border-bottom:2px solid}
+.call{display:inline-grid;place-items:center;min-height:48px;margin:24px 0;padding:0 24px;background:var(--k);color:var(--y);font-size:20px;text-decoration:none}
+.fn{list-style:none;padding:16px 0 0;border-top:2px solid var(--k);display:grid;gap:4px;font-size:16px}
+.fn a{text-decoration:none}
+.fn a:hover{text-decoration:underline}
+.fn b{display:inline-block;width:3ch}
+/* split screen: two stacks of cards, flipped by the page's own scroll in opposite directions */
+.split{position:relative;height:calc(100svh + 3 * 90svh)}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.half{position:relative;min-height:0;padding:16px}
+.terms{background:repeating-linear-gradient(-45deg,var(--y) 0 24px,var(--k) 24px 48px)}
+.stack{position:relative;height:100%;perspective:1400px}
+.card{position:absolute;inset:0;overflow:auto;padding:16px;background:var(--y);color:var(--k);border:2px solid var(--k);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.terms .card{transform-origin:50% 100%}
+.rcpt .card{transform-origin:50% 0;border:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.card h2{font-size:20px;font-weight:400;margin-bottom:var(--u);text-transform:uppercase;letter-spacing:.04em}
+.card p{margin-bottom:var(--u);max-width:52ch}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.lines{display:grid;gap:4px;margin:var(--u) 0}
+.lines div{display:flex;gap:var(--u);align-items:baseline}
+.lines dt{white-space:nowrap}
+.lines div::after{content:'';order:1;flex:1;border-bottom:2px dotted}
+.lines dd{order:2;margin:0;white-space:nowrap}
+.tot{border-top:2px dashed var(--k);padding-top:var(--u);display:flex;justify-content:space-between}
+.stub{display:grid;grid-template-columns:auto 1fr;gap:0 16px;padding:var(--u) 0;border-top:2px dashed var(--k)}
+.stub b{font-size:20px;font-weight:400;grid-row:span 2}
+.btn{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border:2px solid var(--k);background:var(--y);color:var(--k);font:inherit;text-decoration:none;cursor:pointer;margin:4px var(--u) 4px 0}
+canvas{display:block;width:100%;height:min(30vh,260px);border:2px solid var(--k);touch-action:pan-y;cursor:crosshair}
+.sign{padding:32px 16px;max-width:1100px;margin:0 auto;display:grid;gap:16px}
+.sign .line{border-bottom:2px solid var(--y);padding-bottom:4px;max-width:420px}
+@media (min-width:700px){.stage{grid-template-rows:none;grid-template-columns:1fr 1fr}.half{padding:32px}.hero{padding:32px}.hero h1{font-size:64px}}
+@media (prefers-reduced-motion:reduce){.snap{display:none}.split,.stage,.stack{height:auto}.stage{position:static;display:block}.card{position:relative;transform:none!important;margin-bottom:16px}}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for Jade Boutique. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="hero"><div class="wrap">
+  <p class="lead">THIS AGREEMENT is made at number</p>
+  <p class="num"><span class="sr">969</span><span class="real" aria-hidden="true">969</span><span class="ch a" aria-hidden="true">969</span><span class="ch b" aria-hidden="true">969</span></p>
+  <div class="parties">Federal Blvd, Denver, Colorado, between <h1>Jade Boutique</h1>, a women's clothing store in Denver (“the Boutique”)<sup><a href="#c1" aria-label="Note 1: the parties">1</a></sup>, and you (“the Shopper”), who may read the goods<sup><a href="#c2" aria-label="Note 2: goods">2</a></sup>, the classes<sup><a href="#c3" aria-label="Note 3: classes">3</a></sup> and the premises<sup><a href="#c4" aria-label="Note 4: premises">4</a></sup> below.</div>
+  <a class="call" href="tel:+17202965050">Call (720) 296-5050</a>
+  <ol class="fn" aria-label="Notes">
+    <li><a href="#c1"><b>1.</b>The parties, and Exhibit A</a></li>
+    <li><a href="#c2"><b>2.</b>Goods, with a receipt</a></li>
+    <li><a href="#c3"><b>3.</b>Classes of seating</a></li>
+    <li><a href="#c4"><b>4.</b>The premises: 969 Federal Blvd</a></li>
+  </ol>
+</div></header>
+
+<main class="split">
+  <i class="snap" style="top:0"></i><i class="snap" style="top:90svh"></i><i class="snap" style="top:180svh"></i><i class="snap" style="top:270svh"></i>
+  <div class="stage">
+    <div class="half terms"><div class="stack">
+      <section class="card" id="c1"><p class="k">Clause 1 · the parties</p><h2>Who is agreeing</h2>
+        <p>Jade Boutique, a women's clothing store at 969 Federal Blvd, Denver, CO 80204 (“the Boutique”), and the person reading this (“the Shopper”).</p>
+        <p>The Boutique may be reached at <a href="tel:+17202965050">(720) 296-5050</a>. Exhibit A, opposite, is a drawing and may be stirred.</p></section>
+      <section class="card" id="c2"><p class="k">Clause 2 · goods</p><h2>What the Boutique sells</h2>
+        <p>By way of sample and not limitation: dresses; tops and blouses; jeans and skirts; accessories.</p>
+        <p>The list is a placeholder. The Boutique will confirm the real one, itemised on the receipt opposite.</p></section>
+      <section class="card" id="c3"><p class="k">Clause 3 · classes</p><h2>Classes of seating</h2>
+        <p>The Shopper may take any of three seats at the rail, set out on the stubs opposite. They are sample classes; the Boutique sets the real ones.</p>
+        <p>No fare is stated in this Agreement. Fares are given by telephone.</p></section>
+      <section class="card" id="c4"><p class="k">Clause 4 · the premises</p><h2>Where this applies</h2>
+        <p>969 Federal Blvd, Denver, CO 80204.</p>
+        <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jade%20Boutique%20969%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:+17202965050">Call (720) 296-5050</a></p>
+        <p>Opening hours are not stated in this Agreement. The Shopper should call before travelling.</p></section>
+    </div></div>
+    <div class="half rcpt"><div class="stack">
+      <section class="card"><p class="k">Exhibit A · drawn, not photographed</p><h2>The dress behind the tape</h2>
+        <canvas role="img" aria-label="Black and yellow caution tape over a drawing of a dress pattern. Moving across it wipes the tape away; it settles back after a few seconds."></canvas>
+        <p style="margin-top:var(--u)"><button class="btn stir" type="button">Stir the tape off</button></p></section>
+      <section class="card"><p class="k">Receipt · copy for the Shopper</p><h2>Jade Boutique</h2>
+        <p>Sample services — the owner confirms the real list</p>
+        <dl class="lines"><div><dt>Dresses</dt><dd>Call for price</dd></div><div><dt>Tops &amp; blouses</dt><dd>Call for price</dd></div><div><dt>Jeans &amp; skirts</dt><dd>Call for price</dd></div><div><dt>Accessories</dt><dd>Call for price</dd></div></dl>
+        <p class="tot"><span>Total</span><span>Ask in store</span></p></section>
+      <section class="card"><p class="k">Stubs · sample classes</p><h2>Seats at the rail</h2>
+        <div class="stub"><b>A</b><span>Front row</span><span>A fitting with a second opinion · call for price</span></div>
+        <div class="stub"><b>B</b><span>Second row</span><span>The fitting room, at your pace · call for price</span></div>
+        <div class="stub"><b>C</b><span>Standing room</span><span>Walk in and browse the rails · call for price</span></div></section>
+      <section class="card"><p class="k">Receipt · proof of address</p><h2>969 Federal Blvd</h2>
+        <dl class="lines"><div><dt>City</dt><dd>Denver, CO 80204</dd></div><div><dt>Phone</dt><dd><a href="tel:+17202965050">(720) 296-5050</a></dd></div><div><dt>Printed</dt><dd class="today">today</dd></div></dl>
+        <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jade%20Boutique%20969%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a><a class="btn" href="https://www.facebook.com/349438615257421" target="_blank" rel="noopener">Facebook</a></p></section>
+    </div></div>
+  </div>
+</main>
+
+<footer class="sign">
+  <p>IN WITNESS WHEREOF the parties meet at 969 Federal Blvd, Denver.</p>
+  <p class="line">— The owner <span class="k">(the owner adds their own words here)</span></p>
+  <p class="line">— The Shopper <span class="k">(that's you)</span></p>
+  <p class="k">A sample agreement for a preview page. It is not a contract and binds no one.</p>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+
+// Hero: the street number counts up to 969
+{
+  const els = document.querySelectorAll('.num [aria-hidden]'), END = 969, MS = 1500;
+  const at = t => Math.round(END * (1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3)));
+  console.assert(at(0) === 0 && at(1) === END && at(.5) < END, 'counter: 0 to 969');
+  const set = v => els.forEach(e => { e.textContent = String(v).padStart(3, '0'); });
+  if (!reduce) { let i = 0; set(0); const id = setInterval(() => { set(at(++i * 30 / MS)); if (i * 30 >= MS) clearInterval(id); }, 30); }
+}
+
+// Split screen (re-cut from lay-07): the terms flip downward, the receipts flip upward
+{
+  const split = document.querySelector('.split'), stage = split.querySelector('.stage'), stacks = [...split.querySelectorAll('.stack')], N = 4;
+  const angle = (q, k) => Math.min(1, Math.max(0, q - k)) * 180;
+  console.assert(angle(0, 0) === 0 && angle(1, 0) === 180 && angle(1.5, 1) === 90 && angle(3, 3) === 0, 'cards: flip angles');
+  const span = () => split.offsetHeight - stage.offsetHeight;
+  const topOf = k => split.getBoundingClientRect().top + scrollY + span() * k / (N - 1);
+  let raf = 0;
+  const flip = () => {
+    raf = 0;
+    const s = span(), q = s > 0 ? Math.min(1, Math.max(0, -split.getBoundingClientRect().top / s)) * (N - 1) : 0;
+    stacks.forEach((st, si) => [...st.children].forEach((c, k) => {
+      const a = angle(q, k);
+      c.style.zIndex = N - k;
+      c.style.transform = `rotateX(${si ? a : -a}deg)`;
+      c.style.pointerEvents = a > 90 ? 'none' : '';
+    }));
+  };
+  if (!reduce) {
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(flip); }, {passive: true});
+    addEventListener('resize', flip);
+    flip();
+    // footnotes and keyboard focus go to the scroll position where that card is on top
+    document.querySelectorAll('a[href^="#c"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({top: topOf(+a.hash.slice(2) - 1)}); }));
+    stacks.forEach(st => st.addEventListener('focusin', e => { const k = [...st.children].indexOf(e.target.closest('.card')); if (Math.abs(scrollY - topOf(k)) > 4) scrollTo({top: topOf(k), behavior: 'instant'}); }));
+  }
+}
+
+// Exhibit A (re-cut from phy-01): stirring wipes the caution tape off a drawn dress pattern; it heals back
+{
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d'), Y = '#FFD200', K = '#0D0D0D';
+  const C = 4, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'liquid: a full wipe heals within about three seconds'); }
+  const under = document.createElement('canvas'), coat = document.createElement('canvas'), layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0;
+  const paint = () => {
+    for (const c of [under, coat, layer]) { c.width = cv.width; c.height = cv.height; }
+    let g = under.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = Y; g.fillRect(0, 0, W, H); g.strokeStyle = K; g.fillStyle = K; g.lineWidth = 2;
+    const s = Math.min(W / 220, H / 220), cx = W / 2, t = (H - 200 * s) / 2;
+    g.beginPath(); // a fit-and-flare dress, drawn as a cutting pattern
+    g.moveTo(cx - 20 * s, t); g.lineTo(cx - 34 * s, t + 24 * s); g.lineTo(cx - 26 * s, t + 80 * s); g.lineTo(cx - 84 * s, t + 196 * s);
+    g.quadraticCurveTo(cx, t + 212 * s, cx + 84 * s, t + 196 * s); g.lineTo(cx + 26 * s, t + 80 * s); g.lineTo(cx + 34 * s, t + 24 * s); g.lineTo(cx + 20 * s, t);
+    g.quadraticCurveTo(cx, t + 26 * s, cx - 20 * s, t); g.stroke();
+    g.setLineDash([6, 5]); g.beginPath(); g.moveTo(cx - 26 * s, t + 80 * s); g.lineTo(cx + 26 * s, t + 80 * s); g.moveTo(cx, t + 100 * s); g.lineTo(cx, t + 180 * s); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(cx - 5 * s, t + 112 * s); g.lineTo(cx, t + 100 * s); g.lineTo(cx + 5 * s, t + 112 * s); g.stroke();
+    g.font = `${Math.max(11, 11 * s)}px 'Special Elite', monospace`; g.textAlign = 'center'; g.fillText('CUT 1 · ON THE GRAIN', cx, t + 150 * s);
+    g = coat.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = Y; g.fillRect(0, 0, W, H); g.fillStyle = K;
+    for (let x = -H; x < W; x += 40) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + 20, H); g.lineTo(x + 20 + H, 0); g.lineTo(x + H, 0); g.fill(); }
+    g.fillStyle = Y; g.fillRect(0, H / 2 - 20, W, 40); g.fillStyle = K; g.font = `20px 'Special Elite', monospace`; g.textAlign = 'center'; g.fillText('CAUTION · FITTING IN PROGRESS', W / 2, H / 2 + 7);
+  };
+  const stamp = (x, y, r, k) => {
+    const x0 = Math.max(0, (x - r) / C | 0), x1 = Math.min(gw - 1, (x + r) / C | 0), y0 = Math.max(0, (y - r) / C | 0), y1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / r; if (d < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - d) * (1 - d) * k); } }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+    drops = drops.filter(p => p.life > 0 && p.r > 3);
+    peak = 0; for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return;
+    for (let n = 0; n < m.length; n++) { const t = Math.min(1, Math.max(0, (m[n] - .2) / .25)); img.data[n * 4 + 3] = t * t * (3 - 2 * t) * 255; }
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d');
+    g.globalCompositeOperation = 'copy'; g.drawImage(coat, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr);
+    g.globalCompositeOperation = 'source-over';
+    ctx.drawImage(under, 0, 0); ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((drops.length || peak > 0) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh);
+    drops = []; peak = 0; paint(); draw();
+  };
+  let lx = null, ly = 0, lt = 0;
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 22, 1); draw(); }
+      else { const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy); stamp(x, y, 14 + Math.min(sp / 60, 20), .6); if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 16 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07}); wake(); }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  document.querySelector('.stir').addEventListener('click', () => {
+    if (reduce) { for (let a = 0; a < 12; a += .4) stamp(W / 2 + Math.cos(a) * a * 6, H / 2 + Math.sin(a) * a * 4, 26, 1); draw(); return; }
+    stamp(W / 2, H / 2, 34, 1);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 420, vy: Math.cos(a) * 420, r: 24, life: 1.1, spin: .05}); }
+    wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+  document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>

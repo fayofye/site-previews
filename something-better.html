@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something Better · restaurant · Jacksonville, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* An assembly manual for one better meal, printed on old sepia stock, read in columns from right to left. */
+:root{--paper:#EFE2C6;--ink:#2B1E12;--sienna:#8A4B22;--tint:#D9C29A;--u:8px;
+  --comic:'Comic Neue','Comic Sans MS','Chalkboard SE',cursive;--times:'Times New Roman',Times,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--comic)}
+h1,h2,p,ol,ul,figure{margin:0}
+a{color:var(--sienna);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sienna);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;line-height:1.4}
+.mast{display:grid;gap:var(--u);padding:calc(2*var(--u));border-bottom:3px double var(--ink)}
+.kick{font:italic 400 17px/1.3 var(--times)}
+h1{font:700 40px/1 var(--times);letter-spacing:-.01em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(2*var(--u))}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u));background:var(--sienna);color:var(--paper);font-weight:700;text-decoration:none}
+.say{max-width:64ch;text-wrap:pretty}
+@media (min-width:900px){.mast{grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:calc(5*var(--u));padding:calc(3*var(--u)) calc(4*var(--u))}h1{font-size:56px}.mast .kick,.mast h1{grid-column:1}.mast .row,.mast .say{grid-column:2}.mast .row{grid-row:1}.mast .say{grid-row:2}}
+
+/* the manual: a full-width vertical-rl box (lay-03) beside thumb-index tabs */
+.manual{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.box{box-sizing:border-box;width:100%;height:560px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;gap:calc(5*var(--u));overflow-x:auto;overflow-y:hidden;padding:calc(3*var(--u)) calc(2*var(--u));scrollbar-color:var(--ink) transparent}
+@media (min-width:900px){.box{height:min(640px,calc(100dvh - 220px));min-height:520px;padding:calc(3*var(--u)) calc(4*var(--u))}}
+.box>section{flex:none;display:flex;flex-direction:column;gap:calc(2*var(--u));scroll-margin:calc(2*var(--u))}
+h2{font:700 26px/1.4 var(--times);letter-spacing:.04em}
+.no{font:700 40px/1 var(--times);text-combine-upright:all}
+.box p{max-inline-size:30em}
+.btn{font:700 17px/1.4 var(--comic);padding:calc(1.5*var(--u)) var(--u);border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.grp{display:flex;flex-direction:column;gap:var(--u)}
+.grp>span{font:italic 17px var(--times)}
+.grp>div{display:flex;gap:var(--u)}
+.result{padding:var(--u);border:2px dashed var(--sienna);font-weight:700}
+.label{font:italic 14px/1.5 var(--times)}
+.parts{list-style:none;padding:0;display:flex;flex-direction:column;gap:var(--u)}
+.parts li{padding:var(--u) 0;border-inline-start:2px solid var(--ink);padding-inline-start:var(--u)}
+.parts b,.steps b{font:700 26px var(--times)}
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:calc(2*var(--u))}
+.steps li{display:flex;flex-direction:column;gap:var(--u)}
+.warn{padding:var(--u);border:3px solid var(--ink);font-weight:700}
+.tcy{text-combine-upright:all}
+figure canvas{display:block;width:300px;height:320px;border:2px solid var(--ink);image-rendering:pixelated;touch-action:pan-x;cursor:crosshair}
+figcaption{font:italic 17px var(--times)}
+
+/* blocks sized by price: each part is as wide as its share of the bill */
+.blocks{display:flex;flex-direction:column;block-size:var(--total);transition:block-size .4s}
+.blk{position:relative;block-size:var(--w);min-block-size:32px;display:flex;align-items:flex-start;padding:4px 0;border-inline-start:2px solid var(--paper);background:var(--dither) 0 0/32px 560px repeat-x,var(--ink);image-rendering:pixelated;transition:block-size .4s}
+.chip{padding:var(--u) 2px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.sum{font:700 26px var(--times);font-variant-numeric:tabular-nums}
+address{font-style:normal}
+
+/* thumb-index tabs down the right edge */
+.thumbs{display:flex;flex-direction:column;border-inline-start:3px double var(--ink)}
+.thumbs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;width:64px;padding:4px;color:var(--paper);background:var(--ink);font:700 14px/1.2 var(--times);text-align:center;text-decoration:none;border-bottom:2px solid var(--paper)}
+.thumbs a:nth-child(even){background:var(--sienna)}
+.thumbs a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.blocks,.blk{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice" role="note">Free preview made for Something Better. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header class="mast">
+  <p class="kick">Restaurant · Jacksonville, FL</p>
+  <h1>Something Better</h1>
+  <p class="row">Assembly instructions for one better meal. <a class="call" href="tel:+19047039883">Call (904) 703-9883</a></p>
+  <nav class="say" aria-label="Sections">Begin with the <a href="#check">pre-assembly check</a>, lay out the <a href="#parts">parts</a>, follow the <a href="#steps">steps</a>, <a href="#price">price the build</a>, then <a href="#find">find 236 Adams St W</a>.</nav>
+</header>
+<main class="manual">
+  <div class="box" id="box" role="region" aria-label="The manual, read in columns from right to left" tabindex="0">
+    <section id="check" aria-labelledby="check-h">
+      <h2 id="check-h">Pre-assembly check</h2>
+      <p>Read in columns, right to left. Answer two questions; the parts and the price rebuild themselves.</p>
+      <div class="grp" role="group" aria-labelledby="q1"><span id="q1">1. What are you building?</span>
+        <div><button class="btn" type="button" data-meal="lunch" aria-pressed="true">Lunch</button><button class="btn" type="button" data-meal="dinner" aria-pressed="false">Dinner</button><button class="btn" type="button" data-meal="togo" aria-pressed="false">Food to go</button></div></div>
+      <div class="grp" role="group" aria-labelledby="q2"><span id="q2">2. For how many?</span>
+        <div><button class="btn" type="button" data-n="1" aria-pressed="false">1</button><button class="btn" type="button" data-n="2" aria-pressed="true">2</button><button class="btn" type="button" data-n="4" aria-pressed="false">4</button></div></div>
+      <p class="result" id="result" aria-live="polite">Build: lunch for 2.</p>
+    </section>
+
+    <section id="parts" aria-labelledby="parts-h">
+      <h2 id="parts-h">Parts in the box</h2>
+      <p class="label">Sample services — the owner confirms the real list</p>
+      <ul class="parts">
+        <li><b>A</b> A table to sit at (dine in) ×1</li>
+        <li><b>B</b> A bag to carry it home (take out) ×1</li>
+        <li><b>C</b> An order called ahead ×1</li>
+        <li><b>D</b> Trays for a group (catering) ×1</li>
+      </ul>
+    </section>
+
+    <section id="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">Steps</h2>
+      <ol class="steps">
+        <li><span class="no">1</span><p>Locate 236 Adams St W, Jacksonville.</p></li>
+        <li><span class="no">2</span><p>Call <a href="tel:+19047039883">(904) 703-9883</a> if you want it ready.</p></li>
+        <li><span class="no">3</span><p>Sit down at part A, or collect part B.</p></li>
+        <li><span class="no">4</span><p>Eat. Do not rush this step.</p></li>
+        <li><span class="no">5</span><p>Repeat as needed.</p></li>
+      </ol>
+      <p class="warn">⚠ Do not attempt on an empty stomach.</p>
+    </section>
+
+    <section id="fig" aria-labelledby="fig-h">
+      <h2 id="fig-h">Fig. 1 · exploded view</h2>
+      <figure>
+        <canvas role="img" aria-label="An exploded drawing of a meal, plate, fork, knife, cup and food pulled apart. Rubbing it wipes the drawing away to show the same meal put together underneath; it settles back after a few seconds."></canvas>
+        <figcaption>Rub the drawing to put it together.</figcaption>
+      </figure>
+      <div class="row"><button class="btn" type="button" data-act="build">Assemble</button><button class="btn" type="button" data-act="apart">Take apart</button></div>
+    </section>
+
+    <section id="price" aria-labelledby="price-h">
+      <h2 id="price-h">Price the build</h2>
+      <p class="label">Sample prices — not real. Each block is as wide as its share.</p>
+      <div class="blocks" id="blocks"></div>
+      <p class="sum" id="sum">Total $38</p>
+    </section>
+
+    <section id="find" aria-labelledby="find-h">
+      <h2 id="find-h">Where to assemble</h2>
+      <address>236 Adams St W, Jacksonville, FL 32202</address>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Something%20Better%20236%20Adams%20St%20W%2C%20Jacksonville%2C%20FL%2032202" target="_blank" rel="noopener">Get directions</a></p>
+      <p><a href="tel:+19047039883">Call (904) 703-9883</a></p>
+      <p><a href="https://www.facebook.com/158199658125158" target="_blank" rel="noopener">Facebook</a></p>
+    </section>
+
+    <section aria-label="End"><h2>Assembly complete.</h2><p>Tools needed: an appetite. <a href="#check">Back to the start</a></p></section>
+  </div>
+  <nav class="thumbs" aria-label="Index tabs">
+    <a href="#check">Check</a><a href="#parts">Parts</a><a href="#steps">Steps</a><a href="#fig">Fig. 1</a><a href="#price">Price</a><a href="#find">Find</a>
+  </nav>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; // 4×4 Bayer matrix (tex-06)
+const lit = (v, x, y) => v > (B[(y & 3) * 4 + (x & 3)] + .5) / 16;
+console.assert(B.filter((_, i) => lit(.5, i & 3, i >> 2)).length === 8, 'dither: 50% grey lights half the pixels');
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const dither = (c, dark, light) => { const g = c.getContext('2d'), im = g.getImageData(0, 0, c.width, c.height), d = im.data, a = rgb(dark), b = rgb(light);
+  for (let i = 0; i < d.length; i += 4) { const p = i / 4, k = lit(d[i] / 255, p % c.width, (p / c.width) | 0) ? b : a; d[i] = k[0]; d[i + 1] = k[1]; d[i + 2] = k[2]; d[i + 3] = 255; }
+  g.putImageData(im, 0, 0); return c; };
+// a dithered gradient for the price blocks
+{
+  const c = Object.assign(document.createElement('canvas'), {width: 8, height: 140}), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 140);
+  gr.addColorStop(0, '#222'); gr.addColorStop(1, '#ccc'); g.fillStyle = gr; g.fillRect(0, 0, 8, 140);
+  document.getElementById('blocks').style.setProperty('--dither', `url(${dither(c, '#2B1E12', '#8A4B22').toDataURL()})`);
+}
+// the pre-assembly check rebuilds the price blocks
+{
+  const MEALS = {lunch: [['Main', 12], ['Side', 4], ['Drink', 3]], dinner: [['Starter', 7], ['Main', 18], ['Dessert', 6], ['Drink', 4]], togo: [['Main', 12], ['Side', 4]]};
+  const NAMES = {lunch: 'lunch', dinner: 'dinner', togo: 'food to go'};
+  const bill = (meal, n) => { const lines = MEALS[meal].map(([p, v]) => [p, v * n]); return {lines, total: lines.reduce((s, l) => s + l[1], 0)}; };
+  for (const m in MEALS) for (const n of [1, 2, 4]) { const b = bill(m, n); console.assert(b.total === n * MEALS[m].reduce((s, l) => s + l[1], 0) && b.lines.every(l => l[1] > 0), `price: ${m} for ${n} adds up`); }
+  console.assert(bill('lunch', 2).total === 38, 'price: lunch for 2 is $38');
+  let meal = 'lunch', n = 2;
+  const blocks = document.getElementById('blocks'), sum = document.getElementById('sum'), result = document.getElementById('result');
+  const build = () => {
+    const {lines, total} = bill(meal, n), T = 240 + 60 * n;
+    blocks.style.setProperty('--total', T + 'px');
+    blocks.innerHTML = lines.map(([p, v], i) => `<div class="blk" style="--w:${(T * v / total).toFixed(1)}px"><span class="chip">${String.fromCharCode(65 + i)} · ${p} ×${n} · $${v}</span></div>`).join('');
+    sum.textContent = `Total $${total}`;
+    result.textContent = `Build: ${NAMES[meal]} for ${n}. ${lines.length} parts, sample total $${total}.`;
+  };
+  document.getElementById('check').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const key = b.dataset.meal ? 'meal' : 'n';
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (key === 'meal') meal = b.dataset.meal; else n = +b.dataset.n;
+    build();
+  });
+  build();
+}
+// Fig. 1: rub the exploded view away to show the meal put together (phy-01, both pictures dithered)
+{
+  const fig = document.getElementById('fig'), cv = fig.querySelector('canvas'), ctx = cv.getContext('2d');
+  const C = 3, P = 3, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, k = 0; while (v > 0 && k < 1000) { v = heal(v); k++; } console.assert(k < 200, 'reveal: a full wipe heals within about three seconds'); }
+  const scene = (w, h, apart) => { // drawn in greys, then dithered to two inks
+    const c = Object.assign(document.createElement('canvas'), {width: w, height: h}), g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#e8e8e8'); bg.addColorStop(1, '#9a9a9a'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const cx = w * .48, cy = h * .62, R = w * .24, o = apart ? R * .5 : 0;
+    const blob = (x, y, rx, ry, hi, lo) => { const gr = g.createRadialGradient(x - rx * .4, y - ry * .5, 1, x, y, rx); gr.addColorStop(0, hi); gr.addColorStop(1, lo); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+    blob(cx, cy + R * .08, R * 1.02, R * .58, '#555', '#222'); blob(cx, cy, R, R * .55, '#fff', '#8a8a8a'); blob(cx, cy, R * .66, R * .34, '#d0d0d0', '#f4f4f4'); // the plate
+    blob(cx, apart ? cy - R * 1.25 : cy - R * .1, R * .5, R * .3, '#c8c8c8', '#2a2a2a'); // the food
+    g.fillStyle = '#3a3a3a';
+    g.fillRect(cx - R * 1.3 - o, cy - R * .55, 3, R * 1.1); for (const t of [-4, 0, 4]) g.fillRect(cx - R * 1.3 - o + t, cy - R * .7, 1, R * .2); // fork
+    g.fillRect(cx + R * 1.25 + o, cy - R * .6, 3, R * 1.15); g.fillRect(cx + R * 1.25 + o, cy - R * .6, 5, R * .5); // knife
+    blob(cx + R * 1.05 + o * .8, cy - R * (apart ? 1.5 : 1.05), R * .24, R * .14, '#eee', '#666'); g.fillRect(cx + R * .81 + o * .8, cy - R * (apart ? 1.5 : 1.05), R * .48, R * .4); // cup
+    if (apart) { g.strokeStyle = '#333'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(cx, cy - R * .9); g.lineTo(cx, cy - R * .2); g.moveTo(cx - R * 1.3 - o + 1, cy); g.lineTo(cx - R * 1.3, cy); g.moveTo(cx + R * 1.25 + o, cy); g.lineTo(cx + R * 1.25, cy); g.stroke(); }
+    return c;
+  };
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0, under = null, coat = null;
+  const layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  const stamp = (x, y, r, k) => {
+    const x0 = Math.max(0, (x - r) / C | 0), x1 = Math.min(gw - 1, (x + r) / C | 0), y0 = Math.max(0, (y - r) / C | 0), y1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / r; if (d < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - d) * (1 - d) * k); } }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+    drops = drops.filter(p => p.life > 0 && p.r > 3);
+    peak = 0; for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return;
+    const d = img.data; for (let n = 0; n < m.length; n++) d[n * 4 + 3] = m[n] > .3 ? 255 : 0; // a hard, pixel-stepped edge to match the dither
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.globalCompositeOperation = 'copy'; g.drawImage(coat, 0, 0, layer.width, layer.height);
+    g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr); g.globalCompositeOperation = 'source-over';
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(under, 0, 0, cv.width, cv.height); ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const busy = () => drops.length > 0 || peak > 0;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (busy() && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = layer.width = Math.round(W * dpr); cv.height = layer.height = Math.round(H * dpr);
+    gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh);
+    const w = Math.round(W / P), h = Math.round(H / P);
+    coat = dither(scene(w, h, true), '#2B1E12', '#D9C29A'); under = dither(scene(w, h, false), '#8A4B22', '#EFE2C6');
+    drops = []; peak = 0; draw();
+  };
+  let lx = null, ly = 0, lt = 0;
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 22, 1); draw(); }
+      else { const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy);
+        stamp(x, y, 14 + Math.min(sp / 60, 20), .6);
+        if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 16 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07});
+        wake(); }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  fig.querySelector('.row').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'apart') { m.fill(0); drops = []; peak = 0; draw(); return; }
+    if (reduce) { for (let a = 0; a < 14; a += .4) stamp(W / 2 + Math.cos(a) * a * 8, H / 2 + Math.sin(a) * a * 8, 30, 1); draw(); return; }
+    stamp(W / 2, H / 2, 34, 1);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 420, vy: Math.cos(a) * 420, r: 26, life: 1.1, spin: .05}); }
+    peak = 1; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

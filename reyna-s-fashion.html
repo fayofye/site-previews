@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reyna’s Fashion · Women’s clothing store in Chicago, IL</title>
+<meta name="description" content="Reyna’s Fashion, a women’s clothing store at 3221 W 26th St, Chicago, IL 60623. Call (773) 647-4407.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* A riso-printed lookbook: pink and teal inks, where they overprint they make the midnight ink the text is set in. Hang tags, torn scraps, nothing lined up. */
+:root{--paper:#F7F2EA;--pink:#FF48B0;--teal:#00838A;--ink:#00255F;--u:8px;
+  --script:'Pinyon Script','Snell Roundhand','Apple Chancery','Brush Script MT',cursive;--body:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);overflow-x:hidden}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.notice{position:relative;z-index:3;margin:0;padding:var(--u) calc(var(--u)*2);font:13px/1.4 var(--body);background:var(--paper);border-bottom:2px solid var(--ink)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .15 0 0 0 0 .37 1.3 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px 220px}
+.scrap{position:absolute;z-index:-1;mix-blend-mode:multiply;filter:url(#tear)}
+/* masthead: layers laid on top of each other, each at its own angle */
+.mast{position:relative;isolation:isolate;padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*3)}
+.mast .s1{left:-20px;top:20px;width:min(560px,78%);height:120px;background:var(--pink);transform:rotate(-3deg)}
+.mast .s2{left:40%;top:150px;width:min(380px,56%);height:120px;background:var(--teal);transform:rotate(5deg)}
+h1{margin:0 0 0 4%;font:400 clamp(64px,11vw,128px)/1 var(--script);transform:rotate(-4deg);text-shadow:3px 2px 0 rgb(255 72 176 / .55)}
+.what{display:inline-block;margin:var(--u) 0 0 24%;padding:4px var(--u);background:var(--paper);font:700 17px var(--body);letter-spacing:.06em;text-transform:uppercase;transform:rotate(2deg)}
+.call{display:inline-flex;margin:calc(var(--u)*2) 0 0 8%;transform:rotate(-2deg);text-decoration:none}
+/* a ticket with a stub: used for the call button and the tickets page */
+.ticket{display:inline-flex;align-items:stretch;min-height:56px;background:var(--pink);color:var(--ink);font:700 17px var(--body);text-decoration:none;--n:radial-gradient(circle at 0 50%,transparent 8px,#000 8.5px);-webkit-mask:var(--n);mask:var(--n)}
+.ticket .b{display:grid;align-content:center;padding:var(--u) calc(var(--u)*2) var(--u) calc(var(--u)*3)}
+.ticket small{font:700 13px var(--body);letter-spacing:.12em}
+.ticket .stub{display:grid;place-items:center;padding:0 calc(var(--u)*1.5);border-left:2px dashed var(--ink);font:400 24px var(--script)}
+/* the game */
+.game{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*3);max-width:1000px;margin:calc(var(--u)*2) 0 0 6%;padding:calc(var(--u)*3)}
+.game .s3{inset:0 10% 8% -4%;background:rgb(0 131 138 / .18);transform:rotate(-1.5deg)}
+.set{position:relative;aspect-ratio:1;max-width:420px;width:100%}
+.piece{position:absolute;padding:0;border:0;background:none;cursor:pointer;mix-blend-mode:multiply;transition:transform .25s}
+.piece svg{display:block;width:100%;height:auto;fill:var(--c);transition:fill .25s}
+.piece:hover{transform:rotate(var(--r)) scale(1.03)}
+.p0{left:4%;top:2%;width:56%;transform:rotate(-6deg);--r:-6deg}
+.p1{left:28%;top:40%;width:50%;transform:rotate(4deg);--r:4deg}
+.p2{left:62%;top:20%;width:34%;transform:rotate(9deg);--r:9deg}
+h2{margin:0;font:400 40px/1.1 var(--script)}
+.ad{margin:0 0 var(--u);max-width:46ch;text-wrap:pretty}
+.ad b{letter-spacing:.08em}
+.score{font:700 17px var(--body);min-height:3em}
+/* the tunnel: scrolling flies you down the rack (scr-04) */
+.track{height:240vh}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:500px;background:var(--ink)}
+.tunnel{--r:300px;--gap:260px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r) * .54);height:var(--gap);margin:calc(var(--gap) / -2) 0 0 calc(var(--r) * -.27);padding:10px;display:grid;align-content:end;opacity:var(--fog,1);border:1px solid var(--ink);font:700 15px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;overflow:hidden;transform:rotateZ(calc(var(--i) * 30deg)) translateY(calc(var(--r) * -1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile::after{content:"";position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 9px)}
+.tile:nth-child(3n+1){background:var(--pink);color:var(--ink)}
+.tile:nth-child(3n+2){background:var(--paper);color:var(--ink)}
+.tile:nth-child(3n){background:var(--teal);color:#fff}
+.tile b{font:400 40px var(--script);text-transform:none}
+.centre{position:absolute;left:50%;top:50%;width:min(380px,80%);transform:translate(-50%,-50%) rotate(-3deg);margin:0;padding:calc(var(--u)*2);background:var(--paper);text-align:center;font:400 40px/1 var(--script);border:2px solid var(--pink)}
+.centre span{display:block;margin-top:var(--u);font:700 13px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase}
+/* the book (lay-10) */
+.booksec{position:relative;isolation:isolate;display:grid;gap:calc(var(--u)*2);justify-items:center;padding:calc(var(--u)*6) calc(var(--u)*2)}
+.booksec .s4{left:8%;top:30px;width:40%;height:70%;background:var(--pink);opacity:.5;transform:rotate(-7deg)}
+.dial{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--u);transform:rotate(1deg)}
+.dial button{min-width:48px;min-height:44px;font:700 17px var(--body);background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.dial button[aria-disabled=true]{opacity:.4;cursor:default}
+.where{font:700 24px var(--body);font-variant-numeric:tabular-nums;min-width:6.5em;text-align:center}
+.dial ol{display:flex;gap:var(--u);margin:0;padding:0;list-style:none;width:100%;justify-content:center}
+.dial ol a{display:grid;place-items:center;min-width:36px;min-height:36px;font:700 13px var(--body);border:2px solid var(--ink);text-decoration:none}
+.book{position:relative;width:min(100%,780px);aspect-ratio:780/480;perspective:2200px;transform:rotate(-1deg)}
+.endpaper{position:absolute;inset:0;background:var(--teal)}
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;padding:calc(var(--u)*3);overflow:auto;background:var(--paper);border:1px solid #D9CFC0;-webkit-backface-visibility:hidden;backface-visibility:hidden;font:15px/1.5 var(--body)}
+.back{transform:rotateY(180deg)}
+.face h3{margin:0 0 var(--u);font:400 40px/1 var(--script)}
+.face p{margin:0 0 var(--u)}
+.folio{position:absolute;bottom:8px;left:0;right:0;margin:0!important;text-align:center;font:italic 13px var(--body)}
+.lab{font:700 13px var(--body);letter-spacing:.06em;color:var(--ink);background:rgb(255 72 176 / .35);display:inline-block;padding:2px 6px}
+.title{display:grid;align-content:center;text-align:center}
+.title h3{font-size:64px;transform:rotate(-5deg)}
+.menu{margin:0;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.menu div{display:flex;gap:var(--u)}
+.menu dt::after{content:"";flex:1}
+.menu dt{flex:1;display:flex;gap:6px}
+.menu dt::after{border-bottom:2px dotted var(--ink);margin-bottom:5px}
+.menu dd{margin:0;font-weight:700}
+.menu .sum{margin-top:var(--u);padding-top:var(--u);border-top:2px solid var(--ink)}
+.tickets{display:grid;gap:calc(var(--u)*1.5);margin-top:var(--u)}
+.tickets .ticket:nth-child(1){transform:rotate(-3deg)}
+.tickets .ticket:nth-child(2){transform:rotate(2deg) translateX(18px);background:#9CD6D9}
+.tickets .ticket:nth-child(3){transform:rotate(-1deg) translateX(6px)}
+footer{position:relative;padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*6) 12%;font:17px/1.6 var(--body)}
+footer p{margin:0 0 var(--u)}
+@media (max-width:699px){
+  .game{grid-template-columns:1fr;margin-left:0}
+  .book{aspect-ratio:auto;height:460px;perspective:none}
+  .endpaper{display:none}
+  .leaf{display:contents}
+  .face{display:none;transform:none;-webkit-backface-visibility:visible;backface-visibility:visible}
+  .face.on{display:block}
+  .title.on{display:grid}
+  .tunnel{--r:180px;--gap:200px}
+  .mast .s2{left:30%;top:200px;height:110px}
+}
+@media (prefers-reduced-motion:reduce){.leaf,.piece,.piece svg{transition:none}.track{height:auto}.frame{position:relative;height:560px}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Reyna's Fashion. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<header class="mast">
+  <div class="scrap s1 grain" aria-hidden="true"></div><div class="scrap s2 grain" aria-hidden="true"></div>
+  <h1>Reyna’s Fashion</h1>
+  <p class="what">Women’s clothing store · Chicago, IL</p><br>
+  <a class="ticket call" href="tel:+17736474407"><span class="b"><small>CALL THE SHOP</small>(773) 647-4407</span><span class="stub" aria-hidden="true">Reyna’s</span></a>
+</header>
+
+<section class="game" aria-labelledby="g-h">
+  <div class="scrap s3" aria-hidden="true"></div>
+  <div class="set" role="group" aria-label="The set: three pieces, tap each to re-ink it">
+    <button class="piece p0" type="button" data-i="0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 8 50 0Q60 14 70 0L90 8 100 40 82 46 80 100H20L18 46 0 40Z"/></svg></button>
+    <button class="piece p1" type="button" data-i="1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 0H74L100 100H0Z"/></svg></button>
+    <button class="piece p2" type="button" data-i="2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40H86L96 100H4Z"/><path d="M32 42Q32 8 50 8T68 42" fill="none" stroke="var(--c)" stroke-width="7"/></svg></button>
+  </div>
+  <div>
+    <h2 id="g-h">Match the set</h2>
+    <p class="ad"><b>WANTED:</b> one matching set, all three pieces in <b id="want">teal</b>. Tap a piece to re-ink it. Respond in person.</p>
+    <p class="score" id="score" aria-live="polite">Moves: 0.</p>
+    <p class="ad" style="font-size:13px">A game, not the stock: colours and pieces are drawings. <a href="#book">Skip to the lookbook</a>.</p>
+  </div>
+</section>
+
+<section class="track" aria-label="Down the rack">
+  <div class="frame">
+    <div class="tunnel" aria-hidden="true"></div>
+    <p class="centre">Reyna’s Fashion<span>Scroll to fly down the rack</span></p>
+    <ul class="sr"><li>Dresses</li><li>Blouses</li><li>Jeans</li><li>Skirts</li><li>3221 W 26th St</li></ul>
+  </div>
+</section>
+
+<section class="booksec" id="book" aria-label="The lookbook">
+  <div class="scrap s4 grain" aria-hidden="true"></div>
+  <nav class="dial" aria-label="Lookbook channels">
+    <button type="button" data-step="-1" aria-label="Previous page">◀</button>
+    <span class="where" aria-live="polite">CH 01</span>
+    <button type="button" data-step="1" aria-label="Next page">▶</button>
+    <ol><li><a href="#p1">01</a></li><li><a href="#p2">02</a></li><li><a href="#p3">03</a></li><li><a href="#p4">04</a></li><li><a href="#p5">05</a></li><li><a href="#p6">06</a></li></ol>
+  </nav>
+  <div class="book" tabindex="0" aria-label="The lookbook; arrow keys turn the pages">
+    <div class="endpaper" aria-hidden="true"></div>
+    <div class="leaf">
+      <section class="face front title grain" id="p1"><div><p class="lab">THE LOOKBOOK · CH 01</p><h3>Reyna’s Fashion</h3><p>Women’s clothing<br>3221 W 26th St, Chicago</p></div></section>
+      <section class="face back grain" id="p2"><h3>Contents</h3><p>CH 03 · Classifieds<br>CH 04 · The menu<br>CH 05 · Tickets<br>CH 06 · Where to find it</p><p style="font-size:13px">Turn with the arrows, or flip straight to a channel number.</p><p class="folio">CH 02</p></section>
+    </div>
+    <div class="leaf">
+      <section class="face front grain" id="p3"><h3>Classifieds</h3><p class="lab">Sample services — the owner confirms the real list</p>
+        <p class="ad"><b>WANTED.</b> One dress for the party you already said yes to. Apply in person.</p>
+        <p class="ad"><b>FOR SALE.</b> Blouses and tops. Come in and try them on.</p>
+        <p class="ad"><b>SEEKING.</b> Jeans and skirts that fit on the first try. Inquire within.</p>
+        <p class="ad"><b>AVAILABLE.</b> Accessories to finish the look. Call (773) 647-4407.</p><p class="folio">CH 03</p></section>
+      <section class="face back grain" id="p4"><h3>The menu</h3><p class="lab">Sample prices — not real</p>
+        <dl class="menu"><div><dt>Dresses</dt><dd>$45</dd></div><div data-look="25"><dt>Blouses &amp; tops</dt><dd>$25</dd></div><div data-look="30"><dt>Jeans &amp; skirts</dt><dd>$30</dd></div><div data-look="10"><dt>Accessories</dt><dd>$10</dd></div><div class="sum"><dt>One look: top + jeans + accessory</dt><dd id="look">$65</dd></div></dl>
+        <p style="font-size:13px;margin-top:var(--u)">Real prices come from the owner. Call to ask.</p><p class="folio">CH 04</p></section>
+    </div>
+    <div class="leaf">
+      <section class="face front grain" id="p5"><h3>Tickets</h3><p>Keep the stub. Each one opens a door.</p>
+        <div class="tickets">
+          <a class="ticket" href="tel:+17736474407"><span class="b"><small>ADMIT ONE · CALL</small>(773) 647-4407</span><span class="stub" aria-hidden="true">i</span></a>
+          <a class="ticket" href="https://www.google.com/maps/search/?api=1&amp;query=Reyna%27s%20Fashion%203221%20W%2026th%20St%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener"><span class="b"><small>ADMIT ONE · GET DIRECTIONS</small>3221 W 26th St</span><span class="stub" aria-hidden="true">ii</span></a>
+          <a class="ticket" href="https://www.facebook.com/287442922078934" target="_blank" rel="noopener"><span class="b"><small>ADMIT ONE · FACEBOOK</small>Follow the shop</span><span class="stub" aria-hidden="true">iii</span></a>
+        </div><p class="folio">CH 05</p></section>
+      <section class="face back grain" id="p6"><h3>Where to find it</h3><p><b>FOUND:</b> one women’s clothing store at 3221 W 26th St, Chicago, IL 60623.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Reyna%27s%20Fashion%203221%20W%2026th%20St%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener">Get directions</a> · <a href="tel:+17736474407">(773) 647-4407</a></p><p class="folio">CH 06</p></section>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Reyna’s Fashion</b> · women’s clothing store · 3221 W 26th St, Chicago, IL 60623</p>
+  <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Reyna%27s%20Fashion%203221%20W%2026th%20St%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener">Get directions</a> · <a href="tel:+17736474407">(773) 647-4407</a> · <a href="https://www.facebook.com/287442922078934" target="_blank" rel="noopener">Facebook</a></p>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the game: re-ink each piece until the set matches the wanted ink
+{
+  const INKS = [['pink', '#FF48B0'], ['teal', '#00838A'], ['midnight', '#00255F']], NAMES = ['blouse', 'skirt', 'bag'];
+  const next = i => (i + 1) % INKS.length, won = (s, w) => s.every(x => x === w);
+  console.assert(next(2) === 0 && won([1, 1, 1], 1) && !won([1, 0, 1], 1), 'game: ink cycle and win');
+  let state = [0, 1, 2], want = 1, moves = 0, done = false;
+  const pieces = [...document.querySelectorAll('.piece')], score = document.getElementById('score');
+  const draw = () => pieces.forEach((p, i) => { p.style.setProperty('--c', INKS[state[i]][1]); p.setAttribute('aria-label', `${NAMES[i]}, ${INKS[state[i]][0]}. Tap to re-ink.`); });
+  pieces.forEach((p, i) => p.addEventListener('click', () => {
+    if (done) { done = false; want = next(want); moves = 0; document.getElementById('want').textContent = INKS[want][0]; }
+    state[i] = next(state[i]); moves++; draw();
+    done = won(state, want);
+    score.textContent = done ? `FOUND: one set, all ${INKS[want][0]}, in ${moves} moves. Tap again for a new ad.` : `Moves: ${moves}.`;
+  }));
+  draw();
+}
+// the menu's sample look must add up
+{
+  const sum = [...document.querySelectorAll('[data-look]')].reduce((s, e) => s + +e.dataset.look, 0);
+  console.assert(sum === 65 && document.getElementById('look').textContent === '$' + sum, 'menu: sample look adds up');
+}
+// tunnel down the rack (scr-04)
+{
+  const track = document.querySelector('.track'), frame = track.querySelector('.frame'), tunnel = track.querySelector('.tunnel');
+  const words = ['Dresses', 'Blouses', 'Jeans', 'Skirts', 'W 26th St', 'Chicago'];
+  const RINGS = 12, SIDES = 12, rings = [];
+  for (let k = 0; k < RINGS; k++) {
+    const ring = document.createElement('div'); ring.className = 'ring';
+    for (let i = 0; i < SIDES; i++) {
+      const t = document.createElement('div'), n = k * SIDES + i;
+      t.className = 'tile'; t.style.setProperty('--i', i);
+      t.innerHTML = i % 4 === 0 ? '<b>Reyna’s</b>' : words[n % words.length];
+      ring.append(t);
+    }
+    tunnel.append(ring); rings.push(ring);
+  }
+  const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap));
+  console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'tunnel: rings wrap');
+  const place = (cam, stretch) => {
+    const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+    tunnel.style.setProperty('--stretch', stretch.toFixed(3));
+    tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+    rings.forEach((ring, k) => {
+      const z = depth(k, cam, gap) + gap * .3;
+      ring.style.transform = `translateZ(${z}px)`;
+      ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3));
+    });
+  };
+  if (reduce) place(0, 1);
+  else {
+    let on = false, raf = 0, lastCam = null, stretch = 1, v = 0;
+    const tick = () => {
+      const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      const cam = p * 5000, d = lastCam === null ? 0 : Math.abs(cam - lastCam); lastCam = cam;
+      v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; stretch = Math.max(1, Math.min(2.5, stretch + v));
+      place(cam, stretch);
+      raf = on && (d > .1 || stretch > 1.002 || Math.abs(v) > .002) ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(tick); }, {passive: true});
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastCam = null; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(track);
+  }
+}
+// the book (lay-10), with channel numbers that flip straight to a page
+{
+  const sec = document.getElementById('book'), book = sec.querySelector('.book'), leaves = [...book.querySelectorAll('.leaf')], faces = [...book.querySelectorAll('.face')];
+  const where = sec.querySelector('.where'), [back, fwd] = sec.querySelectorAll('.dial button');
+  const phone = matchMedia('(max-width: 699px)');
+  const n = leaves.length, last = faces.length - 1;
+  const spread = f => Math.ceil(f / 2), first = k => Math.max(2 * k - 1, 0);
+  console.assert(spread(0) === 0 && spread(1) === 1 && spread(2) === 1 && spread(last) === n && first(spread(3)) === 3, 'book: faces to spreads');
+  let f = 0;
+  const turning = new Set();
+  const show = () => {
+    const k = spread(f);
+    leaves.forEach((leaf, i) => {
+      leaf.classList.toggle('turned', i < k);
+      const stack = i < k ? i : n - i;
+      leaf.style.zIndex = turning.has(i) ? n + 1 + stack : stack;
+    });
+    const seen = (phone.matches ? [f] : [2 * k - 1, 2 * k]).filter(i => i >= 0 && i <= last);
+    faces.forEach((face, i) => { const on = seen.includes(i); face.classList.toggle('on', on); face.inert = !on; });
+    where.textContent = seen.map(i => 'CH 0' + (i + 1)).join(' · ');
+    back.setAttribute('aria-disabled', f === 0);
+    fwd.setAttribute('aria-disabled', phone.matches ? f === last : k === n);
+  };
+  const to = target => {
+    target = Math.max(0, Math.min(last, target));
+    if (!phone.matches) {
+      const k = spread(f), k2 = spread(target);
+      if (k2 === k) return;
+      if (!reduce) for (let i = Math.min(k, k2); i < Math.max(k, k2); i++) turning.add(i);
+      target = first(k2);
+    }
+    f = target; show();
+  };
+  const step = d => to(phone.matches ? f + d : first(Math.max(0, Math.min(n, spread(f) + d))));
+  leaves.forEach((leaf, i) => {
+    const land = e => { if (e.target === leaf && e.propertyName === 'transform') { turning.delete(i); show(); } };
+    leaf.addEventListener('transitionend', land); leaf.addEventListener('transitioncancel', land);
+  });
+  sec.querySelector('.dial').addEventListener('click', e => {
+    const b = e.target.closest('[data-step]'), a = e.target.closest('a');
+    if (b && b.getAttribute('aria-disabled') !== 'true') step(+b.dataset.step);
+    if (a) { e.preventDefault(); to(faces.indexOf(document.querySelector(a.hash))); book.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); }
+  });
+  book.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); step(d); } });
+  phone.addEventListener('change', () => { turning.clear(); show(); });
+  // a plain #p1–#p6 link, or arriving with one, turns straight to that page
+  const byHash = () => { const i = faces.findIndex(x => '#' + x.id === location.hash); if (i >= 0) to(i); };
+  addEventListener('hashchange', byHash);
+  show(); byHash();
+}
+</script>
+</body>
+</html>

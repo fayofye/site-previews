@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres Toros Laundromat · Laundromat in Huntington Park, CA</title>
+<meta name="description" content="Tres Toros Laundromat, a laundromat at 2551 E Gage Ave, Huntington Park, CA 90255. Call (626) 244-4723.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* A letter to the neighbourhood, written as the house style guide for clean laundry. Black on newsprint, one spot red. */
+:root{--paper:#D9D7D1;--ink:#111;--red:#B3001B;--dot:rgb(17 17 17 / .16);--u:8px;
+  --head:'Darker Grotesque','Franklin Gothic Medium','Arial Narrow',sans-serif;--body:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:radial-gradient(var(--dot) 1px,transparent 1.4px) 0 0/16px 16px,var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.edge{position:fixed;left:0;top:0;bottom:0;width:4px;background:var(--red);transform-origin:top;transform:scaleY(var(--p,0));z-index:5}
+.notice{margin:0;padding:var(--u) calc(var(--u)*3);font:13px/1.4 var(--body);border-bottom:1px solid var(--ink)}
+/* breadcrumbs: the only navigation, kept at the top */
+.crumbs{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--ink)}
+.crumbs ol{display:flex;flex-wrap:wrap;margin:0;padding:var(--u) calc(var(--u)*3);list-style:none;font:600 17px/1.5 var(--head);letter-spacing:.02em}
+.crumbs li+li::before{content:"›";padding:0 var(--u)}
+.crumbs a{display:inline-block;min-height:28px;text-decoration:none}
+.crumbs a:hover,.crumbs [aria-current]{text-decoration:underline}
+/* the letter: one column, with a margin for prices */
+.sheet{display:grid;grid-template-columns:minmax(24px,10vw) minmax(0,34rem) minmax(0,13rem) 1fr;column-gap:calc(var(--u)*4);padding:calc(var(--u)*6) 0 calc(var(--u)*12)}
+.sheet>*{grid-column:2}
+.lh{margin:0;font:600 13px/1.4 var(--head);letter-spacing:.14em;text-transform:uppercase}
+h1{margin:var(--u) 0 0;font:900 clamp(48px,8vw,96px)/.85 var(--head);letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:calc(var(--u)*2) 0 0}
+.plate{grid-column:2/4;margin:calc(var(--u)*4) 0 0}
+.plate svg{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.plate figcaption{margin-top:var(--u);font:italic 13px/1.5 var(--body);max-width:60ch}
+.date{margin:calc(var(--u)*5) 0 0;font:600 17px var(--head);letter-spacing:.04em}
+h2{margin:0 0 var(--u);font:900 40px/1 var(--head)}
+.contents{margin:calc(var(--u)*4) 0 0;padding:calc(var(--u)*2) 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.contents ol{margin:0;padding:0;list-style:none}
+.contents a{display:flex;gap:var(--u);align-items:baseline;padding:4px 0;text-decoration:none}
+.contents a span:first-child{font:600 24px var(--head)}
+.contents a::after{content:"";flex:1;order:1;border-bottom:1px dotted var(--ink)}
+.contents .pg{order:2;font-variant-numeric:tabular-nums}
+.salute{margin:calc(var(--u)*4) 0 0;font-style:italic}
+.page{margin-top:calc(var(--u)*5);display:contents}
+.page>h2{grid-column:2;margin-top:calc(var(--u)*5)}
+.rule{margin:0 0 calc(var(--u)*2)}
+.rule b{font:900 17px var(--head);margin-right:var(--u);font-variant-numeric:tabular-nums}
+.margin{grid-column:3;margin:0 0 calc(var(--u)*2);padding-top:4px;border-top:1px solid var(--red);font:600 17px/1.2 var(--head);color:var(--red);align-self:start}
+.margin small{display:block;font:italic 13px/1.4 var(--body);color:var(--ink)}
+.pull{margin:calc(var(--u)*3) 0;padding:calc(var(--u)*2) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:900 40px/1 var(--head);text-wrap:balance}
+.folio{margin:calc(var(--u)*2) 0 0;text-align:center;font:600 17px var(--head);font-variant-numeric:tabular-nums}
+.sign{margin-top:calc(var(--u)*6)}
+.sign p{margin:0}
+.sign .name{font:900 40px var(--head)}
+.sign small{display:block;margin-top:var(--u);font:italic 13px/1.5 var(--body)}
+@media (max-width:799px){
+  .sheet{grid-template-columns:20px minmax(0,1fr) 20px;padding-top:calc(var(--u)*3)}
+  .plate,.margin,.page>h2{grid-column:2}
+  .margin{justify-self:start;margin-top:calc(var(--u)*-1)}
+  .pull{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="edge" aria-hidden="true"></div>
+<p class="notice">Free preview made for Tres Toros Laundromat. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol><li><a href="#top">Tres Toros Laundromat</a></li><li><a href="#contents">Letter</a></li><li><a id="here" href="#contents" aria-current="location">Contents</a></li></ol>
+</nav>
+
+<main class="sheet">
+  <p class="lh" id="top">Laundromat · Huntington Park, CA</p>
+  <h1>Tres Toros Laundromat</h1>
+  <p class="sub">2551 E Gage Ave, Huntington Park, CA 90255<br><a href="tel:+16262444723"><b>Call (626) 244-4723</b></a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tres%20Toros%20Laundromat%202551%20E%20Gage%20Ave%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a></p>
+
+  <figure class="plate">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Drawing: the rim and latch of a front-loading washer door, cropped close">
+      <rect width="640" height="300" fill="#BDBAB3"/>
+      <circle cx="250" cy="420" r="380" fill="#8E8B85"/>
+      <circle cx="250" cy="420" r="330" fill="#2B2B2B"/>
+      <circle cx="250" cy="420" r="300" fill="#4A4A48"/>
+      <path d="M-60 300C40 210 160 160 300 150S520 190 600 300Z" fill="#6E6C68" opacity=".6"/>
+      <g fill="#D9D7D1" opacity=".75"><circle cx="120" cy="250" r="22"/><circle cx="158" cy="230" r="12"/><circle cx="210" cy="262" r="30"/><circle cx="262" cy="236" r="9"/><circle cx="300" cy="268" r="18"/><circle cx="96" cy="212" r="7"/></g>
+      <path d="M60 120C150 70 260 55 360 70" fill="none" stroke="#E8E6E0" stroke-width="6" opacity=".55"/>
+      <rect x="560" y="120" width="40" height="140" rx="12" fill="#2B2B2B"/>
+      <rect x="570" y="132" width="20" height="116" rx="8" fill="#8E8B85"/>
+      <circle cx="600" cy="50" r="9" fill="#B3001B"/>
+    </svg>
+    <figcaption>Plate 1. The door of a front-loader, cropped to the rim and the latch; the red light is the start button. A drawing stands in until the owner sends a photograph.</figcaption>
+  </figure>
+
+  <p class="date" id="date">December 2, 2026</p>
+  <p class="salute">Dear neighbour,</p>
+  <p>What follows is our house style for clean laundry. It runs to four pages, numbered like a book. Read them in order, or turn straight to the one you need.</p>
+
+  <section class="contents" id="contents" aria-labelledby="c-h">
+    <h2 id="c-h">Contents</h2>
+    <ol>
+      <li><a href="#h-p1"><span>Washing</span><span class="pg">p. 1</span></a></li>
+      <li><a href="#h-p2"><span>Drying</span><span class="pg">p. 2</span></a></li>
+      <li><a href="#h-p3"><span>Folding and drop-off</span><span class="pg">p. 3</span></a></li>
+      <li><a href="#h-p4"><span>Finding us</span><span class="pg">p. 4</span></a></li>
+    </ol>
+  </section>
+
+  <section class="page" id="p1" aria-labelledby="h-p1" data-title="p. 1 Washing">
+    <h2 id="h-p1">1 · Washing</h2>
+    <p class="margin">Self-service washers<small>Call for price. Sample services — the owner confirms the real list.</small></p>
+    <p class="rule"><b>1.1</b>Sort before you load: darks, lights, delicates. Never all three in one drum.</p>
+    <p class="rule"><b>1.2</b>Leave a hand’s width of room at the top. Water has to move to clean.</p>
+    <p class="rule"><b>1.3</b>Write it “wash &amp; fold”, with the ampersand, and say it the same way.</p>
+    <p class="pull">Sort first. Wash second.</p>
+    <p class="folio">— 1 —</p>
+  </section>
+
+  <section class="page" id="p2" aria-labelledby="h-p2" data-title="p. 2 Drying">
+    <h2 id="h-p2">2 · Drying</h2>
+    <p class="margin">Dryers<small>Call for price.</small></p>
+    <p class="rule"><b>2.1</b>Shake every piece out before it goes in. Knots dry slowly.</p>
+    <p class="rule"><b>2.2</b>Low heat for anything you love; high heat for towels and jeans.</p>
+    <p class="rule"><b>2.3</b>Clean the lint screen. It is the one rule nobody argues with.</p>
+    <p class="pull">Low heat for anything you love.</p>
+    <p class="folio">— 2 —</p>
+  </section>
+
+  <section class="page" id="p3" aria-labelledby="h-p3" data-title="p. 3 Folding">
+    <h2 id="h-p3">3 · Folding and drop-off</h2>
+    <p class="margin">Wash &amp; fold drop-off<small>Ask for a quote.</small></p>
+    <p class="rule"><b>3.1</b>Fold while it’s warm. Creases set as clothes cool.</p>
+    <p class="margin">Comforters &amp; large items<small>Call first and ask.</small></p>
+    <p class="rule"><b>3.2</b>Comforters and big blankets: call before you bring them, and ask.</p>
+    <p class="folio">— 3 —</p>
+  </section>
+
+  <section class="page" id="p4" aria-labelledby="h-p4" data-title="p. 4 Finding us">
+    <h2 id="h-p4">4 · Finding us</h2>
+    <p class="rule"><b>4.1</b>The address is written in full: 2551 E Gage Ave, Huntington Park, CA 90255. <a href="https://www.google.com/maps/search/?api=1&amp;query=Tres%20Toros%20Laundromat%202551%20E%20Gage%20Ave%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a>.</p>
+    <p class="rule"><b>4.2</b>The phone number keeps its brackets: <a href="tel:+16262444723">(626) 244-4723</a>.</p>
+    <p class="rule"><b>4.3</b>News goes on <a href="https://www.facebook.com/361751543918477" target="_blank" rel="noopener">Facebook</a>.</p>
+    <p class="folio">— 4 —</p>
+  </section>
+
+  <div class="sign">
+    <p>Yours, clean and folded,</p>
+    <p class="name">— The owner</p>
+    <small>The owner adds their own words here before the page goes live.</small>
+  </div>
+</main>
+
+<script>
+// today's date on the letter
+document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+// the red rule on the left edge fills as you read
+const edge = document.querySelector('.edge');
+const progress = (y, total) => total > 0 ? Math.min(1, Math.max(0, y / total)) : 1;
+console.assert(progress(0, 100) === 0 && progress(100, 100) === 1 && progress(50, 100) === .5 && progress(5, 0) === 1, 'progress rule');
+let raf = 0;
+const paint = () => { raf = 0; edge.style.setProperty('--p', progress(scrollY, document.documentElement.scrollHeight - innerHeight)); };
+addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true});
+addEventListener('resize', paint);
+paint();
+// the last breadcrumb follows the page you are reading
+const here = document.getElementById('here'), marks = [document.getElementById('contents'), ...document.querySelectorAll('.page')];
+const io = new IntersectionObserver(() => {
+  const line = innerHeight * .3;
+  const cur = marks.filter(m => (m.querySelector('h2') || m).getBoundingClientRect().top < line).pop() || marks[0];
+  here.textContent = cur.dataset.title || 'Contents';
+  here.setAttribute('href', '#' + (cur.classList.contains('page') ? cur.querySelector('h2').id : cur.id));
+}, {rootMargin: '0px 0px -60% 0px'});
+marks.forEach(m => io.observe(m.querySelector('h2') || m));
+</script>
+</body>
+</html>

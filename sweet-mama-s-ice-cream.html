@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Mama's Ice Cream · Ice cream shop in Tampa, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Game night at the scoop shop: fill the order slip, the jumbotron lights up, the seats are coupons. */
+:root{--y:#FFD60A;--k:#111111;--u:8px}
+*{box-sizing:border-box}
+html{background:var(--y);color:var(--k)}
+body{margin:0;font:16px/1.55 'Special Elite','Courier New',Courier,monospace}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.fn{font-size:13px;vertical-align:super;line-height:0;padding:0 2px;text-decoration:none;border-bottom:2px solid currentColor}
+.haz{background:repeating-linear-gradient(-45deg,var(--k) 0 16px,var(--y) 16px 32px)}
+.tape{padding:calc(var(--u)*2)}
+.tape p{background:var(--y);border:2px solid var(--k);padding:var(--u) calc(var(--u)*1.5);font-size:13px;max-width:72ch}
+.top{display:grid;gap:calc(var(--u)*3);padding:calc(var(--u)*3) calc(var(--u)*2)}
+/* the order slip */
+.slip{display:grid;gap:calc(var(--u)*2);border:2px solid var(--k);padding:calc(var(--u)*3) calc(var(--u)*2);background:var(--y)}
+.slip h1{font-size:44px}
+.cat{font-size:22px}
+.call{display:inline-flex;align-items:center;justify-self:start;min-height:48px;padding:0 calc(var(--u)*2);background:var(--k);color:var(--y);font-size:22px;text-decoration:none}
+.call:focus-visible{outline-offset:4px}
+form{display:grid;gap:calc(var(--u)*2);border-top:2px dashed var(--k);padding-top:calc(var(--u)*2)}
+label,legend{font-size:16px}
+select{font:inherit;min-height:44px;width:100%;padding:0 var(--u);background:var(--y);color:var(--k);border:2px solid var(--k);border-radius:0}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:var(--u);flex-wrap:wrap}
+fieldset legend{width:100%;margin-bottom:var(--u)}
+fieldset label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 calc(var(--u)*1.5);border:2px solid var(--k);cursor:pointer}
+input[type=radio]{accent-color:var(--k);width:18px;height:18px}
+.go{font:22px 'Special Elite','Courier New',monospace;min-height:56px;background:var(--k);color:var(--y);border:0;cursor:pointer}
+.go:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.status{min-height:1.5em}
+/* the jumbotron: CRT scanlines and glow (re-cut from tex-02), zoom to read (re-cut from lay-05) */
+.crt{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2A2300,#000 85%);color:var(--y);text-shadow:0 0 .3em #FFD60A99;border:6px solid var(--k);min-height:420px;display:grid;grid-template-rows:auto 1fr auto}
+.crt::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.45) 2px 3px),radial-gradient(ellipse,transparent 55%,rgba(0,0,0,.6))}
+.live{display:flex;justify-content:space-between;gap:var(--u);padding:var(--u) calc(var(--u)*2);font-size:13px;border-bottom:1px solid #FFD60A66}
+.view{display:grid;overflow:hidden}
+.lvl{grid-area:1/1;padding:calc(var(--u)*3) calc(var(--u)*2)}
+.lvl h2{font-size:34px;margin-bottom:calc(var(--u)*2)}
+.lvl p{font-size:22px;line-height:1.4;max-width:40ch}
+.lvl ul{margin:var(--u) 0 0;padding-left:1.2em;font-size:16px}
+.zin{font:inherit;color:var(--y);background:none;border:0;border-bottom:3px solid var(--y);padding:0 2px;cursor:zoom-in;text-shadow:inherit}
+.zin::after{content:" ⊕";font-size:.7em}
+.zbar{display:flex;align-items:center;gap:calc(var(--u)*2);flex-wrap:wrap;padding:var(--u) calc(var(--u)*2);border-top:1px solid #FFD60A66;position:relative;z-index:1}
+.zout{font:16px 'Special Elite','Courier New',monospace;min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--y);background:transparent;color:var(--y);cursor:zoom-out}
+.zout[aria-disabled=true]{opacity:.5;cursor:default}
+.crt :focus-visible{outline-color:var(--y)}
+.curtain{display:none;place-items:center;text-align:center;min-height:320px;border:6px solid var(--k);padding:calc(var(--u)*3)}
+.curtain p{background:var(--y);border:2px solid var(--k);padding:calc(var(--u)*2);font-size:22px;max-width:24ch}
+.pre .curtain{display:grid;align-self:stretch}
+.pre .v{display:none}
+/* seat classes: coupons sized by scoops, lying back into the field as you scroll (re-cut from scr-01) */
+.track{height:260vh}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 8%;background:linear-gradient(var(--k) 0 30%,#2A2300)}
+.cap{position:absolute;left:var(--u);right:var(--u);top:var(--u);z-index:1;margin:0;color:var(--y);font-size:13px}
+.floor{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(560px,86%);transform-origin:50% 0;will-change:transform;display:grid;gap:calc(var(--u)*2)}
+.coupon{position:relative;min-height:calc(var(--s) * 120px);display:grid;grid-template-columns:minmax(0,1fr) 92px;background:var(--y);color:var(--k)}
+.coupon .main{padding:calc(var(--u)*2);display:grid;gap:var(--u);align-content:start}
+.coupon h3{font-size:34px}
+.stub{border-left:3px dashed var(--k);display:grid;place-items:center;text-align:center;font-size:13px;padding:var(--u);position:relative}
+.stub::before,.stub::after{content:'';position:absolute;left:-12px;width:20px;height:20px;border-radius:50%;background:var(--k)}
+.stub::before{top:-10px}.stub::after{bottom:-10px}
+.scoops{display:flex;gap:6px}
+.scoops i{width:22px;height:22px;border-radius:50%;border:2px solid var(--k);background:repeating-linear-gradient(-45deg,var(--k) 0 3px,transparent 3px 7px)}
+.price{font-size:22px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--y);background:var(--k);padding:var(--u)}
+.find{display:grid;gap:var(--u);padding:calc(var(--u)*6) calc(var(--u)*2);max-width:960px}
+.find h2{font-size:34px}
+.notes{border-top:2px solid var(--k);margin:0 calc(var(--u)*2);padding:calc(var(--u)*2) 0 calc(var(--u)*6);font-size:13px}
+.notes ol{margin:var(--u) 0 0;padding-left:2.5em;display:grid;gap:var(--u)}
+.notes a{display:inline-block;min-height:24px}
+@media (min-width:900px){
+  .top{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start;padding:calc(var(--u)*4)}
+  .slip h1{font-size:64px}
+  .find,.notes{margin-left:calc(var(--u)*4);margin-right:calc(var(--u)*4);padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){.track{height:auto}.frame{position:static;height:auto;padding:calc(var(--u)*6) 0;perspective:none}.floor{position:static;transform:none!important}.cap{position:static;margin:0 var(--u) calc(var(--u)*2)}}
+</style>
+</head>
+<body>
+<script>if (!location.hash) document.documentElement.classList.add('pre');</script>
+<header class="tape haz"><p>Free preview made for Sweet Mama's Ice Cream. Not live yet — services and pictures are placeholders until you confirm them.</p></header>
+
+<div class="top">
+  <section class="slip" id="order" aria-labelledby="name">
+    <h1 id="name">Sweet Mama's Ice Cream</h1>
+    <p class="cat">Ice cream shop · Tampa, FL</p>
+    <a class="call" href="tel:+18133752534">Call (813) 375-2534</a>
+    <p>Before the broadcast<a class="fn" href="#jumbo" aria-label="Note 1: the broadcast">1</a> starts, coach, write your order. The seats<a class="fn" href="#seats" aria-label="Note 2: seat classes">2</a> and the stadium<a class="fn" href="#find" aria-label="Note 3: where to find us">3</a> are waiting.</p>
+    <form id="slip">
+      <label for="base">Cone or cup?</label>
+      <select id="base" name="base"><option>waffle cone</option><option>sugar cone</option><option>cup</option></select>
+      <fieldset><legend>How many scoops?</legend>
+        <label><input type="radio" name="scoops" value="1"> 1</label>
+        <label><input type="radio" name="scoops" value="2" checked> 2</label>
+        <label><input type="radio" name="scoops" value="3"> 3</label>
+      </fieldset>
+      <label for="top">Topping</label>
+      <select id="top" name="top"><option>sprinkles</option><option>hot fudge</option><option>chopped nuts</option><option>no topping</option></select>
+      <button class="go" type="submit">Play ball ▸</button>
+      <p class="status" id="status" role="status">Already filled in for you. <a href="#jumbo" id="skip">Skip the slip</a>.</p>
+    </form>
+  </section>
+
+  <div class="curtain haz" aria-hidden="true"><p>Caution: field closed until the order is in. Fill the slip, or skip it.</p></div>
+
+  <section class="crt v" id="jumbo" aria-labelledby="l0">
+    <p class="live"><span>● LIVE · 1630 N FRANKLIN ST</span><span id="today"></span></p>
+    <div class="view">
+      <div class="lvl"><h2 id="l0" tabindex="-1">Good evening, Tampa!</h2>
+        <p>We're live outside 1630 N Franklin St, where Sweet Mama's Ice Cream is warming up behind <button type="button" class="zin" data-to="1"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Zoom into </span>the counter</button>.</p></div>
+      <div class="lvl" hidden><h2 tabindex="-1">Closer now: the counter</h2>
+        <p>Look at this lineup, folks:</p>
+        <ul><li>Scoops in a cup or a cone</li><li>Milkshakes</li><li>Sundaes</li><li>Pints to take home</li><li>Ice cream cakes</li></ul>
+        <p style="font-size:13px;margin-top:8px">Sample services — the owner confirms the real list.</p>
+        <p style="margin-top:8px">And at the end of the bench, <button type="button" class="zin" data-to="2"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Zoom into </span>your cone</button>.</p></div>
+      <div class="lvl" hidden><h2 tabindex="-1">Your cone!</h2>
+        <p id="play"></p>
+        <p style="font-size:13px;margin-top:8px">Your slip, read back. Flavours and real prices come from the shop: <a href="tel:+18133752534">(813) 375-2534</a>.</p></div>
+    </div>
+    <div class="zbar"><button type="button" class="zout" aria-disabled="true">Zoom out</button><span id="where" aria-live="polite">Wide shot, 1 of 3</span></div>
+  </section>
+</div>
+
+<section class="v" id="seats" aria-labelledby="seath">
+  <div class="track"><div class="frame">
+    <p class="cap"><span id="seath">Seat classes</span> — one coupon per class, each as tall as its scoops. Sample prices — not real.</p>
+    <div class="floor" id="floor">
+      <article class="coupon" style="--s:1" data-scoops="1" data-cents="350"><div class="main"><h3>Bleachers</h3><div class="scoops"><i></i></div><p>1 scoop</p><p class="price">$3.50 <small>(sample)</small></p></div><div class="stub">ADMIT ONE CONE</div></article>
+      <article class="coupon" style="--s:2" data-scoops="2" data-cents="700"><div class="main"><h3>Box seat</h3><div class="scoops"><i></i><i></i></div><p>2 scoops</p><p class="price">$7.00 <small>(sample)</small></p></div><div class="stub">ADMIT ONE CONE</div></article>
+      <article class="coupon" style="--s:3" data-scoops="3" data-cents="1050"><div class="main"><h3>Skybox</h3><div class="scoops"><i></i><i></i><i></i></div><p>3 scoops</p><p class="price">$10.50 <small>(sample)</small></p><p>A view over the whole counter.</p></div><div class="stub">ADMIT ONE CONE</div></article>
+      <p class="note">Sample prices — not real: $3.50 a scoop, to show the idea. Call for the real board.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="find v" id="find" aria-labelledby="findh">
+  <h2 id="findh">The stadium</h2>
+  <p>1630 N Franklin St, Tampa, FL 33602</p>
+  <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sweet%20Mama%27s%20Ice%20Cream%201630%20N%20Franklin%20St%2C%20Tampa%2C%20FL%2033602" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/100301565394238" target="_blank" rel="noopener">Facebook</a> · <a href="tel:+18133752534">(813) 375-2534</a></p>
+</section>
+
+<footer class="notes v" id="notes">
+  <p>Notes</p>
+  <ol>
+    <li><a href="#jumbo">The broadcast: live from the counter, zoom in to read.</a></li>
+    <li><a href="#seats">Seat classes: coupons, sample prices.</a></li>
+    <li><a href="#find">The stadium: 1630 N Franklin St, directions.</a></li>
+    <li><a href="tel:+18133752534">The hotline: (813) 375-2534.</a></li>
+    <li><a href="#order">Back to the order slip.</a></li>
+  </ol>
+</footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}).toUpperCase();
+
+// the slip: pre-filled, so one tap starts the broadcast; any note link or the skip link lifts the curtain too
+const slip = document.getElementById('slip'), play = document.getElementById('play'), status = document.getElementById('status');
+const call = ({base, scoops, top}) => `${scoops} scoop${scoops > 1 ? 's' : ''} on a ${base}${top === 'no topping' ? ', nothing on top' : `, ${top} on top`} — and the crowd goes wild!`;
+console.assert(call({base: 'cup', scoops: 1, top: 'hot fudge'}) === '1 scoop on a cup, hot fudge on top — and the crowd goes wild!', 'commentary reads the slip');
+const read = () => { const d = new FormData(slip); return {base: d.get('base'), scoops: +d.get('scoops'), top: d.get('top')}; };
+const update = () => { play.textContent = call(read()); };
+slip.addEventListener('change', update);
+update();
+const lift = id => { root.classList.remove('pre'); const t = document.getElementById(id); if (t) t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+slip.addEventListener('submit', e => {
+  e.preventDefault();
+  update();
+  status.textContent = 'Order in: ' + play.textContent.replace(' — and the crowd goes wild!', '.') + ' Over to the jumbotron.';
+  lift('jumbo');
+  setTimeout(() => go(2, '50% 50%'), reduce ? 0 : 600);
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && root.classList.contains('pre')) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); lift(a.getAttribute('href').slice(1)); }
+});
+
+// zoom to read: each marked phrase zooms the screen into itself
+const jumbo = document.getElementById('jumbo'), levels = [...jumbo.querySelectorAll('.lvl')];
+const out = jumbo.querySelector('.zout'), where = document.getElementById('where'), names = ['Wide shot', 'The counter', 'Your cone'];
+console.assert([...jumbo.querySelectorAll('[data-to]')].every(b => b.closest('.lvl') === levels[b.dataset.to - 1]), 'zoom: each phrase opens the next level');
+const k = 4, origins = [];
+let level = 0, busy = false;
+function go(to, origin) {
+  if (busy || to < 0 || to === level) return;
+  const from = levels[level], next = levels[to], deeper = to > level;
+  level = to;
+  out.setAttribute('aria-disabled', to === 0);
+  where.textContent = `${names[to]}, ${to + 1} of 3`;
+  next.hidden = false;
+  const done = () => { const keep = jumbo.contains(document.activeElement); from.hidden = true; busy = false; if (keep) next.querySelector('h2').focus(); };
+  if (reduce) return done();
+  busy = true;
+  from.style.transformOrigin = next.style.transformOrigin = origin;
+  next.animate([{transform: `scale(${deeper ? 1 / k : k})`, opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 480, easing: 'ease-out'});
+  const a = from.animate([{transform: 'scale(1)', opacity: 1}, {transform: `scale(${deeper ? k : 1 / k})`, opacity: 0}], {duration: 480, easing: 'ease-in', fill: 'forwards'});
+  a.onfinish = () => { done(); a.cancel(); };
+}
+jumbo.addEventListener('click', e => {
+  const b = e.target.closest('.zin');
+  if (!b) return;
+  origins[+b.dataset.to] = `${b.offsetLeft + b.offsetWidth / 2}px ${b.offsetTop + b.offsetHeight / 2}px`;
+  go(+b.dataset.to, origins[+b.dataset.to]);
+});
+const back = () => level > 0 && go(level - 1, origins[level] || '50% 50%');
+out.addEventListener('click', back);
+jumbo.addEventListener('keydown', e => { if (e.key === 'Escape' && level > 0) { e.preventDefault(); back(); } });
+
+// seat coupons: price is scoops x $3.50 (sample), and each coupon is as tall as its scoops
+const coupons = [...document.querySelectorAll('.coupon')];
+console.assert(coupons.every(c => +c.dataset.cents === 350 * c.dataset.scoops && c.style.getPropertyValue('--s') === c.dataset.scoops), 'seat classes: $3.50 a scoop, height by scoops');
+
+// the seats tilt back into a floor as you scroll (re-cut from scr-01)
+const track = document.querySelector('.track'), frame = document.querySelector('.frame'), floor = document.getElementById('floor');
+const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+const tilt = p => 56 * ease(clamp(p / .2)) * (1 - ease(clamp((p - .82) / .18)));
+console.assert(tilt(0) === 0 && tilt(1) === 0 && Math.abs(tilt(.5) - 56) < 1e-9, 'floor: flat at both ends, tilted between');
+if (!reduce) {
+  let on = false, raf = 0;
+  const draw = () => {
+    raf = 0;
+    const r = track.getBoundingClientRect(), H = frame.offsetHeight, span = r.height - H, p = span > 0 ? clamp(-r.top / span) : 0;
+    const travel = p * Math.max(0, floor.offsetHeight - H * .45), pivot = H * .62;
+    floor.style.transform = `translateY(${pivot}px) rotateX(${tilt(p)}deg) translateY(${H * .14 - pivot - travel}px)`;
+  };
+  addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(draw); }, {passive: true});
+  addEventListener('resize', () => { if (on) draw(); });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) draw(); }).observe(track);
+}
+</script>
+</body>
+</html>

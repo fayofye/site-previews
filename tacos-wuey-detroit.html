@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tacos Wuey Detroit · Mexican restaurant · Detroit, MI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: a loteria deck printed on a riso, flipped through like TV channels. Each card is one clause of the taco agreement. */
+:root{--p:#FFF4EA;--pk:#FF48B0;--pki:#C2006E;--t:#00A3A6;--k:#23203A;--u:8px;--px:'Silkscreen',ui-monospace,'Courier New',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--p);color:var(--k);font:400 15px/1.5 var(--px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px dashed var(--pki);outline-offset:3px}
+h1,h2,p,ul{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.notice{padding:var(--u) calc(var(--u)*2);background:var(--k);color:var(--p);font-size:13px}
+.mq{flex:none;overflow:hidden;white-space:nowrap;background:var(--pk);color:var(--k);font:700 20px/36px var(--px);border-block:3px solid var(--k)}
+.mq.t{background:var(--t)}
+.mq>div{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.mq>div{animation:mq 26s linear infinite}.mq.t>div{animation-direction:reverse}}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* the deck: one sideways strip, cards overlapping like a fanned stack */
+.strip{flex:1;min-height:440px;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:calc(var(--u)*3);padding:calc(var(--u)*3);scrollbar-color:var(--pki) transparent}
+.card{flex:0 0 min(80vw,360px);scroll-snap-align:start;position:relative;margin-left:-20px;padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*4);background:var(--p);border:4px solid var(--k);box-shadow:6px 6px 0 var(--pk);display:flex;flex-direction:column;gap:var(--u);overflow-y:auto;transform:rotate(var(--r,0deg))}
+.card:first-child{margin-left:0}
+.card:nth-child(1){z-index:5}.card:nth-child(2){z-index:4}.card:nth-child(3){z-index:3}.card:nth-child(4){z-index:2}/* the stack: the first card sits on top */
+.card:nth-child(even){background:#E6F7F7}
+.num{font:700 28px/1 var(--px)}
+.name{margin-top:auto;padding:var(--u);border:3px solid var(--k);text-align:center;font:700 20px var(--px);background:var(--p)}
+h1,h2{font:700 28px/1.1 var(--px);text-shadow:2px 2px 0 var(--pk);text-wrap:balance}
+.what{font-weight:700}
+.call{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(var(--u)*2);background:var(--pk);color:var(--k);border:3px solid var(--k);font:700 15px var(--px);text-decoration:none}
+.call:hover{background:var(--t)}
+.card svg{display:block;width:100%;height:auto;max-height:150px}
+.stamp{align-self:flex-start;padding:4px var(--u);border:4px double var(--pki);color:var(--pki);font:700 20px var(--px);letter-spacing:.08em;transform:rotate(-8deg);opacity:.92;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.1'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.1'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card ul{padding-left:1.2em}
+/* hero: a card you turn over */
+.hero{padding:0;border:0;box-shadow:none;background:none;perspective:1100px;overflow:visible}
+.inner{position:relative;flex:1;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.over .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:calc(var(--u)*2);border:4px solid var(--k);background:var(--p);box-shadow:6px 6px 0 var(--pk);display:flex;flex-direction:column;gap:var(--u);overflow-y:auto}
+.back{transform:rotateY(180deg);background:var(--t)}
+.turn{margin-top:calc(var(--u)*2);min-height:44px;border:3px solid var(--k);background:var(--k);color:var(--p);font:700 15px var(--px);cursor:pointer}
+/* channel bar */
+.tv{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--u);padding:var(--u) calc(var(--u)*2);background:var(--t);border-top:3px solid var(--k)}
+.tv button,.chs a{min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0 var(--u);border:3px solid var(--k);background:var(--p);color:var(--k);font:700 15px var(--px);text-decoration:none;cursor:pointer}
+.chs{display:flex;gap:4px;list-style:none;padding:0}
+.chs a[aria-current]{background:var(--pk)}
+.dial{display:flex;height:46px;overflow:hidden;padding:0 4px;background:var(--k);color:var(--pk);border:3px solid var(--k);font:700 28px/40px var(--px)}
+.dial i{font-style:normal;font-size:13px;line-height:40px;padding-right:4px;color:var(--p)}
+.reel{display:block}.reel span{display:block;width:24px;height:40px;text-align:center}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Tacos Wuey Detroit. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="mq" aria-hidden="true"><div>TACOS WUEY DETROIT ✦ 3970 VERNOR HWY ✦ (313) 406-4767 ✦ </div></div>
+
+<main class="strip" role="region" aria-label="The deck: five cards, scrolls sideways" tabindex="0">
+  <article class="card hero" id="ch1" data-name="La taquería" style="--r:-1deg">
+    <div class="inner">
+      <div class="face front">
+        <p class="num">01</p>
+        <svg viewBox="0 0 300 140" aria-hidden="true"><path d="M30 120a120 100 0 0 1 240 0z" fill="#00A3A6"/><g fill="#FF48B0"><circle cx="90" cy="62" r="18"/><circle cx="135" cy="44" r="20"/><circle cx="180" cy="48" r="17"/><circle cx="220" cy="70" r="15"/></g><path d="M30 120a120 100 0 0 1 240 0" fill="none" stroke="#23203A" stroke-width="6" transform="translate(3 3)"/></svg>
+        <h1>Tacos Wuey Detroit</h1>
+        <p class="what">Mexican restaurant · Detroit, MI</p>
+        <a class="call" href="tel:+13134064767">Call (313) 406-4767</a>
+        <p class="name">LA TAQUERÍA</p>
+      </div>
+      <div class="face back" inert>
+        <p class="num">01</p>
+        <h2>§1 The parties</h2>
+        <p>This card is an agreement between Tacos Wuey Detroit, a Mexican restaurant at 3970 Vernor Hwy, Detroit, MI 48216 (“the Taquería”), and whoever is hungry (“the Eater”).</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Tacos%20Wuey%20Detroit%203970%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048216" target="_blank" rel="noopener">Get directions</a></p>
+        <p class="stamp">APROBADO</p>
+        <p class="name">EL CONTRATO</p>
+      </div>
+    </div>
+    <button class="turn" type="button" aria-pressed="false">↻ TURN THE CARD OVER</button>
+  </article>
+  <article class="card" id="ch2" data-name="El menú" style="--r:1.5deg">
+    <p class="num">02</p>
+    <h2>§2 The goods</h2>
+    <p>The Taquería may serve the following. <b>Sample menu — the owner confirms the real list.</b></p>
+    <ul><li>Tacos</li><li>Burritos</li><li>Tortas</li><li>Quesadillas</li><li>Aguas frescas</li></ul>
+    <p class="stamp">MUESTRA</p>
+    <p class="name">EL MENÚ</p>
+  </article>
+  <article class="card" id="ch3" data-name="El precio" style="--r:-2deg">
+    <p class="num">03</p>
+    <h2>§3 The price</h2>
+    <p style="font-size:20px;line-height:1.4">The Eater shall pay the price the Taquería names when called at <a href="tel:+13134064767">(313) 406-4767</a>, as no price is printed on this card.</p>
+    <p class="stamp">LLAME · CALL</p>
+    <p class="name">EL PRECIO</p>
+  </article>
+  <article class="card" id="ch4" data-name="El mapa" style="--r:1deg">
+    <p class="num">04</p>
+    <h2>§4 The place</h2>
+    <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 70H300" stroke="#00A3A6" stroke-width="22"/><path d="M0 70H300" stroke="#23203A" stroke-width="2" stroke-dasharray="10 10"/><path d="M150 18c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23z" fill="#FF48B0" stroke="#23203A" stroke-width="3"/><text x="10" y="108" font-family="Silkscreen,monospace" font-size="13" fill="#23203A">VERNOR HWY · NOT TO SCALE</text></svg>
+    <p>Performance under this agreement takes place at <b>3970 Vernor Hwy, Detroit, MI 48216</b>.</p>
+    <p><a class="call" href="https://www.google.com/maps/search/?api=1&query=Tacos%20Wuey%20Detroit%203970%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048216" target="_blank" rel="noopener">Get directions</a></p>
+    <p class="name">EL MAPA</p>
+  </article>
+  <article class="card" id="ch5" data-name="La firma" style="--r:-1deg">
+    <p class="num">05</p>
+    <h2>§5 Signatures</h2>
+    <p>Questions about this agreement go to <a href="tel:+13134064767">(313) 406-4767</a> or <a href="https://www.facebook.com/109630820918449" target="_blank" rel="noopener">Facebook</a>.</p>
+    <p style="border-bottom:3px solid var(--k);min-height:40px"></p>
+    <p>— The owner</p>
+    <p>(The owner adds their own words here.)</p>
+    <p class="stamp">PENDIENTE</p>
+    <p class="name">LA FIRMA</p>
+  </article>
+</main>
+
+<nav class="tv" aria-label="Channels: one per card">
+  <button type="button" data-step="-1" aria-label="Previous channel">◀ CH</button>
+  <div class="dial" aria-hidden="true"><i>CH</i><span class="reel"></span><span class="reel"></span></div>
+  <button type="button" data-step="1" aria-label="Next channel">CH ▶</button>
+  <ol class="chs"><li><a href="#ch1" aria-current="true">01</a></li><li><a href="#ch2">02</a></li><li><a href="#ch3">03</a></li><li><a href="#ch4">04</a></li><li><a href="#ch5">05</a></li></ol>
+  <span class="sr" id="now" aria-live="polite">Channel 1: La taquería</span>
+</nav>
+<div class="mq t" aria-hidden="true"><div>MEXICAN RESTAURANT ✦ DETROIT, MI ✦ CALL FOR PRICE ✦ SAMPLE MENU ✦ </div></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.mq>div').forEach(d => { d.textContent = d.textContent.repeat(4); d.innerHTML += d.innerHTML; });
+// hero: turn the card over
+{
+  const hero = document.getElementById('ch1'), turn = hero.querySelector('.turn'), [front, back] = hero.querySelectorAll('.face');
+  if (reduce) hero.querySelector('.inner').style.transition = 'none';
+  turn.addEventListener('click', () => { const over = hero.classList.toggle('over'); front.inert = over; back.inert = !over; turn.setAttribute('aria-pressed', over); });
+}
+// channel dial: two spinning digit reels
+const reels = [...document.querySelectorAll('.reel')], RH = 40;
+reels.forEach(r => { r.innerHTML = Array.from({length: 30}, (_, i) => `<span>${i % 10}</span>`).join(''); });
+console.assert([...Array(10).keys()].every(d => reels[0].children[20 + d].textContent === String(d) && reels[0].children[d].textContent === String(d)), 'dial: every stop shows its digit');
+const setDial = (n, spin) => {
+  String(n).padStart(2, '0').split('').map(Number).forEach((to, i) => {
+    const r = reels[i], from = +(r.dataset.d || 0);
+    r.getAnimations().forEach(x => x.cancel()); // a new channel replaces a spin still running
+    if (spin && !reduce && from !== to) r.animate([{transform: `translateY(${-from * RH}px)`}, {transform: `translateY(${-(20 + to) * RH}px)`}], {duration: 650 + i * 300, easing: 'cubic-bezier(.2,.7,.25,1)'});
+    r.style.transform = `translateY(${-to * RH}px)`; r.dataset.d = to;
+  });
+};
+setDial(1, false);
+// the deck: sideways strip, channels flip through it
+{
+  const strip = document.querySelector('.strip'), cards = [...strip.children], links = [...document.querySelectorAll('.chs a')], now = document.getElementById('now');
+  const off = i => cards[i].offsetLeft - cards[0].offsetLeft;
+  const nearest = x => cards.reduce((b, _, i) => Math.abs(off(i) - x) < Math.abs(off(b) - x) ? i : b, 0);
+  const wrap = i => (i + cards.length) % cards.length;
+  console.assert(nearest(0) === 0 && nearest(off(cards.length - 1)) === cards.length - 1 && wrap(-1) === cards.length - 1 && wrap(cards.length) === 0, 'channels: nearest card and wrap-around');
+  const max = () => strip.scrollWidth - strip.clientWidth;
+  const at = () => strip.scrollLeft >= max() - 1 ? cards.length - 1 : nearest(strip.scrollLeft);
+  let ch = 0, want = null, hold = 0;
+  const show = i => { if (i === ch) return; ch = i; setDial(i + 1, true); now.textContent = `Channel ${i + 1}: ${cards[i].dataset.name}`; links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  const go = i => { want = i; show(i); clearTimeout(hold); hold = setTimeout(() => { want = null; }, 900); strip.scrollTo({left: Math.min(off(i), max()), behavior: reduce ? 'auto' : 'smooth'}); };
+  strip.addEventListener('scroll', () => { if (want === null) show(at()); }, {passive: true});
+  strip.addEventListener('scrollend', () => { want = null; show(at()); });
+  document.querySelector('.tv').addEventListener('click', e => {
+    const b = e.target.closest('button[data-step]'), a = e.target.closest('.chs a');
+    if (b) go(wrap(ch + +b.dataset.step));
+    if (a) { e.preventDefault(); go(links.indexOf(a)); }
+  });
+  strip.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; // a sideways swipe already scrolls the strip
+    if (e.deltaY > 0 ? strip.scrollLeft >= max() - 1 : strip.scrollLeft <= 0) return; // at an end: let the page scroll on
+    e.preventDefault(); strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+  }, {passive: false});
+}
+</script>
+</body>
+</html>

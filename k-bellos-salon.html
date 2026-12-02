@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Bellos Salon · Hair salon · Charlotte, NC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* A thermal camera pointed at a salon's front desk. The receipt prints hot at the bottom and the page reads upward as it cools. */
+:root{--cold:#0B0220;--warm:#FF2E88;--hot:#FFB000;--white:#FFF3D6;--u:8px;
+  --st:'Big Shoulders Stencil','Stencil',Impact,'Arial Narrow',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,'Courier New',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;background:var(--cold);color:var(--white);font:500 18px/1.45 var(--st)}
+p,h1,h2,ul,address{margin:0;font-style:normal}
+a{color:var(--hot);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+/* CRT: scanlines and a vignette on one layer that never takes a click */
+body::after{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 3px),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:no-preference){body::after{animation:flick 6s steps(1) infinite}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.8}48%{opacity:1}83%{opacity:.9}84%{opacity:1}}
+h1,h2{font-weight:800;line-height:.95;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 0 .3em rgba(255,46,136,.6)}
+h1{font-size:clamp(56px,9vw,72px)}
+h2{font-size:40px;margin-bottom:var(--u)}
+.notice{position:relative;z-index:10;padding:var(--u) calc(2*var(--u));background:var(--white);color:var(--cold);font:700 14px/1.4 var(--mono)}
+
+.room{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+/* the map legend: each place is a part of the page */
+.legend{position:relative;z-index:3;margin:var(--u) calc(2*var(--u)) calc(-2*var(--u)) calc(5*var(--u));padding:var(--u) calc(2*var(--u));
+  background:var(--cold);border:2px solid var(--hot);transform:rotate(-1.5deg);font-size:18px}
+.legend p{font:700 14px/1.4 var(--mono);color:var(--hot)}
+.legend ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 calc(2*var(--u))}
+.legend a{display:flex;gap:var(--u);align-items:baseline;min-height:32px;padding-top:4px;color:var(--white);text-decoration:none;font-weight:800;text-transform:uppercase}
+.legend a span{font:500 14px var(--mono);text-transform:none;color:var(--hot)}
+.legend a:hover b,.legend a:focus-visible b{text-decoration:underline}
+.legend i{font-style:normal;color:var(--warm)}
+
+/* the thermal scale: cold at the top, hot at the start; the spot marker rides it */
+.scale{position:absolute;left:10px;top:calc(9*var(--u));bottom:calc(2*var(--u));width:10px;z-index:2;
+  background:linear-gradient(var(--cold),var(--warm) 45%,var(--hot) 78%,var(--white));border:1px solid var(--white)}
+.mk{position:absolute;left:-9px;width:26px;height:26px;top:calc((1 - var(--p,0)) * (100% - 26px));
+  border:3px solid var(--white);border-radius:50%;background:var(--cold);box-shadow:0 0 12px var(--warm)}
+.mk::before,.mk::after{content:'';position:absolute;background:var(--white)}
+.mk::before{left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px}
+.mk::after{top:50%;left:-8px;right:-8px;height:2px;margin-top:-1px}
+
+.box{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;padding:calc(4*var(--u)) calc(2*var(--u)) calc(2*var(--u)) calc(5*var(--u));scrollbar-color:var(--warm) transparent}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse}
+/* layers overlap and never line up: each sheet is shifted, turned and laid over the one below */
+.log>li{position:relative;width:calc(100% - var(--x,0%));max-width:600px;margin-left:var(--x,0%);padding:calc(3*var(--u));
+  background:var(--cold);border:2px solid var(--warm);transform:rotate(var(--r,0deg));scroll-margin:calc(4*var(--u))}
+.log>li+li{margin-bottom:calc(-2*var(--u))}
+.fig{font:700 14px/1.4 var(--mono);color:var(--hot);margin-bottom:var(--u)}
+.log p+p{margin-top:var(--u)}
+.what{font-size:24px;font-weight:800;text-transform:uppercase;color:var(--hot);margin:var(--u) 0 calc(2*var(--u))}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u));background:var(--hot);color:var(--cold);font-weight:800;font-size:24px;text-decoration:none;text-transform:uppercase}
+.call:hover{background:var(--white)}
+
+/* the hero: a receipt that prints out of a slot */
+.printer{position:relative;width:min(320px,88%);margin:calc(-1*var(--u)) 0 0 auto;padding-bottom:calc(2*var(--u));overflow:hidden;transform:rotate(3deg)}
+.printer::after{content:'';position:absolute;left:-8px;right:-8px;bottom:0;height:calc(2*var(--u));background:#1A0A33;border-top:3px solid var(--warm)}
+.paper{padding:calc(2*var(--u));background:linear-gradient(#FFE7B8,var(--white) 70%);color:var(--cold);font:600 14px/1.55 var(--mono);
+  clip-path:polygon(0 6px,4% 0,8% 6px,12% 0,16% 6px,20% 0,24% 6px,28% 0,32% 6px,36% 0,40% 6px,44% 0,48% 6px,52% 0,56% 6px,60% 0,64% 6px,68% 0,72% 6px,76% 0,80% 6px,84% 0,88% 6px,92% 0,96% 6px,100% 0,100% 100%,0 100%)}
+.paper p{display:flex;justify-content:space-between;gap:var(--u)}
+.paper hr{border:0;border-top:2px dashed var(--cold);margin:var(--u) 0}
+.paper a{color:var(--cold)}
+.paper .c{justify-content:center;text-align:center}
+@media (prefers-reduced-motion:no-preference){.paper{animation:feed 2.4s steps(12,end) .3s both}}
+@keyframes feed{from{transform:translateY(100%)}to{transform:none}}
+
+/* ledger rows: the parts list */
+.ledger{width:100%;border-collapse:collapse;font:600 14px/1.4 var(--mono);font-variant-numeric:tabular-nums;border-left:3px double var(--warm)}
+.ledger th{text-align:left;color:var(--hot);border-bottom:3px double var(--hot);padding:4px var(--u)}
+.ledger td{padding:var(--u);border-bottom:1px solid #5A2A55;vertical-align:baseline}
+.ledger td:first-child{color:var(--warm);font-weight:800;width:4ch}
+.ledger td:last-child{text-align:right;white-space:nowrap}
+.note{font:700 14px/1.4 var(--mono);color:var(--warm);margin-bottom:var(--u)}
+
+/* the price tag on a string */
+.hang{position:relative;height:170px;margin:0 0 var(--u)}
+.hang svg{position:absolute;left:0;top:0;width:180px;height:90px;overflow:visible}
+.hang svg path{fill:none;stroke:var(--white);stroke-width:2;stroke-dasharray:3 3}
+.hang svg circle{fill:var(--hot)}
+.ptag{position:absolute;left:min(120px,26%);top:72px;width:190px;padding:calc(2*var(--u)) var(--u) var(--u) calc(4*var(--u));background:var(--hot);color:var(--cold);
+  clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%);transform:rotate(-14deg);transform-origin:12% 50%;font-weight:800;text-transform:uppercase;line-height:1.1}
+.ptag::before{content:'';position:absolute;left:14px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--cold)}
+.ptag b{display:block;font-size:24px}
+.ptag a{color:var(--cold);font-size:18px}
+
+.dryer{display:none}
+@media (min-width:860px){
+  .room{flex-direction:row}
+  .legend{position:absolute;left:min(728px,57vw);top:18vh;width:320px;margin:0;transform:rotate(2.5deg);font-size:24px}
+  .legend ul{grid-template-columns:1fr}
+  .scale{left:56px;top:calc(4*var(--u))}
+  .box{flex:0 1 760px;padding-left:120px}
+  .dryer{display:block;position:absolute;right:7vw;bottom:4vh;width:min(440px,34vw);z-index:1}
+}
+@media (prefers-reduced-motion:no-preference){.box{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for K-Bellos Salon. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="room">
+  <nav class="legend" aria-label="Map legend: each place is a part of this page">
+    <p>LEGEND · start at ■, read ▲ up</p>
+    <ul>
+      <li><a href="#till"><i aria-hidden="true">■</i><b>Till</b> <span>start</span></a></li>
+      <li><a href="#chair"><i aria-hidden="true">◆</i><b>Chair</b> <span>services</span></a></li>
+      <li><a href="#tag"><i aria-hidden="true">●</i><b>Tag</b> <span>price</span></a></li>
+      <li><a href="#door"><i aria-hidden="true">▲</i><b>Door</b> <span>find us</span></a></li>
+    </ul>
+  </nav>
+  <div class="scale" aria-hidden="true"><span class="mk"></span></div>
+  <main class="box" tabindex="0" aria-label="K-Bellos Salon, read from the bottom up">
+    <ol class="log">
+      <li id="till" style="--r:-.8deg">
+        <p class="fig">■ TILL · FIG. 1 · start here, then read ▲ upward</p>
+        <h1>K-Bellos Salon</h1>
+        <p class="what">Hair salon · Charlotte, NC</p>
+        <p><a class="call" href="tel:+15164622538">Call (516) 462-2538</a></p>
+        <div class="printer">
+          <div class="paper">
+            <p class="c"><b>K-BELLOS SALON</b></p>
+            <p class="c">HAIR SALON</p>
+            <p class="c">3100 CENTRAL AVE #6<br>CHARLOTTE, NC 28205</p>
+            <hr>
+            <p><span>DATE</span><span id="today">TODAY</span></p>
+            <p><span>1 × NEW LOOK</span><span>CALL FOR PRICE</span></p>
+            <hr>
+            <p><span>TEL</span><a href="tel:+15164622538">(516) 462-2538</a></p>
+            <p class="c">** PREVIEW · NOT A SALE **</p>
+          </div>
+        </div>
+      </li>
+      <li id="chair" style="--x:7%;--r:.9deg">
+        <p class="fig">◆ CHAIR · FIG. 2 · parts list</p>
+        <h2>Parts list</h2>
+        <p class="note">Sample services — the owner confirms the real list</p>
+        <table class="ledger">
+          <thead><tr><th>Part</th><th>Description</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Cut and style</td><td>see Fig. 3</td></tr>
+            <tr><td>B</td><td>Colour</td><td>see Fig. 3</td></tr>
+            <tr><td>C</td><td>Blow-dry</td><td>see Fig. 3</td></tr>
+            <tr><td>D</td><td>Hair treatment</td><td>see Fig. 3</td></tr>
+            <tr><td>E</td><td>Braids and updos</td><td>see Fig. 3</td></tr>
+          </tbody>
+        </table>
+        <p>You will need: one head of hair, one phone. Pick part A, or A with C, or any set you like. No tools required.</p>
+      </li>
+      <li id="tag" style="--x:2%;--r:-.6deg">
+        <p class="fig">● TAG · FIG. 3 · price</p>
+        <h2>Read the tag</h2>
+        <div class="hang">
+          <svg viewBox="0 0 180 90" aria-hidden="true"><circle cx="14" cy="10" r="7"/><path d="M14 10C50 80 100 20 134 114"/></svg>
+          <div class="ptag"><b>Call for price</b><a href="tel:+15164622538">(516) 462-2538</a></div>
+        </div>
+        <p>Every part in Fig. 2 hangs from this one tag. Do not guess the price. Turn the tag over: it says call.</p>
+      </li>
+      <li id="door" style="--x:10%;--r:1.4deg">
+        <p class="fig">▲ DOOR · FIG. 4 · find us</p>
+        <h2>Find the door</h2>
+        <address>3100 Central Ave #6<br>Charlotte, NC 28205</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=K-Bellos%20Salon%203100%20Central%20Ave%20%236%2C%20Charlotte%2C%20NC%2028205" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/676055178931170" target="_blank" rel="noopener">Facebook</a></p>
+        <p>Check the unit number before you go in: #6.</p>
+      </li>
+      <li id="end" style="--x:4%;--r:-1.3deg">
+        <p class="fig">END OF MANUAL</p>
+        <p>Assembly is complete when you call <a href="tel:+15164622538">(516) 462-2538</a>.</p>
+        <p><a href="#till">▼ Back to the till</a></p>
+      </li>
+    </ol>
+  </main>
+  <svg class="dryer" viewBox="0 0 440 320" aria-hidden="true">
+    <defs>
+      <radialGradient id="heat" cx=".3" cy=".45" r=".7"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".3" stop-color="#FFB000"/><stop offset=".65" stop-color="#FF2E88"/><stop offset="1" stop-color="#0B0220"/></radialGradient>
+      <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <ellipse cx="110" cy="120" rx="90" ry="60" fill="url(#heat)" filter="url(#blur)" opacity=".8"/>
+    <rect x="150" y="70" width="200" height="100" rx="50" fill="url(#heat)"/>
+    <rect x="110" y="92" width="70" height="56" rx="10" fill="url(#heat)"/>
+    <path d="M270 160h46l-14 150h-46z" fill="url(#heat)"/>
+  </svg>
+</div>
+<script>
+{
+  const box = document.querySelector('.box'), scale = document.querySelector('.scale');
+  box.scrollTop = box.scrollHeight; // engines that open a column-reverse box at the top jump to the bottom; the rest clamp to it
+  // progress up the page: 0 at the start (bottom), 1 at the top; column-reverse scrollTop runs negative in current engines
+  const progress = (top, max) => max > 0 ? Math.min(1, Math.abs(top) / max) : 0;
+  console.assert(progress(0, 500) === 0 && progress(-500, 500) === 1 && progress(-250, 500) === .5 && progress(-9, 0) === 0, 'marker progress maps the scroll to 0–1');
+  let raf = 0;
+  const set = () => { raf = 0; scale.style.setProperty('--p', progress(box.scrollTop, box.scrollHeight - box.clientHeight).toFixed(3)); };
+  box.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, {passive: true});
+  addEventListener('resize', set);
+  set();
+  const deep = location.hash && document.querySelector(location.hash); // a shared link to a place opens at that place
+  if (deep) addEventListener('load', () => deep.scrollIntoView({block: 'center', behavior: 'instant'}));
+  console.assert([...document.querySelectorAll('.legend a')].every(a => document.querySelector(a.hash)), 'every legend place has a section');
+  document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}).toUpperCase();
+}
+</script>
+</body>
+</html>

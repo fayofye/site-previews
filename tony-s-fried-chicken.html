@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony's Fried Chicken · Chicken restaurant · Sacramento, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+/* The counter terminal at Tony's: one screen, a session log on the left, a receipt printer on the right.
+   Mid-grey only: ground, ink, receipt paper, slot. Unit 8px. */
+:root{--g:#9A9A9A;--k:#262626;--p:#BDBDBD;--m:#747474;--u:8px;--cap:'Six Caps','Impact','Haettenschweiler','Arial Narrow',sans-serif;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--g);color:var(--k);font:400 13px/1.5 var(--mono)}
+@media (max-height:560px){body{height:auto;overflow:visible}}
+[hidden]{display:none!important}
+h1,h2,p,ol,ul{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.note{padding:var(--u) calc(var(--u)*2);background:var(--p)}
+.tick{overflow:hidden;white-space:nowrap;font:400 32px/1.25 var(--cap);letter-spacing:.06em;border-block:2px solid var(--k)}
+.tick span{display:inline-block;padding-right:1em}
+@media (prefers-reduced-motion:no-preference){.tick span{animation:tk 30s linear infinite}.tick.rev span{animation-direction:reverse}.cur{animation:blink 1s steps(1) infinite}}
+@keyframes tk{to{transform:translateX(-100%)}}
+@keyframes blink{50%{opacity:0}}
+.term{min-height:0;margin:var(--u) calc(var(--u)*2);border:4px solid var(--k);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.term>.tick{background:var(--p);border-top:0}
+.sess{min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.log{min-height:0;overflow:auto;padding:calc(var(--u)*2);display:grid;align-content:start;gap:var(--u);border-right:4px solid var(--k)}
+.pr::before{content:"tonys@23rd-ave:~$ "}
+h1{font:400 clamp(64px,9vw,112px)/.92 var(--cap);letter-spacing:.02em;text-wrap:balance}
+.call{justify-self:start;display:inline-grid;place-items:center;min-height:48px;padding:0 calc(var(--u)*2);background:var(--k);color:var(--p);font:400 32px/1 var(--cap);letter-spacing:.06em;text-decoration:none}
+.tracks{list-style:none;padding:0;border-top:2px solid var(--k)}
+.tracks a{display:flex;gap:var(--u);align-items:baseline;min-height:44px;padding-top:var(--u);border-bottom:2px solid var(--k);font:400 32px/1 var(--cap);letter-spacing:.06em;text-decoration:none}
+.tracks a span:first-child,.tracks time{font:400 13px var(--mono);font-variant-numeric:tabular-nums}
+.tracks i{flex:1;border-bottom:2px dotted var(--k);transform:translateY(-6px)}
+.tracks a[aria-current=true]{background:var(--k);color:var(--p);padding-inline:var(--u)}
+.tracks a[aria-current=true] i{border-color:var(--p)}
+.scr{position:relative;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.scr>.pr{padding:var(--u) calc(var(--u)*2);border-bottom:2px solid var(--k)}
+.panel{min-height:0;overflow:auto;padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*6)}
+.slot{position:absolute;left:calc(var(--u)*2);right:calc(var(--u)*2);bottom:0;height:var(--u);background:var(--m);border:2px solid var(--k);border-bottom:0;pointer-events:none}
+h2{font:400 56px/1 var(--cap);letter-spacing:.04em}
+.cap{font:400 32px/1.15 var(--cap);letter-spacing:.06em}
+/* the receipt: prints up out of the slot, then lies back into a floor as it scrolls (re-cut from scr-01) */
+#receipt{padding-bottom:60%}
+.tilt{max-width:360px;margin:0 auto;will-change:transform}
+.paper{position:relative;display:grid;gap:var(--u);padding:calc(var(--u)*3) calc(var(--u)*2);background:var(--p);text-align:center}
+.paper::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--u);background:linear-gradient(135deg,var(--p) 50%,transparent 50%) 0 0/16px 8px repeat-x,linear-gradient(225deg,var(--p) 50%,transparent 50%) 0 0/16px 8px repeat-x}
+@media (prefers-reduced-motion:no-preference){.paper{animation:feed 2.6s steps(20) both}}
+@keyframes feed{from{transform:translateY(110%)}}
+.rc{list-style:none;padding:var(--u) 0;border-block:2px dashed var(--k);text-align:left;font-variant-numeric:tabular-nums}
+.rc li{display:flex;gap:var(--u);align-items:baseline}
+.rc i{flex:1;border-bottom:2px dotted var(--k);transform:translateY(-6px)}
+.rc .tot{margin-top:var(--u);font-size:56px;line-height:1}
+.ledger{list-style:none;padding:0;margin-top:var(--u);border-top:2px solid var(--k)}
+.ledger li{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:0 var(--u);align-items:baseline;padding:var(--u) 0;border-bottom:1px solid var(--k)}
+.ledger .fm{grid-column:2/-1}
+.row{display:flex;flex-wrap:wrap;gap:var(--u)}
+@media (max-width:760px){
+  .term{margin:var(--u)}
+  .sess{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .log{overflow:visible;border-right:0;border-bottom:4px solid var(--k);padding:var(--u) calc(var(--u)*2)}
+  .tracks a{min-height:40px}
+}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for Tony's Fried Chicken. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="tick" aria-hidden="true"><span>Tony's Fried Chicken ✶ 4147 23rd Ave ✶ Sacramento, CA ✶ Call (916) 594-7254 ✶ Sample menu, owner confirms ✶</span><span>Tony's Fried Chicken ✶ 4147 23rd Ave ✶ Sacramento, CA ✶ Call (916) 594-7254 ✶ Sample menu, owner confirms ✶</span></div>
+<main class="term">
+  <div class="tick rev" aria-hidden="true"><span>Session open ✶ Field guide to fried chicken ✶ Species found at 4147 23rd Ave ✶</span><span>Session open ✶ Field guide to fried chicken ✶ Species found at 4147 23rd Ave ✶</span></div>
+  <div class="sess">
+    <div class="log">
+      <p class="pr">whoami</p>
+      <h1>Tony's Fried Chicken</h1>
+      <p>Chicken restaurant. Found in Sacramento, CA.</p>
+      <a class="call" href="tel:+19165947254">Call (916) 594-7254</a>
+      <p class="pr">ls tracks/</p>
+      <nav aria-label="Tracklist">
+        <ol class="tracks">
+          <li><a href="#receipt" aria-current="true"><span>01</span><span>The receipt</span><i></i><time data-for="receipt">0:30</time></a></li>
+          <li><a href="#guide"><span>02</span><span>Field guide</span><i></i><time data-for="guide">0:30</time></a></li>
+          <li><a href="#habitat"><span>03</span><span>Habitat</span><i></i><time data-for="habitat">0:15</time></a></li>
+        </ol>
+      </nav>
+      <p class="small">Running time: reading time at 180 words a minute.</p>
+    </div>
+    <div class="scr">
+      <p class="pr"><span class="now">play 01_the-receipt</span> <span class="cur" aria-hidden="true">▋</span></p>
+      <section class="panel" id="receipt" aria-label="The receipt">
+        <div class="tilt">
+          <div class="paper">
+            <h2>Tony's Fried Chicken</h2>
+            <p>4147 23RD AVE · SACRAMENTO, CA 95820</p>
+            <p><b>SAMPLE ORDER · SAMPLE PRICES — NOT REAL</b></p>
+            <ul class="rc cap">
+              <li data-c="900"><span>2 pc dark + side</span><i></i><span>9.00</span></li>
+              <li data-c="800"><span>Wings ×6</span><i></i><span>8.00</span></li>
+              <li data-c="750"><span>Tenders ×4</span><i></i><span>7.50</span></li>
+              <li data-c="300"><span>Biscuits ×2</span><i></i><span>3.00</span></li>
+              <li data-c="350"><span>Fries</span><i></i><span>3.50</span></li>
+              <li class="tot" data-total="3100"><span>Total</span><i></i><span>$31.00</span></li>
+            </ul>
+            <p>FIELD NOTE: a typical order, written down by hand. Real prices come from the owner.</p>
+            <a class="call" style="justify-self:center" href="tel:+19165947254">Call to order (916) 594-7254</a>
+            <p>— KEEP SCROLLING: THE RECEIPT LIES DOWN —</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="guide" aria-labelledby="h-g" hidden>
+        <h2 id="h-g">Field guide to the menu</h2>
+        <p>Sample services — the owner confirms the real list</p>
+        <ol class="ledger">
+          <li><span>01</span><b class="cap">Fried chicken</b><span class="cap">Call for price</span><span class="fm">Bone-in, golden. Usually heard before it is seen.</span></li>
+          <li><span>02</span><b class="cap">Wings</b><span class="cap">Call for price</span><span class="fm">Small, numerous; travels in sixes and dozens.</span></li>
+          <li><span>03</span><b class="cap">Tenders</b><span class="cap">Call for price</span><span class="fm">Boneless and easily approached.</span></li>
+          <li><span>04</span><b class="cap">Sides</b><span class="cap">Call for price</span><span class="fm">Fries and biscuits; often seen beside 01.</span></li>
+          <li><span>05</span><b class="cap">Family meals</b><span class="cap">Ask for a quote</span><span class="fm">Found in large groups, carried in boxes.</span></li>
+        </ol>
+      </section>
+      <section class="panel" id="habitat" aria-labelledby="h-h" hidden>
+        <h2 id="h-h">Habitat</h2>
+        <p class="cap">4147 23rd Ave<br>Sacramento, CA 95820</p>
+        <p>Range: this one address. Best observed in person.</p>
+        <p class="row" style="margin-top:16px">
+          <a class="call" href="https://www.google.com/maps/search/?api=1&amp;query=Tony%27s%20Fried%20Chicken%204147%2023rd%20Ave%2C%20Sacramento%2C%20CA%2095820" target="_blank" rel="noopener">Get directions</a>
+          <a class="call" href="tel:+19165947254">Call</a>
+          <a class="call" href="https://www.facebook.com/161153110411201" target="_blank" rel="noopener">Facebook</a>
+        </p>
+        <p style="margin-top:16px">No photos yet: nothing on this screen is a picture of the real food.</p>
+      </section>
+      <div class="slot" aria-hidden="true"></div>
+    </div>
+  </div>
+</main>
+<div class="tick" aria-hidden="true"><span>Call (916) 594-7254 ✶ 4147 23rd Ave ✶ Tony's Fried Chicken ✶ Sacramento ✶</span><span>Call (916) 594-7254 ✶ 4147 23rd Ave ✶ Tony's Fried Chicken ✶ Sacramento ✶</span></div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Running times: each panel's reading time at 180 words a minute
+{
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  console.assert(fmt(75) === '1:15' && fmt(9) === '0:09', 'tracklist: running time format');
+  document.querySelectorAll('time[data-for]').forEach(t => {
+    const s = Math.max(5, Math.round(document.getElementById(t.dataset.for).textContent.split(/\s+/).filter(Boolean).length / 3));
+    t.textContent = fmt(s); t.dateTime = 'PT' + s + 'S';
+  });
+}
+// The receipt total must equal its lines
+{
+  const sum = [...document.querySelectorAll('.rc [data-c]')].reduce((s, li) => s + +li.dataset.c, 0);
+  console.assert(sum === +document.querySelector('.rc .tot').dataset.total, 'receipt: sample lines add up to the total');
+}
+// One screen: the tracks swap the panel in place (re-cut from lay-02); every track is a plain link too
+{
+  const links = [...document.querySelectorAll('.tracks a')], panels = links.map(a => document.querySelector(a.hash)), now = document.querySelector('.now');
+  const wrap = i => (i + links.length) % links.length;
+  console.assert(wrap(-1) === links.length - 1 && wrap(links.length) === 0, 'tracks: arrow keys wrap');
+  let cur = 0;
+  const select = i => {
+    if (i === cur) return;
+    const out = panels[cur], into = panels[i];
+    links.forEach((a, j) => a.setAttribute('aria-current', j === i));
+    now.textContent = `play ${links[i].children[0].textContent}_${links[i].children[1].textContent.toLowerCase().replace(/ /g, '-')}`;
+    cur = i; into.hidden = false; out.hidden = true;
+    if (!reduce) into.animate([{opacity: 0}, {opacity: 1}], 240);
+  };
+  links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); select(i); history.replaceState(null, '', a.hash); }));
+  document.querySelector('.tracks').addEventListener('keydown', e => {
+    const to = {ArrowDown: cur + 1, ArrowUp: cur - 1, Home: 0, End: links.length - 1}[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); select(wrap(to)); links[cur].focus();
+  });
+  const start = links.findIndex(a => a.hash === location.hash);
+  if (start > 0) select(start);
+}
+// Scrolling the receipt lays it back into a floor and stands it up again at the end (re-cut from scr-01)
+{
+  const panel = document.getElementById('receipt'), tilt = panel.querySelector('.tilt');
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+  const angle = p => 52 * ease(clamp(p / .25)) * (1 - ease(clamp((p - .85) / .15)));
+  console.assert(angle(0) === 0 && angle(1) === 0 && Math.abs(angle(.5) - 52) < 1e-9, 'floor: flat at both ends, tilted between');
+  let raf = 0;
+  if (!reduce) panel.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const max = panel.scrollHeight - panel.clientHeight, p = max > 0 ? panel.scrollTop / max : 0;
+      tilt.style.transformOrigin = `50% ${panel.scrollTop + panel.clientHeight * .6}px`; // the paper hinges on a line 60% down the screen
+      tilt.style.transform = `perspective(900px) rotateX(${angle(p).toFixed(2)}deg)`;
+    });
+  }, {passive: true});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Studio Lounge 704 · Coffee shop in Charlotte, NC</title>
+<meta name="description" content="The Studio Lounge 704, a coffee shop at 1516 Lyon Ct, Charlotte, NC 28205. Call (980) 298-6143.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* The whole page is one object: the café's paper menu roll on a grey wall, pulled out sideways and torn off. Mid-grey only. */
+:root{--wall:#858585;--paper:#ABABAB;--ink:#111;--line:#4D4D4D;--u:8px;
+  --comic:'Comic Neue','Comic Sans MS','Chalkboard SE',cursive;--times:'Times New Roman',Times,serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;height:100svh;display:grid;grid-template-rows:auto auto minmax(500px,1fr);background:var(--wall);color:var(--ink);font:17px/1.45 var(--times)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);font:700 13px/1.4 var(--comic);border-bottom:2px dashed var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--u) calc(var(--u)*3);padding:calc(var(--u)*2)}
+h1{margin:0;font-family:var(--times);font-style:italic;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:.9;letter-spacing:-.02em}
+h1 b{font-family:var(--comic);font-style:normal;font-weight:700;letter-spacing:0}
+.what{margin:0;font:700 17px var(--comic)}
+.call,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 calc(var(--u)*2);background:var(--ink);color:var(--paper);font:700 17px var(--comic);text-decoration:none;border:0;cursor:pointer}
+.remote{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u);margin-left:auto}
+.remote button{min-width:48px;min-height:44px;font:700 17px var(--comic);background:var(--paper);color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+.remote button[aria-disabled=true]{opacity:.5;cursor:default}
+.chan{font:700 24px var(--times);font-variant-numeric:tabular-nums;min-width:4.4em;text-align:center}
+.remote ol{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*2);margin:0;padding:0;list-style:none;font:700 13px/24px var(--comic);width:100%}
+/* the roll */
+.roll{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-color:var(--ink) var(--wall)}
+.strip{position:relative;isolation:isolate;display:flex;height:100%;width:max-content;padding:calc(var(--u)*5) calc(var(--u)*8) calc(var(--u)*5) 88px}
+.spool{position:absolute;left:8px;top:0;bottom:0;width:64px;background:linear-gradient(90deg,#3D3D3D,#9A9A9A 35%,#5A5A5A 70%,#333);border-radius:32px/10px}
+.spool::after{content:"";position:absolute;right:-14px;top:6px;bottom:6px;width:14px;background:repeating-linear-gradient(135deg,var(--line) 0 5px,transparent 5px 10px)}
+.paper{position:absolute;z-index:-1;top:calc(var(--u)*2);bottom:calc(var(--u)*2);left:60px;right:calc(var(--u)*3);background:var(--paper);filter:url(#tear)}
+.paper::after{content:"";position:absolute;inset:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .07 0 0 0 0 .07 1.3 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px 220px}
+.panel{position:relative;flex:0 0 min(84vw,500px);display:flex;flex-direction:column;gap:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*4);scroll-snap-align:start;scroll-margin-left:88px}
+.panel+.panel{border-left:2px dashed var(--line)}
+.ch{margin:0;font:700 13px var(--comic);letter-spacing:.12em}
+h2{margin:0;font:400 40px/1 var(--times);text-wrap:balance}
+h2 b{font-family:var(--comic);font-weight:700}
+.small{margin:0;font:400 13px/1.45 var(--comic)}
+/* CH 01 the form */
+form{display:grid;gap:calc(var(--u)*2);max-width:340px}
+label{display:grid;gap:4px;font:700 13px var(--comic);letter-spacing:.08em;text-transform:uppercase}
+input,select{font:italic 400 24px var(--times);min-height:44px;padding:0 4px;width:100%;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--ink);border-radius:0}
+form .btn{justify-self:start}
+/* CH 02 the reading, typed */
+.typed{margin:0;font:400 24px/1.35 var(--comic);max-width:24ch;min-height:9em;text-wrap:pretty}
+.caret{display:inline-block;width:.5em;height:1em;margin-left:2px;background:var(--ink);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* CH 03 the scoreboard */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin:0;padding:2px;background:var(--line);border:6px solid var(--ink);max-width:420px}
+.board div{display:grid;gap:4px;padding:var(--u) calc(var(--u)*1.5);background:var(--ink);color:var(--paper)}
+.board dt{font:700 13px var(--comic);letter-spacing:.12em}
+.board dd{margin:0;font:700 40px/1 var(--times);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.board .wide{grid-column:1/-1}
+.board .wide dd{font-size:24px}
+/* CH 04 price tags on strings */
+.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--u)*2);border-top:4px solid var(--line)}
+.tags li{position:relative;padding-top:var(--len);transform:rotate(var(--rot));transform-origin:50% 0}
+.tags li::before{content:"";position:absolute;left:50%;top:0;height:calc(var(--len) + 14px);border-left:2px solid var(--ink)}
+.tag{display:grid;gap:4px;padding:calc(var(--u)*3) var(--u) calc(var(--u)*1.5);background:var(--wall);text-align:center;clip-path:polygon(22% 0,78% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.tag::before{content:"";justify-self:center;width:10px;height:10px;margin:-14px 0 4px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.tag i{font:italic 400 24px/1.05 var(--times)}
+.tag b{font:700 13px var(--comic)}
+.find{margin:0;font:italic 400 24px/1.25 var(--times)}
+.row{display:flex;flex-wrap:wrap;gap:var(--u)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media (max-width:599px){.panel{padding:var(--u) calc(var(--u)*3)}.typed{font-size:17px}h2{font-size:24px}.tag i{font-size:17px}.board dd{font-size:24px}.remote{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for The Studio Lounge 704. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header class="top">
+  <h1>The Studio Lounge <b>704</b></h1>
+  <p class="what">Coffee shop · Charlotte, NC</p>
+  <a class="call" href="tel:+19802986143">Call (980) 298-6143</a>
+  <nav class="remote" aria-label="Channels">
+    <button type="button" data-step="-1" aria-label="Previous channel">CH −</button>
+    <span class="chan" aria-live="polite">CH 01</span>
+    <button type="button" data-step="1" aria-label="Next channel">CH +</button>
+    <ol>
+      <li><a href="#ch1">01 Pour</a></li><li><a href="#ch2">02 Reading</a></li><li><a href="#ch3">03 Board</a></li><li><a href="#ch4">04 Tags</a></li><li><a href="#ch5">05 Find us</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main class="roll" id="roll" tabindex="0" aria-label="The paper roll. It scrolls sideways: swipe, use the arrow keys, or flip channels.">
+ <div class="strip">
+  <div class="spool" aria-hidden="true"></div>
+  <div class="paper" aria-hidden="true"></div>
+
+  <section class="panel" id="ch1" aria-labelledby="h1-1">
+    <p class="ch">CH 01 · POUR</p>
+    <h2 id="h1-1">Before we pour, <b>tell the cup who you are.</b></h2>
+    <form id="cup">
+      <label>Name for the cup <input name="who" value="Guest" maxlength="14" autocomplete="off" spellcheck="false"></label>
+      <label>Your sign <select name="sign"><option>Capricorn</option><option>Aquarius</option><option>Pisces</option><option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option><option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option><option selected>Sagittarius</option></select></label>
+      <button class="btn" type="submit">Read my cup →</button>
+    </form>
+    <p class="small">Already filled in with today’s sign. <a href="#ch2">Skip the form</a> and read on.</p>
+  </section>
+
+  <section class="panel" id="ch2" aria-labelledby="h1-2">
+    <p class="ch">CH 02 · READING</p>
+    <h2 id="h1-2">Your cup, <b id="who">Guest</b></h2>
+    <p class="typed" aria-hidden="true"><span id="typed"></span><span class="caret"></span></p>
+    <p class="sr" id="reading" aria-live="polite"></p>
+    <p class="small">A horoscope for fun, not a forecast. The address and phone in it are real.</p>
+  </section>
+
+  <section class="panel" id="ch3" aria-labelledby="h1-3">
+    <p class="ch">CH 03 · BOARD</p>
+    <h2 id="h1-3">Tonight’s board</h2>
+    <dl class="board">
+      <div><dt>HOME · AREA</dt><dd>704</dd></div>
+      <div><dt>GUEST</dt><dd id="b-who">GUEST</dd></div>
+      <div><dt>SIGN</dt><dd id="b-sign">SAG</dd></div>
+      <div><dt>DATE</dt><dd id="b-date">12·02</dd></div>
+      <div class="wide"><dt>VENUE</dt><dd>1516 LYON CT · 28205</dd></div>
+    </dl>
+    <p class="small">Every figure on the board is true: the area code in the name, today’s date, the street address. Guest and sign come from your form.</p>
+  </section>
+
+  <section class="panel" id="ch4" aria-labelledby="h1-4">
+    <p class="ch">CH 04 · TAGS</p>
+    <h2 id="h1-4">What the stars <b>pour</b></h2>
+    <p class="small"><strong>Sample services — the owner confirms the real list.</strong> No prices yet: every tag says call.</p>
+    <ul class="tags">
+      <li style="--len:28px;--rot:-3deg"><div class="tag"><i>Espresso &amp; lattes</i><b>Call for price</b></div></li>
+      <li style="--len:56px;--rot:2deg"><div class="tag"><i>Drip coffee</i><b>Call for price</b></div></li>
+      <li style="--len:20px;--rot:3deg"><div class="tag"><i>Tea</i><b>Call for price</b></div></li>
+      <li style="--len:44px;--rot:-2deg"><div class="tag"><i>Pastries &amp; snacks</i><b>Call for price</b></div></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="ch5" aria-labelledby="h1-5">
+    <p class="ch">CH 05 · FIND US</p>
+    <h2 id="h1-5">The stars place you <b>here.</b></h2>
+    <p class="find">1516 Lyon Ct<br>Charlotte, NC 28205</p>
+    <div class="row">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Studio%20Lounge%20704%201516%20Lyon%20Ct%2C%20Charlotte%2C%20NC%2028205" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn ghost" href="tel:+19802986143">(980) 298-6143</a>
+      <a class="btn ghost" href="https://www.facebook.com/350074155470562" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <p class="small">The roll ends here, torn off by hand.</p>
+  </section>
+ </div>
+</main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+// zodiac: the day each month hands over to the next sign
+const SIGNS = ['Capricorn','Aquarius','Pisces','Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius'];
+const CUT = [20,19,21,20,21,21,23,23,23,23,22,22];
+const signOf = (m, d) => d < CUT[m] ? SIGNS[m] : SIGNS[(m + 1) % 12];
+const element = s => (SIGNS.indexOf(s) + 9) % 4; // 0 fire, 1 earth, 2 air, 3 water
+console.assert(signOf(11,2) === 'Sagittarius' && signOf(0,1) === 'Capricorn' && signOf(0,20) === 'Aquarius' && signOf(2,21) === 'Aries' && signOf(11,22) === 'Capricorn', 'zodiac cut-offs');
+console.assert(element('Aries') === 0 && element('Capricorn') === 1 && element('Aquarius') === 2 && element('Pisces') === 3 && element('Sagittarius') === 0, 'zodiac elements');
+const LINES = ['Your fire wants something hot and strong.', 'Your feet want solid ground: a warm cup and something to eat beside it.', 'Your mind wants room: a cup to sit with and nowhere to be.', 'Your tide runs cool today: something iced, taken slowly.'];
+const now = new Date(), form = $('#cup');
+form.sign.value = signOf(now.getMonth(), now.getDate());
+$('#b-date').textContent = String(now.getMonth() + 1).padStart(2, '0') + '·' + String(now.getDate()).padStart(2, '0');
+
+// the reading types itself out like a terminal; reduced motion shows it whole
+let timer = 0, text = '';
+const type = () => {
+  clearInterval(timer);
+  if (reduce) { $('#typed').textContent = text; return; }
+  let i = 0;
+  timer = setInterval(() => { $('#typed').textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(timer); }, 30);
+};
+const fill = () => {
+  const who = form.who.value.trim() || 'Guest', sign = form.sign.value;
+  text = `${sign}, ${who}: ${LINES[element(sign)]} The stars point to 1516 Lyon Ct, Charlotte. Lucky number: 704. Call before you go: (980) 298-6143.`;
+  $('#who').textContent = who; $('#b-who').textContent = who.toUpperCase(); $('#b-sign').textContent = sign.slice(0, 3).toUpperCase();
+  $('#reading').textContent = text;
+};
+fill();
+
+// channels: flip the roll panel by panel (from lay-01)
+const roll = $('#roll'), panels = [...roll.querySelectorAll('.panel')], chan = $('.chan');
+const [back, fwd] = document.querySelectorAll('.remote button');
+const off = i => panels[i].offsetLeft - panels[0].offsetLeft;
+const max = () => roll.scrollWidth - roll.clientWidth;
+const nearest = x => panels.reduce((b, _, i) => Math.abs(off(i) - x) < Math.abs(off(b) - x) ? i : b, 0);
+console.assert(nearest(0) === 0 && nearest(off(panels.length - 1)) === panels.length - 1, 'nearest channel');
+const at = () => roll.scrollLeft >= max() - 1 ? panels.length - 1 : nearest(roll.scrollLeft);
+const go = i => roll.scrollTo({left: off(Math.max(0, Math.min(panels.length - 1, i))), behavior: reduce ? 'auto' : 'smooth'});
+const show = () => {
+  const i = at();
+  chan.textContent = 'CH 0' + (i + 1);
+  back.setAttribute('aria-disabled', roll.scrollLeft <= 0);
+  fwd.setAttribute('aria-disabled', roll.scrollLeft >= max() - 1);
+};
+document.querySelector('.remote').addEventListener('click', e => {
+  const b = e.target.closest('button'), a = e.target.closest('a');
+  if (b && b.getAttribute('aria-disabled') !== 'true') go(at() + +b.dataset.step);
+  if (a) { e.preventDefault(); go(panels.indexOf($(a.hash))); }
+});
+roll.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+  if (e.deltaY > 0 ? roll.scrollLeft >= max() - 1 : roll.scrollLeft <= 0) return; // at an end: the page scrolls on
+  e.preventDefault();
+  roll.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+}, {passive: false});
+roll.addEventListener('scroll', show, {passive: true});
+addEventListener('resize', show);
+show();
+document.querySelector('.small a[href="#ch2"]').addEventListener('click', e => { e.preventDefault(); go(1); });
+
+form.addEventListener('submit', e => { e.preventDefault(); fill(); go(1); type(); });
+// type the first reading when its channel comes into view
+new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { type(); io.disconnect(); } }, {root: roll, threshold: .4}).observe($('#ch2'));
+</script>
+</body>
+</html>

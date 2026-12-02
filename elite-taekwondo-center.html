@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Taekwondo Center · martial arts club · Los Angeles, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nabla&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* One blueprint of the training hall, drawn by hand: one screen, the sheets swap in place, the floor's boards can be knocked about. */
+@font-palette-values --bp{font-family:Nabla;override-colors:0 #0B2A44,1 #12395A,2 #1D4A6E,3 #2C6E94,4 #4FD6E8,5 #7FE6F2,6 #B4F1F8,7 #DDF4FA,8 #FFFFFF,9 #4FD6E8}
+:root{--bp:#0B2A44;--ink:#DDF4FA;--cy:#4FD6E8;--grid:#1D4A6E;--u:8px;
+  --tech:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--n3d:'Nabla','Arial Black',Impact,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;background:var(--bp);color:var(--ink);font:16px/1.5 var(--tech)}
+h1,h2,p,ul,dl,dd,figure{margin:0}
+a{color:var(--cy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--bp);font-size:13px;font-weight:700;line-height:1.35}
+.k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
+.n3d{font-family:var(--n3d);font-palette:--bp;font-weight:400}
+.extrude .n3d{color:var(--ink);text-shadow:1px 1px 0 var(--cy),2px 2px 0 var(--cy),3px 3px 0 var(--grid),4px 4px 0 var(--grid)}
+
+/* the drawing: grid paper, a wobbly hand-ruled frame (tex-05) */
+.dwg{position:relative;min-height:0;margin:var(--u);padding:calc(2*var(--u));display:grid;gap:calc(1.5*var(--u)) calc(2*var(--u));
+  grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) 128px;grid-template-areas:"tb tb" "say say" "tabs panel" "floor floor";
+  background:linear-gradient(var(--grid) 1px,#0000 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 0 0/24px 24px,var(--bp)}
+.w{position:relative}
+.w::before{content:'';position:absolute;inset:0;border:2px solid var(--cy);border-radius:10px 4px 12px 3px;filter:url(#wob);pointer-events:none}
+.dwg.w::before{inset:4px;border-width:3px}
+.tb{grid-area:tb;display:grid;gap:4px;padding:var(--u) calc(1.5*var(--u));background:var(--bp)}
+h1{font-size:32px;line-height:1.05;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(2*var(--u))}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u));background:var(--cy);color:var(--bp);font-weight:700;text-decoration:none}
+.tb dl{display:none;grid-template-columns:auto 1fr;gap:2px calc(1.5*var(--u));font-size:13px}
+.tb dt{color:var(--cy)}
+.say{grid-area:say;max-width:72ch;font-size:16px;line-height:1.6;text-wrap:pretty}
+
+/* index tabs down the left edge (lay-02 swaps the sheet in place) */
+.tabs{grid-area:tabs;display:flex;flex-direction:column;gap:var(--u)}
+[role=tab]{width:96px;min-height:56px;padding:var(--u);border:0;background:var(--bp);color:var(--ink);font:700 13px/1.2 var(--tech);text-transform:uppercase;letter-spacing:.06em;text-align:left;cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--cy);color:var(--bp)}
+.screen{grid-area:panel;display:grid;min-height:0}
+[role=tabpanel]{grid-area:1/1;min-height:0;overflow:auto;display:grid;gap:calc(1.5*var(--u));align-content:start;padding:calc(2*var(--u));background:var(--bp);scrollbar-color:var(--cy) var(--bp)}
+h2{font-size:24px;line-height:1.2;text-wrap:balance}
+.count{font-size:48px;line-height:1.05;font-variant-numeric:tabular-nums}
+.fc{list-style:none;padding:0;display:grid;gap:var(--u)}
+.fc li{display:grid;padding-bottom:var(--u);border-bottom:1px dashed var(--grid)}
+.fc b{color:var(--cy)}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{padding:6px var(--u);border:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--cy);font-weight:700}
+td:first-child{font-variant-numeric:tabular-nums;color:var(--cy);font-weight:700}
+address{font-style:normal;font-size:24px;line-height:1.3}
+.floor{grid-area:floor;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-height:0}
+.floor canvas{display:block;width:100%;height:100%;min-height:0;touch-action:pan-y;cursor:pointer}
+.floor figcaption{font-size:13px}
+.floor button{font:inherit;font-weight:700;min-height:32px;padding:0 var(--u);border:2px solid var(--cy);background:var(--bp);color:var(--cy);cursor:pointer}
+@media (min-width:900px){
+  .dwg{margin:calc(2*var(--u));padding:calc(3*var(--u));gap:calc(2*var(--u)) calc(3*var(--u));grid-template-columns:auto minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) 210px;
+    grid-template-areas:"say say tb" "tabs panel tb" "tabs floor tb"}
+  .tb{align-self:end;gap:var(--u);padding:calc(2*var(--u))}
+  .tb dl{display:grid}
+  h1{font-size:48px}
+  .count{font-size:96px}
+  [role=tab]{width:128px;min-height:72px;font-size:14px}
+}
+@media (max-height:700px) and (max-width:899px),(max-height:560px){body{height:auto;overflow:visible}.dwg{grid-template-rows:auto auto 420px 140px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice" role="note">Free preview made for Elite Taekwondo Center. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="dwg w" aria-label="Elite Taekwondo Center, drawn as one blueprint">
+  <header class="tb w">
+    <p class="k">Drawing ETC-01 · sheet 1 of 1</p>
+    <h1 class="n3d">Elite Taekwondo Center</h1>
+    <p>Martial arts club · Los Angeles, CA</p>
+    <p class="row"><a class="call" href="tel:+12134875259">Call (213) 487-5259</a></p>
+    <dl><dt>Site</dt><dd>4007 Wilshire Blvd, Los Angeles, CA 90010</dd><dt>Drawn</dt><dd id="drawn">today</dd><dt>Scale</dt><dd>not to scale</dd></dl>
+  </header>
+
+  <nav class="say" aria-label="Sections">Read the <a href="#p1">forecast</a>, scan the <a href="#p2">outlook for classes</a>, check the <a href="#p3">team sheet</a>, then <a href="tel:+12134875259">call (213) 487-5259</a> or <a href="#p4">find the mat on Wilshire</a>.</nav>
+
+  <div class="tabs" role="tablist" aria-label="Sheets" aria-orientation="vertical">
+    <button class="w" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Fore&shy;cast</button>
+    <button class="w" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Classes</button>
+    <button class="w" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Team sheet</button>
+    <button class="w" type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Find us</button>
+  </div>
+
+  <div class="screen w">
+    <section role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+      <p class="k">Forecast for 4007 Wilshire Blvd</p>
+      <h2>A new year moves in over Wilshire. Arrival in:</h2>
+      <p class="count n3d" id="cd" aria-label="Time until January 1">30d 00h 00m</p>
+      <p>Due midnight, January 1, 2027. Outlook: pressure building on the mat, clear heads, scattered front kicks. Call ahead and ask how to start.</p>
+    </section>
+    <section role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+      <p class="k">Sample services — the owner confirms the real list</p>
+      <h2>Outlook for classes</h2>
+      <ul class="fc">
+        <li><b>Kids' taekwondo</b><span>Bright spells of focus, gusting to loud.</span></li>
+        <li><b>Teen &amp; adult classes</b><span>Steady, with a good chance of sweat.</span></li>
+        <li><b>Belt testing</b><span>Pressure rising toward the next belt color.</span></li>
+        <li><b>Sparring practice</b><span>Two fronts meet, then clear.</span></li>
+        <li><b>Self-defense basics</b><span>Calm, clear and ready.</span></li>
+      </ul>
+    </section>
+    <section role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
+      <p class="k">Fees: call for price · sample line-up</p>
+      <h2>Team sheet</h2>
+      <table>
+        <thead><tr><th scope="col">No.</th><th scope="col">Squad</th><th scope="col">Plays in</th><th scope="col">Fee</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kids' squad</td><td>Kids' taekwondo</td><td>Call for price</td></tr>
+          <tr><td>2</td><td>Senior squad</td><td>Teen &amp; adult classes</td><td>Call for price</td></tr>
+          <tr><td>3</td><td>Grading day</td><td>Belt testing</td><td>Call for price</td></tr>
+          <tr><td>4</td><td>Ring squad</td><td>Sparring practice</td><td>Call for price</td></tr>
+        </tbody>
+      </table>
+      <p>The owner writes in the real line-up and fees. Until then, <a href="tel:+12134875259">call (213) 487-5259</a> and ask.</p>
+    </section>
+    <section role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0">
+      <p class="k">Local conditions</p>
+      <h2>Find the mat</h2>
+      <address>4007 Wilshire Blvd<br>Los Angeles, CA 90010</address>
+      <p class="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Elite%20Taekwondo%20Center%204007%20Wilshire%20Blvd%2C%20Los%20Angeles%2C%20CA%2090010" target="_blank" rel="noopener">Get directions</a>
+        <a href="tel:+12134875259">Call (213) 487-5259</a>
+        <a href="https://www.facebook.com/1544780349107290" target="_blank" rel="noopener">Facebook</a></p>
+    </section>
+  </div>
+
+  <figure class="floor">
+    <canvas role="img" aria-label="Section A–A through the training floor: breaking boards and round kick targets lying on the mat. Moving through them knocks them about."></canvas>
+    <figcaption>Section A–A · the floor: scattered boards. Move through them, or <button type="button" id="kick">kick the pile</button></figcaption>
+  </figure>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.fonts.load('40px Nabla').then(f => { if (!f.length) document.documentElement.classList.add('extrude'); }, () => document.documentElement.classList.add('extrude'));
+document.getElementById('drawn').textContent = new Date().toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+// countdown to the next January 1
+{
+  const next = now => new Date(now.getFullYear() + 1, 0, 1);
+  const left = (now, to) => { const m = Math.max(0, Math.floor((to - now) / 60000)); return [Math.floor(m / 1440), Math.floor(m / 60) % 24, m % 60]; };
+  console.assert(next(new Date(2026, 11, 2)).getFullYear() === 2027 && left(new Date(2026, 11, 31, 23, 59), new Date(2027, 0, 1)).join() === '0,0,1', 'countdown: one minute before midnight on Dec 31 reads 0d 0h 1m');
+  const el = document.getElementById('cd'), p2 = n => String(n).padStart(2, '0');
+  const show = () => { const now = new Date(), to = next(now), [d, h, m] = left(now, to);
+    el.textContent = `${d}d ${p2(h)}h ${p2(m)}m`; el.setAttribute('aria-label', `${d} days, ${h} hours, ${m} minutes until January 1, ${to.getFullYear()}`); };
+  show(); setInterval(show, 15000);
+}
+// one screen, sheets swapped in place (lay-02); plain links to #p1–#p4 select the sheet too
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')], panel = t => document.getElementById(t.getAttribute('aria-controls'));
+  const wrap = i => (i + tabs.length) % tabs.length;
+  console.assert(wrap(-1) === tabs.length - 1 && wrap(tabs.length) === 0, 'tabs: arrow keys wrap');
+  let cur = 0;
+  tabs.forEach((t, i) => { panel(t).hidden = i !== 0; });
+  const select = i => {
+    if (i === cur) return;
+    const out = panel(tabs[cur]), into = panel(tabs[i]);
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    cur = i; into.hidden = false;
+    if (reduce) { out.hidden = true; return; }
+    into.animate([{opacity: 0}, {opacity: 1}], 240);
+    out.animate([{opacity: 1}, {opacity: 0}], 240).onfinish = () => { if (out !== panel(tabs[cur])) out.hidden = true; };
+  };
+  const list = document.querySelector('[role=tablist]');
+  list.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) select(tabs.indexOf(t)); });
+  list.addEventListener('keydown', e => {
+    const to = {ArrowDown: cur + 1, ArrowRight: cur + 1, ArrowUp: cur - 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (to === undefined) return; e.preventDefault(); select(wrap(to)); tabs[cur].focus();
+  });
+  const byHash = h => tabs.findIndex(t => '#' + t.getAttribute('aria-controls') === h);
+  document.querySelectorAll('.say a[href^="#p"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); select(byHash(a.hash)); panel(tabs[cur]).focus(); history.replaceState(null, '', a.hash); }));
+  if (byHash(location.hash) > 0) select(byHash(location.hash));
+}
+// the floor: boards and targets the cursor knocks about (phy-02, re-cut in blueprint line)
+{
+  const cv = document.querySelector('.floor canvas'), ctx = cv.getContext('2d');
+  const DT = 1 / 60, G = 1500, F = 12, LINE = '#4FD6E8', INK = '#DDF4FA', BG = '#0B2A44';
+  const separate = (a, b, e) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+    if (o <= 0) return;
+    const nx = dx / d, ny = dy / d;
+    a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+    const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (vn < 0) { const j = -(1 + e) * vn / 2, vt = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; a.w += vt / a.r * .3; b.w += vt / b.r * .3; }
+  };
+  { const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0, w: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0, w: 0}; separate(a, b, .4);
+    console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0 && Math.abs(a.vx + b.vx) < 1e-9, 'floor: overlapping parts separate, bounce apart and keep their momentum'); }
+  let W = 0, H = 0, dpr = 1, bodies = [], quiet = 0, cur = null, lt = 0, idle = 0;
+  const fill = () => { const n = W < 500 ? 11 : 20; bodies = [];
+    for (let i = 0; i < n; i++) { const r = (W < 500 ? 12 : 17) + (i * 7 % 5) * 2.2; bodies.push({x: r + (i * 37 % 100) / 100 * (W - 2 * r), y: -i * 24 - r, r, vx: 0, vy: 0, a: i * .7, w: 0, board: i % 3 !== 0, px: 0, py: 0}); } };
+  const step = () => {
+    const floor = H - F;
+    for (const b of bodies) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.w * DT; b.w *= .985; }
+    if (cur && cur.on) for (const b of bodies) {
+      const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 24 + b.r;
+      if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny; b.x = cur.x + nx * R; b.y = cur.y + ny * R;
+        if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; b.w += (cur.vx * -ny + cur.vy * nx) / b.r * .4; } }
+    }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) separate(bodies[i], bodies[j], .3);
+      for (const b of bodies) {
+        if (b.y > floor - b.r) { b.y = floor - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; b.w += (b.vx / b.r - b.w) * .2; }
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; }
+        if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; }
+      }
+    }
+    let move = 0;
+    for (const b of bodies) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; b.w *= .7; } }
+    quiet = move < .12 ? quiet + 1 : 0;
+    if (++idle > 240) quiet = Math.max(quiet, 40); // a pile still jittering four seconds after the last push is put to rest
+    if (quiet >= 40) for (const b of bodies) b.vx = b.vy = b.w = 0;
+    if (cur) cur.on = false;
+  };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, H - F); ctx.lineTo(W, H - F); ctx.stroke(); // the slab, hatched as a section cut
+    ctx.lineWidth = 1; ctx.beginPath(); for (let x = -F; x < W; x += 8) { ctx.moveTo(x, H); ctx.lineTo(x + F, H - F); } ctx.stroke();
+    for (const b of bodies) {
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = BG; ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
+      if (b.board) { const s = b.r * .78; ctx.beginPath(); ctx.rect(-s * 1.2, -s * .75, s * 2.4, s * 1.5); ctx.fill(); ctx.stroke(); // a breaking board, grain along its length
+        ctx.lineWidth = .8; ctx.beginPath(); for (const y of [-.35, .05, .4]) { ctx.moveTo(-s * 1.1, s * y); ctx.bezierCurveTo(-s * .3, s * (y - .2), s * .3, s * (y + .2), s * 1.1, s * y); } ctx.stroke();
+      } else { ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); // a round kick target
+        ctx.lineWidth = .8; for (const k of [.66, .33]) { ctx.beginPath(); ctx.arc(0, 0, b.r * k, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0, 0, 2, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const settle = () => { quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+  const fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fill(); settle(); };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, clamp = v => Math.max(-2500, Math.min(2500, v));
+    cur = cur && lt ? {x, y, vx: clamp((x - cur.x) / dt), vy: clamp((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false};
+    lt = e.timeStamp; if (!reduce) { quiet = 0; idle = 0; wake(); }
+  });
+  cv.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+  document.getElementById('kick').addEventListener('click', () => {
+    for (const p of bodies) { p.vx += (Math.random() - .5) * 900; p.vy -= 300 + Math.random() * 500; p.w += (Math.random() - .5) * 20; }
+    quiet = 0; idle = 0; reduce ? settle() : wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

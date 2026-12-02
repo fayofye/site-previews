@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central City Comics Collectibles and More · Comic book store · Charlotte, NC</title>
+<meta name="description" content="Central City Comics Collectibles and More, a comic book store at 2600 Central Ave G, Charlotte, NC. Call (704) 891-5160.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Boarding pass to the shop: hi-vis orange + navy, one worn typewriter, five sizes (13/16/22/32/xl), 8px unit */
+:root{--n:#0B1F4B;--o:#FF6B00;--p:#FFF3E0;--u:8px;--f:'Special Elite','Courier Prime','American Typewriter','Courier New',Courier,monospace;--xl:clamp(34px,6vw,60px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--n);font:16px/1.5 var(--f)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--n);outline-offset:2px;box-shadow:0 0 0 7px var(--o)}
+h1,h2,h3,p{margin:0}
+h2{font-size:32px;line-height:1.1;font-weight:400;text-wrap:balance}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--n);color:var(--p);font-size:13px;display:flex;gap:var(--u) calc(2*var(--u));flex-wrap:wrap;align-items:center;justify-content:space-between}
+.notice button{font:13px var(--f);background:var(--p);color:var(--n);border:0;padding:4px var(--u);cursor:pointer;min-height:32px}
+/* tickers */
+.tick{overflow:hidden;white-space:nowrap;background:var(--o);color:var(--n);border-block:3px solid var(--n);padding:4px 0}
+.tick span{display:inline-block;animation:run 40s linear infinite}
+.tick.r span{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+body.still .tick span{animation-play-state:paused}
+/* the pass */
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-bottom:3px solid var(--n)}
+.main{padding:calc(3*var(--u)) calc(3*var(--u)) calc(4*var(--u));display:grid;gap:calc(2*var(--u))}
+.lbl{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:var(--xl);line-height:1.02;font-weight:400;text-wrap:balance}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:calc(2*var(--u));border-block:2px dashed var(--n);padding:calc(2*var(--u)) 0}
+.rows b{display:block;font-size:22px;font-weight:400;line-height:1.2}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+.call{display:inline-flex;align-items:center;min-height:56px;padding:0 calc(3*var(--u));background:var(--o);color:var(--n);border:3px solid var(--n);font-size:22px;text-decoration:none}
+.stub{position:relative;border-left:3px dashed var(--n);padding:calc(3*var(--u));display:grid;justify-items:center;align-content:start;gap:calc(2*var(--u));background:var(--n);color:var(--p)}
+.stub::before,.stub::after{content:'';position:absolute;left:-14px;width:24px;height:24px;border-radius:50%;background:var(--p)}
+.stub::before{top:-12px}.stub::after{bottom:-12px}
+/* dial */
+.dial{position:relative;width:224px;height:224px;border-radius:50%;border:3px solid var(--o);background:repeating-conic-gradient(var(--o) 0 1deg,transparent 1deg 12deg) center/100% 100%;-webkit-mask:radial-gradient(circle,#000 0 100%)}
+.dial::before{content:'';position:absolute;inset:16px;border-radius:50%;background:var(--n)}
+.dial a{position:absolute;left:50%;top:50%;width:72px;margin:-14px 0 0 -36px;text-align:center;font-size:13px;letter-spacing:.08em;text-decoration:none;color:var(--p);transform:rotate(var(--a)) translateY(-78px) rotate(calc(-1*var(--a)));padding:4px 0}
+.dial a[aria-current]{color:var(--n);background:var(--o)}
+.needle{position:absolute;left:50%;top:50%;width:4px;height:44px;margin-left:-2px;background:var(--o);transform-origin:50% 0;transform:rotate(calc(var(--t) + 180deg));transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.knob{position:absolute;inset:88px;border-radius:50%;background:var(--o)}
+.turn{display:flex;gap:var(--u)}
+.turn button{font:16px var(--f);min-height:44px;padding:0 calc(2*var(--u));background:transparent;color:var(--p);border:2px solid var(--o);cursor:pointer}
+/* quiz */
+.quiz{padding:calc(5*var(--u)) calc(3*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:calc(3*var(--u))}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:calc(2*var(--u))}
+fieldset{margin:0;border:2px solid var(--n);padding:calc(2*var(--u));display:grid;gap:var(--u)}
+legend{font-size:22px;padding:0 var(--u)}
+label{display:flex;gap:var(--u);align-items:baseline;cursor:pointer}
+input{accent-color:var(--o);width:18px;height:18px;flex:none}
+.res{grid-column:1/-1;padding:calc(2*var(--u));background:var(--o);font-size:22px;border:3px solid var(--n)}
+/* the route: columns read top to bottom, right to left; the line runs off both edges */
+.route{width:100%;height:480px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;overflow-x:auto;overflow-y:hidden;background:var(--n);color:var(--n);scrollbar-color:var(--o) var(--n)}
+.stop{flex:none;position:relative;display:flex;padding:calc(3*var(--u)) var(--u);background:linear-gradient(var(--o),var(--o)) 0 50%/100% 6px no-repeat}
+.stop:nth-child(even){justify-content:flex-end}
+.stop::after{content:'';position:absolute;top:calc(50% - 11px);left:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:var(--p);border:5px solid var(--o)}
+.cpn{inline-size:calc(50% - 32px);padding:calc(2*var(--u));background:var(--p);border-inline:3px dashed var(--n);display:flex;flex-direction:column;gap:var(--u);-webkit-mask:radial-gradient(circle 10px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 10px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 10px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 10px at 100% 100%,#0000 98%,#000) bottom right;-webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;mask:radial-gradient(circle 10px at 0 0,#0000 98%,#000) top left/51% 51% no-repeat,radial-gradient(circle 10px at 100% 0,#0000 98%,#000) top right/51% 51% no-repeat,radial-gradient(circle 10px at 0 100%,#0000 98%,#000) bottom left/51% 51% no-repeat,radial-gradient(circle 10px at 100% 100%,#0000 98%,#000) bottom right/51% 51% no-repeat}
+.cpn h3{font-size:22px;font-weight:400;line-height:1.2}
+.cpn .lbl{border-block-start:2px dashed var(--n);padding-block-start:var(--u)}
+.cpn:target,.cpn.hit{background:var(--o)}
+.lead{inline-size:calc(50% - 32px);color:var(--p);padding:calc(2*var(--u)) 0;display:flex;flex-direction:column;gap:var(--u)}
+/* slot */
+.slot{padding:calc(5*var(--u)) calc(3*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(3*var(--u));align-items:center}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u);padding:calc(2*var(--u));background:var(--n);border:3px solid var(--o)}
+.reel{height:64px;overflow:hidden;background:var(--p);border:2px solid var(--o)}
+.reel ul{margin:0;padding:0;list-style:none}
+.reel li{height:64px;display:grid;place-items:center;font-size:22px}
+.pull{font:22px var(--f);min-height:56px;padding:0 calc(3*var(--u));background:var(--o);color:var(--n);border:3px solid var(--n);cursor:pointer}
+.landed{font-size:22px;min-height:66px}
+/* baggage claim */
+.claim{padding:calc(5*var(--u)) calc(3*var(--u));display:grid;gap:calc(2*var(--u));border-top:3px solid var(--n)}
+canvas{display:block;width:100%;aspect-ratio:3/1;min-height:260px;border:3px solid var(--n);touch-action:pan-y;cursor:pointer}
+footer{padding:calc(4*var(--u)) calc(3*var(--u));background:var(--n);color:var(--p);display:grid;gap:calc(2*var(--u))}
+footer .call{width:max-content}
+small{font-size:13px}
+@media (max-width:760px){
+ .pass{grid-template-columns:minmax(0,1fr)}
+ .stub{border-left:0;border-top:3px dashed var(--n)}
+ .stub::before,.stub::after{top:-14px;left:-12px;bottom:auto}.stub::after{left:auto;right:-12px}
+ .quiz,.slot{grid-template-columns:minmax(0,1fr);padding-inline:calc(2*var(--u))}
+ .main,.claim,footer{padding-inline:calc(2*var(--u))}
+ .route{height:440px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick span{animation:none}.needle{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice"><span>Free preview made for Central City Comics Collectibles and More. Not live yet — services and pictures are placeholders until you confirm them.</span><button type="button" id="still" aria-pressed="false">Pause tickers</button></p>
+<div class="tick" aria-hidden="true"><span>NOW BOARDING · CENTRAL CITY COMICS · 2600 CENTRAL AVE G · CHARLOTTE NC · CALL (704) 891-5160 · NOW BOARDING · CENTRAL CITY COMICS · 2600 CENTRAL AVE G · CHARLOTTE NC · CALL (704) 891-5160 · </span></div>
+
+<header class="pass" id="top">
+ <div class="main">
+  <p class="lbl">Boarding pass · Flight CCC 2600 · Passenger: you</p>
+  <h1>Central City Comics Collectibles and More</h1>
+  <div class="rows">
+   <p><span class="lbl">Class</span><b>Comic book store</b></p>
+   <p><span class="lbl">Destination</span><b>Charlotte, NC</b></p>
+   <p><span class="lbl">Gate</span><b>2600 Central Ave G, Charlotte, NC 28205</b></p>
+  </div>
+  <div class="acts">
+   <a class="call" href="tel:+17048915160">Call (704) 891-5160</a>
+   <a href="https://www.google.com/maps/search/?api=1&query=Central%20City%20Comics%20Collectibles%20and%20More%202600%20Central%20Ave%20G%2C%20Charlotte%2C%20NC%2028205" target="_blank" rel="noopener">Get directions</a>
+   <a href="https://www.facebook.com/101210822932734" target="_blank" rel="noopener">Facebook</a>
+  </div>
+ </div>
+ <nav class="stub" aria-label="Sections">
+  <p class="lbl">Turn the dial to pick a section</p>
+  <div class="dial" id="dial" style="--t:0deg">
+   <a href="#quiz" style="--a:0deg">QUIZ</a><a href="#gates" style="--a:72deg">GATES</a><a href="#plans" style="--a:144deg">PLANS</a><a href="#claim" style="--a:216deg">CLAIM</a><a href="#visit" style="--a:288deg">VISIT</a>
+   <span class="knob" aria-hidden="true"></span><span class="needle" aria-hidden="true"></span>
+  </div>
+  <div class="turn"><button type="button" data-d="-1" aria-label="Turn the dial left">◀ Turn</button><button type="button" data-d="1" aria-label="Turn the dial right">Turn ▶</button></div>
+ </nav>
+</header>
+
+<section class="quiz" id="quiz" aria-labelledby="q-h">
+ <div><p class="lbl">Before boarding</p><h2 id="q-h">Three questions pick your gate.</h2><p>Already answered for you; change any answer and your gate changes.</p></div>
+ <form class="qs" id="q">
+  <fieldset><legend>Seat?</legend>
+   <label><input type="radio" name="a" value="A" checked> Aisle — first off for the new stuff</label>
+   <label><input type="radio" name="a" value="B"> Window — I like to look back</label>
+   <label><input type="radio" name="a" value="C"> Exit row — room for big things</label></fieldset>
+  <fieldset><legend>Carry-on?</legend>
+   <label><input type="radio" name="b" value="A" checked> Nothing yet</label>
+   <label><input type="radio" name="b" value="D"> A long box of my own</label>
+   <label><input type="radio" name="b" value="C"> A shelf that needs filling</label></fieldset>
+  <fieldset><legend>In-flight reading?</legend>
+   <label><input type="radio" name="c" value="A" checked> This week’s issue</label>
+   <label><input type="radio" name="c" value="B"> Something older than me</label>
+   <label><input type="radio" name="c" value="E"> A whole series in one book</label></fieldset>
+  <p class="res" aria-live="polite">Your gate: <a id="gate" href="#gate-a">A · New comics</a></p>
+ </form>
+</section>
+
+<div class="tick r" aria-hidden="true"><span>GATES OPEN RIGHT TO LEFT · READ EACH COLUMN TOP TO BOTTOM · GATES OPEN RIGHT TO LEFT · READ EACH COLUMN TOP TO BOTTOM · GATES OPEN RIGHT TO LEFT · READ EACH COLUMN TOP TO BOTTOM · </span></div>
+<div class="route" id="gates" role="region" aria-label="Gates, read in columns from right to left" tabindex="0">
+ <div class="stop"><div class="lead"><p class="lbl">Departure</p><h2>The route</h2><p>Read down each column, then move left. Scroll sideways ←</p></div></div>
+ <div class="stop"><div class="lead"><p class="lbl">Notice</p><p>Sample services — the owner confirms the real list.</p></div></div>
+ <div class="stop"><div class="cpn" id="gate-a"><p class="lbl">Gate A · admit one</p><h3>New comics</h3><p>New issues, and a pull list that holds your series.</p><p class="lbl">Call for price</p></div></div>
+ <div class="stop"><div class="cpn" id="gate-b"><p class="lbl">Gate B · admit one</p><h3>Back issues</h3><p>Long boxes to dig through, by title and number.</p><p class="lbl">Call for price</p></div></div>
+ <div class="stop"><div class="cpn" id="gate-c"><p class="lbl">Gate C · admit one</p><h3>Collectibles</h3><p>Figures, cards and more, on the shelf to look over.</p><p class="lbl">Call for price</p></div></div>
+ <div class="stop"><div class="cpn" id="gate-d"><p class="lbl">Gate D · admit one</p><h3>Bring a collection</h3><p>Got a box at home? Bring it in and talk it over.</p><p class="lbl">Ask for a quote</p></div></div>
+ <div class="stop"><div class="cpn" id="gate-e"><p class="lbl">Gate E · admit one</p><h3>Graphic novels</h3><p>Whole runs collected in one book.</p><p class="lbl">Call for price</p></div></div>
+ <div class="stop"><div class="lead"><p class="lbl">Arrival</p><h2>2600 Central Ave G</h2><p>Charlotte, NC 28205</p></div></div>
+ <div class="stop"><div class="lead"><p class="lbl">The line runs on ←</p><p>Your next stop: the counter.</p></div></div>
+</div>
+
+<section class="slot" id="plans" aria-labelledby="s-h">
+ <div><p class="lbl">Seat assignment</p><h2 id="s-h">Pull the lever. It lands on a plan.</h2><p>Sample plans — the owner confirms the real ones. No prices are set yet, so every plan is call for price.</p></div>
+ <div style="display:grid;gap:calc(2*var(--u))">
+  <div class="reels" aria-hidden="true"><div class="reel"><ul></ul></div><div class="reel"><ul></ul></div><div class="reel"><ul></ul></div></div>
+  <button type="button" class="pull" id="pull">Pull the lever</button>
+  <p class="landed" id="landed" aria-live="polite">Landed: POW · POW · POW — Pull list: your series held for you. Call for price.</p>
+ </div>
+</section>
+
+<div class="tick" aria-hidden="true"><span>BAGGAGE CLAIM · KNOCK THE COLLECTIBLES AROUND · BAGGAGE CLAIM · KNOCK THE COLLECTIBLES AROUND · BAGGAGE CLAIM · KNOCK THE COLLECTIBLES AROUND · BAGGAGE CLAIM · KNOCK THE COLLECTIBLES AROUND · </span></div>
+<section class="claim" id="claim" aria-labelledby="c-h">
+ <p class="lbl">Baggage claim</p><h2 id="c-h">Pins and bursts, loose on the belt.</h2>
+ <p>Move through them to knock them around, or press Shove. A drawing, not stock.</p>
+ <canvas id="belt" role="img" aria-label="A drawing of collectible pin buttons and starbursts that tumble under gravity; the cursor or a finger knocks them around."></canvas>
+ <p><button type="button" class="pull" id="shove">Shove</button></p>
+</section>
+
+<footer id="visit">
+ <p class="lbl">Final destination</p>
+ <h2>Central City Comics Collectibles and More</h2>
+ <p>Comic book store · 2600 Central Ave G, Charlotte, NC 28205</p>
+ <a class="call" href="tel:+17048915160">Call (704) 891-5160</a>
+ <p><a href="https://www.google.com/maps/search/?api=1&query=Central%20City%20Comics%20Collectibles%20and%20More%202600%20Central%20Ave%20G%2C%20Charlotte%2C%20NC%2028205" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/101210822932734" target="_blank" rel="noopener">Facebook</a> · <a href="#top">Back to the pass</a></p>
+ <small>Special Elite · fallback Courier. Drawings, not photos.</small>
+</footer>
+<div class="tick r" aria-hidden="true"><span>THANK YOU FOR FLYING CENTRAL CITY COMICS · CHARLOTTE NC · THANK YOU FOR FLYING CENTRAL CITY COMICS · CHARLOTTE NC · THANK YOU FOR FLYING CENTRAL CITY COMICS · CHARLOTTE NC · </span></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// tickers pause
+{ const b = document.getElementById('still');
+  b.addEventListener('click', () => b.setAttribute('aria-pressed', document.body.classList.toggle('still'))); }
+// dial: turning points the needle at a section link
+{ const dial = document.getElementById('dial'), links = [...dial.querySelectorAll('a')];
+  let i = 0;
+  const point = (k, focus) => { i = (k + links.length) % links.length; dial.style.setProperty('--t', i * 72 + 'deg');
+    links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); if (focus) links[i].focus(); };
+  links.forEach((a, j) => { a.addEventListener('focus', () => point(j)); a.addEventListener('mouseenter', () => point(j)); });
+  document.querySelector('.turn').addEventListener('click', e => { const b = e.target.closest('button'); if (b) point(i + +b.dataset.d, true); });
+  dial.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d) { e.preventDefault(); point(i + d, true); } });
+  point(0); }
+// quiz: each answer votes for a gate; the most votes wins, ties go to the earlier gate
+{ const GATES = {A: 'New comics', B: 'Back issues', C: 'Collectibles', D: 'Bring a collection', E: 'Graphic novels'};
+  const pick = votes => Object.keys(GATES).reduce((best, g) => votes.filter(v => v === g).length > votes.filter(v => v === best).length ? g : best, 'A');
+  console.assert(pick(['A', 'A', 'A']) === 'A' && pick(['B', 'D', 'B']) === 'B' && pick(['C', 'D', 'E']) === 'C' && pick(['B', 'C', 'C']) === 'C', 'quiz: gate scoring');
+  const f = document.getElementById('q'), out = document.getElementById('gate');
+  const show = () => { const g = pick([...new FormData(f).values()]); out.textContent = g + ' · ' + GATES[g]; out.href = '#gate-' + g.toLowerCase();
+    document.querySelectorAll('.cpn').forEach(c => c.classList.toggle('hit', c.id === 'gate-' + g.toLowerCase())); };
+  f.addEventListener('change', show); show(); }
+// slot: three reels always land on the same plan
+{ const SYM = ['POW', 'ZAP', 'BAM', 'WHAM'], PLAN = ['Pull list: your series held for you', 'Back-issue hunt: tell us what is missing', 'Collection look-over: bring a box in', 'Gift pick: tell us who it is for'];
+  const CYC = 6, reels = [...document.querySelectorAll('.reel ul')], out = document.getElementById('landed');
+  reels.forEach(ul => ul.innerHTML = Array.from({length: SYM.length * CYC}, (_, k) => `<li>${SYM[k % SYM.length]}</li>`).join(''));
+  const stopAt = k => (CYC - 1) * SYM.length + k; // a cell in the last cycle, so every spin runs forward
+  console.assert(SYM[stopAt(2) % SYM.length] === 'BAM' && stopAt(3) < SYM.length * CYC, 'slot: landing cell shows the chosen plan');
+  let k = 0;
+  const set = (ul, cell, t) => { ul.style.transition = t ? `transform ${t}s cubic-bezier(.2,.8,.3,1)` : 'none'; ul.style.transform = `translateY(${-cell * 64}px)`; };
+  document.getElementById('pull').addEventListener('click', () => {
+    const next = (k + 1 + Math.floor(Math.random() * (SYM.length - 1))) % SYM.length;
+    reels.forEach((ul, r) => { set(ul, k, 0); ul.offsetHeight; set(ul, stopAt(next), reduce ? 0 : 1.1 + r * .35); });
+    k = next; out.textContent = `Landed: ${SYM[k]} · ${SYM[k]} · ${SYM[k]} — ${PLAN[k]}. Call for price.`; });
+  reels.forEach(ul => set(ul, 0, 0)); }
+// baggage claim: phy-02 re-cut, fixed timestep, damping, stops at rest and off screen
+{ const cv = document.getElementById('belt'), ctx = cv.getContext('2d'), DT = 1 / 60, G = 1500;
+  const sep = (a, b, e) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d; if (o <= 0) return;
+    const nx = dx / d, ny = dy / d; a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+    const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (vn < 0) { const j = -(1 + e) * vn / 2, vt = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; a.w += vt / a.r * .3; b.w += vt / b.r * .3; } };
+  { const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0, w: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0, w: 0}; sep(a, b, .4);
+    console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0, 'claim: overlapping pieces separate and bounce apart'); }
+  let W = 0, H = 0, dpr = 1, bodies = [], quiet = 0, idle = 0, cur = null, lt = 0, raf = 0, last = 0, acc = 0, seen = false;
+  const fill = () => { const n = W < 500 ? 12 : 20; bodies = [];
+    for (let i = 0; i < n; i++) { const r = (W < 500 ? 17 : 24) + (i * 7 % 5) * 2.4; bodies.push({x: r + (i * 37 % 100) / 100 * (W - 2 * r), y: -i * 30 - r, r, vx: 0, vy: 0, a: i, w: 0, pin: i % 3 !== 0, px: 0, py: 0}); } };
+  const step = () => {
+    for (const b of bodies) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.w * DT; b.w *= .985; }
+    if (cur && cur.on) for (const b of bodies) { const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 26 + b.r;
+      if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny; b.x = cur.x + nx * R; b.y = cur.y + ny * R;
+        if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; b.w += (cur.vx * -ny + cur.vy * nx) / b.r * .4; } } }
+    for (let k = 0; k < 4; k++) { for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) sep(bodies[i], bodies[j], .3);
+      for (const b of bodies) { if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; b.w += (b.vx / b.r - b.w) * .2; }
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; } if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; } } }
+    let move = 0; for (const b of bodies) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; b.w *= .7; } }
+    quiet = move < .12 ? quiet + 1 : 0; if (++idle > 240) quiet = Math.max(quiet, 40); if (quiet >= 40) for (const b of bodies) b.vx = b.vy = b.w = 0; if (cur) cur.on = false; };
+  const shape = (r, k, inner) => { ctx.beginPath(); for (let i = 0; i < k * 2; i++) { const rr = i % 2 ? r * inner : r, t = i * Math.PI / k; ctx.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); } ctx.closePath(); };
+  const draw = () => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#FFF3E0'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(11,31,75,.12)'; ctx.lineWidth = 1; ctx.beginPath(); for (let x = 24; x < W; x += 24) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); } ctx.stroke();
+    for (const b of bodies) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.lineWidth = 3; ctx.strokeStyle = '#0B1F4B';
+      if (b.pin) { ctx.beginPath(); ctx.arc(0, 0, b.r - 1.5, 0, 7); ctx.fillStyle = '#0B1F4B'; ctx.fill(); ctx.strokeStyle = '#FF6B00'; ctx.beginPath(); ctx.arc(0, 0, b.r * .72, 0, 7); ctx.stroke(); shape(b.r * .42, 5, .45); ctx.fillStyle = '#FFF3E0'; ctx.fill(); }
+      else { shape(b.r, 9, .62); ctx.fillStyle = '#FF6B00'; ctx.fill(); ctx.stroke(); }
+      ctx.restore(); } };
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const settle = () => { quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fill(); settle(); };
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, c = v => Math.max(-2500, Math.min(2500, v));
+    cur = cur && lt ? {x, y, vx: c((x - cur.x) / dt), vy: c((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false}; lt = e.timeStamp; if (!reduce) { quiet = 0; idle = 0; wake(); } });
+  cv.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+  document.getElementById('shove').addEventListener('click', () => { for (const p of bodies) { p.vx += (Math.random() - .5) * 900; p.vy -= 300 + Math.random() * 500; p.w += (Math.random() - .5) * 20; } quiet = 0; idle = 0; reduce ? settle() : wake(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv); }
+</script>
+</body>
+</html>

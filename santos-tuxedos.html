@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santos Tuxedos · Men's clothing store · Newark, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Black on pale blue graph paper: paper ground, two weights of grid line, black ink. Nothing else. */
+:root{--paper:#E6F0F8;--grid:#B7CFE3;--ink:#0B0B0B;--u:8px;--ixw:44px;
+--mono:'Spline Sans Mono','SF Mono',Menlo,Consolas,ui-monospace,monospace;--s1:12px;--s2:15px;--s3:20px;--s4:28px;--s5:clamp(32px,9vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 var(--s2)/1.6 var(--mono);background-color:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(rgb(183 207 227/.45) 1px,transparent 1px),linear-gradient(90deg,rgb(183 207 227/.45) 1px,transparent 1px);
+background-size:40px 40px,40px 40px,8px 8px,8px 8px}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p{margin:0;text-wrap:pretty}
+.ix{position:fixed;z-index:2;left:0;top:0;bottom:0;width:var(--ixw);display:flex;flex-direction:column;justify-content:center;background:var(--paper);border-right:1px solid var(--ink);font-size:var(--s1)}
+.ix a{display:flex;align-items:center;min-height:40px;padding:0 var(--u);text-decoration:none}
+.ix a:hover{text-decoration:underline}
+.ix .l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.doc{margin-left:var(--ixw);padding:0 calc(var(--u)*2) calc(var(--u)*12)}
+.zoom{height:230svh}
+.frame{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--u)*2);padding:calc(var(--u)*2) 0}
+.notice{font-size:var(--s1);border-bottom:1px solid var(--ink);padding-bottom:var(--u)}
+.win{position:relative;overflow:hidden;border:1px solid var(--ink);display:grid;place-items:center}
+.win .pl{height:94%;aspect-ratio:3/4;border:0;transform-origin:50% 76%}
+.cap{display:grid;gap:var(--u)}
+.fig{font-size:var(--s1);font-variant-numeric:tabular-nums}
+h1{margin:0;font:600 var(--s5)/1 var(--mono);letter-spacing:-.04em;text-transform:uppercase}
+h2{margin:0;font:600 var(--s3)/1.3 var(--mono)}
+.what{font-size:var(--s2)}
+.call{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:var(--s3)}
+.pl{position:relative;aspect-ratio:1;isolation:isolate;mix-blend-mode:multiply;border:1px solid var(--ink)}
+.sh{position:absolute;inset:0;--s:6px;background:repeating-linear-gradient(var(--a),#fff 0,#888 calc(var(--s)/2),#fff var(--s)),radial-gradient(circle at 34% 30%,var(--t1),var(--t2));background-blend-mode:multiply;filter:contrast(22)}
+.entry{display:grid;gap:calc(var(--u)*2);padding-top:calc(var(--u)*8);max-width:980px}
+.no{display:flex;gap:var(--u);align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:4px;font-size:var(--s1);letter-spacing:.08em;text-transform:uppercase}
+.no b{font-size:var(--s4);letter-spacing:-.04em;font-weight:600}
+.plate{display:grid;gap:var(--u);align-content:start}
+.plate .pl{width:min(100%,300px)}
+.plate figcaption{font-size:var(--s1);max-width:36ch}
+figure{margin:0}
+.txt{display:grid;gap:calc(var(--u)*2);max-width:62ch}
+.dc::first-letter{float:left;font:600 var(--s5)/.8 var(--mono);margin:6px var(--u) 0 0;padding:6px 8px;border:1px solid var(--ink);background:var(--paper)}
+.band{margin-top:calc(var(--u)*8);padding:var(--u) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:var(--s1);letter-spacing:.08em;text-transform:uppercase}
+table{border-collapse:collapse;font-size:var(--s1);width:100%;max-width:62ch}
+td,th{text-align:left;vertical-align:top;padding:6px 0;border-bottom:1px solid var(--grid)}
+th{font-weight:400;padding-right:calc(var(--u)*2);width:45%}
+.letter{border-left:1px solid var(--ink);padding-left:calc(var(--u)*2)}
+.note{font-size:var(--s1)}
+canvas{display:block;width:100%;max-width:560px;aspect-ratio:16/10;min-height:240px;border:1px solid var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--u)}
+button{min-height:44px;padding:0 calc(var(--u)*2);border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:400 var(--s2) var(--mono);cursor:pointer}
+.out{font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*3)}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:860px){
+  :root{--ixw:184px}
+  .ix .l{position:static;width:auto;height:auto;clip-path:none;margin-left:1ch}
+  .doc{padding:0 calc(var(--u)*6) calc(var(--u)*16)}
+  .entry{grid-template-columns:300px minmax(0,1fr);column-gap:calc(var(--u)*6)}
+  .entry .no{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){.zoom{height:auto}.frame{position:static;height:auto}.win{height:60svh}}
+</style>
+</head>
+<body>
+<nav class="ix" aria-label="Index">
+  <a href="#e1">01<span class="l">Detail</span></a><a href="#e2">02<span class="l">Highlights</span></a><a href="#e3">03<span class="l">Rental</span></a><a href="#e4">04<span class="l">To own</span></a>
+  <a href="#e5">05<span class="l">Fittings</span></a><a href="#e6">06<span class="l">Rent or own</span></a><a href="#e7">07<span class="l">Address</span></a><a href="tel:+19733441301">☎<span class="l">Call</span></a>
+</nav>
+<div class="doc">
+  <section class="zoom" id="e1" aria-labelledby="h1">
+    <div class="frame">
+      <p class="notice">Free preview made for Santos Tuxedos. Not live yet — services and pictures are placeholders until you confirm them.</p>
+      <div class="win"><div class="pl" data-plate="jacket" role="img" aria-label="An engraved drawing of a tuxedo jacket: satin peak lapels, a bow tie, a pocket square and one covered button. The page opens close on the button and lapel and zooms out as you scroll."></div></div>
+      <div class="cap">
+        <p class="fig">Fig. 1 — <span class="zt">Detail: the peak lapel meets one covered button.</span> Drawn for this preview, not photographed.</p>
+        <h1 id="h1">Santos Tuxedos</h1>
+        <p class="what">Men's clothing store · Newark, New Jersey · 194 Ferry St</p>
+        <p><a class="call" href="tel:+19733441301">Call (973) 344-1301</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="e2" aria-labelledby="h2">
+    <p class="no"><b>02</b> Highlights of the year</p>
+    <figure class="plate"><div class="pl" data-plate="cuff" role="img" aria-label="An engraved cufflink."></div><figcaption>Plate 2. A cufflink, face and bar. Drawn for this preview.</figcaption></figure>
+    <div class="txt">
+      <h2 id="h2">Report to customers, preview edition</h2>
+      <p class="dc">This is the first report of Santos Tuxedos on the web. It was prepared on <span class="today">2 December 2026</span> for a men's clothing store at 194 Ferry St, Newark. The figures in the table are the only ones on file; everything else in this catalogue waits for the owner's word.</p>
+      <table><tbody>
+        <tr><th>Report date</th><td class="today">2 December 2026</td></tr>
+        <tr><th>Principal place of business</th><td>194 Ferry St, Newark, NJ 07105</td></tr>
+        <tr><th>Telephone</th><td><a href="tel:+19733441301">(973) 344-1301</a></td></tr>
+        <tr><th>Entries in this catalogue</th><td>7</td></tr>
+      </tbody></table>
+      <div class="letter"><p><b>Letter to customers.</b> [The owner's words go here.]</p><p>— The owner</p></div>
+      <p class="note">Placeholder: the owner adds their own words to this letter.</p>
+    </div>
+  </section>
+
+  <p class="band">Nos. 03–05 · Sample services — the owner confirms the real list</p>
+  <section class="entry" id="e3" aria-labelledby="h3">
+    <p class="no"><b>03</b> Rental</p>
+    <figure class="plate"><div class="pl" data-plate="bow" role="img" aria-label="An engraved bow tie."></div><figcaption>Plate 3. A bow tie, satin. Drawn for this preview.</figcaption></figure>
+    <div class="txt"><h2 id="h3">Tuxedo rental</h2><p class="dc">A tuxedo for one evening: a wedding, a prom, a quinceañera, a gala. Jacket, trousers, shirt and tie, fitted before the date. Price: call for price.</p></div>
+  </section>
+  <section class="entry" id="e4" aria-labelledby="h4">
+    <p class="no"><b>04</b> To own</p>
+    <figure class="plate"><div class="pl" data-plate="vest" role="img" aria-label="An engraved waistcoat."></div><figcaption>Plate 4. A waistcoat, three buttons. Drawn for this preview.</figcaption></figure>
+    <div class="txt"><h2 id="h4">Suits and tuxedos to buy</h2><p class="dc">For the man who wears one often enough that renting stops making sense; No. 06 weighs the two. Price: call for price.</p></div>
+  </section>
+  <section class="entry" id="e5" aria-labelledby="h5">
+    <p class="no"><b>05</b> Fittings</p>
+    <figure class="plate"><div class="pl" data-plate="spool" role="img" aria-label="An engraved spool of thread."></div><figcaption>Plate 5. A spool of thread. Drawn for this preview.</figcaption></figure>
+    <div class="txt"><h2 id="h5">Fittings and alterations</h2><p class="dc">Sleeves, hems and waists taken in or let out, so the jacket in Fig. 1 sits as it should. Price: call for price.</p></div>
+  </section>
+
+  <section class="entry" id="e6" aria-labelledby="h6">
+    <p class="no"><b>06</b> Outlook</p>
+    <figure class="plate"><canvas role="img" aria-label="A balance scale."></canvas><figcaption>Fig. 6. Rent against own. Sample prices — not real.</figcaption></figure>
+    <div class="txt">
+      <h2 id="h6">Rent or own</h2>
+      <p class="dc out" aria-live="polite"></p>
+      <div class="ctl"><button type="button" data-d="-1">One occasion fewer</button><button type="button" data-d="1">One occasion more</button></div>
+      <p class="note">Sample prices — not real. Real prices: call (973) 344-1301.</p>
+    </div>
+  </section>
+
+  <section class="entry" id="e7" aria-labelledby="h7">
+    <p class="no"><b>07</b> Principal place of business</p>
+    <figure class="plate"><div class="pl" data-plate="tag" role="img" aria-label="An engraved shop tag."></div><figcaption>Plate 7. A shop tag. Drawn for this preview.</figcaption></figure>
+    <div class="txt">
+      <h2 id="h7">194 Ferry St, Newark, NJ 07105</h2>
+      <p class="dc">Santos Tuxedos, men's clothing store. Call ahead to book a fitting or ask about hours.</p>
+      <p class="links"><a href="tel:+19733441301">Call (973) 344-1301</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Santos%20Tuxedos%20194%20Ferry%20St%2C%20Newark%2C%20NJ%2007105" target="_blank" rel="noopener">Get directions</a><a href="https://www.facebook.com/1576711612540490" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </section>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.today').forEach(s => { s.textContent = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date()); });
+// Engraved plates (re-cut from tex-07): each shape is its tone in greys under soft lines, thresholded hard, so darker tone draws thicker line.
+const SH = { // [clip-path, hatch angle, light tone, dark tone]
+  jacket: [['polygon(38% 0,62% 0,58% 60%,50% 74%,42% 60%)', 90, '#FAFAFA', '#D0D0D0'],
+    ['polygon(0 5%,38% 0,42% 60%,50% 74%,50% 100%,0 100%)', 35, '#B8B8B8', '#4A4A4A'], ['polygon(100% 5%,62% 0,58% 60%,50% 74%,50% 100%,100% 100%)', 145, '#B8B8B8', '#4A4A4A'],
+    ['polygon(38% 0,34% 14%,15% 17%,24% 30%,49% 74%,42% 58%)', 145, '#8C8C8C', '#1A1A1A'], ['polygon(62% 0,66% 14%,85% 17%,76% 30%,51% 74%,58% 58%)', 35, '#8C8C8C', '#1A1A1A'],
+    ['polygon(39% 5%,50% 9%,61% 5%,61% 17%,50% 13%,39% 17%)', 0, '#666', '#111'], ['circle(3.2% at 50% 76%)', 90, '#5A5A5A', '#000'],
+    ['polygon(66% 40%,70% 35%,74% 38%,78% 35%,80% 41%,66% 41%)', 90, '#FCFCFC', '#C8C8C8'], ['polygon(64% 41%,83% 41%,83% 43%,64% 43%)', 0, '#555', '#111']],
+  cuff: [['circle(32% at 40% 50%)', 35, '#C8C8C8', '#3A3A3A'], ['circle(20% at 40% 50%)', 125, '#F6F6F6', '#9A9A9A'], ['polygon(66% 46%,90% 46%,90% 54%,66% 54%)', 0, '#9A9A9A', '#2A2A2A'], ['circle(9% at 88% 50%)', 90, '#BBB', '#333']],
+  bow: [['polygon(6% 28%,46% 44%,46% 56%,6% 72%,12% 50%)', 35, '#A8A8A8', '#1E1E1E'], ['polygon(94% 28%,54% 44%,54% 56%,94% 72%,88% 50%)', 145, '#A8A8A8', '#1E1E1E'], ['inset(40% 43% 40% 43% round 4px)', 90, '#777', '#111']],
+  vest: [['polygon(14% 8%,36% 4%,50% 46%,50% 96%,22% 92%,12% 60%)', 35, '#C4C4C4', '#444'], ['polygon(86% 8%,64% 4%,50% 46%,50% 96%,78% 92%,88% 60%)', 145, '#C4C4C4', '#444'],
+    ['circle(2.6% at 50% 56%)', 0, '#555', '#000'], ['circle(2.6% at 50% 68%)', 0, '#555', '#000'], ['circle(2.6% at 50% 80%)', 0, '#555', '#000']],
+  spool: [['inset(12% 20% 80% 20% round 3px)', 90, '#BDBDBD', '#3A3A3A'], ['inset(20% 30% 20% 30%)', 0, '#D6D6D6', '#2B2B2B'], ['inset(80% 20% 12% 20% round 3px)', 90, '#BDBDBD', '#3A3A3A']],
+  tag: [['polygon(32% 8%,68% 8%,80% 24%,80% 92%,20% 92%,20% 24%)', 35, '#E8E8E8', '#7A7A7A'], ['circle(5% at 50% 22%)', 0, '#FFF', '#FFF']]};
+document.querySelectorAll('[data-plate]').forEach(el => { el.innerHTML = SH[el.dataset.plate].map(([c, a, t1, t2]) => `<i class="sh" style="clip-path:${c};--a:${a}deg;--t1:${t1};--t2:${t2}"></i>`).join(''); });
+console.assert([...document.querySelectorAll('[data-plate]')].every(el => el.children.length > 0), 'plates: every plate has its shapes');
+// Zoom out to read: the page opens at 5× on the button and lapel; scrolling the first entry pulls back to the whole jacket.
+{
+  const track = document.getElementById('e1'), pl = track.querySelector('.pl'), zt = track.querySelector('.zt'), K = 5;
+  const scaleAt = p => Math.pow(K, 1 - Math.min(1, Math.max(0, p)));
+  console.assert(scaleAt(0) === 5 && scaleAt(1) === 1 && scaleAt(.5) > 2 && scaleAt(.5) < 2.5, 'zoom: 5× at the top, 1× at the end');
+  let q = 0;
+  const set = () => { q = 0; const r = track.getBoundingClientRect(), span = r.height - innerHeight, s = scaleAt(span > 0 ? -r.top / span : 1);
+    pl.style.transform = `scale(${s})`; zt.textContent = s > 1.05 ? `Detail at ${s.toFixed(1)}×: the peak lapel meets one covered button.` : 'The whole jacket, at 1×: satin peak lapels, bow tie, pocket square.'; };
+  if (reduce) { pl.style.transform = 'none'; zt.textContent = 'The whole jacket: satin peak lapels, bow tie, pocket square, one covered button.'; }
+  else { addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(set); }, {passive: true}); addEventListener('resize', set); set(); }
+}
+// The balance (re-cut from phy-11): the rent pan takes a sample price per occasion, the own pan a sample price once; the dearer pan sinks.
+{
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d'), out = document.querySelector('#e6 .out');
+  const DT = 1 / 60, RENT = 150, OWN = 450, K = 38, C = 4.6, G = 1600, INK = '#0B0B0B', PAPER = '#E6F0F8', FONT = "'Spline Sans Mono', Menlo, monospace";
+  const target = (L, R) => .3 * Math.tanh((R - L) / 300); // positive: the right (own) pan hangs lower
+  const even = Math.ceil(OWN / RENT);
+  { console.assert(target(600, 450) < 0 && target(300, 450) > 0 && target(450, 450) === 0 && even === 3, 'balance: the dearer pan goes down; level at 3 occasions');
+    let t = 0, w = 0; for (let i = 0; i < 150; i++) { w += (K * (.2 - t) - C * w) * DT; t += w * DT; } console.assert(Math.abs(t - .2) < .002 && Math.abs(w) < .01, 'balance: the beam settles in under three seconds'); }
+  let W = 0, H = 0, dpr = 1, n = 2, landed = 2, drop = null, th = target(2 * RENT, OWN), om = 0;
+  const say = () => {
+    const L = landed * RENT, diff = Math.abs(OWN - L), verdict = L < OWN ? `renting costs $${diff} less than owning` : L === OWN ? 'renting and owning cost the same' : `owning costs $${diff} less than renting`;
+    out.textContent = `At a sample rental price of $${RENT} an occasion and a sample purchase price of $${OWN}, ${landed} ${landed === 1 ? 'occasion' : 'occasions'} rented come to $${L}, so ${verdict}. The two are level at ${even} occasions; past that, the suit in No. 04 pays for itself.`;
+    cv.setAttribute('aria-label', `A balance scale: the rent pan holds $${L} in $${RENT} blocks, the own pan holds $${OWN}; ${verdict}.`);
+  };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const px = W / 2, py = H * .2, B = Math.min(W * .36, 220), hang = H * .4, PW = Math.min(120, W * .3), per = 2, bw = Math.min(44, PW / per - 4), bh = 16;
+    const ends = [[px - Math.cos(th) * B, py - Math.sin(th) * B], [px + Math.cos(th) * B, py + Math.sin(th) * B]];
+    ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineCap = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, H - 14); ctx.moveTo(px - 44, H - 14); ctx.lineTo(px + 44, H - 14); ctx.stroke();
+    ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(...ends[0]); ctx.lineTo(...ends[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, py - 4); ctx.lineTo(px - 8, py + 11); ctx.lineTo(px + 8, py + 11); ctx.closePath(); ctx.fill();
+    ends.forEach(([ex, ey], side) => {
+      const y = ey + hang;
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - PW / 2, y); ctx.moveTo(ex, ey); ctx.lineTo(ex + PW / 2, y); ctx.stroke();
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex - PW / 2, y); ctx.quadraticCurveTo(ex, y + 7, ex + PW / 2, y); ctx.stroke();
+      ctx.font = `400 12px ${FONT}`; ctx.fillStyle = INK; ctx.fillText(side ? 'OWN' : 'RENT', ex, y + 20);
+      if (side) { const w = Math.min(PW - 8, 80); ctx.fillRect(ex - w / 2, y - 34, w, 32); ctx.fillStyle = PAPER; ctx.font = `600 13px ${FONT}`; ctx.fillText(`$${OWN}`, ex, y - 18); return; }
+      const block = (k, lift) => { const row = k / per | 0, col = k % per, bx = ex - (per * (bw + 4) - 4) / 2 + col * (bw + 4), by = y - 2 - (row + 1) * (bh + 2) - lift;
+        ctx.fillStyle = INK; ctx.fillRect(bx, by, bw, bh); ctx.fillStyle = PAPER; ctx.font = `600 10px ${FONT}`; ctx.fillText(`$${RENT}`, bx + bw / 2, by + bh / 2 + 1); };
+      for (let k = 0; k < landed; k++) block(k, 0);
+      if (drop) block(n - 1, drop.h);
+    });
+  };
+  const step = () => { if (drop) { drop.v += G * DT; drop.h -= drop.v * DT; if (drop.h <= 0) { drop = null; landed = n; om -= .9; say(); } } om += (K * (target(landed * RENT, OWN) - th) - C * om) * DT; th += om * DT; };
+  const still = () => !drop && Math.abs(om) < .0005 && Math.abs(th - target(landed * RENT, OWN)) < .0005;
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } if (still()) { th = target(landed * RENT, OWN); om = 0; } draw(); if (!still() && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  document.querySelector('#e6 .ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (+b.dataset.d > 0) { if (n >= 8) return; if (drop) { landed = n; say(); } n++; drop = {h: H * .35, v: 0}; }
+    else { if (n <= 1) return; drop = null; n--; landed = n; om += .5; say(); }
+    if (reduce) { drop = null; landed = n; th = target(landed * RENT, OWN); om = 0; say(); return draw(); } // reduced motion: the block lands and the beam tips in one step
+    wake();
+  });
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); };
+  say();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+  document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>

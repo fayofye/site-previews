@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Haven Nutrition · Smoothie &amp; juice bar in Atlanta, GA</title>
+<meta name="description" content="New Haven Nutrition, a smoothie and juice bar at 4166 Buford Hwy NE, Atlanta, GA 30345. Call (404) 287-9372.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Red, green and blue are the berries, the greens and the blueberries; the blender mixes them. Cards stack sideways like a deck. */
+:root{--r:#FF0000;--g:#00FF00;--b:#0000FF;--k:#000;--w:#FFF;--u:8px;--edge:14px;
+  --comic:'Comic Neue','Comic Sans MS','Chalkboard SE',cursive;--times:'Times New Roman',Times,serif}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-rows:auto auto minmax(480px,1fr);background:var(--w);color:var(--k);font:17px/1.45 var(--times)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);font:italic 13px/1.4 var(--times);border-bottom:3px solid var(--k)}
+/* command line */
+.cli{display:flex;flex-wrap:wrap;align-items:center;gap:4px calc(var(--u)*2);padding:var(--u) calc(var(--u)*2);background:var(--k);color:var(--g);font:700 17px/1.3 var(--comic)}
+.cli form{display:flex;align-items:center;gap:var(--u);flex:1 1 260px}
+.cli input{flex:1;min-width:0;min-height:40px;padding:0 var(--u);font:inherit;color:var(--g);background:var(--k);border:0;border-bottom:2px solid var(--g);caret-color:var(--g)}
+.cli button{min-height:40px;padding:0 calc(var(--u)*1.5);font:inherit;color:var(--k);background:var(--g);border:0;cursor:pointer}
+.cli ul{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*2);margin:0;padding:0;list-style:none;font:700 13px/28px var(--comic)}
+.cli p{margin:0;width:100%;font:italic 13px var(--times);color:var(--w);min-height:1.4em}
+/* the deck: each card sticks a finger's width further in, so earlier cards pile up on the left */
+.deck{container-type:inline-size;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:var(--k) var(--w)}
+.rail{display:flex;width:max-content;height:100%}
+.card{--k2:0;position:sticky;left:calc(var(--k2) * var(--edge));flex:0 0 calc(100cqw - 4 * var(--edge));display:flex;flex-direction:column;gap:calc(var(--u)*2);padding:calc(var(--u)*3) calc(var(--u)*4);border-left:3px solid var(--k);overflow:hidden}
+.card h2{margin:0;font:700 40px/1 var(--comic);text-wrap:balance}
+.card .kick{margin:0;font:700 13px var(--comic);letter-spacing:.14em;text-transform:uppercase}
+/* card 1: the blender, seen from above */
+.c1{color:var(--w);background:radial-gradient(40% 50% at 70% 40%,var(--r),transparent),radial-gradient(40% 50% at 40% 70%,var(--b),transparent),var(--k);justify-content:flex-end}
+.c1 canvas{position:absolute;inset:0;width:100%;height:100%}
+.c1 .copy{position:relative;display:grid;gap:var(--u);max-width:640px;padding:calc(var(--u)*2);background:var(--k)}
+h1{margin:0;font:700 clamp(40px,7vw,72px)/.95 var(--comic);text-wrap:balance}
+.what{margin:0;font:italic 24px var(--times)}
+.call{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 calc(var(--u)*2);background:var(--g);color:var(--k);font:700 17px var(--comic);text-decoration:none}
+/* card 2: smoothie-scope in halftone (tex-01) */
+.c2{background:var(--w)}
+.scope{display:grid;gap:calc(var(--u)*2);margin:0;padding:0;list-style:none}
+.scope li{display:grid;grid-template-columns:96px 1fr;gap:calc(var(--u)*2);align-items:center}
+.scope p{margin:0;font:italic 17px/1.4 var(--times);max-width:44ch}
+.scope b{font:700 17px var(--comic);font-style:normal}
+.ht{position:relative;isolation:isolate;mix-blend-mode:multiply;width:96px;aspect-ratio:1}
+.ht i{position:absolute;inset:0;background:radial-gradient(closest-side,#888,#fff) 0 0/9px 9px,radial-gradient(circle closest-side at 50% 50%,#E0E0E0 0,#A0A0A0 55%,#6E6E6E 97%,#fff 98%);background-blend-mode:multiply;filter:contrast(24)}
+.ht::after{content:"";position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen}
+.ht.ring i{background:radial-gradient(closest-side,#888,#fff) 0 0/9px 9px,radial-gradient(circle closest-side,#fff 0 20%,#6E6E6E 22%,#D0D0D0 45%,#8A8A8A 92%,#fff 94%);background-blend-mode:multiply}
+/* card 3: ledger rows */
+.c3{background:var(--g)}
+.ledger{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger th{font:700 13px var(--comic);letter-spacing:.1em;text-align:left;border-bottom:3px double var(--k);padding:4px var(--u)}
+.ledger td{padding:var(--u);border-bottom:1px solid var(--k);vertical-align:top}
+.ledger td:first-child,.ledger th:first-child{width:4em;border-right:2px solid var(--r)}
+.ledger td:last-child,.ledger th:last-child{text-align:right;white-space:nowrap}
+.note{margin:0;font:italic 13px/1.4 var(--times)}
+/* card 4: blocks sized by price */
+.c4{background:var(--w)}
+.blocks{flex:1;display:flex;gap:4px;min-height:200px}
+.blocks div{flex:var(--p) 1 0;display:flex;flex-direction:column;justify-content:space-between;padding:var(--u);min-width:0;font:700 17px/1.2 var(--comic)}
+.blocks div:nth-child(1){background:var(--r)}
+.blocks div:nth-child(2){background:var(--g)}
+.blocks div:nth-child(3){background:var(--b);color:var(--w)}
+.blocks div:nth-child(4){background:var(--k);color:var(--w)}
+.blocks span{font:700 40px/1 var(--comic);font-variant-numeric:tabular-nums}
+.total{margin:0;font:700 24px var(--comic)}
+/* card 5: find us */
+.c5{background:var(--b);color:var(--w)}
+.big{margin:0;font:700 clamp(72px,14vw,160px)/.9 var(--comic);font-variant-numeric:tabular-nums}
+.addr{margin:0;font:italic 24px/1.3 var(--times)}
+.row{display:flex;flex-wrap:wrap;gap:var(--u)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 calc(var(--u)*2);font:700 17px var(--comic);text-decoration:none;background:var(--w);color:var(--k)}
+.btn.alt{background:var(--g)}
+@media (min-width:900px){.scope li{grid-template-columns:160px 1fr;gap:calc(var(--u)*4)}.ht{width:160px}.scope p,.scope b{font-size:24px}}
+@media (max-width:699px){
+  :root{--edge:10px}
+  .card{padding:calc(var(--u)*2)}
+  .card h2{font-size:24px}
+  .what{font-size:17px}
+  .scope li{grid-template-columns:72px 1fr}.ht{width:72px}
+  .blocks{flex-direction:column}
+  .blocks span{font-size:24px}
+}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for New Haven Nutrition. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<nav class="cli" aria-label="Go to a card">
+  <form id="go"><label for="cmd">$ go to</label><input id="cmd" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="find"><button type="submit">Enter</button></form>
+  <ul><li><a href="#c1">top</a></li><li><a href="#c2">scope</a></li><li><a href="#c3">ledger</a></li><li><a href="#c4">prices</a></li><li><a href="#c5">find</a></li><li><a href="tel:+14042879372">call</a></li></ul>
+  <p id="said" aria-live="polite">Type a card name and press Enter, or tap one.</p>
+</nav>
+
+<main class="deck" id="deck" tabindex="0" aria-label="Five cards in a sideways stack. Swipe, use the arrow keys, or the command line.">
+ <div class="rail">
+  <section class="card c1" id="c1" style="--k2:0" aria-labelledby="h-1">
+    <canvas id="liquid" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="kick">Today’s reading: thirsty</p>
+      <h1 id="h-1">New Haven Nutrition</h1>
+      <p class="what">Smoothie &amp; juice bar · Atlanta, GA</p>
+      <a class="call" href="tel:+14042879372">Call (404) 287-9372</a>
+    </div>
+  </section>
+
+  <section class="card c2" id="c2" style="--k2:1" aria-labelledby="h-2">
+    <p class="kick">Card 2 · Smoothie-scope</p>
+    <h2 id="h-2">What the stars blend for you</h2>
+    <ul class="scope">
+      <li><span class="ht" style="--ink:var(--r)" aria-hidden="true"><i></i></span><p><b>Aries, Leo, Sagittarius.</b> Your fire runs red this week. Something with berries in it will agree with you.</p></li>
+      <li><span class="ht ring" style="--ink:var(--g)" aria-hidden="true"><i></i></span><p><b>Taurus, Virgo, Capricorn.</b> Green is in your chart. Ground yourself in leaves and lime.</p></li>
+      <li><span class="ht" style="--ink:var(--b)" aria-hidden="true"><i></i></span><p><b>Air and water signs.</b> A blue period, the good kind. Let the blender decide.</p></li>
+    </ul>
+    <p class="note">A horoscope for fun. No drink on this page is a promise or a prescription.</p>
+  </section>
+
+  <section class="card c3" id="c3" style="--k2:2" aria-labelledby="h-3">
+    <p class="kick">Card 3 · Ledger</p>
+    <h2 id="h-3">The ledger</h2>
+    <p class="note"><b>Sample services — the owner confirms the real list.</b></p>
+    <table class="ledger">
+      <thead><tr><th>No.</th><th>Entry</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>001</td><td>Smoothies, blended to order</td><td>Call</td></tr>
+        <tr><td>002</td><td>Fresh juices</td><td>Call</td></tr>
+        <tr><td>003</td><td>Protein shakes</td><td>Call</td></tr>
+        <tr><td>004</td><td>Energy teas</td><td>Call</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card c4" id="c4" style="--k2:3" aria-labelledby="h-4">
+    <p class="kick">Card 4 · Prices</p>
+    <h2 id="h-4">Each block is as big as its price</h2>
+    <p class="note"><b>Sample prices — not real.</b> The owner sets the real ones.</p>
+    <div class="blocks">
+      <div style="--p:8" data-p="8">Smoothie<span>$8</span></div>
+      <div style="--p:7" data-p="7">Fresh juice<span>$7</span></div>
+      <div style="--p:9" data-p="9">Protein shake<span>$9</span></div>
+      <div style="--p:5" data-p="5">Energy tea<span>$5</span></div>
+    </div>
+    <p class="total">One of each: $<span class="count" data-to="29" aria-hidden="true">29</span><span class="sr">29</span> <span class="note">(sample)</span></p>
+  </section>
+
+  <section class="card c5" id="c5" style="--k2:4" aria-labelledby="h-5">
+    <p class="kick">Card 5 · Find us</p>
+    <h2 id="h-5">Your lucky number:</h2>
+    <p class="big"><span class="count" data-to="4166" aria-hidden="true">4166</span><span class="sr">4166</span></p>
+    <p class="addr">Buford Hwy NE, Atlanta, GA 30345</p>
+    <div class="row">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=New%20Haven%20Nutrition%204166%20Buford%20Hwy%20NE%2C%20Atlanta%2C%20GA%2030345" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn alt" href="tel:+14042879372">(404) 287-9372</a>
+      <a class="btn" href="https://www.facebook.com/190494754145470" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+ </div>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const deck = document.getElementById('deck'), cards = [...deck.querySelectorAll('.card')];
+// card k sits at its stuck spot when the deck has scrolled k × (card width − edge)
+const spot = k => k * (cards[0].offsetWidth - parseFloat(getComputedStyle(deck).getPropertyValue('--edge')));
+const go = k => deck.scrollTo({left: spot(k), behavior: reduce ? 'auto' : 'smooth'});
+console.assert(Math.abs(spot(cards.length - 1) - (deck.scrollWidth - deck.clientWidth)) < 2, 'deck: last card lands on its stuck spot');
+
+// command line: type where to go; the same places are listed as links
+const CMDS = {top: 0, home: 0, scope: 1, horoscope: 1, stars: 1, ledger: 2, menu: 2, services: 2, prices: 3, price: 3, find: 4, map: 4, address: 4, directions: 4};
+const said = document.getElementById('said');
+const run = s => {
+  const c = s.trim().toLowerCase().replace(/^(cd|go( to)?)\s+/, '');
+  if (c === 'call') { location.href = 'tel:+14042879372'; return 'Calling (404) 287-9372…'; }
+  if (c in CMDS) { go(CMDS[c]); return `Opened card ${CMDS[c] + 1}: ${c}.`; }
+  return `No card called “${c}”. Try: scope, ledger, prices, find, call.`;
+};
+console.assert(CMDS['find'] === 4 && run('nope').startsWith('No card'), 'cli: commands');
+// a mouse wheel moves the deck sideways until an end, then lets go (lay-01)
+deck.addEventListener('wheel', e => {
+  const max = deck.scrollWidth - deck.clientWidth;
+  if (Math.abs(e.deltaX) >= Math.abs(e.deltaY) || (e.deltaY > 0 ? deck.scrollLeft >= max - 1 : deck.scrollLeft <= 0)) return;
+  e.preventDefault(); deck.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+}, {passive: false});
+document.getElementById('go').addEventListener('submit', e => { e.preventDefault(); said.textContent = run(e.target.cmd.value); e.target.cmd.select(); });
+document.querySelector('.cli ul').addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a) { e.preventDefault(); go(cards.indexOf(document.querySelector(a.hash))); said.textContent = `Opened ${a.textContent}.`; }
+});
+
+// a number counting up when its card comes into view
+const ease = (to, p) => Math.round(to * (1 - Math.pow(1 - p, 3)));
+console.assert(ease(4166, 0) === 0 && ease(4166, 1) === 4166 && ease(29, 1) === 29, 'counter ends on its target');
+const sum = [...document.querySelectorAll('.blocks [data-p]')].reduce((s, e) => s + +e.dataset.p, 0);
+console.assert(sum === +document.querySelector('[data-to="29"]').dataset.to, 'sample prices add up');
+const count = el => {
+  const to = +el.dataset.to;
+  if (reduce) { el.textContent = to; return; }
+  const t0 = performance.now(), tick = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = ease(to, p); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); seen.unobserve(e.target); } }), {root: deck, threshold: 1});
+document.querySelectorAll('.count').forEach(el => seen.observe(el));
+
+// the liquid hero (elements/liquid-3d.html, Vortex in gel), re-inked in pure primaries
+const FRAG = `
+precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m;
+uniform vec3 c1; uniform vec3 c2; uniform vec3 c3;
+vec2 hs(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+  return mix(mix(dot(hs(i),f),dot(hs(i+vec2(1.,0.)),f-vec2(1.,0.)),u.x),mix(dot(hs(i+vec2(0.,1.)),f-vec2(0.,1.)),dot(hs(i+vec2(1.,1.)),f-vec2(1.,1.)),u.x),u.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float field(vec2 p){float a=atan(p.y,p.x),rr=length(p);float s=a+2.2/(rr+.35)+t*.15;return 1.1*fb(vec2(cos(s),sin(s))*rr*1.6+.04*t);}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*r)/r.y; vec2 p=uv*1.35+(m-.5)*.25; float e=1.5/r.y;
+  float h=field(p),hx=field(p+vec2(e,0.)),hy=field(p+vec2(0.,e));
+  vec3 n=normalize(vec3((h-hx)*1.2,(h-hy)*1.2,e)); vec3 v=vec3(0.,0.,1.),L=normalize(vec3(-.5,.6,.8));
+  float fr=pow(1.-clamp(n.z,0.,1.),2.); float dif=max(dot(n,L),0.); float sp=pow(max(dot(reflect(-L,n),v),0.),60.);
+  float g=smoothstep(.2,.8,fb(p*1.3-.05*t)+.5);
+  vec3 col=mix(c2,c3,g)*(.3+.7*dif)*(1.-.35*fr)+c1*fr*.9+vec3(sp*.7);
+  col*=smoothstep(1.7,.3,length(uv));
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+function mountLiquid(canvas, scale = .6) {
+  const gl = canvas.getContext('webgl', {antialias: false});
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = n => gl.getUniformLocation(prog, n);
+  gl.uniform3fv(u('c1'), [0, 1, 0]); gl.uniform3fv(u('c2'), [1, 0, 0]); gl.uniform3fv(u('c3'), [0, 0, 1]);
+  let mouse = [.5, .5], smooth = [.5, .5], raf = 0, on = true;
+  const t0 = performance.now();
+  canvas.parentElement.addEventListener('pointermove', e => { const b = canvas.getBoundingClientRect(); mouse = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; });
+  const draw = now => {
+    const w = Math.max(1, Math.round(canvas.clientWidth * scale)), h = Math.max(1, Math.round(canvas.clientHeight * scale));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    smooth = smooth.map((s, i) => s + (mouse[i] - s) * .04);
+    gl.viewport(0, 0, w, h); gl.uniform2f(u('r'), w, h); gl.uniform1f(u('t'), reduce ? 20 : 20 + (now - t0) / 1000); gl.uniform2f(u('m'), smooth[0], smooth[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    raf = !reduce && on ? requestAnimationFrame(draw) : 0;
+  };
+  // stop the loop while the card is covered or off screen
+  new IntersectionObserver(([e]) => { on = e.intersectionRatio > .2; if (on && !raf) raf = requestAnimationFrame(draw); }, {root: deck, threshold: [0, .2, .5]}).observe(canvas);
+  raf = requestAnimationFrame(draw);
+  return true;
+}
+mountLiquid(document.getElementById('liquid'));
+</script>
+</body>
+</html>

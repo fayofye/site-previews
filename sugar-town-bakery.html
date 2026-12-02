@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugar Town Bakery · Bakery · Dallas, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Riso, two inks on paper: paper ground, overprint ink for text, fluorescent pink and teal for fields, shadows and marks. */
+:root{--paper:#FFFFFF;--pink:#FF48B0;--teal:#00838A;--ink:#2E1A33;--u:8px;
+--script:'Pinyon Script','Snell Roundhand','Apple Chancery','Segoe Script',cursive;--serif:Georgia,'Times New Roman',serif;
+--s1:14px;--s2:17px;--s3:24px;--s4:44px;--s5:clamp(60px,15vw,112px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--s2)/1.5 var(--serif)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);background:var(--pink);font-size:var(--s1);line-height:1.4}
+main{display:grid;gap:calc(var(--u)*10);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*10);max-width:1180px}
+section,header{display:grid;gap:calc(var(--u)*2);align-content:start}
+section>*,header>*{margin:0}
+.kick{font-size:var(--s1);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 var(--s5)/.9 var(--script);text-shadow:4px 4px 0 var(--pink);text-wrap:balance;padding-bottom:var(--u)}
+h2{font:400 var(--s4)/1 var(--script);text-shadow:3px 3px 0 var(--pink)}
+.sub{font:italic var(--s3)/1.2 var(--serif)}
+sup a{color:var(--teal);font-weight:700;text-decoration:none;padding:0 2px;font-style:normal}
+.slot{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--teal);padding:calc(var(--u)*2);display:grid;gap:calc(var(--u)*2)}
+.slot p{margin:0}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--u)}
+.reel{height:72px;overflow:hidden;border:2px solid var(--ink);position:relative}
+.reel::before,.reel::after{content:'';position:absolute;left:0;right:0;border-top:2px solid var(--pink);z-index:1}
+.reel::before{top:13px}.reel::after{bottom:13px}
+.reel ul{list-style:none;margin:0;padding:0;will-change:transform}
+.reel li{height:44px;display:grid;place-items:center;text-align:center;font:italic var(--s2)/1.05 var(--serif);padding:0 4px}
+.lever{justify-self:start;min-height:48px;padding:0 calc(var(--u)*3);border:3px solid var(--ink);background:var(--pink);font:400 var(--s3)/1 var(--script);box-shadow:4px 4px 0 var(--ink)}
+.lever:active{transform:translate(4px,4px);box-shadow:none}
+.plan b{font:400 var(--s3)/1.2 var(--script)}
+small{font-size:var(--s1)}
+.notes{list-style:none;padding:0;display:grid;gap:4px;font-size:var(--s1);align-content:start}
+.notes a{display:flex;gap:var(--u);align-items:center;min-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
+.notes a:hover .t{text-decoration:underline}
+.nn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--paper);font-weight:700;flex:none}
+.ring{position:relative;width:min(100%,560px);aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.it{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-weight:700;font-size:var(--s1)}
+.it[aria-current=true]{background:var(--ink);color:var(--paper)}
+.tk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56%;display:grid;grid-template-columns:auto minmax(0,1fr);border:2px solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--pink);font-size:var(--s1);line-height:1.35}
+.stub{writing-mode:vertical-rl;margin:0;padding:var(--u) 4px;border-right:2px dashed var(--ink);text-align:center;font-size:var(--s1);letter-spacing:.08em}
+.tb{padding:var(--u);display:grid;gap:4px}.tb>*{margin:0}
+.tb h3{font:400 var(--s3)/1.05 var(--script);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2)}
+.bar button{min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--teal)}
+.vt{display:grid;grid-template-columns:auto minmax(0,1fr);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink);max-width:640px}
+.vt .stub{font:400 var(--s4)/1 var(--script);padding:calc(var(--u)*2) var(--u);letter-spacing:0}
+.vt .tb{padding:calc(var(--u)*2);gap:var(--u)}
+.vt .notes{margin:0}
+@media (min-width:860px){
+  main{padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*12)}
+  .plate{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:calc(var(--u)*8)}
+  .plate .notes{grid-column:2;grid-row:3 / span 2}
+  #guide{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:calc(var(--u)*6)}
+  #guide .ring{grid-column:2;grid-row:1 / span 5}
+  #visit{margin-left:33%}
+}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Sugar Town Bakery. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main>
+  <header class="plate" id="top">
+    <p class="kick">A field guide · Plate I</p>
+    <h1>Sugar Town Bakery</h1>
+    <p class="sub">Bakery · Dallas, Texas<sup><a href="#n2" aria-label="Note 2: address">2</a></sup></p>
+    <section class="slot" aria-labelledby="slot-h">
+      <p id="slot-h"><b>Behaviour.</b> Pull the lever and the reels settle on an order plan.<sup><a href="#n1" aria-label="Note 1: call">1</a></sup></p>
+      <div class="reels" aria-hidden="true"><div class="reel"><ul></ul></div><div class="reel"><ul></ul></div><div class="reel"><ul></ul></div></div>
+      <button type="button" class="lever">Pull the lever</button>
+      <p class="plan" aria-live="polite">Landed on: <b>A dozen cupcakes for a birthday</b>. Price: call for price.</p>
+      <small>Sample plans — the owner confirms what is baked and what it costs.</small>
+    </section>
+    <ol class="notes" aria-label="Notes: every link on this page">
+      <li id="n1"><a href="tel:+12146903842"><span class="nn">1</span><span class="t">Call (214) 690-3842</span></a></li>
+      <li id="n2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sugar%20Town%20Bakery%20121%20S%20Zang%20Blvd%20%23107%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener"><span class="nn">2</span><span class="t">121 S Zang Blvd #107, Dallas, TX 75208 — Get directions</span></a></li>
+      <li id="n3"><a href="#guide"><span class="nn">3</span><span class="t">Field guide to the counter</span></a></li>
+      <li id="n4"><a href="#visit"><span class="nn">4</span><span class="t">Habitat: where to find it</span></a></li>
+      <li id="n5"><a href="https://www.facebook.com/278077282217385" target="_blank" rel="noopener"><span class="nn">5</span><span class="t">Facebook</span></a></li>
+    </ol>
+  </header>
+
+  <section id="guide" aria-labelledby="g-h">
+    <p class="kick">Plate II · Sample services — the owner confirms the real list</p>
+    <h2 id="g-h">Field guide to the counter</h2>
+    <p>Read it clockwise from the top, like a cake on a turntable. Each slice is cut to a bake time in minutes: sample figures, not real, used only to size the slices.<sup><a href="#n1" aria-label="Note 1: call">1</a></sup></p>
+    <div class="ring" role="group" aria-label="Five sample bakes around a cake">
+      <svg viewBox="-210 -210 420 420" aria-hidden="true"><g class="wedges"></g><circle r="202" fill="none" stroke="#2E1A33" stroke-width="2"/><circle class="marker" r="9" fill="#2E1A33" stroke="#FFFFFF" stroke-width="3"/></svg>
+      <div class="tk" aria-live="polite"><p class="stub">No. <b>1</b></p><div class="tb"><h3></h3><p class="fm"></p><p class="mn"></p></div></div>
+    </div>
+    <div class="bar"><button type="button" data-step="-1">← Previous slice</button><button type="button" data-step="1">Next slice →</button></div>
+  </section>
+
+  <section id="visit" aria-labelledby="v-h">
+    <p class="kick">Plate III · Habitat</p>
+    <h2 id="v-h">Where to find it</h2>
+    <div class="vt">
+      <p class="stub" aria-label="Suite 107">#107</p>
+      <div class="tb">
+        <p><b>Range:</b> one storefront at 121 S Zang Blvd #107, Dallas, TX 75208.</p>
+        <p><b>Call:</b> a ring on (214) 690-3842 — best heard before visiting, to ask what is on the trays.</p>
+        <ol class="notes" aria-label="Notes">
+          <li><a href="tel:+12146903842"><span class="nn">1</span><span class="t">Call (214) 690-3842</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sugar%20Town%20Bakery%20121%20S%20Zang%20Blvd%20%23107%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener"><span class="nn">2</span><span class="t">Get directions</span></a></li>
+          <li><a href="https://www.facebook.com/278077282217385" target="_blank" rel="noopener"><span class="nn">5</span><span class="t">Facebook</span></a></li>
+          <li><a href="#top"><span class="nn">↑</span><span class="t">Back to Plate I</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The plan machine: three reels, one word each, read together as an order plan. Sample plans, price on call.
+{
+  const R = [['A box of', 'A dozen', 'A tray of', 'Two dozen'], ['cupcakes', 'cookies', 'pastries', 'dinner rolls'], ['for a birthday', 'for the office', 'for Sunday', 'for no reason']];
+  const ROW = 44, REP = 5, pad = (72 - ROW) / 2 - 2, uls = [...document.querySelectorAll('.reel ul')], out = document.querySelector('.plan'), lever = document.querySelector('.lever');
+  const plan = p => `${R[0][p[0]]} ${R[1][p[1]]} ${R[2][p[2]]}`, y = row => pad - row * ROW;
+  console.assert(R.every(r => r.length === 4) && plan([1, 0, 0]) === 'A dozen cupcakes for a birthday' && new Set(R.flat()).size === 12, 'slot: 64 distinct plans read as sentences');
+  let pick = [1, 0, 0], busy = false;
+  uls.forEach((ul, k) => { ul.innerHTML = Array(REP).fill(R[k]).flat().map(w => `<li>${w}</li>`).join(''); ul.style.transform = `translateY(${y(4 + pick[k])}px)`; });
+  const say = () => { out.innerHTML = `Landed on: <b>${plan(pick)}</b>. Price: call for price.`; };
+  const check = () => console.assert(uls.every((ul, k) => ul.children[4 + pick[k]].textContent === R[k][pick[k]]), 'slot: the payline shows the plan');
+  lever.addEventListener('click', () => {
+    if (busy) return;
+    const old = pick; pick = pick.map(() => Math.floor(Math.random() * 4));
+    if (pick.join() === old.join()) pick[1] = (pick[1] + 1) % 4; // always land somewhere new
+    if (reduce) { uls.forEach((ul, k) => { ul.style.transform = `translateY(${y(4 + pick[k])}px)`; }); say(); return check(); }
+    busy = true; out.textContent = 'The reels are turning…';
+    uls.forEach((ul, k) => {
+      const from = y(4 + old[k]), to = y(16 + pick[k]); // spin through three copies of the strip, land in the fifth
+      ul.style.transform = `translateY(${to}px)`;
+      ul.animate([{transform: `translateY(${from}px)`}, {transform: `translateY(${to}px)`}], {duration: 900 + k * 380, easing: 'cubic-bezier(.15,.75,.25,1)'}).onfinish = () => {
+        ul.style.transform = `translateY(${y(4 + pick[k])}px)`;
+        if (k === 2) { busy = false; say(); check(); }
+      };
+    });
+  });
+  check();
+}
+// The field guide ring: slices sized by sample bake minutes; a marker runs along the line to the slice being read.
+{
+  const ITEMS = [
+    {n: 'Cookies', min: 12, fm: 'Field mark: round and flat, sometimes crackled on top.'},
+    {n: 'Cupcakes', min: 20, fm: 'Field mark: a swirl of frosting on a paper cup.'},
+    {n: 'Pastries', min: 25, fm: 'Field mark: flaky layers that shatter at the first bite.'},
+    {n: 'Fresh bread', min: 40, fm: 'Field mark: a hollow knock on the bottom crust.'},
+    {n: 'Celebration cakes', min: 45, fm: 'Field mark: tiers, piping and a name in icing. Made to order.'}];
+  const tot = ITEMS.reduce((s, i) => s + i.min, 0), FILL = ['#FF48B0', '#00838A', '#FF48B0', '#00838A', '#2E1A33'];
+  let a0 = -90; const arcs = ITEMS.map(it => { const a = a0, b = a0 + it.min / tot * 360; a0 = b; return {a, b, mid: (a + b) / 2}; });
+  console.assert(Math.abs(a0 - 270) < 1e-9 && tot === 142, 'ring: the slices fill the circle exactly');
+  const pt = (r, d) => [r * Math.cos(d * Math.PI / 180), r * Math.sin(d * Math.PI / 180)];
+  const ring = document.querySelector('.ring'), g = ring.querySelector('.wedges'), mk = ring.querySelector('.marker'), tk = ring.querySelector('.tk');
+  arcs.forEach(({a, b, mid}, i) => {
+    const [x1, y1] = pt(190, a), [x2, y2] = pt(190, b), [x3, y3] = pt(136, b), [x4, y4] = pt(136, a), L = b - a > 180 ? 1 : 0;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${x1} ${y1}A190 190 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A136 136 0 ${L} 0 ${x4} ${y4}Z`); p.setAttribute('fill', FILL[i]); p.setAttribute('stroke', '#FFFFFF'); p.setAttribute('stroke-width', '4'); g.append(p);
+    const [bx, by] = pt(163, mid), btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'it'; btn.textContent = i + 1; btn.setAttribute('aria-label', `No. ${i + 1}, ${ITEMS[i].n}`);
+    btn.style.left = 50 + bx / 420 * 100 + '%'; btn.style.top = 50 + by / 420 * 100 + '%'; ring.insertBefore(btn, tk);
+  });
+  const items = [...ring.querySelectorAll('.it')], n = items.length;
+  const short = (from, to) => ((to - from) % 360 + 540) % 360 - 180; // the short way round, in degrees
+  console.assert(short(350, 10) === 20 && short(10, 350) === -20 && short(0, 180) === -180, 'ring: the marker takes the short way');
+  let cur = 0, ang = arcs[0].mid, goal = ang, vel = 0, raf = 0, last = 0, acc = 0;
+  const place = () => { const [x, y] = pt(202, ang); mk.setAttribute('cx', x); mk.setAttribute('cy', y); };
+  const step = () => { vel += (60 * (goal - ang) - 14 * vel) / 60; ang += vel / 60; }; // a stiff, damped spring on a fixed 1/60 s step
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= 1 / 60) { step(); acc -= 1 / 60; }
+    if (Math.abs(goal - ang) < .05 && Math.abs(vel) < .05) { ang = goal; vel = 0; } place(); if (ang !== goal) raf = requestAnimationFrame(tick); };
+  const sel = (i, focus) => {
+    cur = (i + n) % n; const it = ITEMS[cur];
+    items.forEach((b, j) => b.setAttribute('aria-current', j === cur));
+    tk.querySelector('.stub b').textContent = cur + 1; tk.querySelector('h3').textContent = it.n; tk.querySelector('.fm').textContent = it.fm;
+    tk.querySelector('.mn').innerHTML = `Sample bake: ${it.min} min · Price: call<sup><a href="#n1" aria-label="Note 1: call">1</a></sup>`;
+    goal = ang + short(ang, arcs[cur].mid);
+    if (reduce) { ang = goal; vel = 0; place(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (focus) items[cur].focus();
+  };
+  { let a = 0, v = 0; for (let k = 0; k < 120; k++) { v += (60 * (90 - a) - 14 * v) / 60; a += v / 60; } console.assert(Math.abs(a - 90) < .5, 'ring: the marker settles within two seconds'); }
+  ring.addEventListener('click', e => { const b = e.target.closest('.it'); if (b) sel(items.indexOf(b)); });
+  ring.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d && e.target.closest('.it')) { e.preventDefault(); sel(cur + d, true); } });
+  document.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) sel(cur + +b.dataset.step); });
+  place(); sel(0);
+}
+</script>
+</body>
+</html>

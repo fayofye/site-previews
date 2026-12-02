@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Casa del Filtro y mas · Water treatment service · Los Angeles, CA</title>
+<meta name="description" content="La Casa del Filtro y mas, water treatment service at 750 S Western Ave, Los Angeles, CA. Call (323) 866-9985.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+<style>
+/* the browser's own colours: white paper, black ink, link blue, visited purple */
+:root{--paper:#FFFFFF;--ink:#000000;--link:#0000EE;--visited:#551A8B;--u:8px;
+--slab:Bitter,Rockwell,'Rockwell Nova','Roboto Slab','Zilla Slab','Courier New',serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.55 var(--slab)}
+body{margin:0}
+a{color:var(--link)}
+a:visited{color:var(--visited)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+p{text-wrap:pretty}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);border-bottom:1px solid var(--ink);font-size:14px}
+/* sheet: a margin of big section numbers beside the body */
+.page{display:grid;grid-template-columns:96px minmax(0,1fr);max-width:1320px;margin:0 auto}
+.idx{border-right:1px solid var(--ink)}
+.idx ol{position:sticky;top:0;margin:0;padding:calc(var(--u)*2) 0;list-style:none}
+.idx a{display:block;padding:0 0 var(--u);font:700 64px/1 var(--slab);text-align:center;text-decoration:none}
+.idx a span{display:block;font:400 11px/1.2 var(--slab);letter-spacing:.06em;text-transform:uppercase}
+main{min-width:0}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 300px;border-bottom:3px double var(--ink)}
+.mast>div{padding:calc(var(--u)*3)}
+.mast>div+div{border-left:1px solid var(--ink)}
+.kick{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:var(--u) 0}
+.what{margin:0;font-size:19px}
+.call{display:inline-block;margin:calc(var(--u)*2) 0 var(--u);font-size:24px;font-weight:700}
+.spec{margin:0;font-size:14px;border-collapse:collapse;width:100%}
+.spec th,.spec td{padding:4px 0;border-bottom:1px solid var(--ink);text-align:left;vertical-align:top}
+.spec th{width:40%;font-weight:400}
+/* timetable: rows of times, columns of places; read down one column, then the next */
+.tt{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.tt>.t,.tt>h2,.blk{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:calc(var(--u)*2)}
+.tt>.t{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tt h2{font-size:20px;scroll-margin-top:var(--u)}
+.tt h2 small{display:block;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.col{display:contents}
+.blk{position:relative;min-width:0;padding-top:calc(var(--u)*4)}
+.ref{position:absolute;top:6px;right:var(--u);font-size:11px;font-variant-numeric:tabular-nums}
+.when{display:none}
+.blk h3{font-size:17px}
+.blk p{margin:var(--u) 0 0;font-size:15px}
+.dash{color:#595959}
+.lbl{margin:0;padding:var(--u) calc(var(--u)*2);border-bottom:1px solid var(--ink);font-size:14px}
+/* Fig. 1: a dimensioned line drawing; the sump is shaded in engraved lines (library tex-07) */
+.fig{width:100%;max-width:300px;margin:var(--u) auto 0}
+.draw{position:relative;aspect-ratio:3/4}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hatch{position:absolute;left:35%;top:23.75%;width:30%;height:58.75%;border-radius:0 0 30% 30%/0 0 9% 9%;overflow:hidden;mix-blend-mode:multiply}
+.hatch i{position:absolute;inset:0;background:repeating-linear-gradient(35deg,#fff 0,#888 3px,#fff 6px),linear-gradient(90deg,#fff 0%,#d0d0d0 28%,#7a7a7a 78%,#4a4a4a 100%);background-blend-mode:multiply;filter:contrast(22)}
+figcaption{font-size:13px;margin-top:var(--u)}
+/* section 4: rate card and the balance */
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.figs>div{padding:calc(var(--u)*3) calc(var(--u)*2);border-right:1px solid var(--ink)}
+.figs h2{font-size:24px;margin-bottom:var(--u)}
+.rate{width:100%;max-width:420px;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+.rate td{padding:6px 0;border-bottom:1px dotted var(--ink)}
+.rate td:last-child{text-align:right;white-space:nowrap;padding-left:var(--u)}
+.rate tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+.note{font-size:14px}
+#scale{display:block;width:100%;aspect-ratio:16/10;min-height:260px}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--u)}
+button{min-height:44px;padding:0 calc(var(--u)*2);border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 15px var(--slab);cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.out{font-size:15px;font-variant-numeric:tabular-nums}
+.foot{padding:calc(var(--u)*3) calc(var(--u)*2);font-size:15px}
+@media (max-width:899px){
+.page{grid-template-columns:minmax(0,1fr)}.idx{border-right:0;border-bottom:1px solid var(--ink)}
+.idx ol{position:static;display:flex;justify-content:space-around;padding:var(--u) 0 0}.idx a{font-size:44px;min-width:56px}
+.mast,.figs{grid-template-columns:minmax(0,1fr)}.mast>div+div{border-left:0;border-top:1px solid var(--ink)}.figs>div{border-right:0;border-bottom:1px solid var(--ink)}
+.tt{display:block}.tt>.t{display:none}.col{display:block}.tt>h2,.blk{border-right:0}.when{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tt h2{border-top:2px solid var(--ink)}}
+@media (max-width:599px){.mast>div{padding:calc(var(--u)*2)}.call{font-size:22px}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for La Casa del Filtro y mas. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="page">
+  <nav class="idx" aria-label="Sections">
+    <ol>
+      <li><a href="#s1">1<span>Sink</span></a></li>
+      <li><a href="#s2">2<span>House</span></a></li>
+      <li><a href="#s3">3<span>Address</span></a></li>
+      <li><a href="#s4">4<span>Figures</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <header class="mast">
+      <div>
+        <p class="kick">Datasheet · Water treatment service</p>
+        <h1>La Casa del Filtro y mas</h1>
+        <p class="what">Water treatment service · Los Angeles, CA</p>
+        <a class="call" href="tel:+13238669985">Call (323) 866-9985</a>
+      </div>
+      <div>
+        <table class="spec">
+          <tr><th scope="row">Ref.</th><td>LCF-750</td></tr>
+          <tr><th scope="row">Issued</th><td>2 Dec 2026</td></tr>
+          <tr><th scope="row">Address</th><td>750 S Western Ave, Los Angeles, CA 90005</td></tr>
+          <tr><th scope="row">Directions</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Casa%20del%20Filtro%20y%20mas%20750%20S%20Western%20Ave%2C%20Los%20Angeles%2C%20CA%2090005" target="_blank" rel="noopener">Get directions</a></td></tr>
+          <tr><th scope="row">Social</th><td><a href="https://www.facebook.com/103654144802042" target="_blank" rel="noopener">Facebook</a></td></tr>
+        </table>
+      </div>
+    </header>
+    <p class="lbl"><strong>Sample services — the owner confirms the real list.</strong> Intervals are typical for illustration, not a promise.</p>
+    <div class="tt">
+      <span class="t" style="grid-area:2/1" aria-hidden="true">Day one</span>
+      <span class="t" style="grid-area:3/1" aria-hidden="true">Every 6 months</span>
+      <span class="t" style="grid-area:4/1" aria-hidden="true">Once a year</span>
+      <div class="col">
+        <h2 id="s1" style="grid-area:1/2"><small>Section 1</small>At the sink</h2>
+        <article class="blk" style="grid-area:2/2"><span class="ref">1.1 · 2 Dec 2026</span><span class="when">Day one</span>
+          <h3>Under-sink filter, installed</h3>
+          <figure class="fig" style="margin-left:auto;margin-right:auto">
+            <div class="draw"><div class="hatch" aria-hidden="true"><i></i></div>
+            <svg viewBox="0 0 300 400" role="img" aria-label="Line drawing of a typical under-sink filter housing: a cap with inlet and outlet ports on a round sump. Marked about 13 inches tall, about 4.5 inches across, ports 3/8 inch.">
+              <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+              <g fill="none" stroke="#000" stroke-width="2">
+                <rect x="92" y="60" width="116" height="35"/><path d="M105 95v215a20 20 0 0 0 20 20h50a20 20 0 0 0 20-20V95"/>
+                <path d="M92 70H62v15h30M208 70h30v15h-30"/><path d="M132 60V48h36v12"/>
+              </g>
+              <g stroke="#000" stroke-width="1" fill="none">
+                <path d="M30 60H86M30 330H100" stroke-dasharray="3 3"/><path d="M40 62V328" marker-start="url(#ar)" marker-end="url(#ar)"/>
+                <path d="M105 345v30M195 345v30" stroke-dasharray="3 3"/><path d="M107 365H193" marker-start="url(#ar)" marker-end="url(#ar)"/>
+              </g>
+              <g font-family="Bitter, Georgia, serif" font-size="13" fill="#000">
+                <text x="20" y="200" transform="rotate(-90 20 200)" text-anchor="middle">≈ 13 in typ.</text>
+                <text x="150" y="392" text-anchor="middle">Ø ≈ 4.5 in typ.</text>
+                <text x="236" y="48">IN/OUT</text><text x="236" y="63">3/8 in</text>
+                <text x="150" y="80" text-anchor="middle">CAP</text>
+              </g>
+            </svg></div>
+            <figcaption>Fig. 1 · Standard 10-inch housing, typical size. A drawing for this preview, not a measured product.</figcaption>
+          </figure>
+        </article>
+        <article class="blk" style="grid-area:3/2"><span class="ref">1.2 · 2 Dec 2026</span><span class="when">Every 6 months</span><h3>Cartridge change</h3><p>Sediment and carbon stages swapped for fresh ones.</p></article>
+        <article class="blk" style="grid-area:4/2"><span class="ref">1.3 · 2 Dec 2026</span><span class="when">Once a year</span><h3>Reverse-osmosis check</h3><p>Membrane and tank looked over; changed when spent.</p></article>
+      </div>
+      <div class="col">
+        <h2 id="s2" style="grid-area:1/3"><small>Section 2</small>Whole house</h2>
+        <article class="blk" style="grid-area:2/3"><span class="ref">2.1 · 2 Dec 2026</span><span class="when">Day one</span><h3>Whole-house filter or softener</h3><p>Fitted where the water line enters the home.</p></article>
+        <article class="blk" style="grid-area:3/3"><span class="ref">2.2 · 2 Dec 2026</span><span class="when">Every 6 months</span><h3>Pre-filter change</h3><p>The first stage catches sand and rust; it is swapped here.</p></article>
+        <article class="blk" style="grid-area:4/3"><span class="ref">2.3 · 2 Dec 2026</span><span class="when">Once a year</span><h3>Water test</h3><p>Hardness and chlorine read at the tap.</p></article>
+      </div>
+      <div class="col">
+        <h2 id="s3" style="grid-area:1/4"><small>Section 3</small>750 S Western Ave</h2>
+        <article class="blk" style="grid-area:2/4"><span class="ref">3.1 · 2 Dec 2026</span><span class="when">Day one</span><h3>Book the visit</h3><p><a href="tel:+13238669985">Call (323) 866-9985</a></p><p>750 S Western Ave, Los Angeles, CA 90005. <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Casa%20del%20Filtro%20y%20mas%20750%20S%20Western%20Ave%2C%20Los%20Angeles%2C%20CA%2090005" target="_blank" rel="noopener">Get directions</a></p></article>
+        <article class="blk dash" style="grid-area:3/4"><span class="ref">3.2 · 2 Dec 2026</span><span class="when">Every 6 months</span><p>—</p></article>
+        <article class="blk dash" style="grid-area:4/4"><span class="ref">3.3 · 2 Dec 2026</span><span class="when">Once a year</span><p>—</p></article>
+      </div>
+    </div>
+    <section class="figs" aria-labelledby="s4">
+      <div>
+        <span class="ref" style="position:static">4.1 · 2 Dec 2026</span>
+        <h2 id="s4">Section 4 · Rate card</h2>
+        <p class="note"><strong>Sample prices — not real.</strong> The owner fills in the real card; call for a quote.</p>
+        <table class="rate">
+          <tbody>
+            <tr><td>Under-sink filter, installed</td><td>$150.00</td></tr>
+            <tr><td>Cartridge set, changed</td><td>$45.00</td></tr>
+            <tr><td>Water test</td><td>$25.00</td></tr>
+            <tr><td>RO membrane, changed</td><td>$90.00</td></tr>
+            <tr><td>Whole-house system</td><td>on quote</td></tr>
+          </tbody>
+          <tfoot><tr><td>First year at the sink: install + 2 cartridge sets</td><td id="yr">$240.00</td></tr></tfoot>
+        </table>
+      </div>
+      <div>
+        <span class="ref" style="position:static">4.2 · 2 Dec 2026</span>
+        <h2>Bottled, or filtered? Weigh a year.</h2>
+        <p class="note">Put months of bottled water on the left pan at a sample $25 a month. The right pan holds the first sink-filter year from the rate card. The dearer pan sinks.</p>
+        <canvas id="scale" role="img" aria-label="A balance scale."></canvas>
+        <div class="ctl"><button type="button" data-d="-1">Take a month off</button><button type="button" data-d="1">Add a month</button></div>
+        <p class="out" id="out" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer class="foot">La Casa del Filtro y mas · 750 S Western Ave, Los Angeles, CA 90005 · <a href="tel:+13238669985">(323) 866-9985</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Casa%20del%20Filtro%20y%20mas%20750%20S%20Western%20Ave%2C%20Los%20Angeles%2C%20CA%2090005" target="_blank" rel="noopener">Get directions</a></footer>
+  </main>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// balance scale (library phy-11, re-cut): bottled months on the left, the filter year on the right
+{
+  const cv = document.getElementById('scale'), ctx = cv.getContext('2d'), out = document.getElementById('out');
+  const DT = 1 / 60, MONTH = 25, YEAR = 150 + 2 * 45, K = 38, C = 4.6, G = 1600, INK = '#000000', BLUE = '#0000EE', PAPER = '#FFFFFF';
+  console.assert(YEAR === 240 && document.getElementById('yr').textContent === '$240.00', 'rate card: the filter year is install plus two cartridge sets');
+  const target = (L, R) => .3 * Math.tanh((L - R) / 80); // positive: the left (bottled) pan hangs lower
+  { console.assert(target(300, 240) > 0 && target(150, 240) < 0 && target(240, 240) === 0, 'balance: the heavier pan goes down');
+    let t = 0, w = 0; for (let i = 0; i < 150; i++) { w += (K * (.2 - t) - C * w) * DT; t += w * DT; }
+    console.assert(Math.abs(t - .2) < .002 && Math.abs(w) < .01, 'balance: the beam settles in under three seconds'); }
+  let W = 0, H = 0, dpr = 1, months = 6, landed = 6, drop = null, th = target(6 * MONTH, YEAR), om = 0;
+  const say = () => {
+    const L = landed * MONTH, v = L > YEAR ? 'Bottled costs more; its pan hangs lower.' : L === YEAR ? 'They weigh the same; the beam is level.' : 'The filter year costs more; its pan hangs lower.';
+    out.textContent = `${landed} ${landed === 1 ? 'month' : 'months'} of bottled water at $${MONTH}: $${L}.00. Filter year: $${YEAR}.00. ${v} Sample figures.`;
+    cv.setAttribute('aria-label', `A balance scale: the bottled pan holds $${L} in $${MONTH} blocks, the filter pan holds $${YEAR}. ${v}`);
+  };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const px = W / 2, py = H * .16, B = Math.min(W * .36, 250), hang = H * .44, PW = Math.min(150, W * .34), per = 3, bw = Math.min(40, PW / per - 4), bh = 16;
+    const ends = [[px - Math.cos(th) * B, py + Math.sin(th) * B], [px + Math.cos(th) * B, py - Math.sin(th) * B]];
+    ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineCap = 'butt';
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, H - 16); ctx.moveTo(px - 60, H - 16); ctx.lineTo(px + 60, H - 16); ctx.stroke();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...ends[0]); ctx.lineTo(...ends[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, py - 4); ctx.lineTo(px - 8, py + 10); ctx.lineTo(px + 8, py + 10); ctx.closePath(); ctx.fill();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ends.forEach(([ex, ey], side) => {
+      const y = ey + hang;
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - PW / 2, y); ctx.moveTo(ex, ey); ctx.lineTo(ex + PW / 2, y); ctx.stroke();
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex - PW / 2, y); ctx.lineTo(ex + PW / 2, y); ctx.stroke();
+      ctx.font = "400 14px Bitter, Georgia, serif"; ctx.fillStyle = INK; ctx.fillText(side ? 'Filter year' : 'Bottled', ex, y + 18);
+      if (side) { const w = Math.min(PW - 10, 96); ctx.fillRect(ex - w / 2, y - 34, w, 32); ctx.fillStyle = PAPER; ctx.font = "700 14px Bitter, Georgia, serif"; ctx.fillText(`$${YEAR}.00`, ex, y - 18); return; }
+      const block = (k, lift) => { const row = k / per | 0, col = k % per, bx = ex - (per * (bw + 4) - 4) / 2 + col * (bw + 4), by = y - 2 - (row + 1) * (bh + 2) - lift;
+        ctx.fillStyle = BLUE; ctx.fillRect(bx, by, bw, bh); ctx.fillStyle = PAPER; ctx.font = "700 11px Bitter, Georgia, serif"; ctx.fillText(`$${MONTH}`, bx + bw / 2, by + bh / 2 + 1); };
+      for (let k = 0; k < landed; k++) block(k, 0);
+      if (drop) block(months - 1, drop.h);
+    });
+  };
+  const step = () => {
+    if (drop) { drop.v += G * DT; drop.h -= drop.v * DT; if (drop.h <= 0) { drop = null; landed = months; om += .9; say(); } }
+    om += (K * (target(landed * MONTH, YEAR) - th) - C * om) * DT; th += om * DT;
+  };
+  const still = () => !drop && Math.abs(om) < .0005 && Math.abs(th - target(landed * MONTH, YEAR)) < .0005;
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } if (still()) { th = target(landed * MONTH, YEAR); om = 0; } draw(); if (!still() && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  document.querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (+b.dataset.d > 0) { if (months >= 18) return; if (drop) { landed = months; say(); } months++; drop = {h: H * .3, v: 0}; }
+    else { if (months <= 1) return; drop = null; months--; landed = months; om -= .5; say(); }
+    if (reduce) { drop = null; landed = months; th = target(landed * MONTH, YEAR); om = 0; say(); return draw(); } // reduced motion: lands and tips in one step
+    wake();
+  });
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); };
+  say();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+  document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>

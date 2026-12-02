@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chef Kang's Catering &amp; Banchan · Korean restaurant in Los Angeles, CA</title>
+<meta name="description" content="Chef Kang's Catering &amp; Banchan, a Korean restaurant at 750 S Oxford Ave, Los Angeles, CA 90005. Call (213) 425-4157.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Mid-grey only: the page is one stainless banchan tray. Steel ground, raised steel, shadow steel, ink. Unit 8px. Sizes 14/17/34/56/giant. */
+:root{--steel:#8C8C8C;--hi:#B5B5B5;--lo:#5A5A5A;--ink:#141414;--u:8px;--script:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;--body:'Nanum Myeongjo',AppleMyungjo,Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--lo)}
+body{margin:0;padding:calc(var(--u)*1.5);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tray{padding:calc(var(--u)*2);background:var(--steel);border:2px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--ink)}
+.note{margin:0 0 calc(var(--u)*2);padding:var(--u) calc(var(--u)*2);background:var(--hi);border:2px solid var(--ink);border-radius:12px;font-size:14px;line-height:1.45}
+.plate{display:grid;gap:var(--u) calc(var(--u)*4);align-items:center;padding:calc(var(--u)*3);background:radial-gradient(circle at 14px 14px,var(--lo) 4px,transparent 5px),radial-gradient(circle at calc(100% - 14px) 14px,var(--lo) 4px,transparent 5px),radial-gradient(circle at 14px calc(100% - 14px),var(--lo) 4px,transparent 5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),var(--lo) 4px,transparent 5px),var(--hi);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--lo)}
+.cap{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:var(--u) 0 0;font:400 clamp(34px,9vw,56px)/1.15 var(--script);text-wrap:balance}
+.what{margin:var(--u) 0 calc(var(--u)*2);font-weight:700}
+.btn{display:inline-block;padding:var(--u) calc(var(--u)*2.5);background:var(--ink);color:var(--hi);font-weight:700;text-decoration:none;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--lo)}
+.big{display:flex;align-items:flex-end;gap:var(--u) calc(var(--u)*2);flex-wrap:wrap}
+.num{font:400 clamp(120px,36vw,240px)/.9 var(--script);font-variant-numeric:tabular-nums;text-shadow:8px 8px 0 var(--lo);min-width:1.4em}
+.unit{margin:0;max-width:24ch;font-size:17px}
+.hint{margin:calc(var(--u)*3) 0 var(--u);font-size:14px}
+.cols{box-sizing:border-box;width:100%;height:min(74svh,600px);writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;gap:calc(var(--u)*2);overflow-x:auto;overflow-y:hidden;padding:calc(var(--u)*2);background:var(--lo);border:2px solid var(--ink);border-radius:16px;scrollbar-color:var(--ink) var(--hi)}
+.col{flex:none;padding:calc(var(--u)*2);background:var(--steel);border:2px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink)}
+.col h2{margin:0;margin-block-end:var(--u);font:400 34px/1.35 var(--script)}
+.col p{margin:0;margin-block-end:var(--u)}
+.small{font-size:14px}
+.tracks ol{margin:0;padding:0;list-style:none}
+.tracks a,.menu li{display:flex;align-items:center;gap:6px;text-decoration:none;min-block-size:44px}
+.tracks a:hover span{text-decoration:underline}
+.tracks i,.menu i{flex:1;min-inline-size:20px;align-self:stretch;background:radial-gradient(circle,var(--ink) 1.3px,transparent 1.7px) 50% 0/100% 9px repeat-y}
+.tracks time,.menu b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu{margin:0;padding:0;list-style:none}
+.menu li{border-inline-start:1px solid var(--ink)}
+.line{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin:0;margin-block-start:var(--u);padding:0;padding-block-start:calc(var(--u)*3);list-style:none;border-block-start:4px solid var(--ink)}
+.line li{position:relative;inline-size:9em;padding:calc(var(--u)*1.5);background:var(--hi);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--lo);transform:rotate(var(--r));transform-origin:100% 0}
+.line li::before{content:"";position:absolute;right:-20px;top:16px;width:30px;height:12px;background:var(--ink);border-radius:3px}
+.line b{font:400 34px/1 var(--script)}
+canvas{display:block;width:280px;height:300px;border:2px solid var(--ink);background:var(--hi);touch-action:pan-x pan-y;cursor:crosshair}
+.ctl{display:flex;gap:var(--u);margin-block-start:var(--u)}
+button{font:700 17px var(--body);min-inline-size:44px;padding:calc(var(--u)*2) var(--u);border:2px solid var(--ink);background:var(--hi);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+button:active{box-shadow:none;transform:translate(4px,4px)}
+@media (min-width:860px){
+  body{padding:calc(var(--u)*3)}
+  .tray{padding:calc(var(--u)*3)}
+  .plate{grid-template-columns:1fr auto}
+}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main class="tray">
+  <p class="note">Free preview made for Chef Kang's Catering &amp; Banchan. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+  <header class="plate" id="count" tabindex="-1">
+    <div>
+      <p class="cap">Assembly manual · Fig. 1 — the steel tray</p>
+      <h1>Chef Kang's Catering &amp; Banchan</h1>
+      <p class="what">Korean restaurant · Los Angeles, CA</p>
+      <a class="btn" href="tel:+12134254157">Call (213) 425-4157</a>
+    </div>
+    <div class="big">
+      <span class="num" id="n">23</span>
+      <p class="unit"><b>days to Christmas, Dec 25.</b> Step 1: count the days. Party trays need planning, so call early.</p>
+    </div>
+  </header>
+
+  <p class="hint">Fig. 2 — The compartments. Read the columns right to left, top to bottom: swipe or scroll sideways ←</p>
+  <div class="cols" role="region" aria-label="The tray's compartments, read in columns from right to left" tabindex="0">
+    <nav class="col tracks" aria-label="Tracklist">
+      <h2>Side A</h2>
+      <ol>
+        <li><a href="#count"><span>1. Count the days</span><i></i><time data-for="count">0:08</time></a></li>
+        <li><a href="#menu"><span>2. Parts list</span><i></i><time data-for="menu">0:15</time></a></li>
+        <li><a href="#notes"><span>3. Order notes</span><i></i><time data-for="notes">0:12</time></a></li>
+        <li><a href="#lid"><span>4. Lift the lid</span><i></i><time data-for="lid">0:12</time></a></li>
+        <li><a href="#find"><span>5. Collect</span><i></i><time data-for="find">0:10</time></a></li>
+      </ol>
+      <p class="small">Running times: how long each part takes to read.</p>
+    </nav>
+
+    <section class="col" id="menu" tabindex="-1" aria-labelledby="menu-h">
+      <h2 id="menu-h">2 · Parts list</h2>
+      <p class="small"><b>Sample services — the owner confirms the real list</b></p>
+      <ul class="menu">
+        <li><span>Banchan, by the container</span><i></i><b>Call for price</b></li>
+        <li><span>Catering trays for parties</span><i></i><b>Call for price</b></li>
+        <li><span>Bulgogi tray</span><i></i><b>Call for price</b></li>
+        <li><span>Japchae tray</span><i></i><b>Call for price</b></li>
+        <li><span>Kimbap platter</span><i></i><b>Call for price</b></li>
+      </ul>
+      <p class="small">No prices are on this page. Call (213) 425-4157.</p>
+    </section>
+
+    <section class="col" id="notes" tabindex="-1" aria-labelledby="notes-h">
+      <h2 id="notes-h">3 · Order notes</h2>
+      <p class="small">Clip one note per step to the rail.</p>
+      <ul class="line">
+        <li style="--r:-4deg"><b>i</b> Say how many people are eating.</li>
+        <li style="--r:3deg"><b>ii</b> Pick the banchan and the trays.</li>
+        <li style="--r:-2deg"><b>iii</b> Say the day you need them.</li>
+        <li style="--r:4deg"><b>iv</b> Call (213) 425-4157 to confirm.</li>
+      </ul>
+    </section>
+
+    <section class="col" id="lid" tabindex="-1" aria-labelledby="lid-h">
+      <h2 id="lid-h">4 · Lift the lid</h2>
+      <canvas role="img" aria-label="A brushed steel lid with a round handle. Moving the cursor across it, or tapping it, wipes the steel away in swirls and shows a drawn tray of six banchan bowls underneath; the lid settles back after a few seconds."></canvas>
+      <div class="ctl"><button type="button" data-act="lift">Lift the lid</button><button type="button" data-act="cover">Cover again</button></div>
+      <p class="small">Drawn in code, in greys. A sample spread, not a photo.</p>
+    </section>
+
+    <section class="col" id="find" tabindex="-1" aria-labelledby="find-h">
+      <h2 id="find-h">5 · Collect</h2>
+      <p>750 S Oxford Ave, Los Angeles, CA 90005</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Chef%20Kang%27s%20Catering%20%26%20Banchan%20750%20S%20Oxford%20Ave%2C%20Los%20Angeles%2C%20CA%2090005" target="_blank" rel="noopener">Get directions ↗</a></p>
+      <p><a href="tel:+12134254157">Call (213) 425-4157</a></p>
+      <p><a href="https://www.facebook.com/462208496967987" target="_blank" rel="noopener">Facebook ↗</a></p>
+      <p class="small"><a href="#count">Back to step 1</a></p>
+    </section>
+  </div>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Giant number: days from today's real date to Christmas, counted up from zero.
+{
+  const daysTo = from => { const d0 = new Date(from.getFullYear(), from.getMonth(), from.getDate()); let x = new Date(d0.getFullYear(), 11, 25); if (d0 > x) x = new Date(d0.getFullYear() + 1, 11, 25); return Math.round((x - d0) / 864e5); };
+  console.assert(daysTo(new Date(2026, 11, 2, 18)) === 23, 'count: 2 Dec 2026 is 23 days before Christmas');
+  console.assert(daysTo(new Date(2026, 11, 26)) === 364, 'count: after Christmas it counts to next year');
+  const N = daysTo(new Date()), el = document.getElementById('n');
+  if (reduce) el.textContent = N;
+  else { const t0 = performance.now(); const up = now => { const k = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(N * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up); }; requestAnimationFrame(up); }
+}
+
+// Tracklist running times: each part's word count at 200 words a minute.
+{
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  console.assert(mmss(75) === '1:15' && mmss(8) === '0:08', 'tracklist: time format');
+  document.querySelectorAll('time[data-for]').forEach(t => {
+    const s = Math.max(5, Math.round(document.getElementById(t.dataset.for).textContent.trim().split(/\s+/).length * 0.3));
+    t.textContent = mmss(s); t.dateTime = `PT${s}S`;
+  });
+}
+
+// Lift the lid (re-cut from phy-01): the steel lid wipes away in swirls over a drawn banchan tray, then settles back.
+{
+  const root = document.getElementById('lid'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const C = 3, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'lid: a full wipe heals within about three seconds'); }
+  const under = document.createElement('canvas'), coat = document.createElement('canvas'), layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const strands = (g, x, y, r, n, col, w, len, curl) => {
+    g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round';
+    for (let i = 0; i < n; i++) {
+      const a = rnd() * 7, d = Math.sqrt(rnd()) * r * .8, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, b = rnd() * 7;
+      g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + Math.cos(b + curl) * len, py + Math.sin(b + curl) * len, px + Math.cos(b) * len * 1.5, py + Math.sin(b) * len * 1.5); g.stroke();
+    }
+  };
+  const paint = () => {
+    for (const c of [under, coat, layer]) { c.width = cv.width; c.height = cv.height; }
+    seed = 7;
+    let g = under.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#5A5A5A'; g.fillRect(0, 0, W, H);
+    const r = Math.min(W * .21, H * .14);
+    // kimchi, bean sprouts, spinach, japchae, rice, bulgogi: six bowls, all in greys
+    const fills = [[38, '#2E2E2E', 7, .35, 1.2], [50, '#E4E4E4', 2.5, .3, .6], [60, '#262626', 2.5, .22, 2.2], [36, '#D2D2D2', 2, .6, 1.6], [0], [22, '#3C3C3C', 9, .22, .3]];
+    [[.28, .18], [.72, .18], [.28, .5], [.72, .5], [.28, .82], [.72, .82]].forEach(([bx, by], k) => {
+      const x = bx * W, y = by * H;
+      g.fillStyle = '#141414'; g.beginPath(); g.arc(x + 4, y + 4, r, 0, 7); g.fill();
+      g.fillStyle = '#B5B5B5'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      g.fillStyle = '#8C8C8C'; g.beginPath(); g.arc(x, y, r * .8, 0, 7); g.fill();
+      g.save(); g.beginPath(); g.arc(x, y, r * .78, 0, 7); g.clip();
+      const f = fills[k];
+      if (f[0]) strands(g, x, y, r, f[0], f[1], f[2], r * f[3], f[4]);
+      else { g.fillStyle = '#EDEDED'; for (let i = 0; i < 160; i++) { const a = rnd() * 7, d = Math.sqrt(rnd()) * r * .78; g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 2.4, 1.4, a, 0, 7); g.fill(); } }
+      g.restore();
+    });
+    g = coat.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#A3A3A3'; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 1.5) { g.fillStyle = rnd() < .5 ? `rgba(255,255,255,${rnd() * .18})` : `rgba(20,20,20,${rnd() * .12})`; g.fillRect(rnd() * W * .3, y, W * (.5 + rnd() * .7), 1); } // brushed steel
+    g.strokeStyle = '#5A5A5A'; g.lineWidth = 3; g.strokeRect(8, 8, W - 16, H - 16);
+    g.fillStyle = '#5A5A5A'; g.beginPath(); g.arc(W / 2 + 5, H / 2 + 5, 26, 0, 7); g.fill();
+    g.fillStyle = '#B5B5B5'; g.strokeStyle = '#141414'; g.lineWidth = 2; g.beginPath(); g.arc(W / 2, H / 2, 26, 0, 7); g.fill(); g.stroke();
+  };
+  const stamp = (x, y, r, k) => {
+    const x0 = Math.max(0, (x - r) / C | 0), x1 = Math.min(gw - 1, (x + r) / C | 0), y0 = Math.max(0, (y - r) / C | 0), y1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+      const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / r;
+      if (d < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - d) * (1 - d) * k); }
+    }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { // each drop curls its path a little every step, so the wipe swirls
+      const s = Math.sin(p.spin), c = Math.cos(p.spin);
+      [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93];
+      p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT;
+      stamp(p.x, p.y, p.r, .3);
+    }
+    drops = drops.filter(p => p.life > 0 && p.r > 3);
+    peak = 0;
+    for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return;
+    const d = img.data;
+    for (let n = 0; n < m.length; n++) { const t = Math.min(1, Math.max(0, (m[n] - .2) / .25)); d[n * 4 + 3] = t * t * (3 - 2 * t) * 255; }
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d');
+    g.globalCompositeOperation = 'copy'; g.drawImage(coat, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr);
+    g.globalCompositeOperation = 'source-over';
+    ctx.drawImage(under, 0, 0);
+    ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((drops.length || peak > 0) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh);
+    drops = []; peak = 0; paint(); draw();
+  };
+  let lx = null, ly = 0, lt = 0;
+  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { const [x, y] = at(e); stamp(x, y, 30, 1); reduce ? draw() : wake(); }); // a tap wipes where it lands
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = at(e), t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 22, 1); draw(); } // reduced motion: the wipe follows the hand, then stays still
+      else {
+        const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy);
+        stamp(x, y, 14 + Math.min(sp / 60, 20), .6);
+        if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 16 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07});
+        wake();
+      }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  root.querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'cover') { m.fill(0); drops = []; peak = 0; draw(); return; }
+    if (reduce) { for (let a = 0; a < 12; a += .4) stamp(W / 2 + Math.cos(a) * a * 6, H / 2 + Math.sin(a) * a * 6, 26, 1); draw(); return; }
+    stamp(W / 2, H / 2, 34, 1);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 420, vy: Math.cos(a) * 420, r: 24, life: 1.1, spin: .05}); }
+    peak = 1; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

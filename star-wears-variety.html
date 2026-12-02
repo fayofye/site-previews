@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Wears &amp; Variety · Clothing store · Philadelphia, PA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* The store's terms, written as a contract and pegged to a clothesline that runs off both edges.
+   Read the notes top to bottom, right to left. Sign the fitting form and the curtain opens. */
+:root{--pink:#FFD6E7;--ink:#33173F;--mint:#A9EBD5;--butter:#FFF1A8;--u:8px;
+  --px:'Silkscreen','Courier New',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pink);color:var(--ink)}
+body{font:400 16px/1.7 var(--px)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance}
+a{color:var(--ink);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--pink);font:13px/1.5 ui-monospace,'Courier New',monospace}
+.call{display:inline-flex;align-items:center;min-height:48px;padding:0 calc(2*var(--u));background:var(--ink);color:var(--butter);font:700 16px var(--px);text-decoration:none;box-shadow:4px 4px 0 var(--mint)}
+
+.kicker,.what,.count{font-size:13px;letter-spacing:.04em}
+h1{font-size:32px;max-width:9em;padding-right:72px}
+.count b{font-size:22px;font-variant-numeric:tabular-nums}
+/* tex-01 re-cut: a star in halftone dots, ink on candy pink */
+.ht{position:relative;isolation:isolate;mix-blend-mode:multiply;--d:7px}
+.ht-dots{position:absolute;inset:0;background:radial-gradient(closest-side,#888,#fff) 0 0/var(--d) var(--d),var(--tone);background-blend-mode:multiply,normal;filter:contrast(24)}
+.ht::after{content:'';position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen}
+.star{position:absolute;top:-28px;right:-10px;width:100px;aspect-ratio:1;transform:rotate(12deg);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  --tone:radial-gradient(circle at 38% 30%,#b4b4b4 0,#8a8a8a 30%,#1e1e1e 100%)}
+.shirt{width:150px;height:150px;--d:8px;clip-path:polygon(30% 6%,40% 6%,50% 15%,60% 6%,70% 6%,98% 24%,88% 42%,76% 36%,76% 98%,24% 98%,24% 36%,12% 42%,2% 24%);
+  --tone:linear-gradient(160deg,#b4b4b4 0,#8a8a8a 35%,#1e1e1e 100%)}
+
+.hero{position:relative;display:grid;gap:calc(1.5*var(--u));margin:calc(5*var(--u)) calc(2*var(--u)) 0;padding:calc(3*var(--u)) calc(2*var(--u));border:2px solid var(--ink);background:var(--butter);max-width:900px}
+h2{font-size:22px;margin-top:var(--u);padding-top:calc(2*var(--u));border-top:2px dashed var(--ink)}
+.clause{font-size:16px;line-height:2.4}
+select{font:700 16px var(--px);min-height:44px;padding:0 4px;margin:0 4px;border:2px solid var(--ink);background:var(--pink);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center}
+button{font:700 16px var(--px);min-height:48px;padding:0 calc(2*var(--u));border:2px solid var(--ink);background:var(--mint);color:var(--ink);cursor:pointer}
+.small{font-size:13px}
+
+/* channel numbers: flip through the notes on the line */
+.chans{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u);padding:calc(3*var(--u)) calc(2*var(--u)) var(--u)}
+.chans button{min-width:48px;padding:0}
+.chno{min-width:6ch;text-align:center;font-size:22px;font-variant-numeric:tabular-nums}
+.chans ul{display:flex;flex-wrap:wrap;gap:0 calc(2*var(--u));margin:0;padding:0;list-style:none;font-size:13px}
+.chans ul a{display:inline-block;padding:10px 0}
+.chans ul a[aria-current=true]{background:var(--ink);color:var(--pink);padding-inline:4px}
+
+/* lay-03 re-cut: the full-width line reads in vertical columns, right to left; it runs off both edges */
+.wrap{position:relative;overflow:hidden}
+.line{box-sizing:border-box;width:100%;height:480px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;gap:calc(4*var(--u));
+  overflow-x:auto;overflow-y:hidden;padding:56px 0 calc(3*var(--u));scrollbar-color:var(--ink) transparent;
+  background:linear-gradient(var(--ink),var(--ink)) 0 26px/100% 2px no-repeat local}
+.line>*{flex:none}
+.note{position:relative;padding:calc(2*var(--u)) calc(1.5*var(--u));background:var(--mint);border:2px solid var(--ink);transform:rotate(var(--r,2deg));transform-origin:50% 0;max-inline-size:100%}
+.note:nth-child(even){background:var(--butter);--r:-3deg}
+.note::before{content:'';position:absolute;top:-38px;left:50%;width:12px;height:44px;margin-left:-6px;background:var(--pink);border:2px solid var(--ink)}
+.note h3{font-size:22px;margin-block-end:var(--u)}
+.note p{margin-block-end:var(--u);max-inline-size:24em}
+.note ol{margin:0;padding:0;list-style:none}
+.note li{margin-block-end:4px}
+.edge{inline-size:100%;block-size:calc(6*var(--u))}
+/* the price tag hangs on its own string, written across */
+.tag{writing-mode:horizontal-tb;width:230px;padding-top:0;transform:rotate(6deg);transform-origin:50% -30px}
+.tag::before{content:'';display:block;width:2px;height:56px;margin:-30px auto 0;background:var(--ink)}
+.tag-card{position:relative;padding:calc(4*var(--u)) calc(2*var(--u)) calc(2*var(--u));background:var(--butter);border:2px solid var(--ink);
+  clip-path:polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%);text-align:center}
+.tag-card::before{content:'';position:absolute;top:8px;left:50%;width:14px;height:14px;margin-left:-7px;border:2px solid var(--ink);border-radius:50%;background:var(--pink)}
+.tag-card b{display:block;font-size:22px;line-height:1.2;margin:var(--u) 0}
+.curtain{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:calc(2*var(--u));
+  background:repeating-linear-gradient(90deg,var(--mint) 0 28px,var(--pink) 28px 56px);transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.curtain p{padding:calc(2*var(--u));background:var(--butter);border:2px solid var(--ink);text-align:center;display:grid;gap:var(--u);max-width:300px}
+.open .curtain{transform:translateX(-102%);pointer-events:none}
+footer{display:flex;flex-wrap:wrap;gap:var(--u) calc(3*var(--u));align-items:center;padding:calc(3*var(--u)) calc(2*var(--u));font-size:13px}
+@media (min-width:900px){h1{font-size:48px;max-width:none}
+  .star{width:170px;top:-44px;right:-44px}.hero{margin:calc(7*var(--u)) calc(5*var(--u)) 0;padding:calc(4*var(--u))}.chans,footer{padding-inline:calc(5*var(--u))}.line{height:540px}}
+@media (prefers-reduced-motion:reduce){.curtain{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Star Wears &amp; Variety. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<section class="hero" aria-labelledby="name">
+  <div class="ht star" role="img" aria-label="A star seal printed in halftone dots"><div class="ht-dots"></div></div>
+  <p class="kicker">This agreement concerns:</p>
+  <h1 id="name">Star Wears &amp; Variety</h1>
+  <p class="what">Clothing store · Philadelphia, PA</p>
+  <p><a class="call" href="tel:+12155505270">Call (215) 550-5270</a></p>
+  <p class="count" id="count" hidden>Christmas is <b id="days">0</b> days away.</p>
+  <h2 id="fh">Schedule A — fitting request</h2>
+  <form id="fit" aria-labelledby="fh">
+    <p class="clause">The Shopper is shopping for
+      <select id="who" aria-label="Who for"><option>women's</option><option>men's</option><option>kids'</option></select>
+      clothes in size <select id="size" aria-label="Size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option></select>
+      and is looking for <select id="kind" aria-label="Looking for"><option>jeans</option><option>tops</option><option>jackets</option><option>shoes</option><option>gifts</option></select>.</p>
+    <p class="acts"><button type="submit">Sign &amp; open the line</button><a href="#c1" data-open>Skip — open the line</a></p>
+  </form>
+  <p class="small">Already filled in. Nothing is sent: the form only writes clause 4 below.</p>
+</section>
+
+<nav class="chans" aria-label="Channels">
+  <button type="button" data-flip="-1" aria-label="Previous channel">◀</button>
+  <span class="chno" id="chno">CH 1</span>
+  <button type="button" data-flip="1" aria-label="Next channel">▶</button>
+  <ul><li><a href="#c1">1 Parties</a></li><li><a href="#c2">2 Goods</a></li><li><a href="#c3">3 Price</a></li><li><a href="#c4">4 Fitting</a></li><li><a href="#c5">5 Signed</a></li></ul>
+</nav>
+
+<div class="wrap" id="wrap">
+  <div class="line" id="line" role="region" aria-label="The agreement, pegged to a line; read top to bottom, right to left; scrolls sideways" tabindex="0">
+    <span class="edge" aria-hidden="true"></span>
+    <section class="note" id="c1" style="--r:2deg"><h3>§1 Parties</h3><p>This agreement is made in Philadelphia, PA, between Star Wears &amp; Variety, a clothing store at 2329 N Front St #3717 ("the Store"), and you ("the Shopper").</p></section>
+    <section class="note" id="c2"><h3>§2 Goods</h3><p>Sample services — the owner confirms the real list.</p><ol><li>(a) Clothes for women, men and kids</li><li>(b) Shoes and accessories</li><li>(c) Variety goods</li><li>(d) Gifts for the season</li></ol></section>
+    <div class="note" aria-hidden="true" style="--r:-1deg"><div class="ht shirt"><div class="ht-dots"></div></div></div>
+    <section class="tag" id="c3" aria-labelledby="c3h"><p class="tag-card"><span id="c3h">§3 Price</span><b>Ask at the counter</b>or call <a href="tel:+12155505270">(215) 550-5270</a></p></section>
+    <section class="note" id="c4" style="--r:3deg"><h3>§4 Fitting</h3><p id="ask">The Shopper asks for women's jeans in size M.</p><p>The Store says what it has when the Shopper calls <a href="tel:+12155505270">(215) 550-5270</a> or walks in.</p></section>
+    <section class="note" id="c5"><h3>§5 Signed</h3><p>For the Store: ________ (the owner signs here)</p><p>The Shopper: ________</p><p>Witnessed at 2329 N Front St #3717, Philadelphia, PA 19133. <a href="https://www.google.com/maps/search/?api=1&amp;query=Star%20Wears%20%26%20Variety%202329%20N%20Front%20St%20%233717%2C%20Philadelphia%2C%20PA%2019133" target="_blank" rel="noopener">Get directions</a></p></section>
+    <span class="edge" aria-hidden="true"></span>
+  </div>
+</div>
+
+<footer>
+  <span>2329 N Front St #3717, Philadelphia, PA 19133</span>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Star%20Wears%20%26%20Variety%202329%20N%20Front%20St%20%233717%2C%20Philadelphia%2C%20PA%2019133" target="_blank" rel="noopener">Get directions</a>
+  <a href="tel:+12155505270">(215) 550-5270</a>
+  <a href="https://www.facebook.com/1436367496636423" target="_blank" rel="noopener">Facebook</a>
+  <span>Drawings, not photographs.</span>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// a number counting: days to the next Christmas, from today's date
+const daysTo = d => { const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()), xmas = new Date(d.getFullYear(), 11, 25);
+  if (day > xmas) xmas.setFullYear(xmas.getFullYear() + 1); return Math.round((xmas - day) / 864e5); };
+console.assert(daysTo(new Date(2026, 11, 2)) === 23 && daysTo(new Date(2026, 11, 25)) === 0 && daysTo(new Date(2026, 11, 26)) === 364, 'days to Christmas');
+{
+  const n = daysTo(new Date()), out = document.getElementById('days'), line = document.getElementById('count');
+  line.hidden = false;
+  if (n === 0) line.textContent = 'Christmas is today.';
+  else if (reduce) out.textContent = n;
+  else { const t0 = performance.now(), run = now => { const k = Math.min(1, (now - t0) / 1400); out.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }
+  if (n === 1) line.lastChild.textContent = ' day away.';
+}
+// the curtain over the line, opened by the form, the skip link, or any channel
+const wrap = document.getElementById('wrap'), box = document.getElementById('line');
+const cur = document.createElement('div');
+cur.className = 'curtain';
+cur.innerHTML = '<p>Fitting room. Sign Schedule A above to open the curtain.<button type="button">Open the curtain</button></p>';
+wrap.append(cur); box.inert = true;
+const open = () => { wrap.classList.add('open'); box.inert = false; cur.querySelector('button').tabIndex = -1; };
+cur.querySelector('button').addEventListener('click', () => { open(); box.focus(); });
+// channel numbers flip the line to each note
+const notes = [...box.children].filter(n => n.id), N = notes.length, chno = document.getElementById('chno');
+const links = [...document.querySelectorAll('.chans ul a')];
+const wrapI = i => (i % N + N) % N;
+console.assert(wrapI(-1) === N - 1 && wrapI(N) === 0, 'channels wrap round');
+let at = 0;
+const mark = i => { at = i; chno.textContent = 'CH ' + (i + 1); links.forEach((a, j) => a.setAttribute('aria-current', j === i)); };
+const go = i => {
+  i = wrapI(i); open(); mark(i);
+  wrap.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  const b = box.getBoundingClientRect(), r = notes[i].getBoundingClientRect();
+  box.scrollBy({left: r.right - b.right + 24, behavior: reduce ? 'auto' : 'smooth'});
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#c"]'), f = e.target.closest('[data-flip]');
+  if (a) { e.preventDefault(); go(notes.findIndex(n => '#' + n.id === a.getAttribute('href'))); }
+  if (f) go(at + +f.dataset.flip);
+});
+box.addEventListener('scroll', () => { // the note nearest the right edge is the channel on air
+  const b = box.getBoundingClientRect().right;
+  let best = 0; notes.forEach((n, i) => { if (Math.abs(n.getBoundingClientRect().right - b) < Math.abs(notes[best].getBoundingClientRect().right - b)) best = i; });
+  if (best !== at) mark(best);
+}, {passive: true});
+mark(0);
+document.getElementById('fit').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  document.getElementById('ask').textContent = `The Shopper asks for ${v('who')} ${v('kind')} in size ${v('size')}.`;
+  go(3);
+});
+</script>
+</body>
+</html>

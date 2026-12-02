@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Sale 21 · Auto dealer · Denver, CO</title>
+<meta name="description" content="Auto Sale 21, auto dealer at 823 Federal Blvd, Denver, CO. Call (720) 609-8629.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Two inks, blue and red, printed a hair off register on white; grey is the pasteboard around the sheet */
+:root{--w:#FFFFFF;--board:#ECECE8;--b:#1F3FA8;--r:#D3202F;--u:8px;
+--did:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--board);color:var(--b);font:15px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--r)}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.did{font-family:var(--did);font-weight:400;text-shadow:1px .5px 0 rgba(211,32,47,.8)}
+/* The index sits small in the left margin and never moves */
+.index{position:fixed;left:16px;top:96px;width:112px;font-size:12px;line-height:1.5;z-index:5}
+.index p{margin:0 0 8px;color:var(--r);letter-spacing:.1em;text-transform:uppercase}
+.index ol{margin:0;padding:0;list-style:none}
+.index a{display:flex;gap:8px;padding:4px 0;color:var(--b);text-decoration:none}
+.index a:hover span{text-decoration:underline}
+.index b{font-weight:500;color:var(--r)}
+main{margin-left:152px;padding:24px 40px 64px 0}
+.slug{max-width:1080px;margin:0 auto 32px;font-size:12px;line-height:1.5}
+/* A spread: two facing pages, crop marks just outside the trim */
+.spread{--bleed:0px;--gap:8px;--len:24px;position:relative;max-width:1080px;margin:0 auto 96px;display:grid;grid-template-columns:1fr 1fr;background:var(--w)}
+.page{position:relative;padding:48px 48px 64px;min-height:min(720px,88vh);display:flex;flex-direction:column;gap:24px}
+.verso{background:linear-gradient(90deg,transparent calc(100% - 1px),rgba(31,63,168,.35) 0)}
+.rh{margin:0;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.folio{position:absolute;bottom:24px;font-size:12px}.verso .folio{left:48px}.recto .folio{right:48px}
+.cm{position:absolute;width:0;height:0}
+.cm::before,.cm::after{content:'';position:absolute;background:var(--b)}
+.cm::before{width:var(--len);height:1px;top:-.5px}.cm::after{width:1px;height:var(--len);left:-.5px}
+.tl{top:0;left:0}.tr{top:0;right:0}.bl{bottom:0;left:0}.br{bottom:0;right:0}
+.tl::before,.bl::before{right:var(--gap)}.tr::before,.br::before{left:var(--gap)}
+.tl::after,.tr::after{bottom:var(--gap)}.bl::after,.br::after{top:var(--gap)}
+.reg{position:absolute;left:calc(50% - 9px);width:18px;height:18px}.reg.t{top:-38px}.reg.b{bottom:-38px}
+.bar{position:absolute;right:0;top:-24px;display:flex}.bar i{width:14px;height:10px}
+/* Type: Bodoni only at large sizes; everything small is mono */
+h1{margin:0;font-size:88px;line-height:.95;letter-spacing:-.01em}
+h2{margin:0;font-size:44px;line-height:1.05}
+.cat{margin:0;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.call{display:inline-block;padding:8px 16px;border:1px solid var(--r);color:var(--r);text-decoration:none;font-size:20px}
+.call:hover{background:var(--r);color:var(--w)}
+.note{margin:0;font-size:12px;color:var(--r)}
+/* The sum, set out on paper */
+.sum{width:100%;border-collapse:collapse}
+.sum td{padding:4px 0;vertical-align:baseline}
+.sum td:first-child{width:2ch;color:var(--r);font-size:20px}
+.sum .n{text-align:right;font:400 44px/1.15 var(--did);text-shadow:1px .5px 0 rgba(211,32,47,.8)}
+.sum .tot td{padding-top:12px}
+.rule{display:block;height:3px;background:linear-gradient(var(--b),var(--b)) 0 0/100% 1px no-repeat,linear-gradient(var(--r),var(--r)) 1px 2px/100% 1px no-repeat;transform-origin:0 50%}
+.js .rule{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .drawn .rule{transform:none}
+svg .ln{fill:none;stroke-width:1.5}
+.js svg .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.js .drawn svg .ln{stroke-dashoffset:0}
+svg text{font:20px var(--mono);fill:var(--b)}
+svg .red text,svg text.red{fill:var(--r)}
+/* Datasheet tables and the timetable */
+table.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{padding:8px 8px 8px 0;text-align:left;vertical-align:top;font-weight:400;border-top:1px solid rgba(31,63,168,.35)}
+.spec th{width:34%;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--r)}
+.tt thead th{width:auto;color:var(--b);border-top:0;border-bottom:1px solid var(--b)}
+.tt td:last-child{color:var(--r)}
+.colophon{max-width:1080px;margin:0 auto;font-size:12px}
+@media (max-width:899px){
+  .index{left:auto;right:0;top:0;bottom:0;width:40px;display:flex;flex-direction:column;justify-content:center;background:var(--board);border-left:1px solid rgba(31,63,168,.35)}
+  .index p{writing-mode:vertical-rl;margin:0 auto 8px;font-size:11px}
+  .index a{justify-content:center;min-height:40px;align-items:center}
+  .index a span{display:none}
+  main{margin:0;padding:16px 56px 48px 16px}
+  .spread{grid-template-columns:minmax(0,1fr);margin-bottom:72px}
+  .verso{background:linear-gradient(transparent calc(100% - 1px),rgba(31,63,168,.35) 0)}
+  .page{padding:32px 16px 56px;min-height:0}
+  .verso .folio{left:16px}.recto .folio{right:16px}
+  h1{font-size:56px}
+  h2{font-size:44px}
+  .sum .n{font-size:32px}
+  .reg{display:none}
+}
+</style>
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<nav class="index" aria-label="Index">
+  <p>Index</p>
+  <ol>
+    <li><a href="#p1"><b>1</b><span>The sum</span></a></li>
+    <li><a href="#p2"><b>2</b><span>Datasheet</span></a></li>
+    <li><a href="#p3"><b>3</b><span>Timetable</span></a></li>
+    <li><a href="#p4"><b>4</b><span>Price and use</span></a></li>
+  </ol>
+</nav>
+<main>
+  <p class="slug">Free preview made for Auto Sale 21. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+  <div class="spread">
+    <i class="cm tl" aria-hidden="true"></i><i class="cm tr" aria-hidden="true"></i><i class="cm bl" aria-hidden="true"></i><i class="cm br" aria-hidden="true"></i>
+    <svg class="reg t" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="none" stroke="#1F3FA8"/><path d="M9 0V18M0 9H18" stroke="#1F3FA8"/></svg>
+    <svg class="reg b" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="none" stroke="#D3202F"/><path d="M9 0V18M0 9H18" stroke="#D3202F"/></svg>
+    <div class="bar" aria-hidden="true"><i style="background:#1F3FA8"></i><i style="background:#8F9FD3"></i><i style="background:#D3202F"></i><i style="background:#E98F97"></i></div>
+
+    <section class="page verso" id="p1" aria-labelledby="name">
+      <p class="rh"><span>Auto Sale 21</span><span>Denver, CO</span></p>
+      <h1 class="did" id="name">Auto Sale 21</h1>
+      <p class="cat">Auto dealer · Denver, CO</p>
+      <a class="call" href="tel:+17206098629">Call (720) 609-8629</a>
+      <table class="sum" aria-describedby="sumnote">
+        <caption class="note" id="sumnote" style="text-align:left;caption-side:top;padding-bottom:8px">The sum · sample prices — not real · call for the real figures</caption>
+        <tbody>
+          <tr data-c="980000"><td></td><td>A car on the lot</td><td class="n">9,800.00</td></tr>
+          <tr data-c="86000"><td>+</td><td>Sales tax</td><td class="n">860.00</td></tr>
+          <tr data-c="24000"><td>+</td><td>Title and plates</td><td class="n">240.00</td></tr>
+          <tr><td colspan="3"><span class="rule"></span></td></tr>
+          <tr class="tot" data-total="1090000"><td>=</td><td>Out the door</td><td class="n">$10,900.00</td></tr>
+        </tbody>
+      </table>
+      <span class="folio">1</span>
+    </section>
+
+    <section class="page recto" id="p2" aria-labelledby="h2">
+      <p class="rh"><span>Datasheet</span><span>Sheet 2 of 4</span></p>
+      <h2 class="did" id="h2">The lot, on paper</h2>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Line drawing of a sedan, side view, with notes: check the tires, ask the miles, find the VIN, ask to see the title.">
+        <g class="ln-car">
+          <path class="ln" pathLength="1" stroke="#D3202F" opacity=".55" transform="translate(1.5 1)" d="M70 200 L90 160 Q110 150 170 146 L215 110 Q235 98 300 96 L370 98 Q400 100 430 140 L500 150 Q530 156 535 185 L535 200 Z"/>
+          <path class="ln" pathLength="1" stroke="#1F3FA8" d="M70 200 L90 160 Q110 150 170 146 L215 110 Q235 98 300 96 L370 98 Q400 100 430 140 L500 150 Q530 156 535 185 L535 200 Z M228 140 L240 110 L300 106 L300 140 Z M312 140 L312 106 L365 108 L405 140 Z"/>
+          <circle class="ln" pathLength="1" stroke="#1F3FA8" cx="160" cy="205" r="30"/><circle class="ln" pathLength="1" stroke="#1F3FA8" cx="450" cy="205" r="30"/>
+        </g>
+        <g stroke="#D3202F" stroke-width="1">
+          <path class="ln" pathLength="1" d="M160 235 V270 H60"/><path class="ln" pathLength="1" d="M250 126 L250 50 H120"/>
+          <path class="ln" pathLength="1" d="M330 120 L360 40 H470"/><path class="ln" pathLength="1" d="M300 170 L330 270 H430"/>
+        </g>
+        <text x="60" y="292">Tires: check the tread</text>
+        <text x="120" y="42">Odometer: ask the miles</text>
+        <text x="370" y="32">VIN: on the dash</text>
+        <text x="330" y="292">Title: ask to see it</text>
+      </svg>
+      <table class="spec">
+        <tr><th scope="row">Name</th><td>Auto Sale 21</td></tr>
+        <tr><th scope="row">Type</th><td>Auto dealer</td></tr>
+        <tr><th scope="row">Lot</th><td>823 Federal Blvd, Denver, CO 80204 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Sale%2021%20823%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a></td></tr>
+        <tr><th scope="row">Phone</th><td><a href="tel:+17206098629">(720) 609-8629</a></td></tr>
+        <tr><th scope="row">Online</th><td><a href="https://www.facebook.com/250446282310360" target="_blank" rel="noopener">Facebook</a></td></tr>
+      </table>
+      <span class="folio">2</span>
+    </section>
+  </div>
+
+  <div class="spread">
+    <i class="cm tl" aria-hidden="true"></i><i class="cm tr" aria-hidden="true"></i><i class="cm bl" aria-hidden="true"></i><i class="cm br" aria-hidden="true"></i>
+    <svg class="reg t" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="none" stroke="#1F3FA8"/><path d="M9 0V18M0 9H18" stroke="#1F3FA8"/></svg>
+    <svg class="reg b" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="none" stroke="#D3202F"/><path d="M9 0V18M0 9H18" stroke="#D3202F"/></svg>
+
+    <section class="page verso" id="p3" aria-labelledby="h3">
+      <p class="rh"><span>Timetable</span><span>Federal Blvd service</span></p>
+      <h2 class="did" id="h3">Timetable</h2>
+      <p class="note">Sample services — the owner confirms the real list · effective <span class="today">the date of this preview</span></p>
+      <table class="spec tt">
+        <thead><tr><th scope="col">Service</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Times</th></tr></thead>
+        <tbody>
+          <tr><td>Call ahead</td><td>Your phone</td><td><a href="tel:+17206098629">(720) 609-8629</a></td><td>ask</td></tr>
+          <tr><td>Used cars</td><td>Your door</td><td>823 Federal Blvd</td><td>ask</td></tr>
+          <tr><td>Trade-in look</td><td>Your old car</td><td>A figure on paper</td><td>ask</td></tr>
+          <tr><td>Test drive</td><td>The lot</td><td>The lot again</td><td>by arr.</td></tr>
+          <tr><td>Title and plates help</td><td>The desk</td><td>Your paperwork</td><td>ask</td></tr>
+        </tbody>
+      </table>
+      <span class="rule"></span>
+      <p class="note">No hours are printed: this timetable runs on the owner's word. Call before you set out.</p>
+      <span class="folio">3</span>
+    </section>
+
+    <section class="page recto" id="p4" aria-labelledby="h4">
+      <p class="rh"><span>Price and use</span><span>Sheet 4 of 4</span></p>
+      <h2 class="did" id="h4">Price against use</h2>
+      <p class="note">Sample prices — not real. The shape only: price steps down as the miles go up.</p>
+      <svg viewBox="0 0 600 380" role="img" aria-label="Step chart of sample prices against miles: step A under 60,000 miles at $14,000, step B from 60,000 to 120,000 miles at $9,800, step C from 120,000 to 200,000 miles at $5,500. The sample car from the sum sits on step B.">
+        <path class="ln" pathLength="1" stroke="#1F3FA8" d="M60 20 V330 H580"/>
+        <path class="ln" pathLength="1" stroke="#D3202F" opacity=".55" transform="translate(1.5 1)" d="M60 59 H216 V140 H372 V223 H580"/>
+        <path class="ln step" pathLength="1" stroke="#1F3FA8" stroke-width="2.5" d="M60 59 H216 V140 H372 V223 H580"/>
+        <circle cx="294" cy="140" r="6" fill="#D3202F"/>
+        <path class="ln" pathLength="1" stroke="#D3202F" stroke-width="1" d="M294 146 L330 185 H500"/>
+        <text x="334" y="180" class="red">the car in the sum</text>
+        <text x="70" y="48">A · $14,000</text><text x="226" y="129">B · $9,800</text><text x="382" y="212">C · $5,500</text>
+        <text x="54" y="358">0</text><text x="198" y="358">60k</text><text x="350" y="358">120k</text><text x="500" y="358">200k mi</text>
+        <text x="0" y="64">$14k</text><text x="0" y="335">$0</text>
+      </svg>
+      <span class="folio">4</span>
+    </section>
+  </div>
+  <p class="colophon">Auto Sale 21 · 823 Federal Blvd, Denver, CO 80204 · <a href="tel:+17206098629">(720) 609-8629</a> · Set in Bodoni Moda and IBM Plex Mono. Prices, services and drawings are placeholders until the owner confirms them.</p>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The sum and the chart must agree: the lines add up, and the sample car sits on step B
+const lines = [...document.querySelectorAll('.sum tr[data-c]')].reduce((s, r) => s + +r.dataset.c, 0);
+console.assert(lines === +document.querySelector('.sum [data-total]').dataset.total, 'sum: the lines add up to out the door');
+const X = mi => 60 + mi / 200000 * 520, Y = usd => Math.round(330 - usd / 16000 * 310); // chart scales
+const steps = [[60000, 14000], [120000, 9800], [200000, 5500]];
+console.assert(document.querySelector('.step').getAttribute('d') === `M60 ${Y(14000)} H${X(60000)} V${Y(9800)} H${X(120000)} V${Y(5500)} H${X(200000)}`, 'chart: the drawn steps match the sample prices');
+console.assert(steps[1][1] * 100 === +document.querySelector('.sum tr[data-c]').dataset.c, 'chart: the car in the sum sits on step B');
+document.querySelectorAll('.today').forEach(el => { el.textContent = new Date().toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric'}); });
+// Rules draw themselves once, when their page first comes into view
+const pages = document.querySelectorAll('.page');
+if (reduce || !('IntersectionObserver' in window)) pages.forEach(p => p.classList.add('drawn'));
+else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), {threshold: .2}); pages.forEach(p => io.observe(p)); }
+</script>
+</body>
+</html>

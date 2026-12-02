@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironbound Karate School · Martial arts club in Newark, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* The dojo after hours: one lamp, an amber monitor typing the classifieds, a board of pinned specimens. */
+:root{--gr:#1C130B;--cr:#F2DFBF;--am:#FFB547;--ru:#B4532A;--u:8px;--f1:14px;--f2:18px;--f3:28px;--f4:44px;--f5:clamp(60px,10vw,128px)}
+*{box-sizing:border-box}
+html{background:var(--gr);color:var(--cr)}
+body{margin:0;font:var(--f2)/1.55 Georgia,"Times New Roman",serif}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.sc{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.caps{font-size:var(--f1);text-transform:uppercase;letter-spacing:.12em}
+.notice{padding:var(--u) calc(var(--u)*2);font-size:var(--f1);border-bottom:1px solid var(--ru)}
+/* hero: a spotlight under the cursor */
+.hero{position:relative;min-height:84vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:calc(var(--u)*4);padding:calc(var(--u)*5);overflow:hidden}
+.lamp{position:absolute;inset:0;touch-action:pan-y}
+.lamp svg{position:absolute;right:4%;top:6%;width:min(56%,640px);height:88%}
+.lamp svg *{fill:none;stroke:var(--cr);stroke-width:2}
+.lamp svg text{fill:var(--cr);stroke:none;font:13px Georgia,serif;letter-spacing:.2em}
+.dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 170px at var(--x,72%) var(--y,45%),transparent 0 45%,#1C130BF2 100%)}
+.copy{position:relative;z-index:1;pointer-events:none}
+.copy a,.copy nav{pointer-events:auto}
+h1{font-size:var(--f5);line-height:.95;color:var(--am);text-shadow:0 0 .25em #FFB54755}
+.what{margin:calc(var(--u)*2) 0}
+.call{display:inline-block;padding:calc(var(--u)*1.5) calc(var(--u)*3);background:var(--am);color:var(--gr);font-size:var(--f2);font-weight:700;text-decoration:none;border-radius:4px}
+.hint{font-size:var(--f1);margin-top:calc(var(--u)*2);font-style:italic}
+/* the dial: a channel knob */
+.dial{position:relative;width:236px;height:150px;margin-top:calc(var(--u)*4)}
+.knob{position:absolute;left:68px;top:50px;width:100px;height:100px;border-radius:50%;border:3px solid var(--cr);background:repeating-conic-gradient(var(--gr) 0 6deg,#3A2A1A 6deg 12deg);transform:rotate(var(--k,-80deg));transition:transform .35s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.knob::after{content:"";position:absolute;left:calc(50% - 3px);top:2px;width:6px;height:34px;background:var(--am);border-radius:3px}
+.dial a{position:absolute;left:118px;top:100px;width:60px;margin-left:-30px;text-align:center;font-size:var(--f1);transform:rotate(var(--a)) translateY(-92px) rotate(calc(-1*var(--a)))}
+.dial a[aria-current=true]{color:var(--am);font-weight:700}
+/* split screen (layout specimen lay-07): the monitor sinks, the board rises */
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:clip}
+.half{min-width:0;overflow:clip}
+.down{grid-column:1;grid-row:1;position:relative;background:radial-gradient(ellipse at 50% 45%,#2A1C10,#0B0704 85%);color:var(--am)}
+.down::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#00000073 2px 3px),radial-gradient(ellipse at 50% 50%,transparent 55%,#0009)}
+.up{grid-column:2;grid-row:1;background:var(--cr);color:var(--gr)}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*3);padding:calc(var(--u)*5)}
+.down .col{flex-direction:column-reverse;text-shadow:0 0 .3em #FFB54766}
+h2{font-size:var(--f4);line-height:1.1}
+.msg{max-width:30em}
+.msg .who{display:block;font-size:var(--f3);line-height:1.2;color:var(--cr)}
+.msg.you{align-self:flex-end;text-align:right}
+.msg.you .who{color:var(--am)}
+.msg p{font-size:var(--f2)}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.board{display:flex;flex-wrap:wrap;gap:calc(var(--u)*4) calc(var(--u)*3);padding-top:calc(var(--u)*2)}
+.spec{position:relative;flex:1 1 220px;border:1px solid var(--gr);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*2);transform:rotate(var(--r));background:#F2DFBF}
+.spec::before{content:"";position:absolute;top:-8px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--ru);box-shadow:inset -3px -3px 0 #0004}
+.spec svg{display:block;width:100%;height:46px;margin-bottom:var(--u)}
+.spec svg path{fill:none;stroke:var(--gr);stroke-width:2}
+.spec .no{font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.spec h3{font-size:var(--f3);line-height:1.1;margin:4px 0}
+.spec p{font-size:var(--f1)}
+.lab{font-size:var(--f1);font-style:italic}
+.tagwrap{position:relative;height:300px}
+.tag{position:absolute;left:calc(50% - 110px);top:0;width:220px;transform-origin:110px 0;transform:rotate(var(--t,0deg))}
+.tag svg{display:block;width:220px;height:300px}
+.tag a{position:absolute;left:24px;right:24px;top:156px;text-align:center;color:var(--gr);text-decoration:none}
+.tag a b{display:block;font-size:var(--f3);line-height:1}
+.foot{padding:calc(var(--u)*5);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:calc(var(--u)*3);border-top:1px solid var(--ru)}
+.ad{border-top:3px double var(--cr);padding-top:var(--u);font-size:var(--f2)}
+.ad b{text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:599px),(prefers-reduced-motion:reduce){
+ .stage{position:static;height:auto;display:flex;flex-direction:column}
+ .half,.col{display:contents}
+ .blk{order:var(--o);padding:calc(var(--u)*4) calc(var(--u)*2)}
+ .down .blk{position:relative;background:#120C06;color:var(--am);text-shadow:0 0 .3em #FFB54766;background-image:repeating-linear-gradient(transparent 0 2px,#00000073 2px 3px)}
+ .up .blk{background:var(--cr);color:var(--gr)}
+ .msg.you{align-self:auto}
+}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding:calc(var(--u)*3) calc(var(--u)*2);min-height:0}.lamp svg{right:-10%;top:auto;bottom:0;width:90%;height:45%;opacity:.9}.copy{padding-bottom:180px}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}.knob{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Ironbound Karate School. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header class="hero" id="top" tabindex="-1">
+  <div class="lamp" id="lamp" tabindex="0" role="img" aria-label="A drawing of a tied karate belt on the dojo wall, lit by a moving spotlight. Arrow keys move the light.">
+    <svg viewBox="0 0 600 420" aria-hidden="true">
+      <path d="M40 40H560M40 140H560M40 240H560M40 340H560M140 20V400M300 20V400M460 20V400" opacity=".25"/>
+      <path d="M80 190C180 170 240 175 270 185M330 185C380 170 460 165 540 190M80 214C180 196 240 198 268 206M332 206C390 196 460 192 540 214" stroke-width="3"/>
+      <path d="M262 170h76v52h-76z" stroke-width="3"/>
+      <path d="M280 222C270 280 250 330 236 380M300 222C298 290 300 340 306 392M318 222C334 280 354 330 372 376M262 250L290 228" stroke-width="3"/>
+      <text x="300" y="60" text-anchor="middle">LESSONS · KARATE · 25 WALL ST</text>
+      <text x="300" y="410" text-anchor="middle">NEWARK · NEW JERSEY</text>
+    </svg>
+  </div>
+  <div class="dark" id="dark" aria-hidden="true"></div>
+  <div class="copy">
+    <p class="caps">Classified · Martial arts</p>
+    <h1 class="sc">Ironbound Karate School</h1>
+    <p class="what">Martial arts club · Newark, New Jersey</p>
+    <a class="call" href="tel:+19734653954">Call (973) 465-3954</a>
+    <p class="hint">Move the light across the wall, or turn the dial.</p>
+    <nav class="dial" aria-label="Sections: turn the channel dial">
+      <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Channel dial" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Top"></div>
+      <a href="#top" style="--a:-80deg">1 Top</a><a href="#chat" style="--a:-40deg">2 Chat</a><a href="#board" style="--a:0deg">3 Board</a><a href="#tag" style="--a:40deg">4 Price</a><a href="#visit" style="--a:80deg">5 Visit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="split" id="split"><div class="stage">
+<section class="half down" aria-label="The monitor: a chat transcript"><div class="col">
+  <section class="blk" id="chat" tabindex="-1" style="--o:1">
+    <h2 class="sc">The night desk</h2>
+    <p class="lab">A sample chat. The owner writes the real answers.</p>
+  </section>
+  <div class="blk msg you" style="--o:2"><span class="who sc">You</span><p data-type>WANTED: karate lessons in the Ironbound. Where do I look?</p></div>
+  <div class="blk msg" style="--o:3"><span class="who sc">Ironbound Karate School</span><p data-type>FOUND: martial arts club, 25 Wall St, Newark, NJ 07105.</p></div>
+  <div class="blk msg you" style="--o:4"><span class="who sc">You</span><p data-type>What do you teach?</p></div>
+  <div class="blk msg" style="--o:5"><span class="who sc">Ironbound Karate School</span><p data-type>See the board: five specimens pinned up. A sample list until the owner confirms it.</p></div>
+  <div class="blk msg you" style="--o:6"><span class="who sc">You</span><p data-type>Hours? Prices?</p></div>
+  <div class="blk msg" style="--o:7"><span class="who sc">Ironbound Karate School</span><p data-type>Call and ask: (973) 465-3954. The tag on the string says the same.</p></div>
+  <div class="blk msg you" style="--o:8"><span class="who sc">You</span><p data-type>How do I find the door?</p></div>
+  <div class="blk msg" style="--o:9"><span class="who sc">Ironbound Karate School</span><p>25 Wall St. <a href="https://www.google.com/maps/search/?api=1&amp;query=Ironbound%20Karate%20School%2025%20Wall%20St%2C%20Newark%2C%20NJ%2007105" target="_blank" rel="noopener">Get directions</a> or <a href="tel:+19734653954">call</a>.<span class="cur" aria-hidden="true">▌</span></p></div>
+</div></section>
+
+<section class="half up" aria-label="The board: pinned specimens"><div class="col">
+  <section class="blk" id="board" tabindex="-1" style="--o:10">
+    <h2 class="sc">Specimens on the board</h2>
+    <p class="lab">Sample services — the owner confirms the real list</p>
+    <div class="board">
+      <article class="spec" style="--r:-2deg"><svg viewBox="0 0 220 46" aria-hidden="true"><path d="M4 18H220M4 30H220M96 10h28v28H96zM104 38l-8 8M116 38l8 8"/></svg><p class="no">Specimen 1</p><h3 class="sc">Kids' karate</h3><p>Small belts, big bows. Ask about ages.</p></article>
+      <article class="spec" style="--r:1.5deg"><svg viewBox="0 0 220 46" aria-hidden="true"><path d="M4 18H220M4 30H220M96 10h28v28H96zM104 38l-8 8M116 38l8 8"/></svg><p class="no">Specimen 2</p><h3 class="sc">Adult classes</h3><p>Basics, fitness and focus after work.</p></article>
+      <article class="spec" style="--r:2.5deg"><svg viewBox="0 0 220 46" aria-hidden="true"><path d="M4 18H220M4 30H220M96 10h28v28H96zM104 38l-8 8M116 38l8 8"/></svg><p class="no">Specimen 3</p><h3 class="sc">Self-defense</h3><p>Stances, escapes, awareness.</p></article>
+      <article class="spec" style="--r:-1.5deg"><svg viewBox="0 0 220 46" aria-hidden="true"><path d="M4 18H220M4 30H220M96 10h28v28H96zM104 38l-8 8M116 38l8 8"/></svg><p class="no">Specimen 4</p><h3 class="sc">Kata &amp; sparring</h3><p>Forms, then controlled contact.</p></article>
+    </div>
+  </section>
+  <section class="blk" id="tag" tabindex="-1" style="--o:11">
+    <h2 class="sc">The price, on a string</h2>
+    <div class="tagwrap">
+      <div class="tag" id="price">
+        <svg viewBox="0 0 220 300" aria-hidden="true"><path d="M110 0V120" stroke="#B4532A" stroke-width="2" fill="none"/><path d="M60 140L110 112L160 140V290H60Z" fill="#1C130B"/><path d="M66 144L110 120L154 144V284H66Z" fill="#F2DFBF"/><circle cx="110" cy="132" r="6" fill="#1C130B"/></svg>
+        <a href="tel:+19734653954"><span class="caps">Classes</span><b class="sc">Call for price</b><span style="font-size:var(--f1)">(973) 465-3954</span></a>
+      </div>
+    </div>
+    <p class="lab">No prices are on file, so the tag only says what is true. Tap it to give it a swing.</p>
+  </section>
+</div></section>
+</div></div>
+
+<footer class="foot" id="visit" tabindex="-1">
+  <h2 class="sc">Visit</h2>
+  <p class="ad"><b>Location.</b> 25 Wall St, Newark, NJ 07105. <a href="https://www.google.com/maps/search/?api=1&amp;query=Ironbound%20Karate%20School%2025%20Wall%20St%2C%20Newark%2C%20NJ%2007105" target="_blank" rel="noopener">Get directions</a></p>
+  <p class="ad"><b>Telephone.</b> <a href="tel:+19734653954">(973) 465-3954</a>. Ask about classes and times.</p>
+  <p class="ad"><b>Also seen on</b> <a href="https://www.facebook.com/103979519667468" target="_blank" rel="noopener">Facebook</a>.</p>
+</footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+// Spotlight: eases toward the pointer (damped), arrow keys move it too, and it stops at rest.
+{
+  const hero = document.querySelector('.hero'), lamp = document.getElementById('lamp'), dark = document.getElementById('dark');
+  const pos = {x: 0, y: 0}, aim = {x: 0, y: 0}; let raf = 0;
+  const put = () => { dark.style.setProperty('--x', pos.x + 'px'); dark.style.setProperty('--y', pos.y + 'px'); };
+  const home = () => { const r = hero.getBoundingClientRect(), s = lamp.querySelector('svg').getBoundingClientRect(); aim.x = pos.x = s.left - r.left + s.width / 2; aim.y = pos.y = s.top - r.top + s.height * .5; put(); };
+  const ease = (p, a) => p + (a - p) * .18;
+  { let p = 0; for (let i = 0; i < 60; i++) p = ease(p, 100); console.assert(Math.abs(p - 100) < .1, 'spotlight: settles on the target'); }
+  const loop = () => { pos.x = ease(pos.x, aim.x); pos.y = ease(pos.y, aim.y); put(); raf = Math.hypot(aim.x - pos.x, aim.y - pos.y) > .5 ? requestAnimationFrame(loop) : 0; };
+  const to = (x, y) => { const r = hero.getBoundingClientRect(); aim.x = clamp(x, 0, r.width); aim.y = clamp(y, 0, r.height); if (reduce) { pos.x = aim.x; pos.y = aim.y; put(); } else if (!raf) raf = requestAnimationFrame(loop); };
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); to(e.clientX - r.left, e.clientY - r.top); });
+  lamp.addEventListener('keydown', e => { const d = {ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40]}[e.key]; if (d) { e.preventDefault(); to(aim.x + d[0], aim.y + d[1]); } });
+  addEventListener('resize', home); home();
+}
+
+// Typing, like a terminal: each line retypes itself the first time it comes on screen (text is there before that).
+{
+  const lines = [...document.querySelectorAll('[data-type]')];
+  const type = el => { const full = el.textContent; el.setAttribute('aria-label', full); let i = 0; const step = () => { el.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(step, 22); }; step(); };
+  if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); type(e.target); } }), {threshold: 1}); lines.forEach(l => io.observe(l)); }
+}
+
+// Price tag on a string: a damped pendulum, nudged by a tap or a hover; it rests at zero.
+{
+  const tag = document.getElementById('price'); let th = 0, w = 0, raf = 0;
+  const tick = () => { w = (w - th * .06) * .94; th += w; return Math.abs(th) > .05 || Math.abs(w) > .05; };
+  { th = 20; let n = 0; while (tick() && n < 400) n++; console.assert(n < 400 && Math.abs(th) <= .05, 'tag: the swing settles'); th = w = 0; }
+  const loop = () => { const on = tick(); tag.style.setProperty('--t', th.toFixed(2) + 'deg'); raf = on ? requestAnimationFrame(loop) : (tag.style.setProperty('--t', '0deg'), 0); };
+  const nudge = v => { if (reduce) return; w += v; if (!raf) raf = requestAnimationFrame(loop); };
+  tag.addEventListener('pointerenter', () => nudge(2.2)); tag.addEventListener('pointerdown', () => nudge(-3));
+}
+
+// Opposite halves (layouts lay-07), driven by the window: the monitor sinks, the board rises.
+const track = document.getElementById('split'), stage = track.querySelector('.stage');
+const upC = track.querySelector('.up .col'), dnC = track.querySelector('.down .col');
+const flat = matchMedia('(max-width: 599px), (prefers-reduced-motion: reduce)');
+const offsets = (p, tl, tr) => [-(1 - p) * tl, -p * tr];
+console.assert(offsets(0, 100, 80)[0] === -100 && offsets(1, 100, 80)[0] === 0 && offsets(1, 100, 80)[1] === -80, 'halves: opposite offsets');
+let tl = 0, tr = 0;
+const span = () => track.offsetHeight - stage.offsetHeight;
+const progress = () => span() > 0 ? clamp(-track.getBoundingClientRect().top / span()) : 0;
+const place = () => { if (flat.matches) return; const [l, r] = offsets(progress(), tl, tr); dnC.style.transform = `translateY(${l}px)`; upC.style.transform = `translateY(${r}px)`; };
+const measure = () => {
+  if (flat.matches) { track.style.height = dnC.style.transform = upC.style.transform = ''; return; }
+  tl = Math.max(0, dnC.offsetHeight - stage.clientHeight); tr = Math.max(0, upC.offsetHeight - stage.clientHeight);
+  track.style.height = stage.clientHeight + Math.max(tl, tr) + 'px'; place();
+};
+const bring = (t, smooth) => {
+  const behavior = smooth && !reduce ? 'smooth' : 'auto';
+  if (flat.matches || !track.contains(t)) return t.scrollIntoView({behavior});
+  const col = upC.contains(t) ? upC : dnC, y = t.getBoundingClientRect().top - col.getBoundingClientRect().top - 40;
+  const p = clamp(col === upC ? (tr ? y / tr : 0) : (tl ? 1 - y / tl : 0));
+  scrollTo({top: track.getBoundingClientRect().top + scrollY + p * span(), behavior});
+};
+addEventListener('scroll', place, {passive: true}); addEventListener('resize', measure); flat.addEventListener('change', measure);
+if (document.fonts) document.fonts.ready.then(measure);
+measure();
+track.addEventListener('focusin', e => { if (!flat.matches && e.target.matches(':focus-visible') && !e.target.matches('[tabindex="-1"]')) bring(e.target, false); });
+
+// The channel dial: five positions, each a plain link too.
+const knob = document.getElementById('knob'), links = [...document.querySelectorAll('.dial a')], ANG = [-80, -40, 0, 40, 80];
+const setDial = i => { knob.style.setProperty('--k', ANG[i] + 'deg'); knob.setAttribute('aria-valuenow', i + 1); knob.setAttribute('aria-valuetext', links[i].textContent.slice(2)); links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+const goTo = i => { i = (i + 5) % 5; setDial(i); const t = document.querySelector(links[i].getAttribute('href')); bring(t, true); };
+console.assert(ANG.length === links.length && (-1 + 5) % 5 === 4, 'dial: wraps around');
+knob.addEventListener('click', () => goTo(+knob.getAttribute('aria-valuenow')));
+knob.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (d) { e.preventDefault(); goTo(+knob.getAttribute('aria-valuenow') - 1 + d); } });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href'));
+  if (!t) return; e.preventDefault(); const i = links.indexOf(a); if (i >= 0) setDial(i); bring(t, true); t.focus({preventScroll: true});
+});
+setDial(0);
+</script>
+</body>
+</html>

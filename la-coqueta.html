@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Coqueta — clothing store, Huntington Park, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Four colours, one job each: black ground, green phosphor ink, red signal, blue board */
+:root{--k:#000;--g:#00FF00;--red:#FF0000;--b:#0000FF;--u:8px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--k);color:var(--g)}
+body{font:400 14px/1.45 Silkscreen,'Lucida Console','Courier New',monospace;overflow:hidden;text-shadow:0 0 .3em rgba(0,255,0,.55)}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.crt{position:relative;height:100vh;height:100dvh;display:grid;gap:var(--u);padding:var(--u);
+  grid-template:"note" auto "who" auto "board" auto "screen" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
+.crt::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.3) 2px 3px),radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(0,0,0,.5))}
+@media (prefers-reduced-motion:no-preference){.crt{animation:flick 6s steps(1) infinite}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.94}48%{opacity:1}}
+.note{grid-area:note;font-size:12px;line-height:1.35;background:var(--g);color:var(--k);text-shadow:none;padding:4px var(--u)}
+.ps{font-size:12px}
+.ps b{color:var(--red);font-weight:400;text-shadow:none}
+.who{grid-area:who}
+.who strong{display:block;font-size:18px;font-weight:700}
+/* departure board = the navigation */
+.board{grid-area:board;background:var(--b);padding:var(--u);text-shadow:none}
+.board h2{display:flex;justify-content:space-between;font-size:12px;padding-bottom:4px}
+.board ol{list-style:none;margin:0;padding:0}
+.board a{display:grid;grid-template-columns:5ch minmax(0,1fr) 5ch;gap:var(--u);align-items:center;min-height:32px;padding:0 4px;border-top:1px dashed var(--g);text-decoration:none;font-size:14px}
+.board a span:last-child{text-align:right}
+.board a[aria-current]{background:var(--g);color:var(--k)}
+.bar{grid-area:bar;display:flex;gap:var(--u)}
+.bar a{flex:1;display:grid;place-items:center;min-height:48px;padding:0 var(--u);text-align:center;text-decoration:none;font-weight:700;text-shadow:none}
+.call{flex:0 0 auto!important;white-space:nowrap;background:var(--red);color:var(--k)}
+.dir{border:2px solid var(--g)}
+/* the screen: panels swap in place over the tunnel */
+.screen{grid-area:screen;position:relative;overflow:clip;border:2px solid var(--g);perspective:500px;min-height:0}
+.panel{position:absolute;inset:0;overflow:auto;padding:16px;scrollbar-color:var(--g) var(--k)}
+.panel:not(#tag){background:var(--k)}
+.panel h2{font-size:28px;line-height:1.1;margin:var(--u) 0}
+.panel p{max-width:46ch;margin-bottom:var(--u)}
+.label{display:inline-block;font-size:12px;color:var(--k);background:var(--g);text-shadow:none;padding:0 4px;margin-bottom:16px}
+/* tunnel (re-cut from scr-04): tiles on twelve-sided rings, stretched by speed */
+.tunnel{--r:300px;--gap:240px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r)*.54);height:var(--gap);margin:calc(var(--gap)/-2) 0 0 calc(var(--r)*-.27);padding:var(--u);display:grid;align-content:end;overflow:hidden;opacity:var(--fog,1);border:1px solid var(--k);font-size:14px;text-shadow:none;
+  transform:rotateZ(calc(var(--i)*30deg)) translateY(calc(var(--r)*-1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile::after{content:'';position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,var(--g) 0 1px,transparent 1px 9px)}
+.tile:nth-child(3n+1){background:var(--red);color:var(--k)}
+.tile:nth-child(3n+2){background:var(--b);color:var(--g)}
+.tile:nth-child(3n){background:var(--k);color:var(--g);border-color:var(--g)}
+@media (max-width:599px){.tunnel{--r:180px;--gap:180px}}
+/* hero: a hang tag you turn over, pinned in a runway you scroll down */
+.runway{height:300%}
+.stick{position:sticky;top:0;height:33.333%;display:grid;place-content:center;justify-items:center;gap:var(--u)}
+.tag{width:min(300px,78vw);height:290px;perspective:900px}
+.tag-in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.tag.over .tag-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:grid;align-content:center;gap:var(--u);padding:40px 16px 16px;background:var(--k);border:2px solid var(--g);clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.face::before{content:'';position:absolute;top:12px;left:50%;width:16px;height:16px;margin-left:-8px;border:2px solid var(--g);border-radius:50%}
+.back{transform:rotateY(180deg)}
+.face h1{font-size:44px;line-height:1;font-weight:700;color:var(--g)}
+.face .k{font-size:12px;color:var(--red);text-shadow:none}
+.face a{font-weight:700}
+.flip{font:inherit;font-weight:700;min-height:44px;padding:0 16px;background:var(--k);color:var(--g);border:2px solid var(--g);cursor:pointer}
+.hint{font-size:12px;background:var(--k);padding:2px 4px}
+@media (prefers-reduced-motion:reduce){.tag-in{transition:none}.runway{height:100%}.stick{height:100%}}
+/* field notes clipped to a line, at angles */
+.line{list-style:none;margin:0 0 24px;padding:16px 0 0;display:flex;flex-wrap:wrap;gap:16px;border-top:2px solid var(--g)}
+.line li{position:relative;flex:1 1 140px;max-width:220px;padding:24px 12px 12px;border:2px solid var(--g);background:var(--k);transform-origin:50% 0;margin-top:-16px}
+.line li:nth-child(odd){transform:rotate(-4deg)}
+.line li:nth-child(even){transform:rotate(3deg)}
+.line li::before{content:'';position:absolute;top:-8px;left:50%;width:10px;height:24px;margin-left:-5px;background:var(--red)}
+.line h3{font-size:18px}
+.line p{font-size:12px;margin:4px 0 0}
+/* seat classes */
+.classes{list-style:none;margin:0;padding:0}
+.classes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-top:2px dashed var(--g)}
+.classes h3{font-size:18px}
+.seats{display:flex;gap:4px;align-items:center}
+.seats i{width:16px;height:16px;background:var(--red)}
+.business .seats i{background:var(--b)}
+.coach .seats i{background:none;border:2px solid var(--g)}
+.classes p{grid-column:1/-1;margin:0}
+.fare{color:var(--red);text-shadow:none}
+.addr{font-size:28px;line-height:1.15;margin:16px 0}
+.links{display:flex;flex-wrap:wrap;gap:var(--u)}
+.links a{display:inline-grid;place-items:center;min-height:44px;padding:0 12px;border:2px solid var(--g);text-decoration:none}
+@media (min-width:900px){
+  .crt{grid-template:"note note" auto "who screen" auto "board screen" auto "rest screen" minmax(0,1fr) "bar screen" auto/400px minmax(0,1fr);gap:16px;padding:16px}
+  .tunnel{--r:420px;--gap:300px}
+  .tag{width:340px;height:330px}
+}
+</style>
+</head>
+<body>
+<div class="crt">
+  <p class="note">Free preview made for La Coqueta. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+  <div class="who">
+    <p class="ps"><b>guest@la-coqueta:~$</b> whoami</p>
+    <strong>La Coqueta</strong>
+    <p>Clothing store · Huntington Park, CA</p>
+  </div>
+
+  <nav class="board" aria-label="Sections">
+    <h2><span>Departures</span><span>Pacific Blvd terminal</span></h2>
+    <ol>
+      <li><a href="#tag"><span>CQ1</span><span>The tag</span><span>Go</span></a></li>
+      <li><a href="#notes"><span>CQ2</span><span>Field notes</span><span>Go</span></a></li>
+      <li><a href="#classes"><span>CQ3</span><span>Classes</span><span>Go</span></a></li>
+      <li><a href="#gate"><span>CQ4</span><span>Find the shop</span><span>Go</span></a></li>
+    </ol>
+  </nav>
+
+  <main class="screen">
+    <div class="tunnel" aria-hidden="true"></div>
+
+    <section class="panel" id="tag" tabindex="0" aria-label="The tag">
+      <div class="runway">
+        <div class="stick">
+          <div class="tag">
+            <div class="tag-in">
+              <div class="face front">
+                <p class="k">Field guide · specimen 01</p>
+                <h1>La Coqueta</h1>
+                <p>Clothing store<br>Huntington Park, CA</p>
+                <p class="k">coqueta (Spanish): a flirt</p>
+              </div>
+              <div class="face back">
+                <p class="k">How to find it</p>
+                <p>6429 Pacific Blvd<br>Huntington Park, CA 90255</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Coqueta%206429%20Pacific%20Blvd%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a>
+                <a href="tel:+13237121121">Call (323) 712-1121</a>
+              </div>
+            </div>
+          </div>
+          <button class="flip" type="button" aria-pressed="false">Turn the tag over</button>
+          <p class="hint">Scroll this screen to fly the racks</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="notes" tabindex="0" aria-label="Field notes">
+      <p class="ps"><b>$</b> cat field-notes.txt</p>
+      <h2>Field notes: what hangs on the racks</h2>
+      <p class="label">Sample services — the owner confirms the real list</p>
+      <ul class="line">
+        <li><h3>Dresses</h3><p>Everyday ones and going-out ones.</p></li>
+        <li><h3>Jeans</h3><p>Try the fit on in the shop.</p></li>
+      </ul>
+      <ul class="line">
+        <li><h3>Tops &amp; blouses</h3><p>To wear with the jeans above.</p></li>
+        <li><h3>Accessories</h3><p>The last thing you add.</p></li>
+      </ul>
+      <p>How to identify a find: it fits, and you keep reaching for it.</p>
+    </section>
+
+    <section class="panel" id="classes" tabindex="0" aria-label="Classes">
+      <p class="ps"><b>$</b> cat classes.txt</p>
+      <h2>Key to the classes</h2>
+      <p class="label">Sample classes — the owner sets the real ones</p>
+      <ol class="classes">
+        <li class="first"><h3>First</h3><span class="seats" aria-hidden="true"><i></i><i></i></span><p>Call ahead and ask the shop to hold your size.</p><p class="fare">Fare: call for price</p></li>
+        <li class="business"><h3>Business</h3><span class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p>Take it to the fitting room before you decide.</p><p class="fare">Fare: call for price</p></li>
+        <li class="coach"><h3>Coach</h3><span class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><p>Walk in and browse the racks at your own pace.</p><p class="fare">Fare: call for price</p></li>
+      </ol>
+    </section>
+
+    <section class="panel" id="gate" tabindex="0" aria-label="Find the shop">
+      <p class="ps"><b>$</b> cat range.txt</p>
+      <h2>Range &amp; habitat</h2>
+      <p class="addr">6429 Pacific Blvd<br>Huntington Park, CA 90255</p>
+      <div class="links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Coqueta%206429%20Pacific%20Blvd%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a>
+        <a href="tel:+13237121121">Call (323) 712-1121</a>
+        <a href="https://www.facebook.com/1227814964038891" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p style="margin-top:16px">Field note: opening hours are not in this guide. Call before you travel.</p>
+    </section>
+  </main>
+
+  <div class="bar">
+    <a class="call" href="tel:+13237121121">Call (323) 712-1121</a>
+    <a class="dir" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Coqueta%206429%20Pacific%20Blvd%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Tunnel (re-cut from scr-04): each panel's own scroll moves the camera; changing section warps forward
+const tunnel = document.querySelector('.tunnel');
+const words = ['DRESSES', 'JEANS', 'TOPS', 'PACIFIC BLVD', 'LA COQUETA', 'ACCESSORIES', 'HUNTINGTON PARK', 'BLOUSES'];
+const RINGS = 12, SIDES = 12, rings = [];
+for (let k = 0; k < RINGS; k++) {
+  const ring = document.createElement('div');
+  ring.className = 'ring';
+  for (let i = 0; i < SIDES; i++) {
+    const t = document.createElement('div'), n = k * SIDES + i;
+    t.className = 'tile'; t.style.setProperty('--i', i);
+    t.textContent = i % 4 === 0 ? '6429' : words[n % words.length];
+    ring.append(t);
+  }
+  tunnel.append(ring); rings.push(ring);
+}
+// a ring that passes the camera goes back to the far end, so the tunnel never runs out
+const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap));
+console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'tunnel: rings wrap');
+const place = (cam, stretch) => {
+  const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+  tunnel.style.setProperty('--stretch', stretch.toFixed(3));
+  tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+  rings.forEach((ring, k) => {
+    const z = depth(k, cam, gap) + gap * .3;
+    ring.style.transform = `translateZ(${z}px)`;
+    ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3));
+  });
+};
+let scroller = null, warp = 0, warpTo = 0, last = null, stretch = 1, v = 0, raf = 0;
+const tick = () => {
+  warp += (warpTo - warp) * .12;
+  if (Math.abs(warpTo - warp) < .5) warp = warpTo;
+  const cam = (scroller ? scroller.scrollTop * 2 : 0) + warp, d = last === null ? 0 : Math.abs(cam - last);
+  last = cam;
+  v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; // spring with damping: settles in about a second
+  stretch = Math.max(1, Math.min(2.5, stretch + v));
+  place(cam, stretch);
+  raf = d > .1 || stretch > 1.002 || Math.abs(v) > .002 || warp !== warpTo ? requestAnimationFrame(tick) : 0;
+};
+const wake = () => { if (!reduce && !raf) raf = requestAnimationFrame(tick); };
+place(0, 1);
+
+// One screen, swapped in place (re-cut from lay-02): the board's plain links pick the panel by hash
+const panels = [...document.querySelectorAll('.panel')], links = [...document.querySelectorAll('.board a')];
+const pick = h => panels.find(p => '#' + p.id === h) || panels[0];
+console.assert(pick('#classes').id === 'classes' && pick('#nope') === panels[0] && pick('') === panels[0], 'board: hash picks a panel');
+let cur = null;
+const show = () => {
+  const p = pick(location.hash), out = cur;
+  if (p === cur) return;
+  cur = scroller = p;
+  links.forEach(a => {
+    const on = a.hash === '#' + p.id;
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    a.lastElementChild.textContent = on ? 'Now' : 'Go';
+  });
+  if (!out || reduce) { panels.forEach(x => { x.hidden = x !== p; }); return; }
+  warpTo += 1800; last = null; wake();
+  out.animate([{opacity: 1}, {opacity: 0}], 200).onfinish = () => {
+    if (out !== cur) out.hidden = true;
+    p.hidden = false;
+    p.animate([{opacity: 0}, {opacity: 1}], {duration: 260, delay: 160, fill: 'backwards'});
+  };
+};
+addEventListener('hashchange', show);
+panels.forEach(p => p.addEventListener('scroll', wake, {passive: true}));
+show();
+
+// Hero: turn the tag over
+const tag = document.querySelector('.tag'), flip = document.querySelector('.flip'), [front, back] = tag.querySelectorAll('.face');
+back.inert = true;
+flip.addEventListener('click', () => {
+  const over = tag.classList.toggle('over');
+  flip.setAttribute('aria-pressed', over);
+  front.inert = over; back.inert = !over;
+});
+</script>
+</body>
+</html>

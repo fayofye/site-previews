@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Look Hair Salon · hair salon · Chicago, IL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* A terminal session in a hi-vis vest: three levels, street to salon floor to mirror, each one closer. */
+:root{--navy:#0A1A33;--ink:#F2EFE6;--hv:#FF7A1A;--rf:#B9C3CF;--u:8px;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--neon:'Monoton','Futura','Avenir Next',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.55 var(--mono)}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:var(--hv);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--navy);font-size:14px;font-weight:700}
+.wrap{display:grid;gap:calc(3*var(--u));padding:calc(2*var(--u));max-width:1240px;margin:0 auto}
+@media (min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 300px;align-items:start;padding:calc(4*var(--u)) calc(3*var(--u))}}
+
+/* the terminal: a vest-stripe title bar, faint lathe rings in the glass */
+.term{border:3px solid var(--hv);background:repeating-radial-gradient(circle at 88% 12%,#0000 0 9px,#ff7a1a12 9px 10px),var(--navy)}
+.bar{display:flex;align-items:center;min-height:40px;padding:0 calc(2*var(--u));background:linear-gradient(var(--hv) 0 28%,var(--rf) 28% 40%,var(--hv) 40% 60%,var(--rf) 60% 72%,var(--hv) 72%)}
+.bar span{padding:2px var(--u);background:var(--navy);color:var(--ink);font-size:14px}
+.prompt{padding:calc(2*var(--u)) calc(2*var(--u)) 0;color:var(--rf);font-size:14px;overflow-wrap:anywhere}
+.prompt b{color:var(--hv);font-weight:400}
+.view{display:grid;overflow:hidden}
+.lv{grid-area:1/1;position:relative;display:grid;gap:calc(2*var(--u));align-content:start;padding:calc(2*var(--u)) calc(2*var(--u)) calc(3*var(--u));background:var(--navy)}
+.out{max-width:62ch;text-wrap:pretty}
+.out::before{content:'> ';color:var(--hv)}
+h1{font:400 40px/1.15 var(--neon);color:var(--hv);text-transform:uppercase;letter-spacing:.02em}
+h1 .sub{display:block;font:700 24px/1.2 var(--mono);color:var(--ink);letter-spacing:.3em}
+h2{font:400 40px/1.15 var(--neon);color:var(--hv);text-transform:uppercase;text-wrap:balance}
+@media (min-width:700px){h1{font-size:64px}}
+.nofont h1,.nofont h2{font-family:'Futura','Avenir Next',sans-serif;font-weight:300;color:transparent;-webkit-text-stroke:2px var(--hv);letter-spacing:.1em}
+.nofont h1 .sub{-webkit-text-stroke:0;color:var(--ink)}
+.call{justify-self:start;display:inline-block;padding:calc(1.5*var(--u)) calc(3*var(--u));background:var(--hv);color:var(--navy);font-weight:700;font-size:24px;text-decoration:none}
+.btn,.zin,.zout{font:inherit;min-height:44px;cursor:pointer}
+.btn{padding:0 calc(2*var(--u));border:2px solid var(--hv);background:transparent;color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--hv);color:var(--navy)}
+.zin{min-height:0;padding:0 2px;border:0;border-bottom:3px solid var(--hv);background:none;color:var(--hv);font-weight:700;cursor:zoom-in}
+.zin::after{content:' ⊕'}
+.quiz{display:grid;gap:var(--u);padding:calc(2*var(--u));border:2px dashed var(--rf)}
+.quiz .q{font-size:24px;line-height:1.25}
+.answers{display:flex;flex-wrap:wrap;gap:var(--u)}
+.shout{color:var(--hv);font-weight:700}
+.zbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(2*var(--u));padding:calc(1.5*var(--u)) calc(2*var(--u));border-top:2px solid var(--rf);font-size:14px;color:var(--rf)}
+.zout{padding:0 calc(2*var(--u));border:2px solid var(--rf);background:transparent;color:var(--ink);cursor:zoom-out}
+.zout[aria-disabled=true]{opacity:.5;cursor:default}
+
+/* coupons: guilloché rosette, microtext rails, a perforated stub */
+.label{color:var(--rf);font-size:14px}
+.coupons{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:calc(2*var(--u))}
+.cp{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);background:var(--ink);color:var(--navy);overflow:hidden}
+.stub{display:grid;place-items:center;font:400 24px var(--neon);color:var(--navy)}
+.body{position:relative;display:grid;gap:4px;padding:calc(2.5*var(--u)) calc(2*var(--u));border-left:3px dotted var(--navy)}
+.body::before,.body::after{content:'';position:absolute;left:-10px;width:16px;height:16px;border-radius:50%;background:var(--navy)}
+.body::before{top:-8px}.body::after{bottom:-8px}
+.cp h3{font-size:24px;line-height:1.2}
+.cp .ros{position:absolute;right:-18px;top:-18px;width:110px;height:110px;opacity:.55}
+.micro{position:absolute;left:0;right:0;font-size:7px;line-height:9px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;color:var(--navy)}
+.serial{font-size:14px;letter-spacing:.1em;color:var(--navy)}
+.tagwrap{display:flex;align-items:flex-start;justify-self:end;margin-right:var(--u)}
+.string{width:56px;height:40px;fill:none;stroke:var(--rf);stroke-width:2}
+.tag{margin-top:26px;padding:var(--u) calc(2*var(--u)) var(--u) 30px;background:var(--hv);color:var(--navy);font-weight:700;transform:rotate(-5deg);transform-origin:0 50%;
+  clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);background-image:radial-gradient(circle at 14px 50%,var(--navy) 0 4px,#0000 4.5px)}
+.tag a{color:var(--navy)}
+
+/* the mirror */
+.mirror{position:relative;justify-self:start;width:min(440px,100%);display:grid;gap:calc(2*var(--u));padding:calc(6*var(--u)) calc(4*var(--u)) calc(4*var(--u));border:6px double var(--hv);border-radius:220px 220px 8px 8px;text-align:center;justify-items:center}
+address{font-style:normal;font-size:24px;line-height:1.3}
+
+/* the legend: each section is a place */
+.legend{display:grid;gap:calc(2*var(--u));padding:calc(2*var(--u));border:2px solid var(--rf)}
+.legend h2{font-size:24px}
+.legend ol{list-style:none;padding:0;display:grid;gap:var(--u)}
+.legend a{display:flex;align-items:center;gap:calc(1.5*var(--u));min-height:44px;color:var(--ink)}
+.sym{flex:none;width:20px;height:20px;border:3px solid var(--hv)}
+.sym.tri{border:0;background:var(--hv);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sym.ci{border-radius:50%}
+.legend .small{font-size:14px;color:var(--rf)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="notice" role="note">Free preview made for New Look Hair Salon. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="wrap">
+<main class="term" aria-label="New Look Hair Salon">
+  <div class="bar" aria-hidden="true"><span>newlook — 3548 W 26th St, Chicago</span></div>
+  <p class="prompt" aria-hidden="true">newlook:<span id="path">~/w-26th-st</span>$ <b id="cmd">open sign</b></p>
+  <div class="view">
+    <section class="lv" id="lv1" aria-labelledby="t1">
+      <h1 id="t1" tabindex="-1">New Look <span class="sub">Hair Salon</span></h1>
+      <p class="out">Hair salon · 3548 W 26th St · Chicago, IL</p>
+      <a class="call" href="tel:+17737624191">Call (773) 762-4191</a>
+      <div class="quiz" id="quiz" aria-live="polite">
+        <p class="out">Welcome to W 26th Street, folks — what a day for a new look. Two calls from the booth:</p>
+        <p class="q">Q1 of 2 · What's the play today?</p>
+      </div>
+      <p class="out">Skip the quiz and zoom into <button class="zin" type="button" data-to="1">the salon floor</button></p>
+    </section>
+
+    <section class="lv" id="lv2" aria-labelledby="t2">
+      <h2 id="t2" tabindex="-1">The salon floor</h2>
+      <p class="out">The coupon book is out and the crowd goes quiet. Four plays on the board:</p>
+      <p class="label">Sample services — the owner confirms the real list</p>
+      <div class="tagwrap"><svg class="string" viewBox="0 0 56 40" aria-hidden="true"><path d="M2 2C18 34 38 6 54 34"/></svg><p class="tag">Price? Call for price · <a href="tel:+17737624191">(773) 762-4191</a></p></div>
+      <ul class="coupons">
+        <li class="cp" id="cp1"><span class="stub" aria-hidden="true">01</span><div class="body"><span class="micro" aria-hidden="true" style="top:1px"></span><svg class="ros" viewBox="0 0 120 120" aria-hidden="true"><path/></svg><h3>The cut</h3><p>Shape it, trim it, or start over.</p><p class="serial">NL·26·01 · sample</p><span class="micro" aria-hidden="true" style="bottom:1px"></span></div></li>
+        <li class="cp" id="cp2"><span class="stub" aria-hidden="true">02</span><div class="body"><span class="micro" aria-hidden="true" style="top:1px"></span><svg class="ros" viewBox="0 0 120 120" aria-hidden="true"><path/></svg><h3>Color</h3><p>All over, roots, or just the ends.</p><p class="serial">NL·26·02 · sample</p><span class="micro" aria-hidden="true" style="bottom:1px"></span></div></li>
+        <li class="cp" id="cp3"><span class="stub" aria-hidden="true">03</span><div class="body"><span class="micro" aria-hidden="true" style="top:1px"></span><svg class="ros" viewBox="0 0 120 120" aria-hidden="true"><path/></svg><h3>Blowout &amp; style</h3><p>Washed, dried and set for a night out.</p><p class="serial">NL·26·03 · sample</p><span class="micro" aria-hidden="true" style="bottom:1px"></span></div></li>
+        <li class="cp" id="cp4"><span class="stub" aria-hidden="true">04</span><div class="body"><span class="micro" aria-hidden="true" style="top:1px"></span><svg class="ros" viewBox="0 0 120 120" aria-hidden="true"><path/></svg><h3>Treatment</h3><p>Conditioning for dry or tired hair.</p><p class="serial">NL·26·04 · sample</p><span class="micro" aria-hidden="true" style="bottom:1px"></span></div></li>
+      </ul>
+      <p class="out">Final play: lean into <button class="zin" type="button" data-to="2">the mirror</button></p>
+    </section>
+
+    <section class="lv" id="lv3" aria-labelledby="t3">
+      <h2 id="t3" tabindex="-1">The mirror</h2>
+      <div class="mirror">
+        <p class="out">And that's the whistle. Here's where it happens:</p>
+        <address>3548 W 26th St<br>Chicago, IL 60623</address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=New%20Look%20Hair%20Salon%203548%20W%2026th%20St%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener">Get directions</a>
+        <a class="call" href="tel:+17737624191">Call (773) 762-4191</a>
+        <a href="https://www.facebook.com/101442815897710" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </section>
+  </div>
+  <div class="zbar"><button class="zout" type="button" aria-disabled="true">zoom out</button><span class="where" aria-live="polite">Level 1 of 3: W 26th St</span></div>
+</main>
+
+<nav class="legend" aria-label="Map legend">
+  <h2>Legend</h2>
+  <ol>
+    <li><a href="#lv1"><i class="sym tri" aria-hidden="true"></i>W 26th St · the street</a></li>
+    <li><a href="#lv2"><i class="sym" aria-hidden="true"></i>The salon floor · coupons</a></li>
+    <li><a href="#lv3"><i class="sym ci" aria-hidden="true"></i>The mirror · address</a></li>
+  </ol>
+  <p class="small">Each place is one level closer. Tap a marked word to lean in; Esc or zoom out steps back.</p>
+</nav>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.fonts.load('40px Monoton').then(f => { if (!f.length) document.documentElement.classList.add('nofont'); }, () => document.documentElement.classList.add('nofont'));
+// guilloché rosettes and microtext (from the security-print element, re-cut in hi-vis)
+{
+  const ring = (c, R, A, n, B, m, ph, steps) => { let d = ''; for (let s = 0; s <= steps; s++) { const th = s / steps * Math.PI * 2, r = R + A * Math.sin(n * th + ph) + B * Math.sin(m * th - 2 * ph); d += (s ? ' ' : 'M') + (c + r * Math.cos(th)).toFixed(1) + ',' + (c + r * Math.sin(th)).toFixed(1); } return d; };
+  const rosette = (c, R, A, n, B, m, k, steps) => Array.from({length: k}, (_, i) => ring(c, R, A, n, B, m, i * 2 * Math.PI / (n * k), steps)).join(' ');
+  const d = rosette(60, 44, 8, 10, 3, 4, 10, 160) + ' ' + rosette(60, 24, 5, 7, 2, 3, 6, 110);
+  document.querySelectorAll('.ros path').forEach((p, i) => { p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', i % 2 ? '#0A1A33' : '#FF7A1A'); p.setAttribute('stroke-width', '.6'); });
+  document.querySelectorAll('.micro').forEach(el => { el.textContent = 'NEW LOOK HAIR SALON · 3548 W 26TH ST · CHICAGO · SAMPLE COUPON · '.repeat(8); });
+}
+// zoom to read (lay-05), each step turns the old page away
+const levels = [...document.querySelectorAll('.lv')], view = document.querySelector('.view'), out = document.querySelector('.zout'), where = document.querySelector('.where');
+const NAMES = ['W 26th St', 'The salon floor', 'The mirror'], PATHS = ['~/w-26th-st', '~/w-26th-st/salon-floor', '~/w-26th-st/salon-floor/mirror'], CMDS = ['open sign', 'zoom salon-floor', 'zoom mirror'];
+console.assert(levels.length === NAMES.length && [...document.querySelectorAll('[data-to]')].every(b => levels[+b.dataset.to]), 'zoom: every zoom word opens a level');
+let level = 0, busy = false;
+const k = 4, origins = [];
+const go = (to, origin = '50% 20%', focus = false) => {
+  if (busy || to < 0 || to === level) return;
+  const from = levels[level], next = levels[to], deeper = to > level;
+  level = to;
+  out.setAttribute('aria-disabled', to === 0);
+  where.textContent = `Level ${to + 1} of 3: ${NAMES[to]}`;
+  document.getElementById('path').textContent = PATHS[to]; document.getElementById('cmd').textContent = deeper ? CMDS[to] : 'zoom out';
+  next.hidden = false;
+  const done = () => {
+    const keep = focus || view.contains(document.activeElement) || document.activeElement === document.body;
+    from.hidden = true; busy = false;
+    if (keep) next.querySelector('h1,h2').focus();
+  };
+  if (reduce) return done();
+  busy = true;
+  next.style.transformOrigin = origin; from.style.transformOrigin = deeper ? '0 50%' : '100% 50%';
+  next.animate([{transform: `scale(${deeper ? 1 / k : k})`, opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 520, easing: 'ease-out'});
+  const a = from.animate([{transform: 'perspective(1400px) rotateY(0)', opacity: 1}, {transform: `perspective(1400px) rotateY(${deeper ? -100 : 100}deg)`, opacity: 0}], {duration: 520, easing: 'ease-in', fill: 'forwards'});
+  a.onfinish = () => { done(); a.cancel(); };
+};
+levels.forEach((l, i) => { l.hidden = i !== 0; });
+view.addEventListener('click', e => {
+  const b = e.target.closest('.zin'); if (!b) return;
+  const to = +b.dataset.to, lv = b.closest('.lv');
+  const r = b.getBoundingClientRect(), p = lv.getBoundingClientRect();
+  origins[to] = `${r.left - p.left + r.width / 2}px ${r.top - p.top + r.height / 2}px`;
+  go(to, origins[to]);
+});
+const back = () => level > 0 && go(level - 1, origins[level]);
+out.addEventListener('click', back);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && level > 0) { e.preventDefault(); back(); } });
+document.querySelectorAll('a[href^="#lv"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.hash.slice(3) - 1, '50% 20%', true); history.replaceState(null, '', a.hash); }));
+if (/^#lv[23]$/.test(location.hash)) { levels[0].hidden = true; level = +location.hash.slice(3) - 1; levels[level].hidden = false; out.setAttribute('aria-disabled', false); where.textContent = `Level ${level + 1} of 3: ${NAMES[level]}`; }
+// the quiz, called like a game
+{
+  const Q = [
+    {q: "Q1 of 2 · What's the play today?", key: 'play', a: [['cut', 'A fresh cut'], ['color', 'New color'], ['style', 'A style for tonight']]},
+    {q: 'Q2 of 2 · How big a change?', key: 'size', a: [['small', 'Keep it close'], ['big', 'A whole new look']]}];
+  const PLAY = {cut: ['AND THEY GO FOR THE CUT!', 1], color: ["A BOLD MOVE — IT'S COLOR!", 2], style: ['STYLE FOR TONIGHT! THE CROWD IS UP!', 3]};
+  const SIZE = {small: 'Keeping it close — a veteran play.', big: 'A whole new look — nobody saw that coming!'};
+  const verdict = p => `${PLAY[p.play][0]} ${SIZE[p.size]} Coupon 0${PLAY[p.play][1]} on the salon floor is the ticket.`;
+  console.assert(Q[0].a.every(([k]) => PLAY[k] && document.getElementById('cp' + PLAY[k][1])) && Q[1].a.every(([k]) => SIZE[k]), 'quiz: every answer leads to a real coupon');
+  console.assert(verdict({play: 'color', size: 'big'}).includes('Coupon 02'), 'quiz: color calls coupon 02');
+  const box = document.getElementById('quiz'), intro = box.firstElementChild.outerHTML;
+  let picks = {}, qi = 0;
+  const render = () => {
+    if (qi < Q.length) {
+      const q = Q[qi];
+      box.innerHTML = intro + (qi ? `<p class="shout">${PLAY[picks.play][0]}</p>` : '') + `<p class="q">${q.q}</p><div class="answers">${q.a.map(([k, t]) => `<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div>`;
+    } else {
+      box.innerHTML = `<p class="shout">${verdict(picks)}</p><p class="out">Zoom into <button class="zin" type="button" data-to="1">the salon floor</button> or <button class="btn" type="button" data-again>call it again</button></p>`;
+    }
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('zin')) return;
+    if (b.hasAttribute('data-again')) { picks = {}; qi = 0; } else { picks[Q[qi].key] = b.dataset.k; qi++; }
+    render(); box.querySelector('button:not(.zin)')?.focus();
+  });
+  render();
+}
+</script>
+</body>
+</html>

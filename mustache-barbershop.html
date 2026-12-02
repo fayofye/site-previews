@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustache Barbershop · Barber · Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* A riso-printed barbershop: a slot machine deals the cut, and the checkered floor is a surface you drag around, with stacks of cards lying on it. */
+:root{--paper:#F6F1E7;--teal:#00585E;--pink:#FF48B0;--plum:#2B1B3D;--u:8px;
+  --neon:'Monoton','Futura','Avenir Next',sans-serif;--body:ui-monospace,'SF Mono',Menlo,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--teal);font:400 16px/1.55 var(--body)}
+p,h1,h2,h3,ol,ul,address{margin:0;font-style:normal}
+a{color:var(--teal);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--plum);color:var(--paper);font-size:14px;font-weight:700}
+.wrap{padding:calc(2*var(--u));display:grid;gap:calc(3*var(--u));max-width:1200px;margin:0 auto}
+.wrap>*,.top>*{min-width:0} /* the 1200px floor must not widen the page */
+.neon{font-family:var(--neon);font-weight:400;line-height:1.05;text-shadow:3px 2px 0 var(--pink)}
+h2{font:700 24px/1.2 var(--body)}
+/* footnote marks: every link on the page is a numbered note */
+.n{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 2px;padding:0 4px;background:var(--pink);color:var(--plum);font-size:14px;font-weight:700;text-decoration:none;vertical-align:super;line-height:1}
+.n:hover{background:var(--plum);color:var(--paper)}
+
+/* the hero: a slot machine with the shop's name in its marquee */
+.top{display:grid;gap:calc(3*var(--u));align-items:start}
+.machine{border:4px solid var(--teal);background:var(--paper);box-shadow:8px 8px 0 var(--pink)}
+.marquee{padding:calc(2*var(--u));border-bottom:4px solid var(--teal);text-align:center}
+.marquee h1{font-size:clamp(38px,10vw,72px)}
+.marquee h1 span{display:block;font-size:.5em}
+.marquee p{margin-top:var(--u);font-weight:700}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u);padding:calc(2*var(--u))}
+.reel{height:72px;overflow:hidden;border:3px solid var(--teal);background:var(--paper);position:relative}
+.reel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#00585E33,transparent 30% 70%,#00585E33)}
+.reel ul{list-style:none;padding:0;margin:0}
+.live .reel ul{transition:transform .9s cubic-bezier(.2,1.25,.4,1)}
+.reel li{height:66px;display:grid;place-items:center;text-align:center;font-weight:700;padding:0 4px;line-height:1.15}
+.reel small{display:block;text-align:center;font-size:12px;font-weight:700;color:var(--plum)}
+.lever{display:flex;gap:calc(2*var(--u));align-items:center;justify-content:space-between;padding:0 calc(2*var(--u)) calc(2*var(--u))}
+.spin{min-height:48px;padding:0 calc(3*var(--u));border:3px solid var(--plum);background:var(--pink);color:var(--plum);font:700 16px var(--body);cursor:pointer}
+.spin:hover{background:var(--plum);color:var(--paper)}
+.tray{padding:calc(2*var(--u));border-top:4px dashed var(--teal);font-weight:700}
+.fine{font-size:14px}
+.notes{list-style:none;padding:0;border-top:4px double var(--teal);padding-top:var(--u);display:grid;gap:4px;font-size:14px}
+.notes li{display:flex;gap:var(--u);align-items:baseline}
+.notes b{display:inline-grid;place-items:center;min-width:28px;height:28px;background:var(--teal);color:var(--paper)}
+.notes a{font-weight:700;min-height:28px;display:inline-block;padding-top:2px}
+.call{font-size:24px}
+
+/* the shop floor: a 2D surface you drag around; it lies back into a 3D floor as it scrolls in and out */
+.floor{perspective:900px;perspective-origin:50% 0}
+.view{height:min(64vh,560px);overflow:auto;border:4px solid var(--teal);cursor:grab;transform-origin:50% 100%;will-change:transform;scrollbar-color:var(--teal) var(--paper)}
+.view.drag{cursor:grabbing;user-select:none}
+.plane{position:relative;width:1200px;height:900px}
+.plane canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.stack{position:absolute;width:280px;scroll-margin:calc(4*var(--u))}
+.stack>h3{position:relative;z-index:20;display:inline-block;margin-bottom:var(--u);padding:4px var(--u);background:var(--plum);color:var(--paper);font-size:14px}
+.pile{display:grid}
+.card{grid-area:1/1;position:relative;padding:calc(2*var(--u));background:var(--paper);border:3px solid var(--teal);z-index:calc(10 - var(--k,0));
+  transform:translate(calc(var(--k,0) * 7px),calc(var(--k,0) * 7px)) rotate(calc(var(--k,0) * 2deg - 1deg));transition:transform .35s ease-out}
+.card.out{animation:flip .5s ease-in-out}
+@keyframes flip{50%{transform:translate(70%,-6%) rotate(14deg)}}
+.flip{margin-top:calc(3*var(--u));min-height:44px;padding:0 calc(2*var(--u));border:3px solid var(--plum);background:var(--paper);color:var(--plum);font:700 14px var(--body);cursor:pointer}
+.flip:hover{background:var(--pink)}
+/* coupons with perforated edges */
+.coupon{border-style:dashed;border-width:3px;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--teal)}
+.coupon .no{font-size:12px;font-weight:700;color:var(--plum);background:var(--pink);display:inline-block;padding:0 6px}
+.coupon p{margin-top:var(--u)}
+.coupon .svc{font:700 24px/1.2 var(--body)}
+/* team sheets: the line-up and the price column */
+.sheet table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:4px;border-bottom:1px solid var(--teal);text-align:left}
+.sheet td:first-child{font-weight:700;width:3ch}
+.sheet td:last-child{text-align:right}
+.cap{font-size:14px;margin-top:var(--u)}
+@media (min-width:900px){
+  .wrap{padding:calc(4*var(--u))}
+  .top{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:calc(5*var(--u))}
+  .view{height:min(70vh,600px)}
+}
+@media (prefers-reduced-motion:reduce){.reel ul,.card{transition:none}.card.out{animation:none}.view{transform:none!important}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Mustache Barbershop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="wrap">
+  <header class="top">
+    <div class="machine">
+      <div class="marquee">
+        <h1 class="neon">Mustache <span>Barbershop</span></h1>
+        <p>Barber · Memphis, TN</p>
+      </div>
+      <div class="reels" aria-label="Slot machine: the cut, the beard, the finish">
+        <div><div class="reel"><ul></ul></div><small>the cut</small></div>
+        <div><div class="reel"><ul></ul></div><small>the beard</small></div>
+        <div><div class="reel"><ul></ul></div><small>the finish</small></div>
+      </div>
+      <div class="lever"><button class="spin" type="button">Pull the lever</button><span class="fine">sample services</span></div>
+      <p class="tray" aria-live="polite">Recipe: <span id="recipe">1 fade, 1 beard trim, finished with a line-up.</span> Serves one. Price: call<a class="n" href="#n1">1</a></p>
+    </div>
+    <div>
+      <p>Pull the lever for a cut, then call<a class="n" href="#n1">1</a> or walk in<a class="n" href="#n2">2</a>. Coupons<a class="n" href="#n3">3</a>, the team sheet<a class="n" href="#n4">4</a> and the recipe<a class="n" href="#n5">5</a> lie on the shop floor below.</p>
+      <h2 style="margin-top:calc(3*var(--u))">Notes</h2>
+      <ol class="notes">
+        <li id="n1"><b>1</b><a class="call" href="tel:+19015491271">Call (901) 549-1271</a></li>
+        <li id="n2"><b>2</b><span>700 Waring Rd, Memphis, TN 38122 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mustache%20Barbershop%20700%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a></span></li>
+        <li id="n3"><b>3</b><a href="#coupons">The coupons: sample services</a></li>
+        <li id="n4"><b>4</b><a href="#team">The team sheet: prices</a></li>
+        <li id="n5"><b>5</b><a href="#recipe-card">The recipe</a></li>
+        <li id="n6"><b>6</b><a href="https://www.facebook.com/312001486343021" target="_blank" rel="noopener">Facebook</a></li>
+      </ol>
+    </div>
+  </header>
+
+  <section class="floor" aria-labelledby="h-floor">
+    <h2 id="h-floor">The shop floor</h2>
+    <p class="cap">Drag it, scroll it, or focus it and use the arrow keys. Each stack has a button that flips its cards.</p>
+    <div class="view" role="region" aria-label="The shop floor; drag, scroll or use the arrow keys to move around" tabindex="0">
+      <div class="plane">
+        <canvas aria-hidden="true"></canvas>
+        <section class="stack" id="coupons" style="left:90px;top:80px" aria-label="Coupons">
+          <h3>Coupons · sample services — the owner confirms the real list</h3>
+          <div class="pile">
+            <div class="card coupon"><span class="no">No. 1</span><p class="svc">Haircut</p><p>Ask for: one haircut. Price: call<sup>1</sup>.</p></div>
+            <div class="card coupon"><span class="no">No. 2</span><p class="svc">Fade</p><p>Ask for: one fade. Price: call<sup>1</sup>.</p></div>
+            <div class="card coupon"><span class="no">No. 3</span><p class="svc">Beard trim</p><p>Ask for: one beard trim. Price: call<sup>1</sup>.</p></div>
+            <div class="card coupon"><span class="no">No. 4</span><p class="svc">Line-up</p><p>Ask for: one line-up. Price: call<sup>1</sup>.</p></div>
+            <div class="card coupon"><span class="no">No. 5</span><p class="svc">Hot towel shave</p><p>Ask for: one shave. Price: call<sup>1</sup>.</p></div>
+          </div>
+          <button class="flip" type="button">Flip the next coupon</button>
+        </section>
+        <section class="stack sheet" id="team" style="left:500px;top:150px;width:320px" aria-label="Team sheet">
+          <h3>Team sheet · prices</h3>
+          <div class="pile">
+            <div class="card"><h2>Starting line-up</h2><table><thead><tr><th>#</th><th>Position</th><th>Price</th></tr></thead><tbody>
+              <tr><td>1</td><td>Haircut</td><td>Call for price</td></tr><tr><td>2</td><td>Fade</td><td>Call for price</td></tr><tr><td>3</td><td>Line-up</td><td>Call for price</td></tr></tbody></table></div>
+            <div class="card"><h2>The bench</h2><table><thead><tr><th>#</th><th>Position</th><th>Price</th></tr></thead><tbody>
+              <tr><td>4</td><td>Beard trim</td><td>Call for price</td></tr><tr><td>5</td><td>Hot towel shave</td><td>Call for price</td></tr></tbody></table><p class="cap">No prices are printed yet. Every one is a call<sup>1</sup> away.</p></div>
+          </div>
+          <button class="flip" type="button">Flip to the bench</button>
+        </section>
+        <section class="stack" id="recipe-card" style="left:220px;top:520px;width:330px" aria-label="Recipe">
+          <h3>Recipe card</h3>
+          <div class="pile">
+            <div class="card"><h2>A fresh cut</h2><p class="cap">Serves one head. Prep time: one phone call.</p><p class="cap"><b>Ingredients:</b> one chair, one barber, one sharp idea from the slot machine.</p><p class="cap"><b>Method:</b> call ahead<sup>1</sup>. Walk in at 700 Waring Rd<sup>2</sup>. Sit still. Leave sharp.</p></div>
+          </div>
+        </section>
+        <section class="stack" id="door" style="left:780px;top:560px" aria-label="The door">
+          <h3>The door</h3>
+          <div class="pile">
+            <div class="card"><h2>700 Waring Rd</h2><address>Memphis, TN 38122</address><p class="cap"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mustache%20Barbershop%20700%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a> · <a href="tel:+19015491271">(901) 549-1271</a></p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the slot machine: three reels of sample services
+{
+  const REELS = [['Haircut', 'Fade', 'Taper'], ['Beard trim', 'Mustache trim', 'Clean shave'], ['Line-up', 'Hot towel', 'Edge-up']];
+  const lists = [...document.querySelectorAll('.reel ul')], out = document.getElementById('recipe');
+  lists.forEach((ul, r) => { ul.innerHTML = [...REELS[r], ...REELS[r]].map(s => `<li>${s}</li>`).join(''); });
+  const recipe = ([a, b, c]) => `1 ${a.toLowerCase()}, 1 ${b.toLowerCase()}, finished with a ${c.toLowerCase()}.`;
+  console.assert(recipe(['Fade', 'Beard trim', 'Line-up']) === out.textContent, 'the pre-filled result matches the reels');
+  const show = idx => {
+    lists.forEach((ul, r) => { ul.style.transform = `translateY(${-idx[r] * 66}px)`; });
+    out.textContent = recipe(idx.map((i, r) => REELS[r][i % REELS[r].length]));
+  };
+  let pos = [1, 0, 0];
+  show(pos);
+  document.querySelector('.spin').addEventListener('click', () => {
+    document.querySelector('.machine').classList.add('live'); // no slide on load: the reels open already stopped
+    pos = pos.map((p, r) => (p % 3) + 1 + Math.floor(Math.random() * 3)); // lands in 1..5 of the doubled strip
+    console.assert(pos.every(p => p >= 1 && p <= 5), 'reel stops stay on the strip');
+    show(pos);
+  });
+}
+// flip a stack: the top card goes to the back
+document.querySelectorAll('.stack').forEach(stack => {
+  const cards = [...stack.querySelectorAll('.card')], btn = stack.querySelector('.flip');
+  let top = 0;
+  const lay = () => cards.forEach((c, i) => c.style.setProperty('--k', (i - top + cards.length) % cards.length));
+  lay();
+  if (btn) btn.addEventListener('click', () => {
+    const c = cards[top];
+    c.classList.remove('out'); void c.offsetWidth; c.classList.add('out');
+    top = (top + 1) % cards.length; lay();
+  });
+});
+// the floor: dragged with a mouse, scrolled natively by touch and keys
+{
+  const view = document.querySelector('.view');
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+    e.preventDefault(); view.focus({preventScroll: true});
+    drag = {x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop};
+    view.setPointerCapture(e.pointerId); view.classList.add('drag');
+  });
+  view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.left - (e.clientX - drag.x); view.scrollTop = drag.top - (e.clientY - drag.y); } });
+  const end = () => { drag = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  // a dithered checkered floor: drawn in greys, thresholded against a 4×4 Bayer matrix into pink and paper
+  const cv = view.querySelector('canvas'), ctx = cv.getContext('2d');
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const lit = (v, x, y) => v > (B[(y & 3) * 4 + (x & 3)] + .5) / 16;
+  console.assert(B.filter((_, i) => lit(.5, i & 3, i >> 2)).length === 8, 'dither: 50% grey lights half the pixels');
+  const W = 200, H = 150; cv.width = W; cv.height = H;
+  const img = ctx.createImageData(W, H), d = img.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const sq = ((x / 15 | 0) + (y / 15 | 0)) % 2, light = 1 - Math.hypot(x - W * .45, y - H * .4) / (W * .75);
+    const c = lit((sq ? .9 : .5) * (.45 + .55 * light), x, y) ? [246, 241, 231] : [255, 72, 176], i = (y * W + x) * 4;
+    d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  view.scrollTo(40, 30);
+  // the tilt: lying back as a floor while it enters or leaves, flat and readable in between
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+  const tilt = (top, bottom, vh) => 55 * Math.max(1 - ease(clamp((vh - top) / (vh * .45))), ease(clamp((vh * .45 - bottom) / (vh * .45))));
+  console.assert(tilt(800, 1400, 800) === 55 && tilt(100, 700, 800) === 0 && tilt(-600, 0, 800) === 55, 'floor tilt: flat in view, lying back at the edges');
+  if (!reduce) {
+    let raf = 0, on = false;
+    const draw = () => { raf = 0; const r = view.getBoundingClientRect(); view.style.transform = `rotateX(${tilt(r.top, r.bottom, innerHeight).toFixed(2)}deg)`; };
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(draw); }, {passive: true});
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) draw(); }).observe(view.parentElement);
+    draw();
+  }
+}
+</script>
+</body>
+</html>

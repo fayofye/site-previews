@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindos Flowers and Gift Shop · Flowers and gifts · Las Vegas, NV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* One long-stem rose, drawn on an orange-phosphor screen, read sideways from bloom to cut end. Unit 8px. */
+:root{--n:#0A1433;--o:#FF7A1A;--p:#FFE3C4;--g:#A9B2CF;--u:8px;--tw:'Special Elite','American Typewriter','Courier New',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--n);color:var(--p);font:400 15px/1.55 var(--tw);display:grid;grid-template-rows:auto minmax(600px,1fr) auto}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.25) 2px 3px),radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(0,0,0,.5))}
+h1,p,ol,ul,address{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.glow{color:var(--o);text-shadow:0 0 .4em rgba(255,122,26,.55)}
+.small{font-size:13px;line-height:1.5}
+.note{padding:var(--u) calc(var(--u)*2);border-bottom:1px solid var(--o)}
+/* the strip: horizontal only (re-cut from lay-01). The stem crosses every panel at the same height. */
+.strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-color:var(--o) var(--n);--a:200px;--b:180px;--a1:160px;--b1:260px}
+.pan{flex:0 0 min(88vw,560px);scroll-snap-align:start;display:grid;grid-template-rows:var(--a) var(--b) 1fr;padding:0 calc(var(--u)*3)}
+.pan.first{flex-basis:min(100vw,760px);grid-template-rows:var(--a1) var(--b1) 1fr}
+.pan>*{min-width:0}
+.a{display:grid;align-content:end;gap:var(--u);padding-bottom:var(--u)}
+.b{position:relative}
+.b::before{content:"";position:absolute;left:calc(var(--u)*-3);right:calc(var(--u)*-3);top:50%;height:4px;margin-top:-2px;background:var(--o);box-shadow:0 0 10px var(--o)}
+.first .b::before{left:calc(var(--b1) - 4px)}
+.end .b::before{right:58%}
+.c{display:grid;align-content:start;gap:var(--u);padding-top:var(--u)}
+h1{font-size:28px;font-weight:400;line-height:1.15;text-wrap:balance}
+.fig{font-size:13px;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.call{justify-self:start;display:inline-grid;place-items:center;min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--o);text-decoration:none}
+.call:hover,.call:focus-visible{background:var(--o);color:var(--n);text-shadow:none}
+.head{position:absolute;left:0;top:0;width:var(--b1);height:100%}
+.count{position:absolute;left:0;top:0;width:var(--b1);height:100%;display:grid;place-items:center;font-size:calc(var(--b1) * .42);line-height:1;font-variant-numeric:tabular-nums}
+.count.three{font-size:calc(var(--b1) * .3)}
+.leaf{position:absolute;left:12%;bottom:50%;width:120px;height:80px;color:var(--o);filter:drop-shadow(0 0 4px var(--o))}
+.leaf.down{left:auto;right:16%;bottom:auto;top:50%;transform:scaleY(-1)}
+.cut{position:absolute;left:calc(42% - 12px);top:50%;width:28px;height:4px;margin-top:-2px;background:var(--o);transform:rotate(-60deg)}
+.pencil{position:absolute;right:0;bottom:var(--u);max-width:22ch;font-size:13px;color:var(--g);transform:rotate(-3deg);text-decoration:underline wavy var(--g) 1px;text-underline-offset:4px}
+.pencil.up{bottom:auto;top:var(--u)}
+.type{position:relative}
+.ghost{visibility:hidden}
+.ink{position:absolute;inset:0}
+.ink:not(.done)::after{content:"▌";color:var(--o)}
+@media (prefers-reduced-motion:no-preference){.ink:not(.done)::after{animation:blink 1s steps(1) infinite}.strip{animation:flick 7s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.93}48%{opacity:1}}
+.tracks{list-style:none;padding:0;border-top:1px solid var(--o)}
+.tracks a{display:flex;gap:var(--u);align-items:baseline;min-height:36px;padding-top:var(--u);text-decoration:none;border-bottom:1px solid rgba(255,122,26,.4)}
+.tracks a:hover span:nth-child(2),.tracks a:focus-visible span:nth-child(2){text-decoration:underline}
+.tracks i{flex:1;border-bottom:1px dotted var(--g);transform:translateY(-4px)}
+.tracks time{font-variant-numeric:tabular-nums}
+.lbl{color:var(--g);font-size:13px}
+.list{padding-left:calc(var(--u)*3)}
+.list li{padding:calc(var(--u)/2) 0}
+.list li::marker{content:"✿  ";color:var(--o)}
+.fees{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fees caption{text-align:left;padding-bottom:var(--u);color:var(--g);font-size:13px}
+.fees th,.fees td{text-align:left;padding:var(--u) var(--u) var(--u) 0;border-bottom:1px solid var(--o);vertical-align:top}
+.fees th{font-weight:400;color:var(--g);font-size:13px}
+.fees td:last-child{white-space:nowrap}
+address{font-style:normal;font-size:28px;line-height:1.15}
+.row{display:flex;flex-wrap:wrap;gap:var(--u)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--u);padding:var(--u) calc(var(--u)*2);border-top:1px solid var(--o)}
+.ctl button{font:400 15px var(--tw);min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--p);background:transparent;color:var(--p);cursor:pointer}
+.ctl button[aria-disabled=true]{opacity:.45;cursor:default}
+.pos{font-variant-numeric:tabular-nums}
+@media (min-width:761px){.strip{--a:180px;--b:220px;--a1:130px;--b1:320px}h1{font-size:40px}}
+@media (max-width:760px){.first .pencil{display:none}}
+@media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="note small">Free preview made for Lindos Flowers and Gift Shop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="strip" tabindex="0" aria-label="Lindos Flowers and Gift Shop, one rose read sideways; arrow keys or swipe">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="leaf" viewBox="0 0 120 80"><path d="M2 78C22 22 80 2 118 4C100 42 62 76 2 78ZM2 78L92 22M40 58L44 30M66 40L74 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  </svg>
+  <section class="pan first" id="bloom" aria-labelledby="name">
+    <header class="a">
+      <h1 id="name" class="glow">Lindos Flowers and Gift Shop</h1>
+      <p>Flowers and gift shop · Las Vegas, NV</p>
+      <a class="call glow" href="tel:+17024035660">Call (702) 403-5660</a>
+    </header>
+    <div class="b">
+      <svg class="head glow" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <circle r="62"/><path d="M-62 0C-74-42-42-80 0-76C42-80 74-42 62 0"/><path d="M62 0C74 42 42 80 0 76C-42 80-74 42-62 0"/>
+        <path d="M-44-46C-64-84-12-102 20-90C58-98 94-60 80-22"/><path d="M44 46C64 84 12 102-20 90C-58 98-94 60-80 22"/>
+        <path d="M-80-22C-98 8-92 40-64 54"/><path d="M80 22C98-8 92-40 64-54"/><path d="M84 0L98-12M84 0L98 12"/>
+      </g></svg>
+      <p class="count glow" aria-live="off"><b>74</b></p>
+      <p class="pencil">← the days, counted from the date on your phone</p>
+    </div>
+    <div class="c">
+      <p class="type small">Fig. 1 — The bloom. Orange phosphor on glass, 2026. The number in the rose counts the days left until Valentine's Day, taken from the date on your own screen.</p>
+      <nav aria-label="Tracklist">
+        <ol class="tracks small">
+          <li><a href="#bloom"><span>01</span><span>The bloom</span><i></i><time data-for="bloom">0:20</time></a></li>
+          <li><a href="#petals"><span>02</span><span>Petals · what we make</span><i></i><time data-for="petals">0:20</time></a></li>
+          <li><a href="#leaves"><span>03</span><span>Leaves · fee schedule</span><i></i><time data-for="leaves">0:20</time></a></li>
+          <li><a href="#cut"><span>04</span><span>The cut end · find us</span><i></i><time data-for="cut">0:20</time></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+  <section class="pan" id="petals" aria-labelledby="h-petals">
+    <header class="a"><p class="fig" id="h-petals">Fig. 2 — Petals</p><p class="type">Fresh flowers, ribbon and paper. What the shop arranges, as listed below. On view at 1012 E Charleston Blvd, Suite 103.</p></header>
+    <div class="b"><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><p class="pencil">owner: tick the real ones</p></div>
+    <div class="c">
+      <p class="lbl">Sample services — the owner confirms the real list</p>
+      <ul class="list"><li>Bouquets, wrapped to take away</li><li>Arrangements for weddings and events</li><li>Sympathy and funeral flowers</li><li>Balloons and gifts</li></ul>
+    </div>
+  </section>
+  <section class="pan" id="leaves" aria-labelledby="h-leaves">
+    <header class="a"><p class="fig" id="h-leaves">Fig. 3 — Leaves</p><p class="type">Ink on glass. The fee schedule. Every figure in it is set by the owner, so each line asks you to call.</p></header>
+    <div class="b"><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><svg class="leaf down" aria-hidden="true"><use href="#leaf"/></svg><p class="pencil up">prices go here, in pen, later</p></div>
+    <div class="c">
+      <table class="fees">
+        <caption>Fee schedule · no prices are known yet</caption>
+        <thead><tr><th scope="col">No.</th><th scope="col">Item</th><th scope="col">Fee</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Bouquet</td><td>Ask for a quote</td></tr>
+          <tr><td>2</td><td>Event arrangement</td><td>Ask for a quote</td></tr>
+          <tr><td>3</td><td>Sympathy piece</td><td>Call for price</td></tr>
+          <tr><td>4</td><td>Balloon or gift add-on</td><td>Call for price</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pan end" id="cut" aria-labelledby="h-cut">
+    <header class="a"><p class="fig" id="h-cut">Fig. 4 — The cut end</p><p class="type">Cut on the slant, the way florists do. Found at the address below; collection of Lindos Flowers and Gift Shop.</p></header>
+    <div class="b"><span class="cut" aria-hidden="true"></span><p class="pencil">directions start here ↓</p></div>
+    <div class="c">
+      <address class="glow">1012 E Charleston Blvd Ste 103<br>Las Vegas, NV 89104</address>
+      <p class="row">
+        <a class="call glow" href="https://www.google.com/maps/search/?api=1&amp;query=Lindos%20Flowers%20and%20Gift%20Shop%201012%20E%20Charleston%20Blvd%20Ste%20103%2C%20Las%20Vegas%2C%20NV%2089104" target="_blank" rel="noopener">Get directions</a>
+        <a class="call glow" href="tel:+17024035660">Call (702) 403-5660</a>
+      </p>
+      <p class="small"><a href="https://www.facebook.com/355267041911584" target="_blank" rel="noopener">Facebook</a> · Drawn, not photographed: the owner adds real pictures.</p>
+    </div>
+  </section>
+</main>
+<div class="ctl"><button type="button" data-step="-1">← Earlier</button><span class="pos small" aria-live="polite">Fig. 1 of 4</span><button type="button" data-step="1">Later →</button></div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const strip = document.querySelector('.strip'), panels = [...strip.querySelectorAll('.pan')];
+// Running times: reading time of each panel at 180 words a minute (measured before the typing splits the text)
+{
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  console.assert(fmt(75) === '1:15' && fmt(9) === '0:09', 'tracklist: running time format');
+  document.querySelectorAll('time[data-for]').forEach(t => {
+    const words = document.getElementById(t.dataset.for).textContent.split(/\s+/).filter(Boolean).length, s = Math.max(5, Math.round(words / 3));
+    t.textContent = fmt(s); t.dateTime = 'PT' + s + 'S';
+  });
+}
+// Giant number: days until the next Valentine's Day, from the visitor's own date
+{
+  const el = document.querySelector('.count b');
+  const daysTo = now => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let v = new Date(d.getFullYear(), 1, 14); if (v < d) v = new Date(d.getFullYear() + 1, 1, 14); return Math.round((v - d) / 864e5); };
+  console.assert(daysTo(new Date(2026, 11, 2)) === 74 && daysTo(new Date(2027, 1, 14)) === 0 && daysTo(new Date(2027, 1, 15)) === 364, 'count: days until Valentine\'s Day');
+  const N = daysTo(new Date());
+  el.parentElement.classList.toggle('three', N > 99);
+  el.parentElement.setAttribute('aria-label', N + " days until Valentine's Day");
+  if (reduce) el.textContent = N;
+  else { const t0 = performance.now(), step = now => { const k = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(N * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+}
+// Museum labels type themselves out when their panel comes on screen
+{
+  const els = [...document.querySelectorAll('.type')];
+  els.forEach(el => {
+    const t = el.textContent.trim(); el.textContent = ''; el._t = t;
+    const sr = Object.assign(document.createElement('span'), {className: 'sr', textContent: t});
+    const ghost = Object.assign(document.createElement('span'), {className: 'ghost', textContent: t});
+    const ink = Object.assign(document.createElement('span'), {className: 'ink' + (reduce ? ' done' : ''), textContent: reduce ? t : ''});
+    ghost.setAttribute('aria-hidden', 'true'); ink.setAttribute('aria-hidden', 'true');
+    el.append(sr, ghost, ink);
+  });
+  if (!reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const ink = e.target.querySelector('.ink'), t = e.target._t;
+      let i = 0; const tick = () => { i = Math.min(t.length, i + 2); ink.textContent = t.slice(0, i); if (i < t.length) setTimeout(tick, 24); else ink.classList.add('done'); };
+      tick();
+    }), {root: strip, threshold: .3});
+    els.forEach(el => io.observe(el));
+  }
+}
+// Sideways scroll: the wheel moves the strip until an end, buttons and arrow keys step one figure
+{
+  const pos = document.querySelector('.pos'), [back, fwd] = document.querySelectorAll('.ctl button');
+  const offset = i => panels[i].offsetLeft - panels[0].offsetLeft, max = () => strip.scrollWidth - strip.clientWidth;
+  const nearest = x => panels.reduce((b, _, i) => Math.abs(offset(i) - x) < Math.abs(offset(b) - x) ? i : b, 0);
+  console.assert(nearest(0) === 0 && nearest(offset(panels.length - 1)) === panels.length - 1, 'strip: nearest panel');
+  strip.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    if (e.deltaY > 0 ? strip.scrollLeft >= max() - 1 : strip.scrollLeft <= 0) return;
+    e.preventDefault(); strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+  }, {passive: false});
+  const at = () => strip.scrollLeft >= max() - 1 ? panels.length - 1 : nearest(strip.scrollLeft);
+  const show = () => { pos.textContent = `Fig. ${at() + 1} of ${panels.length}`; back.setAttribute('aria-disabled', strip.scrollLeft <= 0); fwd.setAttribute('aria-disabled', strip.scrollLeft >= max() - 1); };
+  document.querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    strip.scrollTo({left: offset(Math.max(0, Math.min(panels.length - 1, at() + +b.dataset.step)))});
+  });
+  strip.addEventListener('scroll', show, {passive: true});
+  addEventListener('resize', show);
+  show();
+}
+</script>
+</body>
+</html>

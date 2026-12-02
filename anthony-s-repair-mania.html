@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony's Repair Mania · Electronics repair in the Bronx, NY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* The shop's own repair ticket, seen up close, then the whole drawing sheet it sits on. */
+:root{--np:#DAD8D1;--k:#141414;--red:#B01218;--u:8px}
+*{box-sizing:border-box}
+html{background:var(--np);color:var(--k)}
+body{margin:0;font:15px/1.6 'Spline Sans Mono',ui-monospace,Menlo,Consolas,monospace}
+h1,h2,h3,p{margin:0;font-weight:400;text-wrap:pretty}
+h1,h2{text-wrap:balance}
+a{color:var(--k);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.s{font-size:13px}
+.rule{border-top:1px solid var(--k)}
+/* zoom out to read: the ticket opens close on its header, scrolling pulls back */
+.ztrack{height:210vh}
+.zframe{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--u);padding:calc(var(--u)*2)}
+.notice{font-size:13px;border:1px solid var(--k);padding:var(--u)}
+.zview{position:relative;overflow:hidden;border:1px solid var(--k)}
+.hint{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--u);font-size:13px}
+.hint a{font-weight:600}
+.ticket{position:absolute;left:0;top:0;width:min(720px,calc(100vw - 50px));transform-origin:0 0;background:var(--np);border:1px solid var(--k);padding:calc(var(--u)*2);display:grid;gap:calc(var(--u)*2)}
+.tk-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*2)}
+.tk-head{width:max-content;display:grid;gap:2px}
+.tk-head h1{font-size:20px;font-weight:600;line-height:1.2}
+.tk-no{justify-self:end;text-align:right;font-size:13px}
+.tk-no b{display:block;color:var(--red);font-weight:600;font-size:20px;letter-spacing:.06em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:var(--u) calc(var(--u)*2);font-size:13px}
+.fields p{border-bottom:1px solid var(--k);padding-bottom:2px;min-height:2.4em}
+.fields span{display:block;font-size:13px}
+.boxes{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*2);font-size:13px}
+.tear{border-top:1px dashed var(--k);padding-top:var(--u);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--u)}
+/* the architect's sheet: zones A–F across, 1–8 down, hairlines only */
+.sheet{position:relative;margin:calc(var(--u)*2);border:1px solid var(--k);padding:calc(var(--u)*4) calc(var(--u)*3);
+  background:linear-gradient(90deg,#1414141f 1px,transparent 1px) 0 0/calc(100% / 6) 100%,linear-gradient(#1414141f 1px,transparent 1px) 0 0/100% calc(100% / 8)}
+.zx,.zy{position:absolute;display:flex;justify-content:space-around;font-size:13px;pointer-events:none}
+.zx{left:0;right:0}.zx.t{top:2px}.zx.b{bottom:2px}
+.zy{top:0;bottom:0;flex-direction:column;width:16px;text-align:center}.zy.l{left:2px}.zy.r{right:2px}
+.body{display:grid;gap:calc(var(--u)*4)}
+.margin{display:flex;gap:calc(var(--u)*2);flex-wrap:wrap}
+.margin a{font-size:64px;line-height:1;text-decoration:none;font-weight:400;min-width:48px}
+.margin a[aria-current=true]{color:var(--red)}
+.margin a:hover{text-decoration:underline;text-decoration-thickness:1px}
+section{scroll-margin-top:calc(var(--u)*2)}
+.sec{display:grid;gap:calc(var(--u)*2);padding-top:calc(var(--u)*2);border-top:1px solid var(--k)}
+.sec h2{font-size:20px;font-weight:600}
+.sec h2 span{font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px var(--u) 6px 0;border-bottom:1px solid var(--k);vertical-align:top}
+th{font-weight:600}
+.calc{display:grid;gap:calc(var(--u)*2);grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:grid;gap:4px;font-size:13px}
+select,input{font:15px 'Spline Sans Mono',ui-monospace,monospace;min-height:44px;padding:0 var(--u);background:var(--np);color:var(--k);border:1px solid var(--k);border-radius:0;width:100%}
+output{display:block;font-size:20px}
+output b{color:var(--red);font-weight:600}
+.pull{border-top:1px solid var(--k);border-bottom:1px solid var(--k);padding:calc(var(--u)*2) 0;font-size:20px;max-width:32ch}
+.tb{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--k);font-size:13px}
+.tb>p{padding:var(--u);border-bottom:1px solid var(--k)}
+.tb>p:nth-child(odd){border-right:1px solid var(--k)}
+.tb>p:nth-last-child(-n+2){border-bottom:0}
+.tb span{display:block}
+.tb .big{grid-column:1/-1;border-right:0!important;font-size:20px;font-weight:600}
+@media (min-width:860px){
+  .sheet{margin:calc(var(--u)*4);padding:calc(var(--u)*5) calc(var(--u)*5)}
+  .body{grid-template-columns:140px minmax(0,1fr) 320px;align-items:start}
+  .margin{flex-direction:column;position:sticky;top:calc(var(--u)*3);gap:var(--u)}
+  .main{display:grid;gap:calc(var(--u)*5)}
+  .side{position:sticky;top:calc(var(--u)*3);display:grid;gap:calc(var(--u)*4)}
+  .zframe{padding:calc(var(--u)*3)}
+}
+@media (prefers-reduced-motion:reduce){.ztrack{height:auto}.zframe{position:static;height:auto}.zview{overflow:visible;border:0}.ticket{position:static;transform:none!important}}
+</style>
+</head>
+<body>
+<section id="s1" aria-labelledby="name">
+  <div class="ztrack"><div class="zframe">
+    <p class="notice">Free preview made for Anthony's Repair Mania. Not live yet — services and pictures are placeholders until you confirm them.</p>
+    <div class="zview" id="zview">
+      <article class="ticket" id="ticket" aria-label="Repair ticket, page 1">
+        <div class="tk-top">
+          <div class="tk-head" id="detail">
+            <h1 id="name">Anthony's<br>Repair Mania</h1>
+            <p>Electronics repair<br>Bronx, NY</p>
+            <p><a href="tel:+13472715810">(347) 271-5810</a></p>
+          </div>
+          <p class="tk-no">REPAIR TICKET<b>No. ______</b>Date <time class="today"></time></p>
+        </div>
+        <div class="fields">
+          <p><span>Customer</span></p><p><span>Phone</span></p>
+          <p><span>Device</span></p><p><span>Problem</span></p>
+        </div>
+        <div class="boxes"><span>☐ Screen</span><span>☐ Battery</span><span>☐ Charging port</span><span>☐ Other</span></div>
+        <div class="fields"><p><span>Estimate</span>call for price</p><p><span>Ready</span>ask at the counter</p></div>
+        <p class="tear"><span>387 E Fordham Rd, 2nd Floor, Suite 3, Bronx, NY 10458</span><span>✂ claim check — tear here</span></p>
+      </article>
+    </div>
+    <p class="hint"><span>Page 1 of the ticket the shop writes. Scroll to zoom out ↓</span><a href="tel:+13472715810">Call (347) 271-5810</a></p>
+  </div></div>
+</section>
+
+<div class="sheet">
+  <div class="zx t" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <div class="zx b" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <div class="zy l" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zy r" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="body">
+    <nav class="margin" aria-label="Sections">
+      <a href="#s1" aria-label="01, the ticket">01</a><a href="#s2" aria-label="02, timetable">02</a><a href="#s3" aria-label="03, price calculator">03</a><a href="#s4" aria-label="04, where">04</a><a href="#s5" aria-label="05, title block">05</a>
+    </nav>
+    <div class="main">
+      <section class="sec" id="s2" aria-labelledby="h2">
+        <h2 id="h2">02 <span>Timetable · how a repair runs</span></h2>
+        <p>Services from 387 E Fordham Rd, 2nd Floor, Suite 3. Times: call to confirm.</p>
+        <table>
+          <thead><tr><th>Stop</th><th>What happens</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>Drop-off</td><td>You bring the device; the shop writes the ticket.</td><td>Call</td></tr>
+            <tr><td>Diagnosis</td><td>The fault is found and you get a price.</td><td>Call</td></tr>
+            <tr><td>Repair</td><td>Only after you say yes to the price.</td><td>Call</td></tr>
+            <tr><td>Pick-up</td><td>Bring the claim check.</td><td>Call</td></tr>
+          </tbody>
+        </table>
+        <p class="s">Calling at — sample services, the owner confirms the real list: phone screens · batteries · charging ports · laptops · game consoles.</p>
+      </section>
+      <section class="sec" id="s3" aria-labelledby="h3">
+        <h2 id="h3">03 <span>Fare calculator</span></h2>
+        <form class="calc" id="calc" onsubmit="return false">
+          <label>Device<select id="dev"><option>Phone</option><option>Tablet</option><option>Laptop</option><option>Game console</option></select></label>
+          <label>Repair<select id="rep"><option>Screen</option><option>Battery</option><option>Charging port</option><option>Water damage check</option></select></label>
+          <label>How many devices<input id="qty" type="number" min="1" max="5" value="1" inputmode="numeric"></label>
+        </form>
+        <output id="out" for="dev rep qty" aria-live="polite"></output>
+        <p class="s">Sample prices — not real. They show how the calculator works; the shop gives the real price after diagnosis.</p>
+      </section>
+      <section class="sec" id="s4" aria-labelledby="h4">
+        <h2 id="h4">04 <span>Where · platform 2nd floor</span></h2>
+        <p class="pull">Second floor, suite 3. Take the stairs.</p>
+        <p>387 E Fordham Rd, 2nd Floor, Suite 3<br>Bronx, NY 10458</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Anthony%27s%20Repair%20Mania%20387%20E%20Fordham%20Rd%202nd%20Floor%20Suite%203%2C%20Bronx%2C%20NY%2010458" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/1305355462894104" target="_blank" rel="noopener">Facebook</a> · <a href="tel:+13472715810">(347) 271-5810</a></p>
+        <p class="pull">Bring the charger, if you still have it.</p>
+      </section>
+    </div>
+    <aside class="side">
+      <section id="s5" aria-labelledby="h5">
+        <h2 id="h5" class="s" style="margin-bottom:8px">05 Title block</h2>
+        <div class="tb">
+          <p class="big">Anthony's Repair Mania</p>
+          <p><span>Use</span>Electronics repair</p><p><span>Site</span>Bronx, NY 10458</p>
+          <p><span>Sheet</span>1 of 1</p><p><span>Scale</span>none</p>
+          <p><span>Now</span><time id="clock">—</time></p><p><span>Date</span><time class="today"></time></p>
+          <p><span>Drawn</span>preview</p><p><span>Checked</span>the owner</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// a live clock and date: the only moving thing on the sheet
+const clock = document.getElementById('clock');
+const tick = () => {
+  const d = new Date();
+  clock.textContent = d.toLocaleTimeString('en-US', {hour12: false});
+  document.querySelectorAll('.today').forEach(t => { t.textContent = d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); t.dateTime = d.toISOString().slice(0, 10); });
+};
+tick();
+setInterval(tick, 1000);
+
+// fare calculator: sample figures only; device base + repair, times the number of devices
+const BASE = {Phone: 40, Tablet: 60, Laptop: 80, 'Game console': 70}, REP = {Screen: 60, Battery: 30, 'Charging port': 25, 'Water damage check': 45};
+const fare = (dev, rep, qty) => (BASE[dev] + REP[rep]) * Math.min(5, Math.max(1, Math.round(qty) || 1));
+console.assert(fare('Phone', 'Screen', 1) === 100 && fare('Laptop', 'Battery', 2) === 220 && fare('Tablet', 'Charging port', 0) === 85 && fare('Phone', 'Battery', 9) === 350, 'fare: base + repair, times 1 to 5 devices');
+const dev = document.getElementById('dev'), rep = document.getElementById('rep'), qty = document.getElementById('qty'), out = document.getElementById('out');
+const calc = () => {
+  const q = Math.min(5, Math.max(1, Math.round(+qty.value) || 1));
+  out.innerHTML = `${dev.value} $${BASE[dev.value]} + ${rep.value.toLowerCase()} $${REP[rep.value]} = $${BASE[dev.value] + REP[rep.value]} × ${q} = <b>$${fare(dev.value, rep.value, q)}</b> <span class="s">(sample)</span>`;
+};
+document.getElementById('calc').addEventListener('input', calc);
+calc();
+
+// the margin numbers mark the section in view
+const nums = [...document.querySelectorAll('.margin a')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nums.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
+['s1', 's2', 's3', 's4', 's5'].forEach(id => io.observe(document.getElementById(id)));
+
+// zoom out to read: scroll moves the ticket from its header detail to the whole page
+const track = document.querySelector('.ztrack'), frame = document.querySelector('.zframe'), view = document.getElementById('zview'), ticket = document.getElementById('ticket'), detail = document.getElementById('detail');
+const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+console.assert(lerp(2, 1, ease(0)) === 2 && lerp(2, 1, ease(1)) === 1, 'zoom: starts close, ends at full size');
+if (!reduce) {
+  let raf = 0;
+  const draw = () => {
+    raf = 0;
+    const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight, p = ease(span > 0 ? clamp(-r.top / (span * .8)) : 1);
+    const W = view.clientWidth, H = view.clientHeight, pad = 12;
+    const s0 = Math.min(3, (W - 2 * pad) / detail.offsetWidth), s1 = Math.min(1, (W - 2 * pad) / ticket.offsetWidth, (H - 2 * pad) / ticket.offsetHeight);
+    const s = lerp(s0, s1, p), x = lerp(pad - detail.offsetLeft * s0, (W - ticket.offsetWidth * s1) / 2, p), y = lerp(pad - detail.offsetTop * s0, pad, p);
+    ticket.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, {passive: true});
+  addEventListener('resize', draw);
+  draw();
+}
+</script>
+</body>
+</html>

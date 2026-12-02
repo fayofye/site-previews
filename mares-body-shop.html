@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mares Body Shop · automotive repair in Spartanburg, SC</title>
+<meta name="description" content="Mares Body Shop, automotive repair at 2412 S Pine St, Spartanburg, SC 29302. Call (404) 565-5610.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Ledger green and gold on ledger paper; pencil grey only for construction lines. Monospace only. Unit 8px. Sizes 13/16/22/sentence. */
+:root{--paper:#EEF1E4;--ink:#163A2B;--gold:#9A7414;--pencil:#7A7F76;--u:8px;--mono:'Spline Sans Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.55 var(--mono)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fine{font-size:13px;line-height:1.5}
+.bigprint .fine{font-size:16px}
+.status{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(var(--u)*2);padding:var(--u) calc(var(--u)*2);background:var(--ink);color:var(--paper);font-size:13px}
+.status p{margin:0;flex:1 1 300px}
+.led{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--gold);border:1px solid var(--paper)}
+.sep{opacity:.6}
+.status button{font:600 13px var(--mono);min-height:36px;padding:0 var(--u);border:1px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer}
+.status button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.scr{position:relative;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:calc(var(--u)*3);row-gap:calc(var(--u)*3);align-content:space-between;padding:calc(var(--u)*3) clamp(16px,5vw,64px) calc(var(--u)*4);border-bottom:3px double var(--gold);background:repeating-linear-gradient(90deg,#7A7F762E 0 1px,transparent 1px calc(100% / 12)) content-box}
+.scr>*{grid-column:1/-1;min-width:0}
+.run{display:flex;justify-content:space-between;gap:var(--u);margin:0;border-bottom:1px solid var(--pencil);padding-bottom:4px}
+.note{margin:0}
+.one{position:relative;margin:0;font:400 clamp(26px,5.4vw,52px)/1.22 var(--mono);letter-spacing:-.02em;text-wrap:balance}
+.one::before{content:"";position:absolute;left:-24px;right:-40px;top:-14px;border-top:1px solid #7A7F7699}
+.one::after{content:"";position:absolute;left:-12px;top:-30px;bottom:-30px;border-left:1px solid #7A7F7699}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*2);margin:0}
+.btn{display:inline-block;padding:calc(var(--u)*1.5) calc(var(--u)*2);border:1px solid var(--ink);font-weight:600;text-decoration:none}
+.btn.call{background:var(--ink);color:var(--paper)}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;border-top:3px solid var(--gold)}
+figcaption{margin-top:var(--u)}
+figcaption b,.lab{font-weight:600}
+.pull{margin:0;padding:var(--u) 0;border-block:3px solid var(--gold);font-size:22px;line-height:1.35}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:8ch 1fr;gap:var(--u);padding:4px 0;border-bottom:1px solid #7A7F7666}
+.toc{border-top:1px solid var(--ink);padding-top:var(--u)}
+.toc p{margin:0 0 4px;font-weight:600}
+.toc ol{display:flex;flex-wrap:wrap;gap:4px calc(var(--u)*3);margin:0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 0;text-decoration:none}
+.toc a::before{content:"○ "}
+.toc a[aria-current]{font-weight:600;text-decoration:underline}
+.toc a[aria-current]::before{content:"● "}
+.folio{margin:0;text-align:right}
+.lens{position:fixed;left:0;top:0;z-index:10;width:180px;height:180px;border-radius:50%;overflow:hidden;pointer-events:none;border:2px solid var(--ink);background:var(--paper);opacity:0}
+.lens.on{opacity:1}
+.lens-in{position:absolute;left:0;top:0;transform-origin:0 0;font:400 16px/1.55 var(--mono)}
+.lens::after{content:"";position:absolute;inset:0;background:linear-gradient(#7A7F7680,#7A7F7680) 50% 0/1px 100% no-repeat,linear-gradient(#7A7F7680,#7A7F7680) 0 50%/100% 1px no-repeat}
+@media (min-width:900px){
+  .w8{grid-column:1/9}
+  .w6{grid-column:1/7}
+  .side{grid-column:9/13}
+  .side2{grid-column:8/13}
+  .r2{grid-row:2/span 3}
+}
+</style>
+</head>
+<body>
+<header class="status">
+  <p><span class="led" aria-hidden="true"></span><b>Status: preview, not live</b> <span class="sep">│</span> Mares Body Shop <span class="sep">│</span> Automotive repair <span class="sep">│</span> Spartanburg, SC <span class="sep">│</span> <span id="now">Spartanburg time</span> <span class="sep">│</span> <a href="tel:+14045655610">(404) 565-5610</a></p>
+  <button type="button" id="big" aria-pressed="false">Bigger small print</button>
+</header>
+
+<section class="scr" id="s1" aria-labelledby="h1">
+  <p class="run fine"><span>Mares Body Shop · Release notes v2412</span><span>Status</span></p>
+  <p class="note fine w8">Free preview made for Mares Body Shop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <h1 class="one w8" id="h1">Mares Body Shop is an automotive repair shop at 2412 S Pine St in Spartanburg, SC.</h1>
+  <p class="acts w8"><a class="btn call" href="tel:+14045655610">Call (404) 565-5610</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mares%20Body%20Shop%202412%20S%20Pine%20St%2C%20Spartanburg%2C%20SC%2029302" target="_blank" rel="noopener">Get directions ↗</a></p>
+  <figure class="side r2">
+    <svg viewBox="0 0 400 210" role="img" aria-label="Line drawing of a sedan from the side, with its construction lines left in." fill="none">
+      <g stroke="#7A7F76" stroke-width=".8"><path d="M0 164H400M0 140H400M95 70V190M310 70V190M60 96L340 92M200 20V190"/><circle cx="95" cy="140" r="32" stroke-dasharray="3 3"/><circle cx="310" cy="140" r="32" stroke-dasharray="3 3"/></g>
+      <g stroke="#9A7414" stroke-width="1.5"><path d="M95 40H310M95 34V46M310 34V46"/></g>
+      <g stroke="#163A2B" stroke-width="2" stroke-linejoin="round"><path d="M30 140V116Q32 100 60 96L122 92Q150 60 190 56H270Q300 58 330 92L365 98Q378 102 378 118V140"/><path d="M128 92H322M200 58V92"/><circle cx="95" cy="140" r="24" fill="#EEF1E4"/><circle cx="310" cy="140" r="24" fill="#EEF1E4"/><circle cx="95" cy="140" r="8"/><circle cx="310" cy="140" r="8"/></g>
+    </svg>
+    <figcaption class="fine"><b>Fig. 1</b> — Side elevation of a sedan, drawn for this preview. Construction lines left in; the gold rule is the wheelbase.</figcaption>
+  </figure>
+  <p class="pull side2">v2412 is named after the street number.</p>
+  <nav class="toc fine w8" aria-label="Contents (page 1)"><p>Contents</p><ol><li><a href="#s1" aria-current="location">1 Status</a></li><li><a href="#s2">2 Release notes</a></li><li><a href="#s3">3 Schedule of charges</a></li><li><a href="#s4">4 Where</a></li></ol></nav>
+  <p class="folio fine side">p. 1 / 4</p>
+</section>
+
+<section class="scr" id="s2" aria-labelledby="h2">
+  <p class="run fine"><span>Mares Body Shop · Release notes v2412</span><span>Release notes</span></p>
+  <h2 class="one w8" id="h2">Release 2412 fixes dents, scratches, cracked bumpers and bent panels.</h2>
+  <div class="w6">
+    <p class="lab fine">Sample services — the owner confirms the real list</p>
+    <ul class="list fine">
+      <li><b>Fixed</b><span>Dents and dings: dent repair.</span></li>
+      <li><b>Fixed</b><span>Scratches and chips: paint touch-up.</span></li>
+      <li><b>Fixed</b><span>Cracked bumpers: bumper repair.</span></li>
+      <li><b>Changed</b><span>Bent panels are straight again: panel repair.</span></li>
+      <li><b>Added</b><span>Collision estimates: ask when you call.</span></li>
+    </ul>
+  </div>
+  <figure class="side r2">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Two panels in section: one with a dent, one straight, with a straightedge drawn across both." fill="none">
+      <g stroke="#7A7F76" stroke-width=".8"><path d="M10 60H390M10 120H390M200 10V160" stroke-dasharray="4 3"/><path d="M60 40V80M130 40V80"/></g>
+      <g stroke="#163A2B" stroke-width="2.5"><path d="M20 60H60Q95 92 130 60H180"/><path d="M220 60H380"/></g>
+      <g stroke="#9A7414" stroke-width="1.5"><path d="M95 66V80M89 74L95 80L101 74"/></g>
+    </svg>
+    <figcaption class="fine"><b>Fig. 2</b> — Panel in section, before and after. The dashed straightedge is the target.</figcaption>
+  </figure>
+  <nav class="toc fine w8" aria-label="Contents (page 2)"><p>Contents</p><ol><li><a href="#s1">1 Status</a></li><li><a href="#s2" aria-current="location">2 Release notes</a></li><li><a href="#s3">3 Schedule of charges</a></li><li><a href="#s4">4 Where</a></li></ol></nav>
+  <p class="folio fine side">p. 2 / 4</p>
+</section>
+
+<section class="scr" id="s3" aria-labelledby="h3">
+  <p class="run fine"><span>Mares Body Shop · Release notes v2412</span><span>Schedule of charges</span></p>
+  <h2 class="one w8" id="h3">Every charge is quoted after a look at the car: call (404) 565-5610.</h2>
+  <ol class="list fine w6">
+    <li><b>§ 1</b><span>Dent repair. Call for price.</span></li>
+    <li><b>§ 2</b><span>Scratch and paint touch-up. Call for price.</span></li>
+    <li><b>§ 3</b><span>Bumper repair. Call for price.</span></li>
+    <li><b>§ 4</b><span>Panel repair. Call for price.</span></li>
+    <li><b>§ 5</b><span>No figure on this page is a price. Ask for a quote on any job at <a href="tel:+14045655610">(404) 565-5610</a>.</span></li>
+  </ol>
+  <p class="pull side2" aria-hidden="true">Quoted after a look.</p>
+  <nav class="toc fine w8" aria-label="Contents (page 3)"><p>Contents</p><ol><li><a href="#s1">1 Status</a></li><li><a href="#s2">2 Release notes</a></li><li><a href="#s3" aria-current="location">3 Schedule of charges</a></li><li><a href="#s4">4 Where</a></li></ol></nav>
+  <p class="folio fine side">p. 3 / 4</p>
+</section>
+
+<section class="scr" id="s4" aria-labelledby="h4">
+  <p class="run fine"><span>Mares Body Shop · Release notes v2412</span><span>Where</span></p>
+  <h2 class="one w8" id="h4">Bring the car to 2412 S Pine St, Spartanburg, SC 29302.</h2>
+  <p class="acts w8"><a class="btn call" href="https://www.google.com/maps/search/?api=1&amp;query=Mares%20Body%20Shop%202412%20S%20Pine%20St%2C%20Spartanburg%2C%20SC%2029302" target="_blank" rel="noopener">Get directions ↗</a><a class="btn" href="tel:+14045655610">Call (404) 565-5610</a><a class="btn" href="https://www.facebook.com/388035621267951" target="_blank" rel="noopener">Facebook ↗</a></p>
+  <figure class="side r2">
+    <svg viewBox="0 0 400 200" role="img" aria-label="Schematic: a single street labelled S Pine St with a marked point at number 2412." fill="none">
+      <g stroke="#7A7F76" stroke-width=".8"><path d="M0 100H400M160 0V200"/><circle cx="160" cy="100" r="40" stroke-dasharray="3 3"/></g>
+      <path d="M140 0V200M180 0V200" stroke="#163A2B" stroke-width="2"/>
+      <circle cx="160" cy="100" r="9" fill="#9A7414" stroke="#163A2B" stroke-width="2"/>
+      <text x="196" y="96" fill="#163A2B" font-family="ui-monospace,monospace" font-size="16">2412</text>
+      <text x="152" y="186" fill="#163A2B" font-family="ui-monospace,monospace" font-size="13" transform="rotate(-90 152 186)">S PINE ST</text>
+    </svg>
+    <figcaption class="fine"><b>Fig. 3</b> — S Pine St, schematic and not to scale. Use Get directions for the route.</figcaption>
+  </figure>
+  <p class="fine w6"><b>Known issues.</b> This page is a preview: hours, photos and prices are not on it yet.</p>
+  <nav class="toc fine w8" aria-label="Contents (page 4)"><p>Contents</p><ol><li><a href="#s1">1 Status</a></li><li><a href="#s2">2 Release notes</a></li><li><a href="#s3">3 Schedule of charges</a></li><li><a href="#s4" aria-current="location">4 Where</a></li></ol></nav>
+  <p class="folio fine side">p. 4 / 4</p>
+</section>
+
+<div class="lens" aria-hidden="true" inert><div class="lens-in"></div></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) document.documentElement.style.scrollBehavior = 'auto';
+
+// Status line: the page's real state and the real time in Spartanburg.
+{
+  const fmt = d => new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(d);
+  console.assert(fmt(new Date(Date.UTC(2026, 11, 2, 15, 0))).includes('10:00'), 'status: Spartanburg is on Eastern time');
+  const now = document.getElementById('now'), upd = () => { now.textContent = `${fmt(new Date())} in Spartanburg`; };
+  upd();
+  setInterval(upd, 30000);
+}
+
+// Bigger small print: the keyboard and touch equivalent of the loupe.
+document.getElementById('big').addEventListener('click', e => {
+  e.currentTarget.setAttribute('aria-pressed', document.documentElement.classList.toggle('bigprint'));
+});
+
+// Loupe: under a mouse, the small print is magnified 2× in a lens that follows on a damped spring and stops at rest.
+{
+  const lens = document.querySelector('.lens'), inner = lens.firstElementChild, R = 90, K = 2, DT = 1 / 60;
+  const settle = (x, v, t) => { v += (t - x) * 140 * DT; v *= .8; return [x + v * DT, v]; };
+  { let x = 0, v = 0, n = 0; while ((Math.abs(100 - x) > .3 || Math.abs(v) > .3) && n < 600) { [x, v] = settle(x, v, 100); n++; } console.assert(n < 90, 'loupe: a 100px jump settles within 1.5 s'); }
+  let src = null, tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0, acc = 0;
+  const place = () => {
+    lens.style.transform = `translate(${x - R}px,${y - R}px)`;
+    const b = src.getBoundingClientRect();
+    inner.style.transform = `translate(${R - (x - b.left) * K}px,${R - (y - b.top) * K}px) scale(${K})`;
+  };
+  const tick = now => {
+    raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now;
+    while (acc >= DT) { [x, vx] = settle(x, vx, tx); [y, vy] = settle(y, vy, ty); acc -= DT; }
+    if (Math.hypot(tx - x, ty - y) < .3 && Math.hypot(vx, vy) < .3) { x = tx; y = ty; vx = vy = 0; } else raf = requestAnimationFrame(tick);
+    if (src) place();
+  };
+  const hide = () => { src = null; lens.classList.remove('on'); };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointermove', e => {
+      const el = e.pointerType === 'mouse' && e.target.closest('.fine');
+      if (!el) return hide();
+      tx = e.clientX; ty = e.clientY;
+      if (el !== src) {
+        const c = el.cloneNode(true);
+        c.style.cssText = `width:${el.offsetWidth}px;margin:0`;
+        inner.replaceChildren(c);
+        if (!src) { x = tx; y = ty; vx = vy = 0; }
+        src = el; lens.classList.add('on');
+      }
+      if (reduce) { x = tx; y = ty; place(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    });
+    addEventListener('scroll', hide, {passive: true});
+    document.addEventListener('pointerleave', hide);
+  }
+}
+</script>
+</body>
+</html>

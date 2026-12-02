@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Gang Nails · Nail salon · Las Vegas, NV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,600;10..72,900&display=swap" rel="stylesheet">
+<style>
+/* A chat with the salon that slides down a slope, written as a recipe for ten nails. Mid-grey, black polish, white paper. */
+:root{--g:#767676;--w:#fff;--k:#000;--u:8px;
+  --st:'Big Shoulders Stencil','Stencil Std',Stencil,Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--k);font:600 20px/1.4 var(--st);letter-spacing:.02em}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.you :focus-visible{outline-color:var(--w)}
+p,h1,h2{margin:0}
+.small{font-size:16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--u);top:var(--u);background:var(--w);padding:var(--u)}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--w);font-size:16px;font-weight:600}
+
+/* the contact card at the top of the chat */
+.contact{display:grid;grid-template-columns:auto 1fr;gap:0 calc(2*var(--u));align-items:center;padding:calc(3*var(--u)) calc(2*var(--u)) calc(2*var(--u));border-bottom:3px solid var(--k)}
+.avatar{grid-row:span 2;width:72px;height:72px;border-radius:50%;border:3px solid var(--k);position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;font:900 28px var(--st)}
+.avatar::before,.f::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;mix-blend-mode:multiply;filter:contrast(18);
+  background:radial-gradient(closest-side,#888,#fff) 0 0/var(--d,7px) var(--d,7px),var(--tone,radial-gradient(circle at 35% 30%,#fff,#bbb 45%,#555));background-blend-mode:multiply}
+h1{font:900 clamp(48px,13vw,112px)/.9 var(--st);text-transform:uppercase;letter-spacing:0;text-wrap:balance}
+.cat{font-size:28px;line-height:1.2}
+.callbtn{grid-column:1/-1;justify-self:start;display:inline-block;margin-top:calc(2*var(--u));padding:var(--u) calc(2*var(--u));background:var(--k);color:var(--w);font-size:28px;text-decoration:none;border-radius:28px}
+
+/* the transcript, laid on a slope (re-cut from library lay-09): each message steps right by (width − bubble) ÷ (n − 1) */
+.chat{--n:9;--bw:min(560px,80%);position:relative;display:grid;gap:calc(3*var(--u));padding:calc(3*var(--u)) calc(2*var(--u)) calc(6*var(--u))}
+.rule{position:absolute;top:48px;bottom:48px;left:calc(var(--bw) / 2 + 16px);width:calc(100% - var(--bw) - 32px);height:calc(100% - 96px);overflow:visible}
+.rule line{stroke:var(--k);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.day{justify-self:center;font-size:16px;color:var(--w);background:var(--k);padding:0 var(--u);border-radius:4px}
+.msg{position:relative;width:var(--bw);margin-left:calc((100% - var(--bw)) * var(--i) / (var(--n) - 1));padding:calc(2*var(--u));border-radius:20px 20px 20px 4px;background:var(--w);display:grid;gap:var(--u)}
+.msg.you{background:var(--k);color:var(--w);border-radius:20px 20px 4px 20px}
+.who{font-size:16px;text-transform:uppercase;letter-spacing:.1em}
+.msg h2{font:900 28px/1.1 var(--st);text-transform:uppercase}
+
+/* the game: ten nails, a clock counting */
+.hands{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));justify-content:space-between}
+.hand{display:flex;align-items:flex-end;gap:6px;height:112px}
+.f{position:relative;isolation:isolate;width:40px;height:var(--h);border-radius:20px 20px 6px 6px;border:2px solid var(--k);display:flex;justify-content:center;padding-top:4px;
+  --tone:linear-gradient(90deg,#888,#eee 45%,#999)}
+.nail{width:30px;height:40px;border-radius:15px 15px 8px 8px;border:2px solid var(--k);background:var(--w);cursor:pointer;padding:0;position:relative}
+.nail[aria-pressed=true]{background:var(--k)}
+.nail[aria-pressed=true]::after{content:'';position:absolute;left:6px;top:5px;width:5px;height:16px;border-radius:3px;background:var(--w)}
+.score{display:flex;flex-wrap:wrap;gap:var(--u) calc(3*var(--u));align-items:baseline}
+.big{font:900 48px/1 var(--st);font-variant-numeric:tabular-nums}
+.btn{min-height:44px;padding:0 calc(2*var(--u));border:3px solid var(--k);border-radius:22px;background:transparent;font:inherit;cursor:pointer}
+
+/* rubber stamps */
+.stamps{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));list-style:none;margin:0;padding:var(--u) 0}
+.stamps li,.stamp{display:inline-block;padding:4px 12px;border:3px solid var(--k);outline:2px solid var(--k);outline-offset:3px;border-radius:4px;transform:rotate(var(--r,-3deg));
+  font:900 28px/1.1 var(--st);text-transform:uppercase;
+  -webkit-mask:var(--ink) 0 0/180px;mask:var(--ink) 0 0/180px}
+:root{--ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamps li:nth-child(2n){--r:2deg}.stamps li:nth-child(3n){--r:-1deg}
+.stamp{font-size:16px;--r:4deg;justify-self:start}
+
+/* prices: each block as long as its sample price */
+.bars{display:grid;gap:var(--u)}
+.bar{display:grid;gap:2px;font-size:16px}
+.bar b{display:block;width:calc(var(--p) / 50 * 100%);min-width:56px;padding:4px var(--u);background:var(--k);color:var(--w);font:900 28px/1.2 var(--st);font-variant-numeric:tabular-nums}
+@media (min-width:900px){.chat{padding-inline:calc(6*var(--u))}.contact{padding-inline:calc(6*var(--u))}.hand{gap:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip the game</a>
+<header>
+  <p class="notice">Free preview made for Beauty Gang Nails. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <div class="contact">
+    <div class="avatar" aria-hidden="true">BG</div>
+    <h1>Beauty Gang Nails</h1>
+    <p class="cat">Nail salon · Las Vegas, NV</p>
+    <a class="callbtn" href="tel:+17027838787">Call (702) 783-8787</a>
+  </div>
+</header>
+
+<main class="chat">
+  <svg class="rule" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg>
+  <p class="day" id="today">Today</p>
+
+  <section class="msg" style="--i:0" id="game" aria-labelledby="game-h">
+    <p class="who">Beauty Gang Nails</p>
+    <h2 id="game-h">Recipe for ten nails</h2>
+    <p>Serves two hands. Prep: one phone call. Warm up first: paint all ten before the clock runs away. <a href="#menu">Skip the game</a></p>
+    <div class="hands" role="group" aria-label="Ten nails to paint">
+      <div class="hand" id="left"></div><div class="hand" id="right"></div>
+    </div>
+    <div class="score" aria-live="polite">
+      <p><span class="big" id="done">0</span>/10 painted</p>
+      <p><span class="big" id="clock">0.0</span> s</p>
+    </div>
+    <p id="verdict" aria-live="polite">Tap a nail to start the clock.</p>
+    <button class="btn" type="button" id="wipe">Wipe them all</button>
+    <p class="small">A game, not a booking: the times are yours, the polish is pretend.</p>
+  </section>
+
+  <nav class="msg you" style="--i:1" aria-label="Sections">
+    <p class="who">You</p>
+    <p>Hi! I'd like to <a href="#game">play the polish game</a>, <a href="#menu">see what you do</a>, <a href="#prices">check the sample prices</a>, <a href="#visit">find the salon</a> or just <a href="tel:+17027838787">call you at (702) 783-8787</a>.</p>
+  </nav>
+
+  <section class="msg" style="--i:2" id="menu" aria-labelledby="menu-h">
+    <p class="who">Beauty Gang Nails</p>
+    <h2 id="menu-h">Ingredients</h2>
+    <p class="small">Sample services — the owner confirms the real list</p>
+    <ul class="stamps"><li>Manicure</li><li>Pedicure</li><li>Gel polish</li><li>Acrylic set</li><li>Nail art</li></ul>
+  </section>
+
+  <div class="msg you" style="--i:3"><p class="who">You</p><p>And how much does it come to?</p></div>
+
+  <section class="msg" style="--i:4" id="prices" aria-labelledby="prices-h">
+    <p class="who">Beauty Gang Nails</p>
+    <h2 id="prices-h">Measure to taste</h2>
+    <p class="stamp">Sample prices — not real</p>
+    <div class="bars" id="bars">
+      <p class="bar" style="--p:25">Manicure <b>$25</b></p>
+      <p class="bar" style="--p:35">Pedicure <b>$35</b></p>
+      <p class="bar" style="--p:40">Gel manicure <b>$40</b></p>
+      <p class="bar" style="--p:50">Acrylic full set <b>$50</b></p>
+      <p class="bar" style="--p:10">Nail art, add-on <b>$10</b></p>
+    </div>
+    <p class="small">Each block is as long as its sample price. Mani + pedi together: $25 + $35 = <span id="sum">$60</span> (sample). Call for the real prices.</p>
+  </section>
+
+  <div class="msg you" style="--i:5"><p class="who">You</p><p>Where do I go?</p></div>
+
+  <section class="msg" style="--i:6" id="visit" aria-labelledby="visit-h">
+    <p class="who">Beauty Gang Nails</p>
+    <h2 id="visit-h">Method</h2>
+    <p>Call <a href="tel:+17027838787">(702) 783-8787</a>. Head to 1012 E Charleston Blvd, Las Vegas, NV 89104. Sit down, pick a colour, let it set.</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Gang%20Nails%201012%20E%20Charleston%20Blvd%2C%20Las%20Vegas%2C%20NV%2089104" target="_blank" rel="noopener">Get directions ↗</a> · <a href="https://www.facebook.com/102539014625620" target="_blank" rel="noopener">Facebook ↗</a></p>
+  </section>
+
+  <div class="msg you" style="--i:7"><p class="who">You</p><p>On my way. <a href="tel:+17027838787">Calling (702) 783-8787</a> first.</p></div>
+
+  <div class="msg" style="--i:8"><p class="who">Beauty Gang Nails</p><p class="stamp" style="font-size:28px">Serves: two hands</p></div>
+</main>
+
+<script>
+document.getElementById('today').textContent = 'Today · ' + new Date().toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+
+// sample prices: blocks sized by price, and the sum that the copy states
+{
+  const prices = [...document.querySelectorAll('#bars .bar')].map(b => +b.style.getPropertyValue('--p'));
+  console.assert(prices.join() === '25,35,40,50,10' && Math.max(...prices) === 50, 'nails: the longest block is the $50 one');
+  console.assert(prices[0] + prices[1] === 60 && document.getElementById('sum').textContent === '$60', 'nails: mani + pedi sample adds up');
+}
+
+// the game: paint ten nails against a clock that counts up
+{
+  const HEIGHTS = [72, 96, 108, 100, 64]; // pinky to thumb
+  const left = document.getElementById('left'), right = document.getElementById('right');
+  const done = document.getElementById('done'), clock = document.getElementById('clock'), verdict = document.getElementById('verdict');
+  const nails = [];
+  [left, right].forEach((hand, h) => (h ? [...HEIGHTS].reverse() : HEIGHTS).forEach(ht => {
+    const f = document.createElement('div'); f.className = 'f'; f.style.setProperty('--h', ht + 'px');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'nail';
+    b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `Nail ${nails.length + 1} of 10`);
+    f.append(b); hand.append(f); nails.push(b);
+  }));
+  const painted = new Set(), fmt = ms => (ms / 1000).toFixed(1);
+  const paint = (set, i) => { set.add(i); return set.size; };
+  { const t = new Set(); paint(t, 3); console.assert(paint(t, 3) === 1 && paint(t, 4) === 2, 'nails: a nail only counts once'); }
+  console.assert(fmt(6420) === '6.4' && nails.length === 10, 'nails: ten nails, clock in tenths');
+  let t0 = 0, best = null, timer = 0;
+  const run = () => { clock.textContent = fmt(performance.now() - t0); };
+  nails.forEach((b, i) => b.addEventListener('click', () => {
+    if (painted.has(i) || painted.size === 10) return;
+    if (!t0) { t0 = performance.now(); timer = setInterval(run, 100); verdict.textContent = 'Clock is running…'; }
+    done.textContent = paint(painted, i); b.setAttribute('aria-pressed', 'true');
+    if (painted.size === 10) {
+      clearInterval(timer); const ms = performance.now() - t0; clock.textContent = fmt(ms);
+      const first = best === null || ms < best; if (first) best = ms;
+      verdict.textContent = `Ten for ten in ${fmt(ms)} s${first ? ' — your best so far' : `; your best is ${fmt(best)} s`}. Now let a pro do it: call (702) 783-8787.`;
+    }
+  }));
+  document.getElementById('wipe').addEventListener('click', () => {
+    clearInterval(timer); t0 = 0; painted.clear(); nails.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    done.textContent = '0'; clock.textContent = '0.0'; verdict.textContent = 'Wiped clean. Tap a nail to start the clock.';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clearence Depot · Discount store in Las Vegas, NV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* A sepia newspaper: classifieds, a floor sketch that lies down as you scroll, a book of team sheets. */
+:root{--pa:#E9DCC3;--ink:#2B1D10;--se:#7A5A38;--ox:#8E2F1C;--u:8px;--f1:14px;--f2:17px;--f3:24px;--f4:40px;--f5:clamp(52px,9vw,112px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pa);color:var(--ink);font:var(--f2)/1.5 Georgia,"Times New Roman",serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.bl{font-family:UnifrakturCook,"Old English Text MT","Luminari",fantasy;font-weight:700;letter-spacing:0}
+.notice{padding:var(--u) calc(var(--u)*2);font-size:var(--f1);border-bottom:1px solid var(--se)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 calc(var(--u)*3)}
+.mast{padding:calc(var(--u)*3) 0 calc(var(--u)*2)}
+.mast h1{font-size:var(--f5);line-height:1}
+.what{font-size:var(--f3);margin:var(--u) 0 calc(var(--u)*2)}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 calc(var(--u)*3);padding:4px 0;border-block:1px solid var(--ink);font-size:var(--f1);text-transform:uppercase;letter-spacing:.08em}
+.call{display:inline-block;padding:calc(var(--u)*1.5) calc(var(--u)*3);background:var(--ox);color:var(--pa);font-size:var(--f3);text-decoration:none;border:2px solid var(--ink);outline:1px solid var(--ox);outline-offset:3px}
+.micro{font-size:7px;line-height:9px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;color:var(--se)}
+.band{display:block;width:100%;height:48px}
+.band path{fill:none;stroke:var(--se);stroke-width:.6}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--u)*4);padding:calc(var(--u)*4) 0 calc(var(--u)*6)}
+h2{font-size:var(--f4);line-height:1.1;margin-bottom:var(--u)}
+.board{background:var(--ink);color:var(--pa);padding:calc(var(--u)*2);border:4px double var(--pa);outline:2px solid var(--ink)}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--u);margin:var(--u) 0}
+.cell{border:2px solid var(--se);text-align:center;padding:var(--u) 0;font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em}
+.cell b{display:block;font-size:clamp(40px,7vw,84px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
+.rows p{display:flex;justify-content:space-between;gap:var(--u);border-top:1px solid var(--se);padding:6px 0;font-size:var(--f1);text-transform:uppercase;letter-spacing:.08em}
+.rows a{color:var(--pa)}
+.cli label{display:block;font-size:var(--f3)}
+.prompt{display:flex;align-items:center;gap:var(--u);border:2px solid var(--ink);padding:4px 4px 4px 12px;margin:var(--u) 0;font:var(--f3) ui-monospace,monospace}
+.prompt input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:6px 0}
+.prompt input::placeholder{color:var(--se)}.prompt input:focus{outline:none}.prompt:focus-within{outline:3px solid var(--ox);outline-offset:3px}
+.prompt button,.bar button{font:700 var(--f2) Georgia,serif;min-height:44px;padding:0 calc(var(--u)*2);background:var(--ink);color:var(--pa);border:0;cursor:pointer}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px calc(var(--u)*2);font:var(--f2) ui-monospace,monospace}
+.links li::before{content:"› "}
+.msg{min-height:1.5em;font-size:var(--f1);margin-top:var(--u)}
+/* the floor sketch (scroll specimen scr-01) */
+.ftrack{height:300vh}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 8%;background:linear-gradient(var(--ink) 0 22%,var(--se))}
+.fcap{position:absolute;left:12px;top:12px;z-index:2;max-width:calc(100% - 24px);background:var(--ink);color:var(--pa);padding:6px 10px;font-size:var(--f1)}
+.fpage{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(620px,88%);transform-origin:50% 0;will-change:transform;padding:calc(var(--u)*3);background:linear-gradient(#7A5A3833 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#7A5A3833 1px,transparent 1px) 0 0/32px 32px,var(--pa);border:3px solid var(--ink)}
+.door{font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;border:2px dashed var(--ink);text-align:center;padding:var(--u);margin-bottom:calc(var(--u)*4)}
+.aisle{position:relative;margin:0 0 calc(var(--u)*5) var(--x);width:72%;min-height:132px;border:2px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 22px,#2B1D1026 22px 25px)}
+.pin{position:absolute;top:-22px;left:-14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ox);color:var(--pa);text-decoration:none;font-size:var(--f3)}
+.pin span{transform:rotate(45deg)}
+.aisle p{margin:calc(var(--u)*3) var(--u) var(--u) calc(var(--u)*3);background:var(--pa);border:1px solid var(--ink);padding:var(--u);font-size:var(--f1)}
+.aisle b{font-size:var(--f2)}
+.lab{font-style:italic;font-size:var(--f1)}
+/* the book (layout specimen lay-10) */
+.bookwrap{padding:calc(var(--u)*8) 0;display:grid;gap:calc(var(--u)*2);justify-items:center}
+.book{position:relative;width:min(100%,860px);aspect-ratio:860/520;perspective:2200px}
+.endpaper{position:absolute;inset:0;background:var(--ink);border:2px solid var(--ink)}
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:6px;padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*5);overflow:auto;background:var(--pa);border:1px solid var(--se);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.face h3{font-size:var(--f3);line-height:1.15;margin-bottom:var(--u)}
+.face h3.bl{font-size:var(--f4)}
+.ad{font-size:var(--f1);border-top:1px solid var(--ink);padding:6px 0}
+.ad b{text-transform:uppercase;letter-spacing:.06em}
+.folio{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-style:italic;font-size:var(--f1)}
+.title{display:grid;align-content:center;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:var(--f1);font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:var(--f1);text-transform:uppercase;letter-spacing:.08em;padding-bottom:4px}
+td{border-top:1px solid var(--se);padding:4px 0}
+td:first-child{width:2.2em;font-weight:700}
+td:last-child{text-align:right;color:var(--ox)}
+.bar{display:flex;align-items:center;gap:calc(var(--u)*2);flex-wrap:wrap;justify-content:center}
+.bar button[aria-disabled=true]{opacity:.45;cursor:default}
+.where{font-style:italic;font-variant-numeric:tabular-nums}
+.foot{padding:calc(var(--u)*4) 0 calc(var(--u)*8);border-top:4px double var(--ink)}
+@media (max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:599px){
+ .wrap{padding:0 calc(var(--u)*2)}.mast{padding-top:calc(var(--u)*2)}.what{font-size:var(--f2);margin:4px 0 var(--u)}
+ .call{font-size:var(--f2)}.cells{gap:4px}.cell{letter-spacing:0;font-size:12px}
+ .book{aspect-ratio:auto;height:460px;perspective:none}.endpaper{display:none}.leaf{display:contents}
+ .face{display:none;transform:none;-webkit-backface-visibility:visible;backface-visibility:visible}
+ .face.on{display:block}.title.on{display:grid}.aisle{width:84%}
+}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}.ftrack{height:auto}.frame{position:static;height:auto;padding:64px 0 72px;perspective:none}.fpage{position:static;transform:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Clearence Depot. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="wrap">
+  <header class="mast">
+    <div class="micro" aria-hidden="true"></div>
+    <h1 class="bl">Clearence Depot</h1>
+    <p class="what">Discount store · Las Vegas, Nevada</p>
+    <p style="margin-bottom:calc(var(--u)*2)"><a class="call" href="tel:+17023300929">Call (702) 330-0929</a></p>
+    <p class="dateline"><span id="today">Las Vegas edition</span><span>1014 E Charleston Blvd #103</span><span>Classifieds · free preview</span></p>
+    <svg class="band" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path></path></svg>
+    <div class="micro" aria-hidden="true"></div>
+  </header>
+
+  <div class="top">
+    <section class="board" id="countdown" tabindex="-1" aria-labelledby="cd-h">
+      <h2 class="bl" id="cd-h">Notice: Christmas is coming</h2>
+      <div class="cells" role="timer" aria-live="off" aria-label="Time left until Christmas Day">
+        <p class="cell"><b class="bl" id="d">--</b>days</p><p class="cell"><b class="bl" id="h">--</b>hours</p><p class="cell"><b class="bl" id="m">--</b>min</p><p class="cell"><b class="bl" id="s">--</b>sec</p>
+      </div>
+      <div class="rows">
+        <p><span>Until</span><span id="xmas">Christmas Day, 25 December</span></p>
+        <p><span>Shop at</span><span>1014 E Charleston Blvd #103</span></p>
+        <p><span>Call first</span><a href="tel:+17023300929">(702) 330-0929</a></p>
+      </div>
+    </section>
+
+    <form class="cli" id="cli" aria-label="Go to a section">
+      <label for="go" class="bl">Type where to go</label>
+      <div class="prompt"><span aria-hidden="true">&gt;</span><input id="go" list="places" autocomplete="off" spellcheck="false" placeholder="map" aria-describedby="cli-help"><button type="submit">Go</button></div>
+      <datalist id="places"><option value="countdown"><option value="map"><option value="ads"><option value="sheets"><option value="visit"><option value="call"></datalist>
+      <p id="cli-help" class="lab">Or pick one of the places listed below.</p>
+      <ul class="links">
+        <li><a href="#countdown">countdown</a></li><li><a href="#floor">map</a></li><li><a href="#book" data-face="1">ads</a></li><li><a href="#book" data-face="3">sheets</a></li><li><a href="#visit">visit</a></li><li><a href="tel:+17023300929">call</a></li>
+      </ul>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<section class="floor" id="floor" tabindex="-1" aria-label="Floor sketch with pins">
+  <div class="ftrack"><div class="frame">
+    <p class="fcap">Floor sketch · a drawing, not the real layout. Pins open the classifieds.</p>
+    <div class="fpage">
+      <p class="door">Front door · E Charleston Blvd · Suite 103</p>
+      <p class="lab" style="margin-bottom:calc(var(--u)*5)">Sample services — the owner confirms the real list</p>
+      <div class="aisle" style="--x:0%"><a class="pin" href="#book" data-face="1" aria-label="Pin 1, Home and kitchen: open the classifieds"><span>1</span></a><p><b>Home &amp; kitchen.</b> Pots, plates, storage. Ad on page 2.</p></div>
+      <div class="aisle" style="--x:24%"><a class="pin" href="#book" data-face="1" aria-label="Pin 2, Cleaning and paper goods: open the classifieds"><span>2</span></a><p><b>Cleaning &amp; paper goods.</b> Sprays, sponges, rolls. Ad on page 2.</p></div>
+      <div class="aisle" style="--x:6%"><a class="pin" href="#book" data-face="1" aria-label="Pin 3, Clothing and shoes: open the classifieds"><span>3</span></a><p><b>Clothing &amp; shoes.</b> Racks and boxes. Ad on page 2.</p></div>
+      <div class="aisle" style="--x:20%"><a class="pin" href="#book" data-face="2" aria-label="Pin 4, Toys and games: open the classifieds"><span>4</span></a><p><b>Toys &amp; games.</b> For under the tree. Ad on page 3.</p></div>
+      <div class="aisle" style="--x:2%"><a class="pin" href="#book" data-face="2" aria-label="Pin 5, Seasonal and holiday: open the classifieds"><span>5</span></a><p><b>Seasonal &amp; holiday.</b> Lights, wrap, ribbon. Ad on page 3.</p></div>
+      <p class="door" style="margin:0">Register · prices asked here</p>
+    </div>
+  </div></div>
+</section>
+
+<div class="wrap bookwrap">
+  <h2 class="bl">The Classifieds &amp; Team Sheets</h2>
+  <div class="book" id="book" role="region" aria-label="The classifieds book; arrow keys turn the pages" tabindex="0">
+    <div class="endpaper" aria-hidden="true"></div>
+    <div class="leaf">
+      <section class="face title"><div><p class="lab">Volume I · sample copy throughout</p><h3 class="bl">Clearence Depot</h3><p>Classified notices from a discount store at 1014 E Charleston Blvd #103, Las Vegas.</p><p class="lab" style="margin-top:var(--u)">Turn the page →</p></div></section>
+      <section class="face back"><h3 class="bl">For Sale</h3><p class="ad"><b>Home &amp; kitchen.</b> Pots, pans, plates, storage tubs. Come look; ask the price at the counter.</p><p class="ad"><b>Cleaning &amp; paper goods.</b> Sprays, sponges, paper towels. Stock up before the holidays.</p><p class="ad"><b>Clothing &amp; shoes.</b> Racks of it, sizes vary. Call to ask what is in.</p><p class="folio">2</p></section>
+    </div>
+    <div class="leaf">
+      <section class="face"><h3 class="bl">For Sale, cont.</h3><p class="ad"><b>Toys &amp; games.</b> For under the tree. Call first: (702) 330-0929.</p><p class="ad"><b>Seasonal &amp; holiday.</b> Lights, wrap, ribbon, decorations. While they last.</p><p class="lab" style="margin-top:var(--u)">Sample services — the owner confirms the real list</p><p class="folio">3</p></section>
+      <section class="face back"><table><caption>Team sheet · Home side: Household</caption><tbody><tr><td>1</td><td>Pots &amp; pans</td><td>call</td></tr><tr><td>2</td><td>Plates &amp; cups</td><td>call</td></tr><tr><td>3</td><td>Storage tubs</td><td>call</td></tr><tr><td>4</td><td>Towels</td><td>call</td></tr><tr><td>5</td><td>Cleaning spray</td><td>call</td></tr><tr><td>6</td><td>Paper towels</td><td>call</td></tr></tbody></table><p class="lab" style="margin-top:var(--u)">Sample line-up. No prices on file: call for price.</p><p class="folio">4</p></section>
+    </div>
+    <div class="leaf">
+      <section class="face"><table><caption>Team sheet · Away side: Gifts</caption><tbody><tr><td>7</td><td>Toys</td><td>call</td></tr><tr><td>8</td><td>Board games</td><td>call</td></tr><tr><td>9</td><td>Shoes</td><td>call</td></tr><tr><td>10</td><td>Jackets</td><td>call</td></tr><tr><td>11</td><td>String lights</td><td>call</td></tr><tr><td>12</td><td>Wrapping paper</td><td>call</td></tr></tbody></table><p class="lab" style="margin-top:var(--u)">Sample line-up. Match day: Christmas. Call for price.</p><p class="folio">5</p></section>
+      <section class="face back"><h3 class="bl">Where to Find Us</h3><p>1014 E Charleston Blvd #103<br>Las Vegas, NV 89104</p><p style="margin-top:var(--u)"><a href="https://www.google.com/maps/search/?api=1&amp;query=Clearence%20Depot%201014%20E%20Charleston%20Blvd%20%23103%2C%20Las%20Vegas%2C%20NV%2089104" target="_blank" rel="noopener">Get directions</a> · <a href="tel:+17023300929">(702) 330-0929</a></p><p class="folio">6</p></section>
+    </div>
+  </div>
+  <div class="bar"><button type="button" data-step="-1">← Back</button><span class="where" aria-live="polite">Page 1 of 6</span><button type="button" data-step="1">Turn →</button></div>
+</div>
+
+<footer class="wrap foot" id="visit" tabindex="-1">
+  <h2 class="bl">Visit</h2>
+  <section class="board" aria-label="Store details" style="margin-top:var(--u)">
+    <div class="rows">
+      <p><span>Store</span><span>Clearence Depot · discount store</span></p>
+      <p><span>Address</span><span>1014 E Charleston Blvd #103, Las Vegas, NV 89104</span></p>
+      <p><span>Directions</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Clearence%20Depot%201014%20E%20Charleston%20Blvd%20%23103%2C%20Las%20Vegas%2C%20NV%2089104" target="_blank" rel="noopener">Get directions</a></p>
+      <p><span>Phone</span><a href="tel:+17023300929">(702) 330-0929</a></p>
+      <p><span>Also on</span><a href="https://www.facebook.com/263211870209025" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </section>
+  <div class="micro" aria-hidden="true" style="margin-top:calc(var(--u)*2)"></div>
+</footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MICRO = 'CLEARENCE DEPOT · 1014 E CHARLESTON BLVD #103 · LAS VEGAS NV 89104 · (702) 330-0929 · ';
+document.querySelectorAll('.micro').forEach(el => el.textContent = MICRO.repeat(30));
+// guilloché band (security-print element): phase-shifted waves across a strip
+{ let d = ''; for (let i = 0; i < 10; i++) { const ph = i * Math.PI / 5; for (let x = 0; x <= 1200; x += 6) d += (x ? ' ' : 'M') + x + ',' + (24 + 15 * Math.sin(x / 38 + ph) + 6 * Math.sin(x / 13 - 2 * ph)).toFixed(1); d += ' '; }
+  document.querySelector('.band path').setAttribute('d', d); }
+document.getElementById('today').textContent = 'Las Vegas · ' + new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+
+// Countdown to the next Christmas Day, in the visitor's own time.
+const nextXmas = now => { const t = new Date(now.getFullYear(), 11, 25); return now < t ? t : (now.getMonth() === 11 && now.getDate() === 25 ? now : new Date(now.getFullYear() + 1, 11, 25)); };
+const parts = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; };
+console.assert(parts(90061000).join() === '1,1,1,1' && parts(-5).join() === '0,0,0,0', 'countdown: splits time');
+console.assert(nextXmas(new Date(2026, 11, 2)).getTime() === new Date(2026, 11, 25).getTime() && nextXmas(new Date(2026, 11, 26)).getFullYear() === 2027, 'countdown: picks the next 25 December');
+const target = nextXmas(new Date());
+document.getElementById('xmas').textContent = target.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+const tick = () => { parts(target - new Date()).forEach((v, i) => document.getElementById('dhms'[i]).textContent = String(v).padStart(2, '0')); };
+tick(); setInterval(tick, reduce ? 60000 : 1000);
+
+// The book (layout specimen lay-10): spreads on a desk, one face at a time on a phone.
+const book = document.getElementById('book'), leaves = [...book.querySelectorAll('.leaf')], faces = [...book.querySelectorAll('.face')];
+const where = document.querySelector('.where'), [back, fwd] = document.querySelectorAll('.bar button');
+const phone = matchMedia('(max-width: 599px)');
+const n = leaves.length, last = faces.length - 1;
+const spread = f => Math.ceil(f / 2), first = k => Math.max(2 * k - 1, 0);
+console.assert(spread(0) === 0 && spread(1) === 1 && spread(2) === 1 && spread(last) === n && first(spread(3)) === 3, 'book: faces to spreads');
+let f = 0;
+const turning = new Set();
+const show = () => {
+  const k = spread(f);
+  leaves.forEach((leaf, i) => { leaf.classList.toggle('turned', i < k); const stack = i < k ? i : n - i; leaf.style.zIndex = turning.has(i) ? n + 1 + stack : stack; });
+  const seen = (phone.matches ? [f] : [2 * k - 1, 2 * k]).filter(i => i >= 0 && i <= last);
+  faces.forEach((face, i) => { const on = seen.includes(i); face.classList.toggle('on', on); face.inert = !on; });
+  where.textContent = (seen.length > 1 ? `Pages ${seen[0] + 1}–${seen[1] + 1}` : `Page ${seen[0] + 1}`) + ` of ${faces.length}`;
+  back.setAttribute('aria-disabled', f === 0);
+  fwd.setAttribute('aria-disabled', phone.matches ? f === last : k === n);
+};
+const openAt = to => {
+  to = Math.max(0, Math.min(last, to));
+  if (!phone.matches && !reduce) { const a = spread(f), b = spread(to); for (let i = Math.min(a, b); i < Math.max(a, b); i++) turning.add(i); }
+  f = phone.matches ? to : first(spread(to)); show();
+};
+const go = d => phone.matches ? openAt(f + d) : (spread(f) + d >= 0 && spread(f) + d <= n && openAt(first(spread(f) + d)));
+leaves.forEach((leaf, i) => { const land = e => { if (e.target === leaf && e.propertyName === 'transform') { turning.delete(i); show(); } }; leaf.addEventListener('transitionend', land); leaf.addEventListener('transitioncancel', land); });
+document.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && b.getAttribute('aria-disabled') !== 'true') go(+b.dataset.step); });
+book.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); go(d); } });
+phone.addEventListener('change', () => { turning.clear(); show(); });
+show();
+// links that name a page of the book open it there
+document.addEventListener('click', e => { const a = e.target.closest('a[data-face]'); if (a) openAt(+a.dataset.face); });
+
+// Command line: type where to go.
+const PLACES = {countdown: '#countdown', christmas: '#countdown', map: '#floor', floor: '#floor', pins: '#floor', ads: 1, classifieds: 1, sale: 1, sheets: 3, prices: 3, price: 3, visit: '#visit', address: '#visit', directions: '#visit', call: 'tel', phone: 'tel'};
+const resolve = text => { const w = text.trim().toLowerCase().replace(/^(cd|go( to)?)\s+/, '').split(/\s+/)[0]; return w in PLACES ? PLACES[w] : null; };
+console.assert(resolve(' Map ') === '#floor' && resolve('cd sheets') === 3 && resolve('go to visit') === '#visit' && resolve('xyz') === null, 'command line: resolves words');
+document.getElementById('cli').addEventListener('submit', e => {
+  e.preventDefault();
+  const to = resolve(document.getElementById('go').value), msg = document.getElementById('msg');
+  if (to === null) { msg.textContent = 'No such place. Try: countdown, map, ads, sheets, visit, call.'; return; }
+  msg.textContent = '';
+  if (to === 'tel') { location.href = 'tel:+17023300929'; return; }
+  if (typeof to === 'number') { openAt(to); book.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); book.focus({preventScroll: true}); return; }
+  const t = document.querySelector(to); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); t.focus({preventScroll: true});
+});
+
+// Scroll specimen scr-01: the floor sketch lies back into a floor and you travel over it.
+{
+  const track = document.querySelector('.ftrack'), frame = document.querySelector('.frame'), page = document.querySelector('.fpage');
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+  const tilt = p => 56 * ease(clamp(p / .2)) * (1 - ease(clamp((p - .82) / .18)));
+  console.assert(tilt(0) === 0 && tilt(1) === 0 && Math.abs(tilt(.5) - 56) < 1e-9, 'floor: flat at both ends, tilted between');
+  if (!reduce) {
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const r = track.getBoundingClientRect(), H = frame.offsetHeight, span = r.height - H, p = span > 0 ? clamp(-r.top / span) : 0;
+      if (r.bottom < 0 || r.top > innerHeight) return; // off screen: nothing to draw
+      const travel = p * Math.max(0, page.offsetHeight - H * .45), pivot = H * .62;
+      page.style.transform = `translateY(${pivot}px) rotateX(${tilt(p)}deg) translateY(${H * .14 - pivot - travel}px)`;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, {passive: true});
+    addEventListener('resize', draw);
+    draw();
+  }
+}
+</script>
+</body>
+</html>

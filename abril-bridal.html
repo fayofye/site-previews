@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abril Bridal · Bridal shop · Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nabla&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* A dressmaker's blueprint: a boarding pass you turn over, a fitting book you leaf through, rice that scatters. */
+@font-palette-values --print{font-family:Nabla;base-palette:2}
+:root{--pr:#0B2B45;--deep:#061A2B;--cy:#7FDCF2;--wh:#E8F7FC;--u:8px;
+  --sans:'Avenir Next','Segoe UI',system-ui,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .86 0 0 0 0 .95 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--wh);font:400 18px/1.5 var(--sans)}
+a{color:var(--cy);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--wh);outline-offset:3px}
+p,h1,h2,h3,ul,ol,dl,dd{margin:0}
+.small{font-size:14px}
+.nabla{font-family:Nabla,'Arial Black',Impact,sans-serif;font-palette:--print;font-weight:400;text-transform:uppercase;line-height:1}
+.flat .nabla{color:var(--cy);text-shadow:2px 2px 0 #2E7FA8,4px 4px 0 #1C5E82}
+.notice{padding:var(--u) calc(2*var(--u));font-size:14px;color:var(--cy);border-bottom:1px dashed var(--cy)}
+.wrap{padding:calc(3*var(--u)) calc(2*var(--u));display:grid;gap:calc(3*var(--u))}
+@media (min-width:900px){.wrap{grid-template-columns:17rem minmax(0,1fr);align-items:start;padding-inline:calc(4*var(--u))}.clip{grid-column:1;grid-row:1}.bookwrap{grid-column:2;grid-row:1}}
+.btn{min-height:44px;padding:0 calc(2*var(--u));border:2px solid var(--cy);background:var(--pr);color:var(--wh);font:600 18px var(--sans);cursor:pointer}
+.paper{position:relative;background:var(--pr)}
+.paper::after{content:'';position:absolute;inset:0;background:var(--grain);pointer-events:none}
+
+/* the cover leaf is the boarding pass you turn over */
+.cover{border:2px solid var(--cy)}
+.cover::before{content:'';position:absolute;left:12px;right:12px;bottom:64px;border-top:2px dashed var(--cy)}
+.cover .lbl:last-child{position:absolute;left:24px;right:24px;bottom:24px}
+h1{font-size:clamp(52px,15vw,84px)}
+.what{font-size:24px}
+.call{justify-self:start;font-size:24px;font-weight:700;padding:var(--u) calc(2*var(--u));background:var(--cy);color:var(--deep);text-decoration:none}
+.pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:calc(2*var(--u))}
+.pass dt,.lbl{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy)}
+
+/* rice: the word scatters under the cursor (re-cut from library phy-03) */
+.pg canvas{display:block;width:100%;aspect-ratio:12/4;min-height:140px;touch-action:pan-y}
+.row{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+
+/* the map legend */
+/* torn pattern paper (re-cut from library tex-03): the tear lives on the paper layer only, so the text stays crisp */
+.clip{overflow:hidden;padding-bottom:28px}
+.legend{position:relative;isolation:isolate;padding:calc(3*var(--u))}
+.tear{position:absolute;inset:-30px -30px 0 -30px;z-index:-1;background:var(--grain),var(--pr);filter:url(#tear)}
+.legend ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--u) calc(3*var(--u))}
+.legend a{display:flex;gap:calc(2*var(--u));align-items:center;min-height:44px;color:var(--wh)}
+.sym{flex:none;width:24px;height:24px;border:2px solid var(--cy)}
+.s1{transform:rotate(45deg) scale(.8)}.s2{border-radius:50%}.s3{clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--cy)}.s4{border-style:dashed}.s5{border-radius:50% 50% 0 0}
+
+/* the fitting book (re-cut from library lay-10) */
+.js .book{position:relative;width:100%;aspect-ratio:900/540;perspective:2400px}
+.js .endpaper{position:absolute;inset:0;background:var(--deep);border:2px solid var(--cy)}
+.js .leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.js .leaf.turned{transform:rotateY(-180deg)}
+.pg{position:relative;padding:calc(3*var(--u)) calc(3*var(--u)) calc(5*var(--u));display:grid;gap:calc(2*var(--u));align-content:start;border:1px solid #7FDCF299}
+.js .pg{position:absolute;inset:0;overflow:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.js .pg.bk{transform:rotateY(180deg)}
+.pg h2{font-size:40px}
+.folio{position:absolute;bottom:var(--u);left:0;right:0;text-align:center;font-size:14px;color:var(--cy)}
+.pg ul{padding-left:1.1em}
+.tape{display:grid;gap:var(--u)}
+.tape b{display:block;height:24px;width:calc(var(--m) / 12 * 100%);border:2px solid var(--cy);background:repeating-linear-gradient(90deg,var(--cy) 0 2px,transparent 2px calc(100% / var(--m)))}
+.sq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--u)}
+.sq div{width:calc(var(--s) * 168px);aspect-ratio:1;border:2px solid var(--cy);padding:4px;font-size:14px;line-height:1.2;display:grid;align-content:end;background:linear-gradient(135deg,transparent 48%,#7FDCF266 48% 52%,transparent 52%)}
+.sq strong{font-size:18px;font-variant-numeric:tabular-nums}
+.board{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--u);background:var(--deep);padding:var(--u);border:2px solid var(--cy)}
+.board span{display:block;font-size:14px;color:var(--cy);letter-spacing:.14em}
+.board b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(2*var(--u));margin-top:calc(2*var(--u))}
+.bar [aria-disabled=true]{opacity:.45;cursor:default}
+@media (max-width:599px){
+  .js .book{aspect-ratio:auto;height:480px;perspective:none}
+  .js .endpaper{display:none}
+  .js .leaf{display:contents}
+  .js .pg{display:none;transform:none;-webkit-backface-visibility:visible;backface-visibility:visible}
+  .js .pg.on{display:grid}
+}
+@media (prefers-reduced-motion:reduce){.turn,.js .leaf{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Abril Bridal. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="wrap">
+  <section class="bookwrap" aria-label="The fitting book">
+    <div class="book" id="book" role="region" aria-label="The fitting book; arrow keys turn the pages" tabindex="0">
+      <div class="endpaper" aria-hidden="true"></div>
+      <div class="leaf">
+        <div class="pg paper cover" id="top"><p class="lbl">Boarding pass · flight 901 to the aisle</p><h1 class="nabla">Abril<br>Bridal</h1><p class="what">Bridal shop · Memphis, TN</p><a class="call" href="tel:+19018259611">Call (901) 825-9611</a><button class="btn" type="button" data-go style="justify-self:start">Turn the pass over ↻</button><p class="lbl">Gate 700 Waring Rd · seat: yours</p></div>
+        <div class="pg paper bk" id="pass"><p class="lbl">Boarding pass · back</p>
+          <dl class="pass"><div><dt>Passenger</dt><dd>The bride, and whoever she brings</dd></div><div><dt>Carrier</dt><dd>Abril Bridal · bridal shop</dd></div><div><dt>Gate</dt><dd>700 Waring Rd, Memphis, TN 38122</dd></div><div><dt>Check-in</dt><dd><a href="tel:+19018259611">(901) 825-9611</a></dd></div></dl>
+          <p class="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Abril%20Bridal%20700%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions ↗</a><a href="https://www.facebook.com/507906252608428" target="_blank" rel="noopener">Facebook ↗</a></p><p class="folio">2</p></div>
+      </div>
+      <div class="leaf">
+        <div class="pg paper" id="fitting"><p class="lbl">Class of service</p><h2 class="nabla">Fitting</h2><p class="small">Sample services — the owner confirms the real list</p><ul><li>Wedding dresses</li><li>Fittings and alterations</li><li>Veils and accessories</li><li>Bridesmaid dresses</li><li>Quinceañera dresses</li></ul><p class="folio">3</p></div>
+        <div class="pg paper bk" id="calendar"><p class="lbl">Departure schedule</p><h2 class="nabla">Months</h2><p class="small">Sample timeline — each tape is as long as its months before the day. Ask the shop for yours.</p>
+          <div class="tape"><p>12 months out · start trying on<b style="--m:12"></b></p><p>9 months · choose the dress<b style="--m:9"></b></p><p>3 months · first fitting<b style="--m:3"></b></p><p>1 month · last fitting<b style="--m:1"></b></p></div><p class="folio">4</p></div>
+      </div>
+      <div class="leaf">
+        <div class="pg paper" id="till"><p class="lbl">Fare</p><h2 class="nabla">Till</h2><p class="small">Sample prices — not real. Each block's area is its sample price; together $1,400.</p>
+          <div class="sq" id="sq"><div style="--s:1" data-p="900"><strong>$900</strong>gown</div><div style="--s:.527" data-p="250"><strong>$250</strong>alterations</div><div style="--s:.408" data-p="150"><strong>$150</strong>veil</div><div style="--s:.333" data-p="100"><strong>$100</strong>extras</div></div><p class="folio">5</p></div>
+        <div class="pg paper bk" id="door"><p class="lbl">Gate</p><h2 class="nabla">Door</h2>
+          <div class="board" aria-label="Scoreboard"><div><span>GATE</span><b class="nabla">700</b></div><div><span>ZIP</span><b class="nabla">38122</b></div><div><span>TODAY</span><b class="nabla" id="today">—</b></div></div>
+          <p>700 Waring Rd, Memphis, TN 38122</p><p class="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Abril%20Bridal%20700%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions ↗</a><a href="tel:+19018259611">(901) 825-9611</a></p><p class="folio">6</p></div>
+      </div>
+      <div class="leaf">
+        <div class="pg paper" id="aisle"><p class="lbl">The aisle</p><h2 class="nabla">Rice</h2><canvas id="rice" role="img" aria-label="The words I DO drawn in grains of rice. The grains fly from the cursor and drift back into the letters."></canvas><p class="row small"><button class="btn" type="button" id="toss">Throw the rice</button><span id="grains"></span></p><p class="folio">7</p></div>
+        <div class="pg paper bk"><p class="lbl">Last page</p><h2 class="nabla">Board</h2><p>Call <a href="tel:+19018259611">(901) 825-9611</a> before you fly in, and bring the date.</p><p><a href="https://www.facebook.com/507906252608428" target="_blank" rel="noopener">Abril Bridal on Facebook ↗</a></p><p class="folio">8</p></div>
+      </div>
+    </div>
+    <div class="bar"><button class="btn" type="button" data-step="-1">← Back</button><span id="where" aria-live="polite">Page 1 of 8</span><button class="btn" type="button" data-step="1">Turn →</button></div>
+  </section>
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="clip"><nav class="legend" aria-label="Legend: each place in the shop is a section">
+    <div class="tear" aria-hidden="true"></div>
+    <p class="lbl" style="margin-bottom:var(--u)">Legend · the shop, place by place</p>
+    <ul>
+      <li><a href="#pass"><span class="sym s4"></span>The counter · your boarding pass</a></li>
+      <li><a href="#fitting"><span class="sym s1"></span>The fitting room · sample services</a></li>
+      <li><a href="#calendar"><span class="sym s2"></span>The calendar wall · sample timeline</a></li>
+      <li><a href="#till"><span class="sym s3"></span>The till · sample prices</a></li>
+      <li><a href="#door"><span class="sym s5"></span>The front door · 700 Waring Rd</a></li>
+      <li><a href="#aisle"><span class="sym s2" style="border-style:dotted"></span>The aisle · throw the rice</a></li>
+      <li><a href="tel:+19018259611"><span class="sym s1" style="border-radius:50%"></span>The phone · (901) 825-9611</a></li>
+    </ul>
+  </nav></div>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.fonts.load("40px Nabla").then(f => { if (!f.length) document.documentElement.classList.add('flat'); }).catch(() => document.documentElement.classList.add('flat'));
+{ const d = new Date(); document.getElementById('today').textContent = String(d.getMonth() + 1).padStart(2, '0') + '·' + String(d.getDate()).padStart(2, '0'); }
+
+// sample prices: each block's area is its price; the four add up to $1,400
+{
+  const blocks = [...document.querySelectorAll('#sq div')], max = 900;
+  const sum = blocks.reduce((a, b) => a + +b.dataset.p, 0);
+  console.assert(sum === 1400, 'abril: sample prices add up to $1,400');
+  console.assert(blocks.every(b => Math.abs(b.style.getPropertyValue('--s') ** 2 - b.dataset.p / max) < .005), 'abril: block area matches price');
+}
+
+
+// the book (re-cut from lay-10); the legend's plain links turn it to the right page
+{
+  const book = document.getElementById('book'), leaves = [...book.querySelectorAll('.leaf')], faces = [...book.querySelectorAll('.pg')];
+  const where = document.getElementById('where'), [back, fwd] = document.querySelectorAll('.bar .btn');
+  const phone = matchMedia('(max-width: 599px)'), n = leaves.length, last = faces.length - 1;
+  const spread = f => Math.ceil(f / 2), first = k => Math.max(2 * k - 1, 0);
+  console.assert(spread(0) === 0 && spread(1) === 1 && spread(2) === 1 && spread(last) === n && first(spread(3)) === 3, 'abril: faces to spreads');
+  let f = 0;
+  const turning = new Set();
+  const show = () => {
+    const k = spread(f);
+    leaves.forEach((leaf, i) => { leaf.classList.toggle('turned', i < k); const stack = i < k ? i : n - i; leaf.style.zIndex = turning.has(i) ? n + 1 + stack : stack; });
+    const seen = (phone.matches ? [f] : [2 * k - 1, 2 * k]).filter(i => i >= 0 && i <= last);
+    faces.forEach((face, i) => { const on = seen.includes(i); face.classList.toggle('on', on); face.inert = !on; });
+    where.textContent = (seen.length > 1 ? `Pages ${seen[0] + 1}–${seen[1] + 1}` : `Page ${seen[0] + 1}`) + ` of ${faces.length}`;
+    back.setAttribute('aria-disabled', f === 0);
+    fwd.setAttribute('aria-disabled', phone.matches ? f === last : k === n);
+  };
+  const goTo = target => {
+    const k = spread(f), k2 = spread(target);
+    if (!phone.matches && !reduce && k2 !== k) for (let i = Math.min(k, k2); i < Math.max(k, k2); i++) turning.add(i);
+    f = phone.matches ? target : first(k2); show();
+  };
+  const go = d => goTo(phone.matches ? Math.max(0, Math.min(last, f + d)) : Math.min(last, first(Math.max(0, Math.min(n, spread(f) + d)))));
+  leaves.forEach((leaf, i) => { const land = e => { if (e.target === leaf && e.propertyName === 'transform') { turning.delete(i); show(); } }; leaf.addEventListener('transitionend', land); leaf.addEventListener('transitioncancel', land); });
+  book.querySelector('[data-go]').addEventListener('click', () => { go(1); (phone.matches ? faces[1] : book).focus(); });
+  document.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && b.getAttribute('aria-disabled') !== 'true') go(+b.dataset.step); });
+  book.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); go(d); } });
+  const open = id => { const i = faces.findIndex(p => p.id === id); if (i < 0) return false; goTo(i); book.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); return true; };
+  document.querySelector('.legend').addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && open(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', a.hash); } });
+  phone.addEventListener('change', () => { turning.clear(); show(); });
+  show(); if (location.hash) open(location.hash.slice(1));
+}
+
+// rice: the words I DO in grains that blow away from the cursor and spring home (re-cut from phy-03)
+{
+  const cv = document.getElementById('rice'), ctx = cv.getContext('2d'), count = document.getElementById('grains');
+  const DT = 1 / 60, K = 70, DAMP = .86, R = 64, PUSH = 9000, BG = 0xFF452B0B, GRAIN = 0xFFF2DC7F; // little-endian ABGR: #0B2B45 and #7FDCF2
+  const spring = (p, v, h) => { v = (v + (h - p) * K * DT) * DAMP; return [p + v * DT, v]; };
+  { let p = 20, v = 0; for (let i = 0; i < 90; i++) [p, v] = spring(p, v, 0); console.assert(Math.abs(p) < .5, 'abril: a thrown grain springs home within a second and a half'); }
+  let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img = null, buf = null, cur = null, still = 99, apart = false;
+  const build = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const g = off.getContext('2d', {willReadFrequently: true}), font = s => `${s}px Nabla, 'Arial Black', sans-serif`;
+    let size = H * .74; g.font = font(size);
+    const w = g.measureText('I DO').width; if (w > W * .9) { size *= W * .9 / w; g.font = font(size); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('I DO', W / 2, H / 2);
+    const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2400 : 6000;
+    let pts = [];
+    for (let gap = 2; ; gap++) { pts = []; for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j); if (pts.length / 2 <= max) break; }
+    n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+    for (let k = 0; k < n; k++) { hx[k] = x[k] = pts[2 * k] + (k * 7919 % 100) / 100; hy[k] = y[k] = pts[2 * k + 1] + (k * 104729 % 100) / 100; }
+    count.textContent = n.toLocaleString('en-US') + ' grains of rice';
+    apart = false; still = 99; draw();
+  };
+  const step = () => {
+    let far = 0;
+    for (let k = 0; k < n; k++) {
+      let ax = (hx[k] - x[k]) * K, ay = (hy[k] - y[k]) * K;
+      if (cur) { const dx = x[k] - cur.x, dy = y[k] - cur.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f; } }
+      vx[k] = (vx[k] + ax * DT) * DAMP; vy[k] = (vy[k] + ay * DT) * DAMP; x[k] += vx[k] * DT; y[k] += vy[k] * DT;
+      const e = Math.abs(hx[k] - x[k]) + Math.abs(hy[k] - y[k]) + (Math.abs(vx[k]) + Math.abs(vy[k])) * DT; if (e > far) far = e;
+    }
+    still = far < .05 ? still + 1 : 0;
+    if (still >= 3 && !cur) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+  };
+  const draw = () => {
+    if (!buf) return; buf.fill(BG);
+    const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.6 * dpr));
+    for (let k = 0; k < n; k++) { const px = x[k] * dpr | 0, py = y[k] * dpr | 0; if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue; for (let j = 0; j < s; j++) buf.fill(GRAIN, (py + j) * cw + px, (py + j) * cw + px + s); }
+    ctx.putImageData(img, 0, 0);
+  };
+  let raf = 0, lastT = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - lastT) / 1000, .1); lastT = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((cur || still < 3) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { lastT = performance.now(); raf = requestAnimationFrame(tick); } };
+  const leave = () => { cur = null; wake(); };
+  cv.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); cur = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); });
+  cv.addEventListener('pointerleave', leave); cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); }); cv.addEventListener('pointercancel', leave);
+  document.getElementById('toss').addEventListener('click', () => {
+    if (reduce) { apart = !apart; for (let k = 0; k < n; k++) { x[k] = hx[k] + (apart ? Math.sin(k * 12.9898) * 50 : 0); y[k] = hy[k] + (apart ? Math.cos(k * 78.233) * 30 : 0); } return draw(); }
+    for (let k = 0; k < n; k++) { const dx = hx[k] - W / 2, dy = hy[k] - H / 2, d = Math.hypot(dx, dy) || 1, s = 600 + (k * 7 % 10) * 90; vx[k] += dx / d * s; vy[k] += dy / d * s - 200; }
+    still = 0; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  Promise.resolve(document.fonts.load('40px Nabla')).catch(() => {}).then(() => new ResizeObserver(build).observe(cv));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tropic Nutrition · Cafe · Austin, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* A sepia photograph of a terminal: umber ground, highlight ink, mid-sepia for prompts and lines, graphite for pencil notes. */
+:root{--ground:#2B1B0E;--ink:#F0DDB8;--sep:#C9965A;--pencil:#A8977C;--u:8px;
+--type:'Special Elite','American Typewriter','Courier New',monospace;--s1:14px;--s2:17px;--s3:22px;--s4:32px;--s5:clamp(44px,12vw,88px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100svh;background:var(--ground);color:var(--ink);font:var(--s2)/1.5 var(--type)}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);font-size:var(--s1);line-height:1.4;border-bottom:1px dashed var(--sep)}
+.log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;scrollbar-color:var(--sep) transparent}
+.entries{margin:0;padding:0;list-style:none;display:flex;flex-direction:column-reverse}
+.entries>li{display:grid;gap:var(--u) calc(var(--u)*4);padding:calc(var(--u)*3) calc(var(--u)*2);border-top:1px dashed var(--sep)}
+.entries>li.start{border-left:4px solid var(--sep)}
+.out{display:grid;gap:calc(var(--u)*2);max-width:62ch}
+.out>*,.cmd{margin:0}
+.cmd{color:var(--sep)}
+.ps{color:var(--sep)}
+h1{font:400 var(--s5)/.95 var(--type);letter-spacing:-.02em;margin:0}
+h2{font:400 var(--s4)/1.1 var(--type);margin:0}
+.what{font-size:var(--s3)}
+.row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2)}
+.wb{position:relative;display:inline-flex;align-items:center}
+.wb .ln{position:absolute;inset:0;border:2px solid var(--sep);border-radius:14px 4px 12px 5px;filter:url(#wob);pointer-events:none}
+.key{min-height:48px;padding:0 calc(var(--u)*2);color:var(--ink);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.key.hot{background:var(--sep);color:var(--ground)}
+.pencil{margin:0;color:var(--pencil);font-size:var(--s1);transform:rotate(-2.5deg);transform-origin:left;filter:url(#pen);justify-self:end;max-width:24ch}
+.pencil::before{content:'✎ '}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--u)}
+legend{padding:0 0 var(--u);font-size:var(--s2)}
+.q{display:grid;gap:calc(var(--u)*2)}
+.q label{min-height:44px;padding:0 calc(var(--u)*2);cursor:pointer}
+.q input{position:absolute;opacity:0;pointer-events:none}
+.q label:has(input:checked){background:var(--sep);color:var(--ground)}
+.q label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.res{font-size:var(--s3);line-height:1.35;border-left:3px solid var(--sep);padding-left:calc(var(--u)*2)}
+.menu{display:grid;gap:calc(var(--u)*2);margin:0}
+.menu div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--u)}
+.menu dt{font-size:var(--s3)}
+.menu dd{margin:0;font-variant-numeric:tabular-nums}
+.menu dd.h{grid-column:1 / -1;font-size:var(--s1);color:var(--sep)}
+.samp,.sum{font-size:var(--s1)}
+.sum b{font-size:var(--s2)}
+.frame{display:block;padding:4px}
+canvas{display:block;width:100%;aspect-ratio:16/9;min-height:220px;touch-action:pan-y;cursor:pointer}
+.cli{display:grid;gap:var(--u);padding:var(--u) calc(var(--u)*2) calc(var(--u)*2);border-top:2px solid var(--sep);background:var(--ground)}
+.cli .line{display:flex;align-items:center;gap:var(--u);flex-wrap:wrap}
+.cli label{color:var(--sep);white-space:nowrap}
+.cli .wb{flex:1;min-width:12ch}
+.cli input{width:100%;min-height:44px;padding:0 calc(var(--u)*1.5);background:transparent;border:0;color:var(--ink);font:inherit}
+.cli input::placeholder{color:var(--pencil)}
+.cli output{font-size:var(--s1);color:var(--pencil);min-height:1em}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--u);margin:0;padding:0;list-style:none;font-size:var(--s1)}
+.links a{display:inline-flex;align-items:center;min-height:36px;padding:0 6px}
+.links a::before{content:'./';color:var(--sep)}
+@media (min-width:860px){.entries>li{grid-template-columns:minmax(0,62ch) 26ch;padding:calc(var(--u)*4) calc(var(--u)*6)}.entries>li .cmd{grid-column:1 / -1}.pencil{justify-self:start;align-self:start;margin-top:calc(var(--u)*6)}.cli{padding:var(--u) calc(var(--u)*6) calc(var(--u)*2)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for Tropic Nutrition. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="log" tabindex="0" aria-label="A terminal session, read from the bottom up">
+ <ol class="entries">
+  <li id="boot" class="start">
+    <p class="cmd"><span class="ps">guest@tropic:~$</span> boot tropic-nutrition</p>
+    <div class="out">
+      <h1>Tropic Nutrition</h1>
+      <p class="what">Cafe · Austin, Texas</p>
+      <p>2306 E Cesar Chavez St, Austin, TX 78702</p>
+      <p class="row"><a class="key wb hot" href="tel:+15129026792"><span class="ln"></span>Call (512) 902-6792</a><a class="key wb" href="#visit"><span class="ln"></span>Directions ▲</a></p>
+      <p>▲ This log reads upward: the newest line is at the top.</p>
+    </div>
+    <p class="pencil">start here, then read up</p>
+  </li>
+  <li id="quiz">
+    <p class="cmd"><span class="ps">guest@tropic:~$</span> horoscope --drink</p>
+    <div class="out">
+      <h2>Your drink, written in the stars</h2>
+      <p>Reading for <span class="today">today</span>. Two questions; the stars do the rest.</p>
+      <form class="q">
+        <fieldset><legend>1. When do you wake up?</legend>
+          <label class="wb"><input type="radio" name="wake" value="sunrise" checked><span class="ln"></span>sunrise</label>
+          <label class="wb"><input type="radio" name="wake" value="noon"><span class="ln"></span>noon</label>
+          <label class="wb"><input type="radio" name="wake" value="dark"><span class="ln"></span>after dark</label></fieldset>
+        <fieldset><legend>2. What do you need today?</legend>
+          <label class="wb"><input type="radio" name="need" value="energy" checked><span class="ln"></span>energy</label>
+          <label class="wb"><input type="radio" name="need" value="calm"><span class="ln"></span>calm</label>
+          <label class="wb"><input type="radio" name="need" value="sweet"><span class="ln"></span>something sweet</label></fieldset>
+      </form>
+      <p class="res" aria-live="polite"></p>
+      <p><a href="#menu">Skip the stars: read the menu ▲</a></p>
+    </div>
+    <p class="pencil">for fun only: it picks from the sample menu</p>
+  </li>
+  <li id="menu">
+    <p class="cmd"><span class="ps">guest@tropic:~$</span> cat menu.txt</p>
+    <div class="out">
+      <h2>Menu, with horoscopes</h2>
+      <p class="samp">Sample services — the owner confirms the real list. Sample prices — not real.</p>
+      <dl class="menu">
+        <div data-c="700"><dt>Smoothie</dt><dd>$7.00</dd><dd class="h">Ruled by the blender. Mix things up today.</dd></div>
+        <div data-c="800"><dt>Protein shake</dt><dd>$8.00</dd><dd class="h">Ruled by the gym. Your strength is in the follow-through.</dd></div>
+        <div data-c="500"><dt>Energy tea</dt><dd>$5.00</dd><dd class="h">Ruled by the kettle. Big plans favour an early start.</dd></div>
+        <div data-c="450"><dt>Iced coffee</dt><dd>$4.50</dd><dd class="h">Ruled by the bean. Say yes before noon.</dd></div>
+        <div data-c="900"><dt>Fruit bowl</dt><dd>$9.00</dd><dd class="h">Ruled by the sun. Share something sweet.</dd></div>
+      </dl>
+      <p class="sum">Sample order (not real): Protein shake $8.00 + Energy tea $5.00 = <b>$13.00</b>. Real prices: call (512) 902-6792.</p>
+    </div>
+    <p class="pencil">prices are made up for the preview</p>
+  </li>
+  <li id="tray">
+    <p class="cmd"><span class="ps">guest@tropic:~$</span> ./tray --knock</p>
+    <div class="out">
+      <h2>The fruit tray</h2>
+      <p>Move through the tray to knock the fruit around, or shake it. Drawn fruit, not a photo.</p>
+      <span class="frame wb"><span class="ln"></span><canvas role="img" aria-label="A tray of drawn citrus wheels and berries in sepia that tumble under gravity; moving through them knocks them around."></canvas></span>
+      <p><button type="button" class="key wb shake"><span class="ln"></span>Shake the tray</button></p>
+    </div>
+    <p class="pencil">try it with a finger too</p>
+  </li>
+  <li id="visit">
+    <p class="cmd"><span class="ps">guest@tropic:~$</span> visit --map</p>
+    <div class="out">
+      <h2>Find the cafe</h2>
+      <p>Tropic Nutrition, cafe. 2306 E Cesar Chavez St, Austin, TX 78702.</p>
+      <p class="row"><a class="key wb hot" href="https://www.google.com/maps/search/?api=1&amp;query=Tropic%20Nutrition%202306%20E%20Cesar%20Chavez%20St%2C%20Austin%2C%20TX%2078702" target="_blank" rel="noopener"><span class="ln"></span>Get directions</a><a class="key wb" href="tel:+15129026792"><span class="ln"></span>Call (512) 902-6792</a><a class="key wb" href="https://www.facebook.com/107243738343822" target="_blank" rel="noopener"><span class="ln"></span>Facebook</a></p>
+      <p>Your stars for the trip: they favour calling ahead to ask about today's hours.</p>
+    </div>
+    <p class="pencil">top of the page is the end of the log</p>
+  </li>
+  <li id="end">
+    <p class="cmd"><span class="ps">guest@tropic:~$</span> logout</p>
+    <div class="out"><p>Session closed. The way back down is the command line.</p></div>
+  </li>
+ </ol>
+</main>
+<form class="cli" action="#" autocomplete="off">
+  <div class="line"><label for="go"><span class="ps">guest@tropic:~$</span> go</label><span class="wb"><span class="ln"></span><input id="go" placeholder="quiz, menu, tray, visit or call" spellcheck="false" autocapitalize="off" enterkeyhint="go"></span></div>
+  <output for="go" aria-live="polite"></output>
+  <ul class="links" aria-label="Where to go"><li><a href="#boot">boot</a></li><li><a href="#quiz">quiz</a></li><li><a href="#menu">menu</a></li><li><a href="#tray">tray</a></li><li><a href="#visit">visit</a></li><li><a href="tel:+15129026792">call</a></li></ul>
+</form>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{ const box = document.querySelector('.log'); box.scrollTop = box.scrollHeight; } // engines that start a column-reverse box at the top jump to the bottom
+document.querySelectorAll('.today').forEach(s => { s.textContent = new Intl.DateTimeFormat('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}).format(new Date()); });
+// The menu: sample prices in cents; the sample order must add up.
+{
+  const price = n => +[...document.querySelectorAll('.menu div')].find(d => d.querySelector('dt').textContent === n).dataset.c;
+  console.assert(price('Protein shake') + price('Energy tea') === 1300, 'menu: the sample order adds up to $13.00');
+  console.assert([...document.querySelectorAll('.menu div')].every(d => d.querySelector('dd').textContent === '$' + (d.dataset.c / 100).toFixed(2)), 'menu: shown prices match their data');
+}
+// The quiz: wake time × need picks one sample menu item; it starts answered, so nothing is locked behind it.
+{
+  const PICK = {sunrise: {energy: 'Iced coffee', calm: 'Fruit bowl', sweet: 'Smoothie'}, noon: {energy: 'Energy tea', calm: 'Smoothie', sweet: 'Fruit bowl'}, dark: {energy: 'Protein shake', calm: 'Energy tea', sweet: 'Smoothie'}};
+  const SIGN = {sunrise: 'Sunrise sign', noon: 'Noon sign', dark: 'Night-owl sign'}, NEED = {energy: 'energy rising', calm: 'calm ahead', sweet: 'a sweet streak'};
+  const names = [...document.querySelectorAll('.menu dt')].map(d => d.textContent);
+  console.assert(Object.values(PICK).every(r => Object.values(r).every(n => names.includes(n))), 'quiz: every answer lands on a menu item');
+  const form = document.querySelector('.q'), res = document.querySelector('.res');
+  const read = () => {
+    const w = form.wake.value, n = form.need.value, item = PICK[w][n], row = [...document.querySelectorAll('.menu div')].find(d => d.querySelector('dt').textContent === item);
+    res.textContent = `${SIGN[w]}, ${NEED[n]}: the stars point to the ${item} (${row.querySelector('dd').textContent}, a sample price). ${row.querySelector('.h').textContent}`;
+  };
+  form.addEventListener('change', read); read();
+}
+// The command line: type where to go; the links under it go to the same places.
+{
+  const form = document.querySelector('.cli'), input = form.querySelector('input'), out = form.querySelector('output');
+  const ROUTES = ['boot', 'quiz', 'menu', 'tray', 'visit', 'call'];
+  const route = v => { v = v.trim().toLowerCase().replace(/^(goto|go|cd|open|cat|\.\/)\s*/, '').replace(/[^a-z]/g, ''); return ROUTES.find(r => v && r.startsWith(v)) || null; };
+  console.assert(route('menu') === 'menu' && route('cd quiz') === 'quiz' && route('  Vis') === 'visit' && route('goto tray') === 'tray' && route('xyz') === null && route('') === null, 'cli: routes');
+  console.assert(ROUTES.every(r => r === 'call' || document.getElementById(r)), 'cli: every route has a section');
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const r = route(input.value);
+    if (!r) { out.textContent = `command not found: ${input.value.trim() || '(nothing)'} — try menu, quiz, tray, visit or call`; return; }
+    out.textContent = `→ ${r}`; input.value = '';
+    if (r === 'call') { location.href = 'tel:+15129026792'; return; }
+    const el = document.getElementById(r); el.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'}); history.replaceState(null, '', '#' + r);
+  });
+}
+// The fruit tray (re-cut from phy-02): citrus wheels and berries tumble under gravity; the cursor or a finger knocks them.
+{
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d'), DT = 1 / 60, G = 1500;
+  const separate = (a, b, e) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d; if (o <= 0) return;
+    const nx = dx / d, ny = dy / d; a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+    const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (vn < 0) { const j = -(1 + e) * vn / 2, vt = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; a.w += vt / a.r * .3; b.w += vt / b.r * .3; }
+  };
+  { const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0, w: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0, w: 0}; separate(a, b, .4);
+    console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0 && Math.abs(a.vx + b.vx) < 1e-9, 'tray: overlapping fruit separates, bounces and keeps momentum'); }
+  let W = 0, H = 0, dpr = 1, bodies = [], quiet = 0, cur = null, lt = 0, idle = 0;
+  const fill = () => { const n = W < 500 ? 14 : 22; bodies = [];
+    for (let i = 0; i < n; i++) { const big = i % 3 !== 0, r = big ? (W < 500 ? 17 : 23) + (i * 7 % 5) * 1.6 : (W < 500 ? 10 : 13); bodies.push({x: r + (i * 37 % 100) / 100 * (W - 2 * r), y: -i * 26 - r, r, vx: 0, vy: 0, a: i, w: 0, wheel: big, px: 0, py: 0}); } };
+  const step = () => {
+    for (const b of bodies) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.w * DT; b.w *= .985; }
+    if (cur && cur.on) for (const b of bodies) { const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 26 + b.r;
+      if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny; b.x = cur.x + nx * R; b.y = cur.y + ny * R;
+        if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; b.w += (cur.vx * -ny + cur.vy * nx) / b.r * .4; } } }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) separate(bodies[i], bodies[j], .3);
+      for (const b of bodies) { if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; b.w += (b.vx / b.r - b.w) * .2; }
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; } if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; } }
+    }
+    let move = 0;
+    for (const b of bodies) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; b.w *= .7; } }
+    quiet = move < .12 ? quiet + 1 : 0; if (++idle > 240) quiet = Math.max(quiet, 40); // still jittering four seconds after the last push: put to rest
+    if (quiet >= 40) for (const b of bodies) b.vx = b.vy = b.w = 0;
+    if (cur) cur.on = false;
+  };
+  const disc = (r, c) => { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#35230F'; ctx.fillRect(0, 0, W, H);
+    for (const b of bodies) {
+      ctx.save(); ctx.translate(b.x + 2, b.y + 3); disc(b.r, 'rgba(10,6,2,.45)'); ctx.restore(); // contact shadow
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+      if (b.wheel) { // a citrus wheel, in sepia: rind, pith, flesh, eight segments
+        disc(b.r, '#8A5A2B'); disc(b.r * .88, '#F0DDB8'); disc(b.r * .8, '#C9965A');
+        ctx.strokeStyle = '#F0DDB8'; ctx.lineWidth = 1.2; ctx.beginPath();
+        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.moveTo(Math.cos(a) * b.r * .14, Math.sin(a) * b.r * .14); ctx.lineTo(Math.cos(a) * b.r * .78, Math.sin(a) * b.r * .78); } ctx.stroke();
+        disc(b.r * .12, '#F0DDB8');
+      } else { // a berry: dark, one highlight, a few seeds
+        disc(b.r, '#5E3A1C'); ctx.fillStyle = '#C9965A';
+        for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.arc(Math.cos(k * 1.1) * b.r * .55, Math.sin(k * 1.1) * b.r * .55, 1.3, 0, 7); ctx.fill(); }
+        ctx.beginPath(); ctx.arc(-b.r * .35, -b.r * .35, b.r * .22, 0, 7); ctx.fillStyle = '#F0DDB8'; ctx.fill();
+      }
+      ctx.restore();
+    }
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const settle = () => { quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fill(); settle(); };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, clamp = v => Math.max(-2500, Math.min(2500, v));
+    cur = cur && lt ? {x, y, vx: clamp((x - cur.x) / dt), vy: clamp((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false}; lt = e.timeStamp;
+    if (!reduce) { quiet = 0; idle = 0; wake(); }
+  });
+  cv.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+  const shake = () => { for (const p of bodies) { p.vx += (Math.random() - .5) * 900; p.vy -= 300 + Math.random() * 500; p.w += (Math.random() - .5) * 20; } quiet = 0; idle = 0; reduce ? settle() : wake(); };
+  cv.addEventListener('click', shake); document.querySelector('.shake').addEventListener('click', shake);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

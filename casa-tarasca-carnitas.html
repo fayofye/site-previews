@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Tarasca Carnitas · Mexican restaurant · San Antonio, TX</title>
+<meta name="description" content="Casa Tarasca Carnitas, a Mexican restaurant at 1805 Guadalupe St, San Antonio, TX. Call (210) 810-9869.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* The Carnitas Agreement: a receipt and a contract, printed in two Riso inks. Paper ground, teal ink, fluorescent pink accent, overprint for text on pink. Sizes 18/22/30/44/xl, unit 8px */
+:root{--p:#FFF6EC;--t:#007A80;--k:#FF48B0;--o:#2E1A40;--u:8px;--f:UnifrakturCook,'Old English Text MT','Engravers Old English',Fraktur,'Cloister Black',Georgia,serif;--xl:clamp(52px,9.5vw,128px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--t);font:700 20px/1.45 var(--f);overflow-x:hidden}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px;box-shadow:0 0 0 7px var(--k)}
+h1,h2,h3,p,ol,ul{margin:0}
+h2{font-size:44px;line-height:1;font-weight:700;text-wrap:balance}
+.fine{font-size:18px}
+.sticker{display:inline-block;background:var(--k);color:var(--o);padding:var(--u) calc(2*var(--u));border-radius:14px;transform:rotate(var(--r,-1.5deg));box-shadow:3px 3px 0 var(--o)}
+.tape{position:relative}
+.tape::before{content:'';position:absolute;top:-14px;left:calc(50% - 56px);width:112px;height:28px;background:rgba(255,72,176,.45);transform:rotate(-4deg);z-index:2}
+.notice{display:block;margin:calc(2*var(--u)) calc(2*var(--u)) 0;font-size:18px;--r:-.6deg}
+/* header */
+header{padding:calc(4*var(--u)) calc(3*var(--u));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(3*var(--u));align-items:start}
+h1{font-size:var(--xl);line-height:.95;font-weight:700;text-wrap:balance}
+.kind{font-size:30px;margin-top:var(--u)}
+.acts{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center;margin-top:calc(3*var(--u))}
+.call{font-size:30px;text-decoration:none;--r:1.5deg}
+/* channel flipper */
+.tv{display:grid;gap:var(--u);justify-items:center;padding:calc(2*var(--u));border:4px solid var(--t);border-radius:24px;background:var(--p)}
+.scr{display:grid;place-items:center;width:200px;height:120px;border-radius:18px;background:var(--t);color:var(--p);text-align:center;line-height:1.1}
+.scr b{font-size:44px;font-variant-numeric:tabular-nums}
+.tv .btns{display:flex;gap:var(--u)}
+.tv button{font:700 22px var(--f);min-width:56px;min-height:44px;background:var(--k);color:var(--o);border:3px solid var(--o);border-radius:10px;cursor:pointer}
+.tv ol{list-style:none;padding:0;font-size:18px;display:grid;gap:2px}
+@media (min-width:900px){.tv{position:fixed;right:calc(2*var(--u));bottom:calc(2*var(--u));z-index:5}.tv ol{display:none}}
+/* sections */
+.ch{padding:calc(6*var(--u)) calc(3*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(4*var(--u)) calc(6*var(--u));align-items:start;border-top:4px double var(--t)}
+.lbl{font-size:18px;color:var(--o)}
+.clause{max-width:58ch;text-wrap:pretty;display:grid;gap:calc(2*var(--u))}
+.pencil{font-size:18px;color:var(--o);transform:rotate(-3deg);filter:url(#graphite);border-left:2px solid var(--o);padding-left:var(--u);max-width:30ch}
+/* receipt that prints */
+.slot{overflow:hidden;padding-top:var(--u);border-top:10px solid var(--o);border-radius:4px;max-width:360px;justify-self:center;width:100%}
+.rcpt{background:#fff;color:var(--o);padding:calc(3*var(--u)) calc(3*var(--u)) calc(4*var(--u));font-size:18px;line-height:1.5;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.go .rcpt{animation:feed 2.6s steps(26) both}
+@keyframes feed{from{transform:translateY(-100%)}}
+.rcpt li{display:flex;justify-content:space-between;gap:var(--u);font-variant-numeric:tabular-nums}
+.rcpt ul{list-style:none;padding:var(--u) 0;margin:var(--u) 0;border-block:2px dashed var(--o)}
+.rcpt .tot{font-size:30px;display:flex;justify-content:space-between}
+.rcpt .c{text-align:center}
+.again{font:700 18px var(--f);min-height:44px;padding:0 calc(2*var(--u));background:transparent;color:var(--t);border:3px solid var(--t);border-radius:10px;cursor:pointer;justify-self:center}
+/* opposite halves (lay-07 re-cut) */
+.split{grid-column:1/-1;height:460px;overflow-y:auto;border:4px solid var(--t);scrollbar-color:var(--t) var(--p)}
+.stage{position:sticky;top:0;height:452px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.half{min-width:0;overflow:hidden}
+.half.l{background:var(--t);color:var(--p)}.half.r{background:var(--k);color:var(--o)}
+.col{display:flex;flex-direction:column;padding:calc(2*var(--u)) calc(3*var(--u))}
+.l .col{flex-direction:column-reverse}
+.col h3{font-size:30px;padding:var(--u) 0 calc(2*var(--u));font-weight:700}
+.col p{padding:calc(2*var(--u)) 0;border-top:2px solid currentColor;display:flex;justify-content:space-between;gap:calc(2*var(--u));font-size:22px}
+.col p span{font-size:18px;text-align:right}
+/* order of events: a marker moving along a line that runs off both edges */
+.events{grid-column:1/-1;position:relative;height:200px;margin-inline:calc(-3*var(--u))}
+.events::before{content:'';position:absolute;left:-10px;right:-10px;top:96px;height:6px;background:var(--t)}
+.stop{position:absolute;top:84px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--p);border:5px solid var(--t)}
+.stop span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:22px;top:-52px}
+.stop:nth-of-type(even) span{top:36px}
+.pig{position:absolute;top:60px;left:0;width:64px;margin-left:-32px;transform:translateX(calc(var(--x,90) * 1vw));will-change:transform}
+footer{padding:calc(6*var(--u)) calc(3*var(--u)) calc(16*var(--u));border-top:4px double var(--t);display:grid;gap:calc(2*var(--u));grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sign{border-bottom:2px solid var(--o);padding-top:calc(5*var(--u));color:var(--o)}
+@media (max-width:760px){
+ header,.ch,footer{grid-template-columns:minmax(0,1fr);padding-inline:calc(2*var(--u))}
+ .events{margin-inline:calc(-2*var(--u))}
+ .tv{justify-self:start;grid-template-columns:auto auto;align-items:center}
+ .tv ol{grid-column:1/-1}
+}
+@media (max-width:599px),(prefers-reduced-motion:reduce){
+ .stage{position:static;height:auto;grid-template-columns:minmax(0,1fr)}
+ .track{height:auto!important}.col{transform:none!important}.l .col{flex-direction:column}.split{height:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go .rcpt{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="graphite"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
+<p class="notice sticker">Free preview made for Casa Tarasca Carnitas. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header id="top">
+ <div>
+  <h1>Casa Tarasca Carnitas</h1>
+  <p class="kind">Mexican restaurant · San Antonio, TX</p>
+  <div class="acts">
+   <a class="call sticker" href="tel:+12108109869">Call (210) 810-9869</a>
+   <p class="fine">1805 Guadalupe St, San Antonio, TX 78207 · <a href="https://www.google.com/maps/search/?api=1&query=Casa%20Tarasca%20Carnitas%201805%20Guadalupe%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a></p>
+  </div>
+ </div>
+ <nav class="tv" aria-label="Channels">
+  <div class="scr" aria-live="polite"><b id="chn">CH 01</b><span id="cht">The receipt</span></div>
+  <div class="btns"><button type="button" data-d="-1" aria-label="Previous channel">▲</button><button type="button" data-d="1" aria-label="Next channel">▼</button></div>
+  <ol><li><a href="#ch1">01 · The receipt</a></li><li><a href="#ch2">02 · The menu</a></li><li><a href="#ch3">03 · Order of events</a></li><li><a href="#ch4">04 · Signatures</a></li></ol>
+ </nav>
+</header>
+
+<section class="ch" id="ch1" data-name="The receipt" aria-labelledby="h1x">
+ <div class="clause">
+  <p class="lbl">Channel 01 · Article I</p>
+  <h2 id="h1x">The Carnitas Agreement</h2>
+  <p>This Agreement is made on <span class="today">today’s date</span> between Casa Tarasca Carnitas (“the House”), of 1805 Guadalupe St, San Antonio, and you (“the Hungry Party”).</p>
+  <p>Whereas the Hungry Party is hungry, and whereas the House makes carnitas, the parties agree as printed on the receipt.</p>
+  <p class="pencil">pencil: these prices are samples — the owner writes in the real ones</p>
+ </div>
+ <div style="display:grid;gap:calc(2*var(--u))">
+  <div class="slot tape go" id="slot"><div class="rcpt">
+   <p class="c">Casa Tarasca Carnitas<br>1805 Guadalupe St<br>San Antonio, TX 78207<br><span class="today">today</span></p>
+   <ul id="items"></ul>
+   <p class="tot"><span>Total</span><span id="tot"></span></p>
+   <p class="c">Sample prices — not real. Call for price.</p>
+  </div></div>
+  <button type="button" class="again" id="again">Print it again</button>
+ </div>
+</section>
+
+<section class="ch" id="ch2" data-name="The menu" aria-labelledby="h2x">
+ <div class="clause"><p class="lbl">Channel 02 · Articles II and III</p><h2 id="h2x">What each party brings</h2></div>
+ <p class="pencil">sample services — the owner confirms the real list</p>
+ <div class="split" role="region" aria-label="Both parties’ terms; scroll to move the halves" tabindex="0">
+  <div class="track"><div class="stage">
+   <section class="half l" aria-label="The House provides"><div class="col">
+    <h3>The House provides</h3>
+    <p>Carnitas by the pound <span>call for price</span></p><p>Tacos <span>call for price</span></p><p>Tortas <span>call for price</span></p><p>Family platters <span>ask for a quote</span></p><p>Salsas and sides <span>call for price</span></p>
+   </div></section>
+   <section class="half r" aria-label="The Hungry Party agrees"><div class="col">
+    <h3>The Hungry Party agrees</h3>
+    <p>§1 To call <span>(210) 810-9869</span></p><p>§2 To ask the real prices <span>by phone</span></p><p>§3 To come to <span>1805 Guadalupe St</span></p><p>§4 To eat it warm <span>no exceptions</span></p><p>§5 To come back <span>at will</span></p>
+   </div></section>
+  </div></div>
+ </div>
+</section>
+
+<section class="ch" id="ch3" data-name="Order of events" aria-labelledby="h3x">
+ <div class="clause"><p class="lbl">Channel 03 · Article IV</p><h2 id="h3x">Order of events</h2><p>The marker walks the line as you scroll. The line keeps going past both edges of the page.</p></div>
+ <p class="pencil">the line goes on: it doesn’t stop at the edge</p>
+ <div class="events" id="events" aria-hidden="true">
+  <span class="stop" style="left:10%"><span>Call</span></span><span class="stop" style="left:30%"><span>Order</span></span><span class="stop" style="left:50%"><span>Chop</span></span><span class="stop" style="left:70%"><span>Wrap</span></span><span class="stop" style="left:90%"><span>Eat</span></span>
+  <svg class="pig" viewBox="0 0 64 44"><ellipse cx="30" cy="24" rx="24" ry="15" fill="#FF48B0" stroke="#2E1A40" stroke-width="3"/><path d="M14 12 l4 -9 l6 8z M34 10 l6 -8 l3 9z" fill="#FF48B0" stroke="#2E1A40" stroke-width="3" stroke-linejoin="round"/><rect x="50" y="17" width="12" height="12" rx="5" fill="#FF48B0" stroke="#2E1A40" stroke-width="3"/><circle cx="44" cy="18" r="2.5" fill="#2E1A40"/><path d="M16 37v6M28 38v6M38 37v6" stroke="#2E1A40" stroke-width="4" stroke-linecap="round"/></svg>
+ </div>
+ <ol class="clause" style="grid-column:1/-1;padding-left:calc(3*var(--u))"><li>Call the House.</li><li>Order by the pound or by the plate.</li><li>The House chops it.</li><li>The House wraps it.</li><li>The Hungry Party eats it.</li></ol>
+</section>
+
+<footer id="ch4" data-name="Signatures" aria-labelledby="h4x">
+ <div class="clause">
+  <p class="lbl">Channel 04 · In witness whereof</p>
+  <h2 id="h4x">Signed at 1805 Guadalupe St</h2>
+  <p>San Antonio, TX 78207 · <a href="https://www.google.com/maps/search/?api=1&query=Casa%20Tarasca%20Carnitas%201805%20Guadalupe%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/201645053970361" target="_blank" rel="noopener">Facebook</a></p>
+  <p><a class="call sticker" href="tel:+12108109869">Call (210) 810-9869</a></p>
+ </div>
+ <div class="clause">
+  <p class="sign">— The owner</p>
+  <p class="pencil">the owner adds their own words here</p>
+  <p class="sign">— The Hungry Party</p>
+  <p class="fine"><a href="#top">Back to the top</a> · UnifrakturCook, fallback Old English. Drawings, no photos.</p>
+ </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// today's date: the one true date the page can print
+document.querySelectorAll('.today').forEach(e => e.textContent = new Date().toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'}));
+// the receipt: sample lines, in cents so the total adds up
+{ const ITEMS = [['Carnitas, 1 lb', 1200], ['Tortillas, dozen', 300], ['Salsa verde', 150], ['Agua fresca', 350]];
+  const total = ITEMS.reduce((s, [, c]) => s + c, 0), $ = c => '$' + (c / 100).toFixed(2);
+  console.assert(total === 2000 && $(total) === '$20.00', 'receipt: the sample lines add up to the total');
+  document.getElementById('items').innerHTML = ITEMS.map(([n, c]) => `<li><span>${n}</span><span>${$(c)}</span></li>`).join('');
+  document.getElementById('tot').textContent = $(total);
+  const slot = document.getElementById('slot');
+  document.getElementById('again').addEventListener('click', () => { slot.classList.remove('go'); slot.offsetWidth; slot.classList.add('go'); }); }
+// channels: flip up and down through the sections
+{ const chs = [...document.querySelectorAll('[data-name]')], num = document.getElementById('chn'), name = document.getElementById('cht');
+  let i = 0;
+  const show = k => { i = k; num.textContent = 'CH 0' + (k + 1); name.textContent = chs[k].dataset.name; };
+  document.querySelector('.tv .btns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    show((i + +b.dataset.d + chs.length) % chs.length); chs[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(chs.indexOf(e.target)); }), {rootMargin: '-45% 0px -50% 0px'});
+  chs.forEach(c => io.observe(c)); }
+// opposite halves (lay-07): left climbs while right runs down
+{ const sc = document.querySelector('.split'), track = sc.querySelector('.track'), stage = sc.querySelector('.stage'), [l, r] = sc.querySelectorAll('.col');
+  const flat = matchMedia('(max-width: 599px), (prefers-reduced-motion: reduce)');
+  const offsets = (p, tl, tr) => [-(1 - p) * tl, -p * tr];
+  console.assert(offsets(0, 100, 80)[0] === -100 && offsets(1, 100, 80)[1] === -80, 'split: opposite offsets');
+  let tl = 0, tr = 0;
+  const place = () => { if (flat.matches) return; const max = sc.scrollHeight - sc.clientHeight, [a, b] = offsets(max > 0 ? sc.scrollTop / max : 0, tl, tr);
+    l.style.transform = `translateY(${a}px)`; r.style.transform = `translateY(${b}px)`; };
+  const measure = () => { if (flat.matches) { track.style.height = l.style.transform = r.style.transform = ''; return; }
+    tl = Math.max(0, l.offsetHeight - stage.clientHeight); tr = Math.max(0, r.offsetHeight - stage.clientHeight);
+    track.style.height = stage.clientHeight + Math.max(tl, tr, 160) + 'px'; place(); };
+  sc.addEventListener('scroll', place, {passive: true}); flat.addEventListener('change', measure); new ResizeObserver(measure).observe(stage); measure(); }
+// the marker on the line: from the first stop (10%) to the last (90%) as the section passes
+{ const ev = document.getElementById('events'), pig = ev.querySelector('.pig');
+  const at = p => 10 + 80 * Math.min(1, Math.max(0, p));
+  console.assert(at(-1) === 10 && at(.5) === 50 && at(2) === 90, 'marker: clamped between the first and last stop');
+  let busy = false;
+  const move = () => { busy = false; const r = ev.getBoundingClientRect(), vh = innerHeight; pig.style.setProperty('--x', reduce ? 90 : at((vh * .9 - r.top) / (vh * .6))); };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(move); } }, {passive: true}); move(); }
+</script>
+</body>
+</html>

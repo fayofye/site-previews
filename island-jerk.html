@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Island Jerk · Caribbean restaurant · Denver, CO</title>
+<meta name="description" content="Island Jerk, a Caribbean restaurant at 707 Federal Blvd, Denver, CO. Call (720) 633-6227.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+/* sepia photograph: smoke-dark ground, cream ink, ember amber accent, drum-steel surface */
+:root{--ground:#1F140B;--ink:#F3E5C6;--amber:#E0A35A;--steel:#4A3320;--u:8px;
+--caps:'Six Caps','Bebas Neue','Arial Narrow','Helvetica Neue Condensed',Impact,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ground);color:var(--ink);font:15px/1.45 var(--mono)}
+body{margin:0}
+a{color:var(--amber);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+/* the whole screen is one jerk drum: painted lid, glowing grate, the stencilled command plate */
+.drum{height:100dvh;display:flex;flex-direction:column;gap:var(--u);padding:var(--u)}
+.notice{margin:0;padding:6px var(--u);border:1px solid var(--steel);font-size:12px}
+.lid{position:relative;padding:var(--u) calc(var(--u)*3) calc(var(--u)*2);background:linear-gradient(var(--steel),#2C1D10);border-radius:40px 40px 6px 6px/26px 26px 6px 6px;border-bottom:4px solid var(--ground);text-align:center}
+.lid::before,.lid::after{content:'';position:absolute;bottom:-10px;width:28px;height:14px;background:var(--ground);border:3px solid var(--steel)}
+.lid::before{left:18%}.lid::after{right:18%}
+.handle{display:block;width:120px;height:10px;margin:0 auto 4px;border:3px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;opacity:.7}
+h1{margin:0;font:400 clamp(72px,16vh,150px)/.9 var(--caps);letter-spacing:.04em;text-shadow:0 0 .12em var(--amber)}
+.sub{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.grate{position:relative;flex:1;min-height:0;display:grid;border-radius:6px 6px 40px 40px/6px 6px 26px 26px;background:radial-gradient(ellipse at 50% 85%,#5A2E0E,#140C06 70%);overflow:hidden}
+.grate::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.24) 3px 4px),radial-gradient(ellipse,transparent 55%,rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:no-preference){.grate{animation:flick 5s steps(1) infinite}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.93}48%{opacity:1}83%{opacity:.97}84%{opacity:1}}
+[role=tabpanel]{grid-area:1/1;min-height:0;overflow:auto;padding:calc(var(--u)*2) calc(var(--u)*3);text-shadow:0 0 3px rgba(224,163,90,.35);scrollbar-color:var(--amber) var(--ground)}
+h2{margin:0 0 var(--u);font:400 clamp(40px,7vh,64px)/.95 var(--caps);letter-spacing:.05em;color:var(--ink);text-shadow:0 0 .08em var(--amber)}
+.k{margin:0 0 var(--u);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.star{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*2);align-items:end}
+.star label{display:grid;gap:2px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+select,.cmd input{min-height:44px;padding:0 var(--u);background:var(--ground);border:2px solid var(--amber)}
+.btn{min-height:44px;padding:0 calc(var(--u)*2);background:var(--amber);color:var(--ground);border:0;font-weight:700;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+#smoke{display:block;width:100%;height:clamp(90px,15vh,220px);touch-action:pan-y}
+.reading{max-width:60ch;margin:0;font-size:16px}
+/* scoreboard: each plate is a row of slots */
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.board li{display:contents}
+.board .nm{font:400 clamp(30px,5vh,44px)/1 var(--caps);letter-spacing:.06em}
+.board button{width:44px;height:44px;border:2px solid var(--amber);background:transparent;cursor:pointer;font-size:20px}
+.board output{min-width:64px;padding:0 var(--u);background:#0B0704;border:2px solid var(--steel);text-align:center;font:400 44px/1.05 var(--caps);color:var(--amber);font-variant-numeric:tabular-nums}
+.lbl{display:inline-block;margin:0 0 var(--u);padding:2px 6px;border:1px solid var(--ink);font-size:12px}
+.rcpt{max-width:420px;padding:calc(var(--u)*2);background:var(--ink);color:var(--ground);text-shadow:none}
+.rcpt p{display:flex;justify-content:space-between;gap:var(--u);margin:0;padding:4px 0;border-bottom:1px dashed var(--steel);font-variant-numeric:tabular-nums}
+.rcpt .tot{border:0;border-top:3px double var(--ground);font-weight:700;font-size:18px}
+.rcpt small{display:block;margin-top:var(--u)}
+.rcpt a{color:var(--ground)}
+/* the command plate */
+.cmd{display:flex;gap:var(--u);align-items:center;padding:var(--u);background:var(--steel);border-radius:6px}
+.cmd label{font-weight:700;white-space:nowrap}
+.cmd input{flex:1;min-width:0;color:var(--ink)}
+.cmd input::placeholder{color:#CDBB98}
+.cmd output{font-size:12px}
+.go{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+[role=tab]{min-height:44px;padding:0 calc(var(--u)*2);white-space:nowrap;background:transparent;border:2px solid var(--steel);cursor:pointer;font-size:14px}
+[role=tab]::before{content:'> '}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.go .btn{margin-left:auto}
+@media (max-width:599px){.drum{padding:6px;gap:6px}.lid{padding:6px var(--u) var(--u)}[role=tabpanel]{padding:var(--u) calc(var(--u)*2)}.go .btn{margin-left:0;flex:1 1 100%}[role=tab]{flex:1;padding:0 4px;font-size:13px}h2{font-size:44px}}
+@media (max-height:600px){.drum{height:auto;min-height:100dvh}.grate{min-height:420px}}
+</style>
+</head>
+<body>
+<div class="drum">
+  <p class="notice">Free preview made for Island Jerk. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <header class="lid">
+    <span class="handle" aria-hidden="true"></span>
+    <h1>Island Jerk</h1>
+    <p class="sub">Caribbean restaurant · 707 Federal Blvd · Denver, CO</p>
+  </header>
+  <main class="grate">
+    <section role="tabpanel" id="p-reading" aria-labelledby="t-reading" tabindex="0">
+      <h2>Your plate, by the stars</h2>
+      <form class="star" id="star">
+        <label>Your sign <select id="sign"></select></label>
+        <label>How hot <select id="heat"><option value="0">Mild</option><option value="1" selected>Medium</option><option value="2">Island hot</option></select></label>
+        <button class="btn" type="submit">Read the smoke</button>
+      </form>
+      <canvas id="smoke" role="img" aria-label="The word JERK drawn in smoke. It drifts from the cursor and settles back."></canvas>
+      <p class="reading" id="reading" aria-live="polite">Fill in your sign (today's is already in) and read the smoke. A reading for fun, written for this preview.</p>
+    </section>
+    <section role="tabpanel" id="p-plates" aria-labelledby="t-plates" tabindex="0" hidden>
+      <h2>Scoreboard: plates</h2>
+      <p class="lbl">Sample services — the owner confirms the real list</p>
+      <p class="k">The planets favour a full plate. Add yours; the tab keeps score.</p>
+      <ul class="board" id="board"></ul>
+    </section>
+    <section role="tabpanel" id="p-tab" aria-labelledby="t-tab" tabindex="0" hidden>
+      <h2>Your tab</h2>
+      <p class="k">Mercury is direct, and so is your total.</p>
+      <div class="rcpt"><div id="lines"></div><p class="tot"><span>TOTAL</span><span id="total"></span></p>
+        <small><strong>Sample prices — not real.</strong> Real prices: call <a href="tel:+17206336227">(720) 633-6227</a>.</small></div>
+    </section>
+    <section role="tabpanel" id="p-find" aria-labelledby="t-find" tabindex="0" hidden>
+      <h2>Where your stars align</h2>
+      <p class="reading">707 Federal Blvd, Denver, CO 80204. Your lucky number this week, and every week: (720) 633-6227.</p>
+      <p class="go"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Island%20Jerk%20707%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn" href="tel:+17206336227">Call (720) 633-6227</a>
+        <a class="btn" href="https://www.facebook.com/206148825919688" target="_blank" rel="noopener">Facebook</a></p>
+    </section>
+  </main>
+  <nav aria-label="Command line">
+    <form class="cmd" id="cmd"><label for="go">Where to?</label><input id="go" autocomplete="off" spellcheck="false" placeholder="type plates, tab, find or call"><button class="btn" type="submit">Go</button></form>
+    <output class="cmd" id="say" for="go" hidden></output>
+    <div class="go" role="tablist" aria-label="Places on this page">
+      <button type="button" role="tab" id="t-reading" aria-controls="p-reading" aria-selected="true">reading</button>
+      <button type="button" role="tab" id="t-plates" aria-controls="p-plates" aria-selected="false" tabindex="-1">plates</button>
+      <button type="button" role="tab" id="t-tab" aria-controls="p-tab" aria-selected="false" tabindex="-1">tab</button>
+      <button type="button" role="tab" id="t-find" aria-controls="p-find" aria-selected="false" tabindex="-1">find</button>
+      <a class="btn" href="tel:+17206336227">Call (720) 633-6227</a>
+    </div>
+  </nav>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s);
+
+// tabs, swapped in place (library lay-02): click, arrow keys, the command line and #hash links all land here
+const tabs = [...document.querySelectorAll('[role=tab]')], names = tabs.map(t => t.textContent), panel = t => $('#' + t.getAttribute('aria-controls'));
+const wrap = i => (i + tabs.length) % tabs.length;
+console.assert(wrap(-1) === tabs.length - 1 && wrap(tabs.length) === 0, 'tabs: arrow keys wrap');
+let cur = 0;
+const select = i => {
+  if (i === cur) return;
+  const out = panel(tabs[cur]), into = panel(tabs[i]);
+  tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+  cur = i; into.hidden = false;
+  if (reduce) { out.hidden = true; return; }
+  into.animate([{opacity: 0}, {opacity: 1}], 220);
+  out.animate([{opacity: 1}, {opacity: 0}], 220).onfinish = () => { if (out !== panel(tabs[cur])) out.hidden = true; };
+};
+$('[role=tablist]').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) select(tabs.indexOf(t)); });
+$('[role=tablist]').addEventListener('keydown', e => {
+  const to = {ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1}[e.key];
+  if (to === undefined || !e.target.closest('[role=tab]')) return;
+  e.preventDefault(); select(wrap(to)); tabs[cur].focus();
+});
+const fromHash = () => { const i = names.indexOf(location.hash.slice(1)); if (i >= 0) select(i); };
+addEventListener('hashchange', fromHash); fromHash();
+
+// command line: type a place (or the start of one); menu, food and map are aliases
+const parse = s => { s = s.trim().toLowerCase().replace(/^[>\s]+/, ''); if (!s) return null;
+  const alias = {menu: 'plates', food: 'plates', order: 'tab', map: 'find', directions: 'find', address: 'find', phone: 'call'};
+  return [...names, 'call', ...Object.keys(alias)].filter(n => n.startsWith(s)).map(n => alias[n] || n)[0] || null; };
+console.assert(parse('plates') === 'plates' && parse(' PL') === 'plates' && parse('map') === 'find' && parse('call') === 'call' && parse('xyz') === null, 'command line: parses places');
+$('#cmd').addEventListener('submit', e => {
+  e.preventDefault(); const to = parse($('#go').value), say = $('#say');
+  say.hidden = !!to; say.textContent = to ? '' : `No place called "${$('#go').value}". Try: ${names.join(', ')}, call.`;
+  if (to === 'call') location.href = 'tel:+17206336227'; else if (to) { select(names.indexOf(to)); $('#go').value = ''; }
+});
+
+// the reading: today's sun sign pre-filled; the smoke re-forms into the sign you choose
+const SIGNS = [[1, 20, 'Aquarius'], [2, 19, 'Pisces'], [3, 21, 'Aries'], [4, 20, 'Taurus'], [5, 21, 'Gemini'], [6, 21, 'Cancer'], [7, 23, 'Leo'], [8, 23, 'Virgo'], [9, 23, 'Libra'], [10, 23, 'Scorpio'], [11, 22, 'Sagittarius'], [12, 22, 'Capricorn']];
+const signOf = (m, d) => SIGNS.reduce((s, [a, b, n]) => m > a || (m === a && d >= b) ? n : s, 'Capricorn');
+console.assert(signOf(12, 2) === 'Sagittarius' && signOf(1, 5) === 'Capricorn' && signOf(3, 21) === 'Aries' && signOf(12, 31) === 'Capricorn', 'reading: sun signs by date');
+const now = new Date(), today = signOf(now.getMonth() + 1, now.getDate());
+$('#sign').innerHTML = [...SIGNS.map(s => s[2])].sort().map(n => `<option${n === today ? ' selected' : ''}>${n}</option>`).join('');
+const HEAT = ['A gentle week. Tell them you like it mild and let the smoke do the talking.', 'Balance is your gift this week. Jerk with rice and peas keeps it that way.', 'Fire-sign energy, whatever your sign. Ask for it island hot and do not look back.'];
+$('#star').addEventListener('submit', e => {
+  e.preventDefault(); const s = $('#sign').value;
+  $('#reading').textContent = `${s}: ${HEAT[+$('#heat').value]} The smoke points you to 707 Federal Blvd. Lucky number: (720) 633-6227.`;
+  smoke(s.toUpperCase());
+});
+
+// scoreboard and tab (sample prices, labelled on the page)
+const PLATES = [['Jerk chicken', 14], ['Oxtail', 18], ['Curry goat', 16], ['Rice and peas', 4], ['Fried plantain', 5]], qty = [1, 0, 0, 1, 1];
+const total = q => q.reduce((s, n, i) => s + n * PLATES[i][1], 0);
+console.assert(total([1, 0, 0, 1, 1]) === 23 && total([0, 2, 1, 0, 0]) === 52, 'tab: quantities times sample prices add up');
+const two = n => String(n).padStart(2, '0');
+$('#board').innerHTML = PLATES.map(([n], i) => `<li><span class="nm">${n}</span><button type="button" data-i="${i}" data-d="-1" aria-label="One less ${n}">−</button><output id="q${i}" aria-label="${n} on your tab">${two(qty[i])}</output><button type="button" data-i="${i}" data-d="1" aria-label="One more ${n}">+</button></li>`).join('');
+const tally = () => {
+  qty.forEach((n, i) => $('#q' + i).textContent = two(n));
+  $('#lines').innerHTML = qty.map((n, i) => n ? `<p><span>${n} × ${PLATES[i][0]} @ $${PLATES[i][1]}</span><span>$${n * PLATES[i][1]}.00</span></p>` : '').join('') || '<p><span>Nothing yet. Try the plates.</span><span></span></p>';
+  $('#total').textContent = `$${total(qty)}.00`;
+};
+$('#board').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; qty[i] = Math.min(9, Math.max(0, qty[i] + +b.dataset.d)); tally(); });
+tally();
+
+// smoke word (library phy-03): grains sampled from the word spring home and drift from the cursor
+const cv = $('#smoke'), ctx = cv.getContext('2d'), DT = 1 / 60, K = 70, DAMP = .86, R = 60, PUSH = 9000, BG = 0x00000000, GRAIN = 0xFFC6E5F3; // ABGR: cream #F3E5C6
+const spring = (p, v, h) => { v = (v + (h - p) * K * DT) * DAMP; return [p + v * DT, v]; };
+{ let p = 20, v = 0; for (let i = 0; i < 90; i++) [p, v] = spring(p, v, 0); console.assert(Math.abs(p) < .5, 'smoke: a displaced grain springs home within a second and a half'); }
+let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img, buf, pt = null, still = 99, word = 'JERK', seen = false;
+const build = scatter => {
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return; dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+  const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+  const g = off.getContext('2d', {willReadFrequently: true}), font = s => `${s}px 'Six Caps', 'Arial Narrow', Impact, sans-serif`;
+  let size = H * .98; g.font = font(size); const w = g.measureText(word).width; if (w > W * .94) { size *= W * .94 / w; g.font = font(size); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(word, W / 2, H / 2 + size * .04);
+  const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2400 : 6000; let pts = [];
+  for (let gap = 2; ; gap++) { pts = []; for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j); if (pts.length / 2 <= max) break; }
+  n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+  for (let k = 0; k < n; k++) { hx[k] = pts[2 * k]; hy[k] = pts[2 * k + 1]; x[k] = hx[k] + (scatter ? (k * 7919 % 200 - 100) : 0); y[k] = hy[k] + (scatter ? H * .8 + (k % 60) : 0); }
+  still = scatter ? 0 : 99; draw(); wake();
+};
+const step = () => {
+  let far = 0;
+  for (let k = 0; k < n; k++) {
+    let ax = (hx[k] - x[k]) * K, ay = (hy[k] - y[k]) * K;
+    if (pt) { const dx = x[k] - pt.x, dy = y[k] - pt.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f - 900; } }
+    vx[k] = (vx[k] + ax * DT) * DAMP; vy[k] = (vy[k] + ay * DT) * DAMP; x[k] += vx[k] * DT; y[k] += vy[k] * DT;
+    far = Math.max(far, Math.abs(hx[k] - x[k]) + Math.abs(hy[k] - y[k]));
+  }
+  still = far < .05 ? still + 1 : 0;
+  if (still >= 3 && !pt) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+};
+const draw = () => {
+  if (!buf) return; buf.fill(BG); const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.3 * dpr));
+  for (let k = 0; k < n; k++) { const px = x[k] * dpr | 0, py = y[k] * dpr | 0; if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue; for (let j = 0; j < s; j++) buf.fill(GRAIN, (py + j) * cw + px, (py + j) * cw + px + s); }
+  ctx.putImageData(img, 0, 0);
+};
+let raf = 0, last = 0, acc = 0;
+const tick = t => { raf = 0; acc = Math.min(acc + (t - last) / 1000, .1); last = t; while (acc >= DT) { step(); acc -= DT; } draw(); if ((pt || still < 3) && seen) raf = requestAnimationFrame(tick); };
+const wake = () => { if (!raf && seen && !reduce) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+const smoke = w => { word = w; build(!reduce); };
+cv.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); pt = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); });
+for (const ev of ['pointerleave', 'pointercancel']) cv.addEventListener(ev, () => { pt = null; wake(); });
+cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { pt = null; wake(); } });
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+Promise.resolve(document.fonts.load("40px 'Six Caps'")).catch(() => {}).then(() => new ResizeObserver(() => build(false)).observe(cv));
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dede’s Boutique · Fashion boutique · Chicago, IL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* One object fills the page: a caution-yellow hang tag, worded as a contract of sale. You read it by zooming in, and the halftone dots grow as you get closer. */
+:root{--y:#FFD60A;--k:#0B0B0B;--u:8px;--pad:clamp(16px,4vw,56px);--bl:'UnifrakturCook','Old English Text MT','Luminari',fantasy,serif;--tx:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{background:var(--k)}
+body{margin:0;color:var(--k);font:18px/1.55 var(--tx)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--bl);font-weight:700;line-height:1;text-wrap:balance}
+h1{font-size:clamp(56px,10vw,120px)}
+h2{font-size:clamp(40px,5.5vw,64px)}
+h3,.big{font-size:32px}
+p,ol,ul{margin:0}
+p{max-width:62ch;text-wrap:pretty}
+.sm{font-size:14px;line-height:1.45}
+.caps{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--k);color:var(--y);font-weight:700}
+/* the tag: cut corners, a punched eyelet, caution stripes */
+.tag{position:relative;margin:0 var(--u) var(--u);padding:calc(10*var(--u)) var(--pad) calc(4*var(--u));background:var(--y);clip-path:polygon(64px 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%,0 64px);display:grid;gap:calc(6*var(--u))}
+.tag::before{content:"";position:absolute;left:50%;top:24px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--k);box-shadow:0 0 0 6px var(--y),0 0 0 9px var(--k)}
+.haz{height:16px;background:repeating-linear-gradient(-45deg,var(--k) 0 12px,var(--y) 12px 24px)}
+.btn{font:700 18px/1 var(--tx);min-height:48px;padding:0 calc(2*var(--u));display:inline-flex;align-items:center;border:3px solid var(--k);background:var(--y);color:var(--k);cursor:pointer;text-decoration:none}
+.btn.k{background:var(--k);color:var(--y)}
+.btn[aria-disabled=true]{border-style:dashed;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+/* hero: a card you turn over; its front is the table of contents */
+.hero{perspective:1600px}
+.card{display:grid;transition:transform .9s cubic-bezier(.3,1.25,.5,1);transform-style:preserve-3d}
+.face{display:grid;gap:calc(3*var(--u));align-content:start;padding:calc(3*var(--u));border:3px solid var(--k);background:var(--y)}
+.js .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.js .back{transform:rotateY(180deg)}
+.card.over{transform:rotateY(180deg)}
+.toc ol{list-style:none;padding:0;border-top:3px solid var(--k)}
+.toc li{border-bottom:1px solid var(--k)}
+.toc a{display:flex;gap:calc(2*var(--u));align-items:baseline;padding:var(--u) 0;text-decoration:none;font:700 32px/1.1 var(--bl)}
+.toc a span{flex:0 0 auto;font:700 14px var(--tx);letter-spacing:.12em;text-transform:uppercase;min-width:9ch}
+.toc a::after{content:"";flex:1;border-bottom:3px dotted var(--k);min-width:24px}
+.toc a:hover{text-decoration:underline}
+.back{grid-template-columns:minmax(0,1fr)}
+.form{width:100%;height:220px;display:block}
+.terms{padding-left:1.4em;display:grid;gap:var(--u)}
+.bars{display:block;width:100%;max-width:320px;height:48px}
+@media (min-width:900px){.back{grid-template-columns:300px minmax(0,1fr);column-gap:calc(5*var(--u))}.back>.form{grid-row:1/span 5;height:100%;min-height:360px}.toc a{font-size:clamp(32px,4.4vw,64px)}}
+/* motion: scroll flies down a tunnel of tag words (re-cut from scr-04) */
+.track{height:240vh;margin-inline:calc(-1*var(--pad))}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:500px;background:var(--k)}
+.tunnel{--r:300px;--gap:240px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r)*.54);height:var(--gap);margin:calc(var(--gap)/-2) 0 0 calc(var(--r)*-.27);padding:10px;display:grid;align-content:end;opacity:var(--fog,1);border:1px solid var(--k);background:var(--y);font:700 32px/1 var(--bl);overflow:hidden;transform:rotateZ(calc(var(--i)*30deg)) translateY(calc(var(--r)*-1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile:nth-child(3n+2){background:var(--k);color:var(--y)}
+.tile:nth-child(3n){background:radial-gradient(var(--k) 38%,transparent 40%) 0 0/10px 10px,var(--y)}
+.tile::after{content:"";position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,var(--y) 0 1px,transparent 1px 9px)}
+.centre{position:absolute;left:50%;top:50%;width:min(440px,84%);transform:translate(-50%,-50%);padding:calc(2*var(--u)) calc(3*var(--u));background:var(--y);border:3px solid var(--k);text-align:center;display:grid;gap:var(--u)}
+@media (max-width:599px){.tunnel{--r:180px;--gap:200px}.tile{font-size:18px}}
+/* reading direction: each article is a closer look (re-cut from lay-05) */
+.zoom{display:grid;gap:calc(2*var(--u))}
+.view{display:grid;overflow:hidden;border:3px solid var(--k)}
+.lvl{position:relative;display:grid;gap:calc(3*var(--u));align-content:start;padding:calc(3*var(--u)) var(--pad) calc(5*var(--u));background:var(--y)}
+.js .lvl{grid-area:1/1}
+.band{display:block;width:100%;height:72px}
+.in{font:700 1em/1.3 var(--tx);background:var(--k);color:var(--y);border:0;padding:0 6px;cursor:zoom-in}
+.in::after{content:" ⊕"}
+.in:focus-visible{outline-color:var(--k)}
+/* specimens pinned on the tag */
+.board{list-style:none;padding:calc(3*var(--u)) 0 0;display:flex;flex-wrap:wrap;gap:calc(5*var(--u)) calc(3*var(--u))}
+.pin{position:relative;flex:1 1 170px;max-width:260px;transform:rotate(var(--r));background:var(--y);border:3px solid var(--k);padding:var(--u);display:grid;gap:var(--u)}
+.pin:nth-child(even){margin-top:calc(4*var(--u))}
+.pin::before{content:"";position:absolute;top:-14px;left:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:var(--k);box-shadow:inset -5px -5px 0 #3B3B3B;z-index:1}
+.sw{display:block;width:100%;height:120px;border-bottom:3px solid var(--k)}
+.pin b{font:700 32px/1 var(--bl)}
+/* seat classes */
+.seats{list-style:none;padding:0;border-top:3px solid var(--k)}
+.seats li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--u) calc(2*var(--u));padding:calc(2*var(--u)) 0;border-bottom:1px solid var(--k)}
+.cls{display:grid;place-items:center;width:72px;height:72px;background:var(--k);color:var(--y);font:700 40px/1 var(--bl)}
+.seats div{display:grid;gap:var(--u)}
+.row{height:16px;width:calc(var(--n)*24px);max-width:100%;background:repeating-linear-gradient(90deg,var(--k) 0 16px,transparent 16px 24px)}
+.row.stand{height:24px;background:radial-gradient(var(--k) 34%,transparent 38%) 0 0/12px 12px}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:calc(3*var(--u))}
+.line{border-bottom:2px solid var(--k);padding-top:calc(3*var(--u))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--u) calc(3*var(--u))}
+@media (prefers-reduced-motion:reduce){.track{height:auto}.frame{position:relative;height:480px}.card{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice sm">Free preview made for Dede’s Boutique. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="tag" id="top">
+  <header class="hero">
+    <div class="card" id="card">
+      <section class="face front" aria-labelledby="nm">
+        <p class="sm caps">Hang tag Nº 3511 · An agreement of sale</p>
+        <h1 id="nm">Dede’s Boutique</h1>
+        <p class="caps">Fashion boutique · 3511 W 26th St, Chicago, Illinois</p>
+        <p class="acts"><a class="btn k" href="tel:+17086559648">Call (708) 655-9648</a><button class="btn turn" type="button">Turn the tag over ↻</button></p>
+        <nav class="toc" aria-labelledby="toc-h">
+          <h2 id="toc-h" class="sr">Contents</h2>
+          <ol>
+            <li><a href="#goods"><span>Article I</span>The Goods</a></li>
+            <li><a href="#classes"><span>Article II</span>Seating Classes</a></li>
+            <li><a href="#premises"><span>Article III</span>The Premises</a></li>
+            <li><a href="#sign"><span>Article IV</span>Signatures</a></li>
+          </ol>
+        </nav>
+      </section>
+      <section class="face back" aria-labelledby="rv">
+        <canvas class="ht form" data-t="form" data-d="7" role="img" aria-label="A dressmaker’s form, printed in halftone dots"></canvas>
+        <h2 id="rv">The Reverse</h2>
+        <ol class="terms">
+          <li>This tag is an agreement between Dede’s Boutique, 3511 W 26th St, Chicago, IL 60623 (“the Boutique”), and whoever reads it (“the Wearer”).</li>
+          <li>The Wearer may telephone the Boutique on <a href="tel:+17086559648">(708) 655-9648</a> before coming in.</li>
+          <li>No prices are printed on this tag. The Wearer shall ask.</li>
+          <li>The pictures on this tag are drawn, not photographed, until the Boutique supplies its own.</li>
+        </ol>
+        <svg class="bars" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <p class="acts"><button class="btn turn" type="button">Turn back to the front ↺</button></p>
+      </section>
+    </div>
+  </header>
+
+  <div class="track">
+    <div class="frame">
+      <div class="tunnel" aria-hidden="true"></div>
+      <p class="centre"><span class="big" style="font-family:var(--bl)">Closer.</span><span class="sm">Scrolling flies you into the small print. Articles I to III wait below.</span></p>
+    </div>
+  </div>
+
+  <section class="zoom" aria-label="The articles, read by zooming in">
+    <div class="haz"></div>
+    <div class="view">
+      <section class="lvl" id="goods" aria-labelledby="h1g" data-name="Article I">
+        <p class="sm caps">Magnification ×1 · level 1 of 3</p>
+        <canvas class="ht band" data-t="band" data-d="5" aria-hidden="true"></canvas>
+        <h2 id="h1g" tabindex="-1">Article I. The Goods</h2>
+        <p>1.1 The Boutique keeps a shop of clothes at 3511 W 26th St, Chicago. 1.2 The specimens pinned to this tag stand for what hangs on its racks:</p>
+        <ul class="board">
+          <li class="pin" style="--r:-3deg"><canvas class="ht sw" data-t="stripe" data-d="6" aria-hidden="true"></canvas><b>Dresses</b></li>
+          <li class="pin" style="--r:2deg"><canvas class="ht sw" data-t="check" data-d="6" aria-hidden="true"></canvas><b>Tops &amp; blouses</b></li>
+          <li class="pin" style="--r:-1.5deg"><canvas class="ht sw" data-t="twill" data-d="5" aria-hidden="true"></canvas><b>Jeans &amp; sets</b></li>
+          <li class="pin" style="--r:3deg"><canvas class="ht sw" data-t="satin" data-d="6" aria-hidden="true"></canvas><b>Going-out looks</b></li>
+          <li class="pin" style="--r:-2.5deg"><canvas class="ht sw" data-t="polka" data-d="5" aria-hidden="true"></canvas><b>Bags &amp; accessories</b></li>
+        </ul>
+        <p class="sm caps">Sample services — the owner confirms the real list</p>
+        <p>1.3 Where the Wearer may sit, stand or be fitted is set out in the <button class="in" type="button" data-to="1"><span class="sr">Zoom into </span>seating classes</button>.</p>
+      </section>
+      <section class="lvl" id="classes" aria-labelledby="h2c" data-name="Article II">
+        <p class="sm caps">Magnification ×2 · level 2 of 3</p>
+        <canvas class="ht band" data-t="band" data-d="10" aria-hidden="true"></canvas>
+        <h2 id="h2c" tabindex="-1">Article II. Seating Classes</h2>
+        <p>2.1 Every Wearer enters in one of three classes, chosen freely and changed at will.</p>
+        <ol class="seats">
+          <li><b class="cls" aria-hidden="true">A</b><div><h3>Class A · Front Row</h3><span class="row" style="--n:4" aria-hidden="true"></span><p>A styling visit. The Wearer telephones first, names a size and an occasion, and is shown what fits.</p><p class="caps sm">Fare: call for price</p></div></li>
+          <li><b class="cls" aria-hidden="true">B</b><div><h3>Class B · Second Row</h3><span class="row" style="--n:9" aria-hidden="true"></span><p>The Wearer browses the racks, with someone close by to ask.</p><p class="caps sm">Fare: call for price</p></div></li>
+          <li><b class="cls" aria-hidden="true">C</b><div><h3>Class C · Standing Room</h3><span class="row stand" style="--n:12" aria-hidden="true"></span><p>The Wearer walks in, looks around and leaves when ready.</p><p class="caps sm">Fare: ask in store</p></div></li>
+        </ol>
+        <p class="sm caps">Sample classes — the owner confirms the real list. No prices are known.</p>
+        <p>2.2 The seats themselves stand on <button class="in" type="button" data-to="2"><span class="sr">Zoom into </span>the premises</button>.</p>
+      </section>
+      <section class="lvl" id="premises" aria-labelledby="h3p" data-name="Article III">
+        <p class="sm caps">Magnification ×4 · level 3 of 3</p>
+        <canvas class="ht band" data-t="band" data-d="20" aria-hidden="true"></canvas>
+        <h2 id="h3p" tabindex="-1">Article III. The Premises</h2>
+        <p>3.1 The Premises are situated at <b>3511 W 26th St, Chicago, IL 60623</b>. 3.2 The Wearer may reach them by the directions below, or ask by telephone.</p>
+        <p class="acts"><a class="btn k" href="https://www.google.com/maps/search/?api=1&amp;query=Dede%27s%20Boutique%203511%20W%2026th%20St%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:+17086559648">Call (708) 655-9648</a><a href="https://www.facebook.com/103063716098804" target="_blank" rel="noopener">Facebook</a></p>
+        <h3 id="sign" tabindex="-1">Article IV. Signatures</h3>
+        <div class="sigs">
+          <div><p class="caps sm">Signed for the Boutique</p><p class="line big" style="font-family:var(--bl)">— The owner</p><p class="sm">The owner adds their own words here before the page goes live.</p></div>
+          <div><p class="caps sm">Signed for the Wearer</p><p class="line big" style="font-family:var(--bl)">by walking in</p></div>
+        </div>
+      </section>
+    </div>
+    <div class="acts"><button class="btn out" type="button" aria-disabled="true">Zoom out</button><span class="where caps sm" aria-live="polite">Article I · level 1 of 3</span></div>
+    <div class="haz"></div>
+  </section>
+
+  <footer class="foot sm"><p>Tag printed <span id="today">today</span> · a free preview, not yet live.</p><a href="#top">Back to the contents ↑</a></footer>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric'});
+// Halftone, re-cut from tex-01: a tone drawing (0 light, 1 dark) sets each dot's size, so the dots grow where it is darker
+const FORM = new Path2D('M42 2H58V10Q82 12 86 22Q88 30 84 40Q88 46 88 54Q86 70 74 82Q82 94 88 106Q70 114 50 114Q30 114 12 106Q18 94 26 82Q14 70 12 54Q12 46 16 40Q12 30 14 22Q18 12 42 10ZM48 114H52V148H48ZM26 148H74V153H26Z');
+const pick = document.createElement('canvas').getContext('2d');
+const TONES = {
+  band: u => .06 + .9 * u,
+  stripe: (u, v, x) => Math.sin(x / 5) > 0 ? .85 : .1,
+  check: (u, v, x, y) => .12 + .38 * (Math.floor(x / 20) % 2) + .38 * (Math.floor(y / 20) % 2),
+  twill: (u, v, x, y) => .5 + .4 * Math.sin((x + y * 2) / 4),
+  satin: (u, v) => .1 + .8 * Math.min(1, Math.hypot(u - .25, v - .2) * 1.3),
+  polka: (u, v, x, y) => Math.hypot(x % 30 - 15, y % 30 - 15) < 9 ? .95 : .06,
+  form: (u, v, x, y, w, h) => { const s = Math.min(w / 100, h / 155) * .94, ox = (w - 100 * s) / 2, oy = (h - 155 * s) / 2;
+    return pick.isPointInPath(FORM, (x - ox) / s, (y - oy) / s) ? .25 + .7 * Math.min(1, Math.hypot(u - .4, v - .25) * 1.5) : 0; }
+};
+const ht = (cv, tone) => {
+  const w = cv.clientWidth, h = cv.clientHeight, d = +cv.dataset.d || 8, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (!w || !h) return;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0B0B0B';
+  for (let y = 0, row = 0; y < h + d; y += d, row++) for (let x = row % 2 * d / 2; x < w + d; x += d) {
+    const t = Math.min(1, Math.max(0, tone(x / w, y / h, x, y, w, h)));
+    if (t > .03) { g.beginPath(); g.arc(x, y, Math.sqrt(t) * d * .62, 0, 7); g.fill(); }
+  }
+};
+console.assert(TONES.band(0) < TONES.band(1) && TONES.polka(0, 0, 15, 15) > TONES.polka(0, 0, 0, 0), 'halftone: darker tone, bigger dot');
+document.querySelectorAll('canvas.ht').forEach(cv => new ResizeObserver(() => ht(cv, TONES[cv.dataset.t])).observe(cv));
+// barcode on the reverse, drawn from the shop number and the phone number
+{ const svg = document.querySelector('.bars'); let x = 0, out = '';
+  for (const c of '35117086559648') { const d = +c; out += `<rect x="${x}" width="${d % 3 + 1}" height="40"/>`; x += d % 3 + 1 + (d % 2) + 1; }
+  svg.setAttribute('viewBox', `0 0 ${x} 40`); svg.innerHTML = out; }
+// hero: turn the card over
+{ const card = document.getElementById('card'), [front, back] = card.children;
+  const side = over => { card.classList.toggle('over', over); front.inert = over; back.inert = !over; front.setAttribute('aria-hidden', over); back.setAttribute('aria-hidden', !over); (over ? back : front).querySelector('.turn').focus({preventScroll: true}); };
+  back.inert = true; back.setAttribute('aria-hidden', 'true');
+  card.addEventListener('click', e => { if (e.target.closest('.turn')) side(!card.classList.contains('over')); }); }
+// reading direction: zoom into the next article from the word you pressed (re-cut from lay-05)
+{ const view = document.querySelector('.view'), levels = [...view.children], out = document.querySelector('.out'), where = document.querySelector('.where'), origins = [];
+  console.assert([...view.querySelectorAll('[data-to]')].every(b => levels[+b.dataset.to] && b.closest('.lvl') === levels[b.dataset.to - 1]), 'zoom: each word opens the next level');
+  let level = 0, busy = false;
+  levels.forEach((l, i) => { l.hidden = i > 0; });
+  const go = (to, origin, instant) => {
+    if (busy || to < 0 || to === level) return;
+    const from = levels[level], next = levels[to], deeper = to > level;
+    level = to;
+    out.setAttribute('aria-disabled', to === 0);
+    where.textContent = `${next.dataset.name} · level ${to + 1} of ${levels.length}`;
+    next.hidden = false;
+    const done = () => { from.hidden = true; busy = false; if (!instant) next.querySelector('h2').focus(); };
+    if (reduce || instant) return done();
+    busy = true;
+    from.style.transformOrigin = next.style.transformOrigin = origin;
+    next.animate([{transform: `scale(${deeper ? .25 : 4})`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 480, easing: 'ease-out'});
+    const a = from.animate([{transform: 'none', opacity: 1}, {transform: `scale(${deeper ? 4 : .25})`, opacity: 0}], {duration: 480, easing: 'ease-in', fill: 'forwards'});
+    a.onfinish = () => { done(); a.cancel(); };
+  };
+  view.addEventListener('click', e => { const b = e.target.closest('.in'); if (!b) return; const to = +b.dataset.to; origins[to] = `${b.offsetLeft + b.offsetWidth / 2}px ${b.offsetTop + b.offsetHeight / 2}px`; go(to, origins[to]); });
+  const back = () => level > 0 && go(level - 1, origins[level] || 'center');
+  out.addEventListener('click', back);
+  view.addEventListener('keydown', e => { if (e.key === 'Escape' && level > 0) { e.preventDefault(); back(); } });
+  // plain links still reach every article: open its level before the browser jumps to it
+  const open = id => { const t = id && document.getElementById(id), l = t && t.closest('.lvl'); if (l) { busy = false; go(levels.indexOf(l), 'center', true); } };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(a.getAttribute('href').slice(1)); });
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1)); }
+// motion: scroll flies you down a tunnel of the tag's own words; speed stretches the walls (re-cut from scr-04)
+{ const track = document.querySelector('.track'), frame = track.firstElementChild, tunnel = frame.firstElementChild;
+  const words = ['Dresses', 'Art. I', 'Tops', '3511', 'Jeans', 'W 26th St', 'Bags', 'Chicago', 'Art. II', 'Dede’s', 'Art. III', 'Nº 3511'];
+  const RINGS = 12, SIDES = 12, rings = [];
+  for (let k = 0; k < RINGS; k++) {
+    const ring = document.createElement('div'); ring.className = 'ring';
+    for (let i = 0; i < SIDES; i++) { const t = document.createElement('div'); t.className = 'tile'; t.style.setProperty('--i', i); t.textContent = words[(k * 5 + i) % words.length]; ring.append(t); }
+    tunnel.append(ring); rings.push(ring);
+  }
+  const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap)); // a ring that passes the camera goes back to the far end
+  console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'tunnel: rings wrap');
+  const place = (cam, stretch) => {
+    const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+    tunnel.style.setProperty('--stretch', stretch.toFixed(3));
+    tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+    rings.forEach((ring, k) => { const z = depth(k, cam, gap) + gap * .3; ring.style.transform = `translateZ(${z}px)`; ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3)); });
+  };
+  if (reduce) place(0, 1);
+  else {
+    let on = false, raf = 0, lastCam = null, stretch = 1, v = 0;
+    const tick = () => {
+      const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      const cam = p * 5000, d = lastCam === null ? 0 : Math.abs(cam - lastCam); lastCam = cam;
+      v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; stretch = Math.max(1, Math.min(2.5, stretch + v));
+      place(cam, stretch);
+      raf = on && (d > .1 || stretch > 1.002 || Math.abs(v) > .002) ? requestAnimationFrame(tick) : 0;
+    };
+    place(0, 1);
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(tick); }, {passive: true});
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastCam = null; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(track);
+  } }
+</script>
+</body>
+</html>

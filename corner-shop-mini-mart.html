@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corner Shop Mini-Mart · Convenience store · Los Angeles, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Warm grey ground, near-black ink, grey hairlines, one safety orange (marks and rules only: it fails as text on the grey). */
+:root{--ground:#D8D3CB;--ink:#1D1B19;--hair:#6E675E;--orange:#FF6A13;--u:8px;--rail:64px;--measure:440px;
+--cond:'Barlow Condensed','Arial Narrow','Helvetica Neue Condensed','Roboto Condensed',sans-serif;--s1:14px;--s2:18px;--s3:24px;--s4:40px;--s5:clamp(56px,15vw,124px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--s2)/1.45 var(--cond)}
+a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p{margin:0;text-wrap:pretty}
+.pg{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*10)}
+.pg::before{content:'';position:absolute;top:0;bottom:0;left:calc(var(--u)*3.5 + var(--rail));border-left:1px solid var(--hair)}
+.notice{grid-column:2;max-width:var(--measure);font-size:var(--s1);padding-bottom:calc(var(--u)*2);border-bottom:1px solid var(--hair)}
+.e{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;padding-top:calc(var(--u)*5)}
+.when{position:relative;grid-column:1;font:500 var(--s1)/1.25 var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.when::after{content:'';position:absolute;top:.6em;right:calc(var(--u)*-3.5);width:calc(var(--u)*3);border-top:1px solid var(--hair)}
+.when.now::before{content:'';position:absolute;top:calc(.6em - 4px);right:calc(var(--u)*-3.5 - 4px);width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.when small{display:block;font-size:var(--s1);letter-spacing:.04em;text-transform:none}
+.body{grid-column:2;max-width:var(--measure);display:grid;gap:calc(var(--u)*2);align-content:start}
+h1,h2{margin:0;font:700 var(--s5)/.86 var(--cond);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+h2{font-size:var(--s4);line-height:.95}
+.cat{font:500 var(--s3)/1.2 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.lbl{font:500 var(--s1)/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.call{font:700 var(--s3)/1.2 var(--cond);text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.links{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*3)}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.ba{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*2);padding-top:calc(var(--u)*2);border-top:1px solid var(--hair)}
+.goods{display:grid;gap:calc(var(--u)*2)}
+.brk .body{grid-column:1 / -1;max-width:none;background:var(--ground);position:relative;padding:calc(var(--u)*3) 0;border-top:1px solid var(--orange);border-bottom:1px solid var(--orange)}
+.units{display:grid;gap:var(--u)}
+.unit{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:calc(var(--u)*2);border-top:1px solid var(--hair);padding-top:var(--u)}
+.unit b{font:700 var(--s4)/1 var(--cond);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font:500 var(--s1)/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:0 0 var(--u)}
+td,th{border-bottom:1px solid var(--hair)}
+td{padding:4px 0;vertical-align:middle}
+td.n,th.n{text-align:right}
+.qty{display:inline-flex;align-items:center}
+.qty button{width:40px;height:44px;border:0;background:none;font:500 var(--s3)/1 var(--cond);color:var(--ink);cursor:pointer}
+.qty output{min-width:2ch;text-align:center;font-weight:700}
+tfoot td{border-bottom:0;font:700 var(--s3)/1.2 var(--cond);padding-top:var(--u)}
+.chg{text-decoration:underline 2px var(--orange);text-underline-offset:4px}
+.colo ol{margin:0;padding:0;list-style:none;columns:2;column-gap:calc(var(--u)*3)}
+.colo li a{display:inline-flex;min-height:36px;align-items:center}
+@media (min-width:900px){
+  :root{--rail:152px}
+  .pg{grid-template-columns:var(--rail) repeat(12,minmax(0,1fr));padding:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*12)}
+  .pg::before{left:calc(var(--u)*7.5 + var(--rail))}
+  .notice,.body{grid-column:2 / span 6;max-width:none}
+  .brk .body{grid-column:2 / -1;display:grid;grid-template-columns:5fr 7fr;column-gap:calc(var(--u)*6);align-items:start;margin-right:calc(var(--u)*-6);padding-right:calc(var(--u)*6)}
+  .brk .body>.wide{grid-column:1 / -1}
+  .brk .body>table{grid-column:2;grid-row:3}
+}
+</style>
+</head>
+<body>
+<div class="pg">
+  <p class="notice">Free preview made for Corner Shop Mini-Mart. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+  <article class="e" id="entry" aria-labelledby="h-entry">
+    <p class="when now" data-d="0">Today<small>2 Dec 2026</small></p>
+    <div class="body">
+      <h1 id="h-entry">Corner Shop Mini-Mart</h1>
+      <p class="cat">Convenience store · Los Angeles, California</p>
+      <p><b>Corner Shop Mini-Mart</b> is a convenience store at 730 S Western Ave Ste 106, Los Angeles, CA 90005. It can be reached by telephone.</p>
+      <p><a class="call" href="tel:+12132632066">Call (213) 263-2066</a></p>
+      <p class="links"><a href="#location">Location</a><a href="#colophon">Contents: see the colophon</a></p>
+      <div class="ba" aria-label="Before and after">
+        <div><p class="lbl">Before</p><p>The milk is gone. The remote wants batteries. There is no ice for the cooler, and the guests are on their way.</p></div>
+        <div><p class="lbl">After</p><p>A short trip to 730 S Western Ave. Milk, batteries and ice, if they are in stock: call ahead to ask.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="e" id="goods" aria-labelledby="h-goods">
+    <p class="when" data-d="1">This weekend<small>Sat 5 Dec 2026</small></p>
+    <div class="body">
+      <h2 id="h-goods">Goods</h2>
+      <p>Sample services — the owner confirms the real list. A convenience store of this kind typically carries the following.</p>
+      <div class="goods">
+        <div><p class="lbl">Snacks and drinks</p><p>Chips, candy and cold drinks for the walk home.</p></div>
+        <div><p class="lbl">Household basics</p><p>Paper towels, batteries, light bulbs and dish soap.</p></div>
+        <div><p class="lbl">Personal care</p><p>Toothpaste, pain relief and the travel sizes someone forgot.</p></div>
+        <div><p class="lbl">Ice and party supplies</p><p>Bags of ice, cups and plates for a weekend at home.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="e brk" id="prices" aria-labelledby="h-prices">
+    <p class="when" data-d="2">Christmas Eve<small>Thu 24 Dec 2026</small></p>
+    <div class="body">
+      <h2 id="h-prices" class="wide">Unit prices, then worked examples</h2>
+      <p class="wide">Sample prices — not real. They show how the arithmetic would read; the shop sets the real prices. Change a quantity and only the figures that depend on it change.</p>
+      <div class="units">
+        <div class="unit"><b>$1.50</b><span>per AA battery (sample)</span></div>
+        <div class="unit"><b>$3.00</b><span>per bag of ice (sample)</span></div>
+        <div class="unit"><b>$1.25</b><span>per bottle of water (sample)</span></div>
+      </div>
+      <table aria-label="Worked examples, sample prices">
+        <thead><tr><th>Example</th><th>Qty</th><th class="n">× Unit</th><th class="n">= Line</th></tr></thead>
+        <tbody>
+          <tr data-c="150" data-q="4"><td>Batteries for a new toy</td><td></td><td class="n">$1.50</td><td class="n"></td></tr>
+          <tr data-c="300" data-q="3"><td>Ice for a cooler</td><td></td><td class="n">$3.00</td><td class="n"></td></tr>
+          <tr data-c="125" data-q="2"><td>Water for a walk</td><td></td><td class="n">$1.25</td><td class="n"></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Total (sample)</td><td class="n" id="total"></td></tr></tfoot>
+      </table>
+    </div>
+  </article>
+
+  <article class="e" id="location" aria-labelledby="h-loc">
+    <p class="when" data-d="3">New Year's Eve<small>Thu 31 Dec 2026</small></p>
+    <div class="body">
+      <h2 id="h-loc">Location</h2>
+      <p>730 S Western Ave Ste 106, Los Angeles, CA 90005. Opening hours are not listed in this entry: call ahead on any date shown here.</p>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Corner%20Shop%20Mini-Mart%20730%20S%20Western%20Ave%20Ste%20106%2C%20Los%20Angeles%2C%20CA%2090005" target="_blank" rel="noopener">Get directions</a><a href="tel:+12132632066">Call (213) 263-2066</a><a href="https://www.facebook.com/1000186799842226" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </article>
+
+  <article class="e colo" id="colophon" aria-labelledby="h-colo">
+    <p class="when" data-d="4">New Year's Day<small>Fri 1 Jan 2027</small></p>
+    <div class="body">
+      <h2 id="h-colo">Colophon</h2>
+      <p class="lbl">Sections of this entry</p>
+      <ol>
+        <li><a href="#entry">Entry, before and after</a></li>
+        <li><a href="#goods">Goods</a></li>
+        <li><a href="#prices">Unit prices</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#colophon">Colophon</a></li>
+        <li><a href="tel:+12132632066">Telephone</a></li>
+      </ol>
+      <p class="lbl">Notes</p>
+      <p>Set in Barlow Condensed. Warm grey, one safety orange, hairline rules. The dates down the left are counted from your device's clock; the store's hours on those dates are not known to this page. Free preview made for Corner Shop Mini-Mart; goods and prices are placeholders until the owner confirms them.</p>
+    </div>
+  </article>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The dates: today, then each later date is the next one on or after the one before, so the rail always runs forward.
+const dayOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const onOrAfter = (d, m, day) => { const t = new Date(d.getFullYear(), m, day); return t < d ? new Date(d.getFullYear() + 1, m, day) : t; };
+const chain = now => { const t = dayOf(now), sat = new Date(t.getFullYear(), t.getMonth(), t.getDate() + (6 - t.getDay())), eve = onOrAfter(sat, 11, 24), nye = onOrAfter(eve, 11, 31); return [t, sat, eve, nye, new Date(nye.getFullYear() + 1, 0, 1)]; };
+for (const test of [new Date(2026, 11, 2), new Date(2026, 11, 26), new Date(2026, 11, 31, 22), new Date(2027, 0, 1)]) {
+  const c = chain(test); console.assert(c.every((d, i) => i === 0 || d >= c[i - 1]) && c[2].getMonth() === 11 && c[2].getDate() === 24 && c[4].getMonth() === 0, 'dates: the rail runs forward from ' + test.toDateString());
+}
+{
+  const fmt = new Intl.DateTimeFormat('en-GB', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'}), dates = chain(new Date());
+  document.querySelectorAll('.when').forEach(w => { w.querySelector('small').textContent = fmt.format(dates[+w.dataset.d]).replace(',', ''); });
+}
+// Worked examples: integer cents, so the sums are exact; a figure changes only when its quantity does.
+{
+  const rows = [...document.querySelectorAll('tbody tr')], total = document.getElementById('total'), $ = c => '$' + (c / 100).toFixed(2);
+  const line = (c, q) => c * q, sum = r => r.reduce((s, [c, q]) => s + line(c, q), 0);
+  console.assert(line(150, 4) === 600 && sum([[150, 4], [300, 3], [125, 2]]) === 1750 && $(1750) === '$17.50', 'prices: the sample examples add up to $17.50');
+  const set = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!reduce && el.dataset.ready) { el.classList.add('chg'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('chg'), 1200); } el.dataset.ready = 1; };
+  const show = () => { rows.forEach(r => { set(r.querySelector('output'), r.dataset.q); set(r.cells[3], $(line(+r.dataset.c, +r.dataset.q))); }); set(total, $(sum(rows.map(r => [+r.dataset.c, +r.dataset.q])))); };
+  rows.forEach(r => {
+    const name = r.cells[0].textContent;
+    r.cells[1].innerHTML = `<span class="qty"><button type="button" data-d="-1" aria-label="One fewer: ${name}">−</button><output aria-live="polite"></output><button type="button" data-d="1" aria-label="One more: ${name}">+</button></span>`;
+    r.cells[1].addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; r.dataset.q = Math.max(0, Math.min(24, +r.dataset.q + +b.dataset.d)); show(); });
+  });
+  show();
+}
+</script>
+</body>
+</html>

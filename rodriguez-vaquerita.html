@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodriguez Vaquerita · clothing store in Detroit, MI</title>
+<meta name="description" content="Rodriguez Vaquerita, a clothing store at 5698 W Vernor Hwy, Detroit, MI 48209. Call (313) 849-0746.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,400..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Blueprint: cyan line on prussian, pale cyan for paper and ink. Stencil only. Unit 8px. Sizes 14/18/24/40/64. */
+:root{--pr:#062A47;--cy:#7FE3FF;--pa:#D9F6FF;--u:8px;--st:'Big Shoulders Stencil','Big Shoulders Stencil Text','Stencil Std',Stencil,Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+html{background:linear-gradient(#7FE3FF17 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#7FE3FF17 1px,transparent 1px) 0 0/24px 24px,var(--pr);color:var(--pa)}
+body{margin:0;font:500 18px/1.45 var(--st);letter-spacing:.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.note{margin:0;padding:var(--u) calc(var(--u)*2);background:var(--pa);color:var(--pr);font-size:14px}
+.bar{display:flex;justify-content:space-between;gap:var(--u);padding:var(--u) calc(var(--u)*2);border-bottom:2px solid var(--cy);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.panes{display:grid}
+.pane{position:relative;padding:calc(var(--u)*2);min-width:0}
+.ps{margin:0 0 var(--u);font-size:18px}
+.pr{color:var(--cy)}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--cy);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* Receipt that prints */
+.slot{height:10px;max-width:376px;border:2px solid var(--cy);border-radius:5px;background:var(--pr)}
+.hang{position:relative;max-width:360px;margin:-4px 0 0 8px}
+.receipt{padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*2);background:var(--pa);color:var(--pr);animation:print 1.8s steps(18) both;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) bottom/16px 10px repeat-x}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.receipt p{margin:0 0 var(--u)}
+.c{text-align:center}
+h1{margin:0 0 var(--u);font:900 40px/1 var(--st);text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.what{text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.receipt table{width:100%;border-collapse:collapse;margin:var(--u) 0;font-variant-numeric:tabular-nums;border-block:2px dashed var(--pr)}
+.receipt caption{font-size:14px;font-weight:800;letter-spacing:.08em;padding-top:var(--u)}
+.receipt th{text-align:left;font-weight:500;padding:4px 0}
+.receipt td{text-align:right;padding:4px 0}
+.receipt th a{text-decoration-thickness:1px;text-underline-offset:3px}
+.tot th,.tot td{font-weight:900;font-size:24px;border-top:2px solid var(--pr);padding-top:var(--u)}
+.tot small{display:block;font-size:14px;font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u)}
+.btn{flex:1 1 140px;display:block;padding:var(--u) calc(var(--u)*1.5);border:2px solid var(--pr);font-weight:900;text-align:center;text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
+.btn.call{background:var(--pr);color:var(--pa)}
+/* Stickers and tape */
+.tape::before{content:"";position:absolute;z-index:1;top:-8px;left:50%;width:110px;height:28px;margin-left:-55px;background:#7FE3FF99;transform:rotate(-3deg)}
+.stk{display:inline-block;margin:calc(var(--u)*2) 0 0;padding:4px 12px;background:var(--cy);color:var(--pr);font-weight:900;letter-spacing:.08em;border-radius:6px;box-shadow:0 0 0 4px var(--pa);transform:rotate(-4deg)}
+/* Zoom view */
+.zv{display:grid;overflow:hidden;min-height:340px;border:2px solid var(--cy);background:var(--pr)}
+.js .lv{grid-area:1/1}
+.lv{padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*3)}
+.lv h2{margin:0 0 var(--u);font:900 40px/1 var(--st);text-transform:uppercase;outline-offset:-3px}
+.lv p{margin:0 0 var(--u);max-width:58ch}
+.small{font-size:14px;letter-spacing:.06em}
+.zin{color:var(--cy);font-weight:900;cursor:zoom-in}
+.street{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--u);margin:calc(var(--u)*2) 0 0}
+.street span,.street a{height:72px;border:2px dashed #7FE3FF80}
+.street a{display:flex;align-items:center;justify-content:center;border:3px solid var(--cy);font-size:24px;text-decoration:none}
+.road{margin:var(--u) 0 var(--u);padding:var(--u) 0;border-block:3px solid var(--cy);text-align:center;letter-spacing:.4em;font-weight:800}
+.fp{display:grid;grid-template:"b b h" 92px "j k h" 92px "d d d" 40px / 1fr 1fr 1fr;margin:var(--u) 0;border:4px solid var(--cy)}
+.room{display:flex;align-items:flex-end;padding:var(--u);border:2px solid var(--cy);line-height:1.1;text-decoration:none}
+.room:hover{background:#7FE3FF26}
+.door{justify-content:center;align-items:center;border-top:4px dashed var(--cy);font-size:14px;letter-spacing:.2em;color:var(--pa)}
+.ad{padding-left:var(--u);border-left:4px solid var(--cy)}
+.zbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(var(--u)*2);margin:var(--u) 0 calc(var(--u)*2)}
+button{font:900 18px var(--st);letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--cy);background:var(--pr);color:var(--cy);cursor:pointer}
+button[aria-disabled=true]{opacity:.5;cursor:default}
+.where{font-size:14px;letter-spacing:.06em}
+/* Coupons with perforations that flip like a tear-off pad */
+.cpn{max-width:420px;margin-top:calc(var(--u)*2);perspective:900px}
+.cpn-in{display:grid;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;transform-origin:50% 0}
+.cpn.over .cpn-in{transform:rotateX(-180deg)}
+.face{grid-area:1/1;padding:calc(var(--u)*2) calc(var(--u)*4);background:var(--pa);color:var(--pr);outline:2px dashed var(--pr);outline-offset:-8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-mask:radial-gradient(circle at 0 50%,#0000 12px,#000 12.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 12px,#000 12.5px) 100% 0/51% 100% no-repeat}
+.face p{margin:0}
+.back{transform:rotateX(180deg)}
+.flip{margin-top:var(--u)}
+.tmux{margin:0;padding:4px calc(var(--u)*2);background:var(--cy);color:var(--pr);font-size:14px;font-weight:800;letter-spacing:.06em}
+@media (min-width:900px){
+  .panes{grid-template-columns:420px 1fr;min-height:calc(100vh - 120px)}
+  .pane+.pane{border-left:2px solid var(--cy)}
+}
+@media (prefers-reduced-motion:reduce){.receipt,.cur{animation:none}.cpn-in{transition:none}}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for Rodriguez Vaquerita. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="bar" aria-hidden="true"><span>□ □ □</span><span>vaquerita@w-vernor — tty1</span></div>
+<div class="panes">
+  <section class="pane" aria-labelledby="name">
+    <p class="ps"><span class="pr">vaquerita@w-vernor:~$</span> print receipt</p>
+    <div class="slot" aria-hidden="true"></div>
+    <div class="hang tape"><div class="receipt">
+      <p class="c small">*** Receipt · classifieds ***</p>
+      <h1 id="name">Rodriguez Vaquerita</h1>
+      <p class="what">Clothing store · Detroit, MI</p>
+      <p class="c">5698 W Vernor Hwy<br>Detroit, MI 48209<br><a href="tel:+13138490746">Tel (313) 849-0746</a></p>
+      <table>
+        <caption>Sample prices — not real</caption>
+        <tbody class="items">
+          <tr><th scope="row"><a href="#r-boots">1 × Western boots</a></th><td class="p">120.00</td></tr>
+          <tr><th scope="row"><a href="#r-hats">1 × Hat</a></th><td class="p">45.00</td></tr>
+          <tr><th scope="row"><a href="#r-jeans">1 × Jeans</a></th><td class="p">38.00</td></tr>
+          <tr><th scope="row"><a href="#r-belts">1 × Belt &amp; buckle</a></th><td class="p">27.00</td></tr>
+          <tr class="tot"><th scope="row">Total <small>Sample prices — not real</small></th><td id="tot">230.00</td></tr>
+        </tbody>
+      </table>
+      <p class="c small">Real prices: ask in the store or call.</p>
+      <p class="acts"><a class="btn call" href="tel:+13138490746">Call (313) 849-0746</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rodriguez%20Vaquerita%205698%20W%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048209" target="_blank" rel="noopener">Get directions ↗</a></p>
+      <p class="c small"><a href="https://www.facebook.com/1841578156159916" target="_blank" rel="noopener">Facebook ↗</a> · - - ✂ tear here - -</p>
+    </div></div>
+    <p class="stk" aria-hidden="true">SW DETROIT · 48209</p>
+  </section>
+
+  <section class="pane" aria-labelledby="zoom-h">
+    <p class="ps" id="zoom-h"><span class="pr">vaquerita@w-vernor:~$</span> open floorplan --zoom</p>
+    <div class="zv">
+      <section class="lv" id="street" aria-labelledby="h-street">
+        <h2 id="h-street" tabindex="-1">W Vernor Hwy, Detroit</h2>
+        <p>FOR SALE: western wear, one shop on this street. Inq. within. Zoom in at <a class="zin" href="#plan">No. 5698 ⊕</a></p>
+        <div class="street" aria-hidden="true"><span></span><span></span><a href="#plan" tabindex="-1">5698</a><span></span><span></span></div>
+        <p class="road" aria-hidden="true">W VERNOR HWY</p>
+        <p class="small">Fig. 1 — Street, drawn for this preview. Not to scale; neighbours not shown.</p>
+      </section>
+      <section class="lv" id="plan" data-up="street" aria-labelledby="h-plan">
+        <h2 id="h-plan" tabindex="-1">No. 5698 — floor plan</h2>
+        <p class="small">Sample services — the owner confirms the real list. Plan drawn for this preview, not the real shop.</p>
+        <div class="fp">
+          <a class="zin room" href="#r-boots" style="grid-area:b">Boot wall ⊕</a>
+          <a class="zin room" href="#r-hats" style="grid-area:h">Hat rack ⊕</a>
+          <a class="zin room" href="#r-jeans" style="grid-area:j">Jeans &amp; shirts ⊕</a>
+          <a class="zin room" href="#r-belts" style="grid-area:k">Belts &amp; buckles ⊕</a>
+          <span class="room door" style="grid-area:d">Door · W Vernor Hwy</span>
+        </div>
+      </section>
+      <section class="lv" id="r-boots" data-up="plan" aria-labelledby="h-boots">
+        <h2 id="h-boots" tabindex="-1">For sale: boots</h2>
+        <p class="ad">WESTERN BOOTS. Try them on in the store; ask what is on the wall. 5698 W Vernor Hwy. Call (313) 849-0746.</p>
+        <div class="cpn"><div class="cpn-in"><div class="face"><p class="small">✂ Coupon · Boot wall</p><p><b>Good for: one try-on.</b> Value: none. It is just a reason to come in.</p></div><div class="face back"><p>Bring this screen to 5698 W Vernor Hwy, Detroit. <a href="tel:+13138490746">(313) 849-0746</a></p></div></div><button type="button" class="flip" aria-pressed="false">Flip coupon</button></div>
+      </section>
+      <section class="lv" id="r-hats" data-up="plan" aria-labelledby="h-hats">
+        <h2 id="h-hats" tabindex="-1">Wanted: heads, for hats</h2>
+        <p class="ad">HATS. Try for fit at the rack. Inq. within, 5698 W Vernor Hwy. Call (313) 849-0746.</p>
+        <div class="cpn"><div class="cpn-in"><div class="face"><p class="small">✂ Coupon · Hat rack</p><p><b>Good for: one fitting.</b> Value: none. Bring your head.</p></div><div class="face back"><p>Bring this screen to 5698 W Vernor Hwy, Detroit. <a href="tel:+13138490746">(313) 849-0746</a></p></div></div><button type="button" class="flip" aria-pressed="false">Flip coupon</button></div>
+      </section>
+      <section class="lv" id="r-jeans" data-up="plan" aria-labelledby="h-jeans">
+        <h2 id="h-jeans" tabindex="-1">Jeans &amp; shirts</h2>
+        <p class="ad">JEANS, SHIRTS. Ask for your size. Inq. within, 5698 W Vernor Hwy. Call (313) 849-0746.</p>
+        <div class="cpn"><div class="cpn-in"><div class="face"><p class="small">✂ Coupon · Jeans &amp; shirts</p><p><b>Good for: one look around.</b> Value: none. No expiry.</p></div><div class="face back"><p>Bring this screen to 5698 W Vernor Hwy, Detroit. <a href="tel:+13138490746">(313) 849-0746</a></p></div></div><button type="button" class="flip" aria-pressed="false">Flip coupon</button></div>
+      </section>
+      <section class="lv" id="r-belts" data-up="plan" aria-labelledby="h-belts">
+        <h2 id="h-belts" tabindex="-1">Belts &amp; buckles</h2>
+        <p class="ad">BELTS, BUCKLES. Must see. Inq. within, 5698 W Vernor Hwy. Call (313) 849-0746.</p>
+        <div class="cpn"><div class="cpn-in"><div class="face"><p class="small">✂ Coupon · Belts &amp; buckles</p><p><b>Good for: one look at the case.</b> Value: none.</p></div><div class="face back"><p>Bring this screen to 5698 W Vernor Hwy, Detroit. <a href="tel:+13138490746">(313) 849-0746</a></p></div></div><button type="button" class="flip" aria-pressed="false">Flip coupon</button></div>
+      </section>
+    </div>
+    <div class="zbar"><button type="button" class="zout" aria-disabled="true">Zoom out</button><span class="where" aria-live="polite">Level 1 of 3: W Vernor Hwy, Detroit</span></div>
+    <p class="ps"><span class="pr">vaquerita@w-vernor:~$</span> <span class="cur" aria-hidden="true"></span></p>
+  </section>
+</div>
+<p class="tmux" aria-hidden="true">[vaquerita] 0:receipt* 1:floorplan · 5698 W Vernor Hwy · (313) 849-0746</p>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  const cents = s => Math.round(parseFloat(s) * 100);
+  const lines = [...document.querySelectorAll('.items .p')].map(td => cents(td.textContent));
+  console.assert(lines.reduce((a, b) => a + b, 0) === cents(document.getElementById('tot').textContent), 'receipt: sample lines add up to the total');
+}
+// Zoom to read (re-cut from lay-05): street, shop, room. Every level is a plain #link; Escape or Zoom out goes back up.
+{
+  const zv = document.querySelector('.zv'), lv = [...zv.querySelectorAll('.lv')], out = document.querySelector('.zout'), where = document.querySelector('.where');
+  const byId = id => lv.find(l => l.id === id);
+  const depth = l => l.dataset.up ? depth(byId(l.dataset.up)) + 1 : 0;
+  console.assert(lv.every(l => !l.dataset.up || byId(l.dataset.up)) && Math.max(...lv.map(depth)) === 2, 'zoom: every level zooms out to its parent, three levels deep');
+  console.assert([...document.querySelectorAll('a[href^="#r-"],a[href="#plan"]')].every(a => byId(a.hash.slice(1))), 'zoom: every room link has a level');
+  let cur = byId(location.hash.slice(1)) || lv[0], busy = false;
+  const label = () => { where.textContent = `Level ${depth(cur) + 1} of 3: ${cur.querySelector('h2').textContent}`; out.setAttribute('aria-disabled', !cur.dataset.up); };
+  lv.forEach(l => { l.hidden = l !== cur; });
+  label();
+  const go = (next, origin) => {
+    if (busy || !next || next === cur) return;
+    const from = cur, deeper = depth(next) > depth(from);
+    cur = next; label(); next.hidden = false;
+    const done = () => { from.hidden = true; busy = false; next.querySelector('h2').focus({preventScroll: true}); };
+    if (reduce) return done();
+    busy = true;
+    from.style.transformOrigin = next.style.transformOrigin = origin;
+    next.animate([{transform: `scale(${deeper ? .25 : 4})`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 480, easing: 'ease-out'});
+    const a = from.animate([{transform: 'none', opacity: 1}, {transform: `scale(${deeper ? 4 : .25})`, opacity: 0}], {duration: 480, easing: 'ease-in', fill: 'forwards'});
+    a.onfinish = () => { done(); a.cancel(); };
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'), next = a && byId(a.hash.slice(1));
+    if (!next) return;
+    e.preventDefault();
+    const inside = zv.contains(a), z = zv.getBoundingClientRect(), b = a.getBoundingClientRect();
+    if (!inside) zv.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+    go(next, inside ? `${b.left - z.left + b.width / 2}px ${b.top - z.top + b.height / 2}px` : '50% 30%');
+    history.replaceState(null, '', a.hash);
+  });
+  const back = () => { if (cur.dataset.up) go(byId(cur.dataset.up), '50% 30%'); };
+  out.addEventListener('click', back);
+  zv.parentElement.addEventListener('keydown', e => { if (e.key === 'Escape' && cur.dataset.up) { e.preventDefault(); back(); } });
+}
+// Coupons flip over like the top sheet of a pad.
+document.addEventListener('click', e => {
+  const b = e.target.closest('.flip');
+  if (b) b.setAttribute('aria-pressed', b.closest('.cpn').classList.toggle('over'));
+});
+</script>
+</body>
+</html>

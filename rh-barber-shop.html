@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rh barber shop · Barber · Denver, CO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* A blueprint spreadsheet: prussian ground, cyan ink, white for the loudest marker, yellow signal. Unit 8px. Sizes 14 / 18 / 28 / display. */
+:root{--pr:#0A2342;--cy:#7FDBFF;--wh:#FFFFFF;--yl:#FFD23F;--u:8px;--grid:rgba(127,219,255,.16)}
+*{box-sizing:border-box}
+html{color:var(--cy);font:18px/1.5 Arial,Helvetica,sans-serif;background:var(--pr)}
+body{margin:0;position:relative;padding-left:40px;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 40px 0/128px 100%,var(--pr)}
+a{color:var(--wh)}
+:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Permanent Marker','Marker Felt','Comic Sans MS',cursive;font-weight:400;color:var(--wh);line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+h1{font-size:clamp(48px,11vw,96px)}
+h2{font-size:28px}
+h3{font-size:28px}
+.small,.cell{font-size:14px}
+.cell{font-weight:700;letter-spacing:.06em;color:var(--cy)}
+.rows{position:absolute;left:0;top:0;bottom:0;width:40px;border-right:1px solid var(--cy);font:14px/32px Arial,sans-serif;text-align:center;overflow:hidden}
+.rows span{display:block;height:32px;border-bottom:1px solid var(--grid)}
+.tick{position:relative;margin-left:-40px;overflow:hidden;white-space:nowrap;background:var(--cy);color:var(--pr);font:18px/1 'Permanent Marker','Marker Felt',cursive;padding:var(--u) 0}
+.tick div{display:inline-flex;animation:tk 40s linear infinite}
+.tick span{padding-right:calc(var(--u) * 4)}
+.tick.rev div{animation-direction:reverse}
+@keyframes tk{to{transform:translateX(-50%)}}
+.notice{position:relative;margin-left:-40px;padding:var(--u) calc(var(--u) * 2);background:var(--wh);color:var(--pr);font-size:14px}
+.fx{position:sticky;top:0;z-index:3;margin-left:-40px;display:flex;gap:calc(var(--u) * 2);align-items:center;padding:0 calc(var(--u) * 2);height:32px;background:var(--pr);border-bottom:1px solid var(--cy);font:14px/1 ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden}
+.fx i{font-style:italic;font-weight:700;color:var(--wh)}
+.cols{position:relative;margin-left:0;display:flex;height:32px;border-bottom:1px solid var(--cy);font:700 14px/32px Arial,sans-serif;overflow:hidden}
+.cols span{flex:0 0 128px;text-align:center;border-left:1px solid var(--grid)}
+/* reading direction: every block steps one notch further right, down a slope (library/layouts.html#lay-09) */
+.slope{display:grid;gap:calc(var(--u) * 5);padding:calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 6)}
+.blk{--w:min(760px,88%);width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / 4);display:grid;gap:calc(var(--u) * 2);align-content:start}
+.call{justify-self:start;display:inline-block;padding:calc(var(--u) * 2) calc(var(--u) * 3);background:var(--yl);color:var(--pr);font:700 18px/1 Arial,sans-serif;text-decoration:none;border:2px solid var(--wh)}
+.btn{justify-self:start;min-height:48px;padding:var(--u) calc(var(--u) * 2);background:var(--pr);color:var(--wh);border:2px solid var(--cy);font:700 14px Arial,sans-serif;cursor:pointer}
+/* the card you turn over */
+.card{width:min(100%,400px);aspect-ratio:4/3;perspective:900px}
+@media (min-width:700px){.card{aspect-ratio:7/4}}
+.card .inner{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.over .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:grid;align-content:space-between;padding:calc(var(--u) * 2);background:var(--pr);border:2px solid var(--wh);outline:1px solid var(--cy);outline-offset:-8px}
+.face .rh{font:96px/1 'Permanent Marker','Marker Felt',cursive;color:var(--yl)}
+.back{transform:rotateY(180deg)}
+/* tracklist */
+.tracks ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--cy)}
+.tracks a{display:flex;gap:calc(var(--u) * 2);padding:var(--u) 0;border-bottom:1px solid var(--cy);text-decoration:none}
+.tracks a span:nth-child(2){flex:1}
+.tracks b,.rt{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--cy);padding:var(--u);text-align:left;vertical-align:top}
+th{width:30%;color:var(--wh);font-size:14px}
+/* the cut sheet lies back into a floor as you scroll (library/scroll.html#scr-01) */
+.track{position:relative;height:340vh;margin-left:-40px}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 8%;background:var(--pr)}
+.page{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(760px,90%);transform-origin:50% 0;display:grid;gap:calc(var(--u) * 3);padding:calc(var(--u) * 3);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/128px 100%,var(--pr);border:2px solid var(--cy)}
+.sp{--w:min(460px,88%);position:relative;width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / 4);display:grid;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 2);background:var(--pr);border:1px dashed var(--cy)}
+.sp .pin{position:absolute;top:-8px;left:40px;width:16px;height:16px;border-radius:50%;background:var(--yl);border:2px solid var(--wh)}
+@media (min-width:700px){.sp{grid-template-columns:96px minmax(0,1fr)}}
+.sp svg{width:96px;height:96px;stroke:var(--cy);stroke-width:2;fill:none;stroke-linecap:round}
+.sp svg .hair{fill:var(--cy);stroke:none}
+.sp h3{font-size:28px}
+/* coupons cut out along the cell lines */
+.cp{--w:min(520px,92%);width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / 2);display:grid;gap:var(--u);padding:calc(var(--u) * 2);border:2px dashed var(--wh);background:var(--pr);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cp+.cp{margin-top:calc(var(--u) * 2)}
+.cp.off{transform:translate(16px,-8px) rotate(4deg);border-style:solid;border-color:var(--yl)}
+.cp b{color:var(--yl)}
+@media (prefers-reduced-motion:reduce){
+  .tick div{animation:none}.card .inner,.cp{transition:none}
+  .track{height:auto}.frame{position:static;height:auto;padding:calc(var(--u) * 8) 0;perspective:none}.page{position:static;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="rows" aria-hidden="true"></div>
+<div class="tick" aria-hidden="true"><div><span>RH BARBER SHOP ✂ 975 FEDERAL BLVD ✂ DENVER, CO ✂ CALL (720) 936-7005 ✂ OUTLOOK: SHARP ✂</span></div></div>
+<p class="notice">Free preview made for Rh barber shop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="fx" aria-hidden="true"><span>A1</span><i>fx</i><span>=FORECAST("975 Federal Blvd", <span class="today">TODAY()</span>)</span></div>
+<div class="cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span></div>
+<main class="slope">
+  <header class="blk" style="--i:0">
+    <p class="cell">A1 · Today's forecast</p>
+    <h1>Rh barber shop</h1>
+    <p><strong style="color:var(--wh)">Barber · Denver, CO</strong> · 975 Federal Blvd</p>
+    <p>Clear skies over Federal Blvd, with sharp edges likely.</p>
+    <a class="call" href="tel:+17209367005">Call (720) 936-7005</a>
+    <div class="card" id="card">
+      <div class="inner">
+        <div class="face front"><span class="rh" aria-hidden="true">Rh</span><p><strong style="color:var(--wh)">barber shop</strong><br>Denver, CO · turn me over</p></div>
+        <div class="face back" inert><p class="cell">Back of the card</p><p style="color:var(--wh)">975 Federal Blvd<br>Denver, CO 80204</p><p><a href="tel:+17209367005">(720) 936-7005</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Rh%20barber%20shop%20975%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a></p></div>
+      </div>
+    </div>
+    <button class="btn" type="button" id="turn" aria-pressed="false">Turn the card over</button>
+  </header>
+
+  <nav class="blk tracks" style="--i:1" aria-labelledby="h-side">
+    <p class="cell">B14 · Tracklist</p>
+    <h2 id="h-side">Side A · today's programme</h2>
+    <ol>
+      <li><a href="#forecast"><b>01</b><span>Today's forecast</span><span class="rt" data-for="forecast">0:30</span></a></li>
+      <li><a href="#cuts"><b>02</b><span>The cut sheet</span><span class="rt" data-for="cuts">1:00</span></a></li>
+      <li><a href="#coupons"><b>03</b><span>Coupons</span><span class="rt" data-for="coupons">0:30</span></a></li>
+      <li><a href="#find"><b>04</b><span>Find the shop</span><span class="rt" data-for="find">0:10</span></a></li>
+    </ol>
+    <p class="small">Running times are reading times at 200 words a minute.</p>
+  </nav>
+
+  <section class="blk" id="forecast" style="--i:2" aria-labelledby="h-fc">
+    <p class="cell">C27 · Forecast</p>
+    <h2 id="h-fc">Today's forecast</h2>
+    <table>
+      <tr><th scope="row">Date</th><td class="today">Today</td></tr>
+      <tr><th scope="row">Where</th><td>975 Federal Blvd, Denver, CO 80204</td></tr>
+      <tr><th scope="row">Sky</th><td>Clear, with sharp edges likely</td></tr>
+      <tr><th scope="row">Wind</th><td>Light, from the clippers</td></tr>
+      <tr><th scope="row">Outlook</th><td>A fresh cut, whenever you call (720) 936-7005</td></tr>
+    </table>
+    <p class="small">A forecast for fun: the date is real, the weather is not.</p>
+  </section>
+</main>
+
+<div class="tick rev" aria-hidden="true"><div><span>FADES MOVING IN FROM THE NECKLINE ✂ SCATTERED LINE-UPS ✂ BEARDS TIDY BY EVENING ✂ 975 FEDERAL BLVD ✂</span></div></div>
+
+<section class="track" id="cuts" aria-labelledby="h-cuts">
+  <div class="frame">
+    <div class="page">
+      <p class="cell">D40 · The cut sheet</p>
+      <h2 id="h-cuts">Specimens on the board</h2>
+      <p><strong style="color:var(--wh)">Sample services — the owner confirms the real list.</strong> Prices: call for price.</p>
+      <section class="sp" style="--i:0"><span class="pin" aria-hidden="true"></span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#head"/><path class="hair" d="M36 62C34 40 50 28 70 28 88 28 98 40 98 50 86 42 60 40 36 62Z"/><path d="M38 68h14M38 74h10M38 80h6" opacity=".6"/></svg><div><p class="cell">D41 · Specimen 01</p><h3>Skin fade</h3><p>A gradient moving in from the neckline, clearing toward the crown.</p></div></section>
+      <section class="sp" style="--i:1"><span class="pin" aria-hidden="true"></span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#head"/><path class="hair" d="M35 68C32 40 50 26 70 26 90 26 99 40 98 52 84 44 62 44 46 56 42 60 40 64 35 68Z"/><path d="M38 86h8" opacity=".6"/></svg><div><p class="cell">E46 · Specimen 02</p><h3>Taper</h3><p>Mild and gradual. Low chance of regret.</p></div></section>
+      <section class="sp" style="--i:2"><span class="pin" aria-hidden="true"></span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#head"/><path class="hair" d="M36 62C34 40 50 28 70 28 88 28 96 36 96 46 L88 46 88 40 C72 38 54 44 36 62Z"/></svg><div><p class="cell">F51 · Specimen 03</p><h3>Line-up</h3><p>A sharp front along the hairline. Visibility: excellent.</p></div></section>
+      <section class="sp" style="--i:3"><span class="pin" aria-hidden="true"></span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#head"/><path class="hair" d="M36 60C34 40 50 28 70 28 88 28 98 40 98 48 80 42 56 44 36 60Z"/><path class="hair" d="M58 80C62 98 78 104 90 96 96 92 98 88 98 86 90 90 80 90 74 84 68 82 62 80 58 80Z"/></svg><div><p class="cell">G56 · Specimen 04</p><h3>Beard trim</h3><p>Scattered growth, tidied and shaped.</p></div></section>
+      <section class="sp" style="--i:4"><span class="pin" aria-hidden="true"></span><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(14 22) scale(.8)"><use href="#head"/><path class="hair" d="M34 66C30 40 48 26 70 26 92 26 102 40 100 56 92 50 86 52 80 46 70 50 50 50 34 66Z"/></g></svg><div><p class="cell">H61 · Specimen 05</p><h3>Kids' cut</h3><p>Light breeze, small chance of squirming.</p></div></section>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div><span>COUPON FORECAST: 100% CHANCE OF A PRICE WHEN YOU CALL ✂ (720) 936-7005 ✂ DENVER, CO ✂</span></div></div>
+
+<div class="slope">
+  <section class="blk" id="coupons" style="--i:2" aria-labelledby="h-cp">
+    <p class="cell">E70 · Coupons</p>
+    <h2 id="h-cp">Coupons to cut out</h2>
+    <p>Coupon forecast: a 100% chance of a price the moment you call. No discount is promised; the owner replaces these with real offers, or removes them.</p>
+    <div>
+      <div class="cp" style="--i:0"><p class="cell">✂ E71</p><h3>Fade coupon</h3><p>Good for one price on a fade, read to you over the phone. <b>Call for price.</b></p><button class="btn" type="button" aria-pressed="false">Detach the fade coupon</button></div>
+      <div class="cp" style="--i:1"><p class="cell">✂ F76</p><h3>Beard coupon</h3><p>Good for one quote on a beard trim. <b>Ask for a quote.</b></p><button class="btn" type="button" aria-pressed="false">Detach the beard coupon</button></div>
+      <div class="cp" style="--i:2"><p class="cell">✂ G81</p><h3>Kids' coupon</h3><p>Good for one price on a kids' cut. <b>Call for price.</b></p><button class="btn" type="button" aria-pressed="false">Detach the kids' coupon</button></div>
+    </div>
+  </section>
+  <section class="blk" id="find" style="--i:4" aria-labelledby="h-find">
+    <p class="cell">H90 · Find the shop</p>
+    <h2 id="h-find">Find the shop</h2>
+    <p style="color:var(--wh)">975 Federal Blvd<br>Denver, CO 80204</p>
+    <a class="call" href="tel:+17209367005">Call (720) 936-7005</a>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rh%20barber%20shop%20975%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/203359222861571" target="_blank" rel="noopener">Facebook</a> · <a href="#">Back to A1</a></p>
+  </section>
+</div>
+<div class="tick rev" aria-hidden="true"><div><span>RH BARBER SHOP ✂ OUTLOOK FOR DENVER: SHARP ✂ 975 FEDERAL BLVD ✂</span></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="0 0 120 120"><path d="M44 110C44 98 34 90 34 72 34 46 50 30 70 30 90 30 100 44 98 62L104 74 97 76 99 86C98 92 90 94 84 93L84 110"/><path d="M58 64C52 64 52 76 58 76"/></symbol></svg>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// tickers: one copy in the markup, doubled here so the loop is seamless
+document.querySelectorAll('.tick div').forEach(d => d.append(d.firstElementChild.cloneNode(true), d.firstElementChild.cloneNode(true), d.firstElementChild.cloneNode(true)));
+// the only true weather here is the date
+const today = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+document.querySelectorAll('.today').forEach(el => { el.textContent = today; });
+// running times = reading time of each section at 200 words a minute
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+console.assert(mmss(75) === '1:15' && mmss(5) === '0:05' && mmss(600) === '10:00', 'running time format');
+document.querySelectorAll('.rt').forEach(el => { const words = document.getElementById(el.dataset.for).textContent.trim().split(/\s+/).length; el.textContent = mmss(Math.max(5, Math.round(words / 200 * 60))); });
+// the card turns over; the hidden face stays out of the tab order
+const card = document.getElementById('card'), turn = document.getElementById('turn'), [front, back] = card.querySelectorAll('.face');
+turn.addEventListener('click', () => { const over = card.classList.toggle('over'); turn.setAttribute('aria-pressed', over); front.inert = over; back.inert = !over; turn.textContent = over ? 'Turn the card back' : 'Turn the card over'; });
+// coupons tear off along the dashed cell lines
+document.querySelectorAll('.cp button').forEach(b => b.addEventListener('click', () => { const on = b.closest('.cp').classList.toggle('off'); b.setAttribute('aria-pressed', on); }));
+// row numbers down the left edge, one per 32px row
+const rows = document.querySelector('.rows'), fillRows = () => { const top = document.querySelector('.cols').offsetTop + 32; rows.style.top = top + 'px'; rows.innerHTML = '<span></span>'.repeat(Math.ceil((document.body.scrollHeight - top) / 32)); [...rows.children].forEach((s, i) => { s.textContent = i + 1; }); };
+fillRows(); addEventListener('resize', fillRows); document.fonts.ready.then(fillRows);
+// the cut sheet tilts back into a floor and stands up again at the last specimen
+{
+  const track = document.querySelector('.track'), frame = track.querySelector('.frame'), page = track.querySelector('.page');
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+  const tilt = p => 56 * ease(clamp(p / .2)) * (1 - ease(clamp((p - .82) / .18)));
+  console.assert(tilt(0) === 0 && tilt(1) === 0 && Math.abs(tilt(.5) - 56) < 1e-9, 'flat at both ends, tilted between');
+  if (!reduce) {
+    let on = false, raf = 0;
+    const draw = () => {
+      raf = 0;
+      const r = track.getBoundingClientRect(), H = frame.offsetHeight, span = r.height - H, p = span > 0 ? clamp(-r.top / span) : 0;
+      const travel = p * Math.max(0, page.offsetHeight - H * .45), pivot = H * .62;
+      page.style.transform = `translateY(${pivot}px) rotateX(${tilt(p)}deg) translateY(${H * .1 - pivot - travel}px)`;
+    };
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(draw); }, {passive: true});
+    addEventListener('resize', () => { if (on) draw(); });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) draw(); }).observe(track);
+  }
+}
+</script>
+</body>
+</html>

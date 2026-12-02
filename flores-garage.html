@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flores Garage · Automotive repair · San Antonio, TX</title>
+<meta name="description" content="Flores Garage, automotive repair at 2311 Guadalupe St, San Antonio, TX. Call (210) 432-3884.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* A repair order: numbered boxes, survey-map inks. Paper ground, slate ink, olive rules and labels, ochre signal (giant only). Two sizes: giant and small. Unit 8px */
+:root{--p:#EEEAD9;--s:#3E4A52;--o:#5B6236;--y:#A8741A;--u:8px;--G:clamp(56px,7vw,88px);--S:16px;--f:Archivo,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--s);font:400 var(--S)/1.5 var(--f)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+h1,h2,p,ul{margin:0}
+.top{height:calc(6*var(--u))} /* the top stays empty: the only navigation is in the footer */
+.form{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:2px solid var(--s);border-left:2px solid var(--s);margin:0 calc(3*var(--u))}
+.box{position:relative;border-right:2px solid var(--s);border-bottom:2px solid var(--s);padding:calc(6*var(--u)) calc(3*var(--u)) calc(3*var(--u));display:grid;gap:calc(2*var(--u));align-content:start}
+.no{position:absolute;top:0;left:0;display:flex;gap:var(--u);align-items:center;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.08em;padding:4px var(--u);border-right:2px solid var(--s);border-bottom:2px solid var(--s)}
+.no b{color:var(--s)}
+.b1{grid-column:1/6}.b2{grid-column:6/13;grid-row:span 2}.b3{grid-column:1/6}.b4{grid-column:1/7}.b5{grid-column:7/13}.b6{grid-column:1/13}
+h1,.giant{font-size:var(--G);line-height:.92;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:var(--S);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--o)}
+.epi{font-style:italic;max-width:40ch;padding-left:calc(2*var(--u));border-left:2px solid var(--o)}
+.epi cite{display:block;font-style:normal;color:var(--o)}
+.call{display:inline-flex;align-items:center;justify-self:start;min-height:48px;padding:0 calc(2*var(--u));background:var(--s);color:var(--p);font-weight:600;text-decoration:none;border-left:8px solid var(--y)}
+.note{color:var(--o);font-weight:600}
+.cap::first-letter{float:left;font-size:var(--G);line-height:.78;font-weight:800;color:var(--y);margin:6px var(--u) 0 0}
+.cap{max-width:62ch;text-wrap:pretty}
+.min dt{font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.06em}
+.min{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--u) calc(2*var(--u))}.min dd{margin:0}
+ul.svc{list-style:none;padding:0;display:grid}
+.svc li{display:flex;gap:calc(2*var(--u));align-items:center;padding:var(--u) 0;border-bottom:1px solid var(--o)}
+.svc li::before{content:'';width:18px;height:18px;border:2px solid var(--s);flex:none}
+/* the photograph: a drawing in grey, duotoned through the tex-11 filter; it opens close on one lug nut and zooms out as you scroll */
+.photo{width:100%;height:auto;aspect-ratio:1;display:block;filter:url(#duo);border:2px solid var(--s);background:var(--p)}
+/* estimate */
+.calc label{display:grid;gap:4px;font-weight:600}
+.calc input{font:600 var(--S) var(--f);color:var(--s);background:var(--p);border:2px solid var(--s);min-height:48px;padding:0 var(--u);width:min(100%,220px)}
+.calc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.calc td,.calc th{padding:var(--u) 0;border-bottom:1px solid var(--o);text-align:left;font-weight:400}
+.calc td:last-child,.calc th:last-child{text-align:right}
+.calc .giant{font-variant-numeric:tabular-nums;color:var(--s)}
+del{text-decoration:none;color:var(--o);background:linear-gradient(var(--y),var(--y)) 0 55%/100% 3px no-repeat;margin-right:var(--u)}
+del.new{animation:strike .5s ease-out both}
+@keyframes strike{from{background-size:0 3px}}
+ins{text-decoration:none}
+footer{margin:calc(6*var(--u)) calc(3*var(--u)) 0;padding:calc(3*var(--u)) 0 calc(6*var(--u));border-top:2px solid var(--s);display:grid;gap:calc(2*var(--u))}
+footer nav ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--u) calc(3*var(--u))}
+footer a{font-weight:600}
+@media (max-width:860px){
+ .form{grid-template-columns:minmax(0,1fr);margin:0 calc(2*var(--u))}
+ .b1,.b2,.b3,.b4,.b5,.b6{grid-column:1;grid-row:auto}
+ .box{padding-inline:calc(2*var(--u))}
+ .photo{aspect-ratio:4/3}
+ footer{margin-inline:calc(2*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}del.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="top" aria-hidden="true"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".243 .659 .933"/><feFuncG type="table" tableValues=".290 .455 .918"/><feFuncB type="table" tableValues=".322 .102 .851"/></feComponentTransfer></filter></svg>
+<main class="form">
+ <section class="box b1" id="box1" aria-labelledby="t1">
+  <p class="no"><b>1</b> Shop</p>
+  <p class="note">Free preview made for Flores Garage. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <blockquote class="epi" style="margin:0"><p>“Flores Garage. Automotive repair. 2311 Guadalupe St, San Antonio, TX 78207.”</p><cite>— the shop’s own listing</cite></blockquote>
+  <h1 id="t1">Flores Garage</h1>
+  <p>Automotive repair · San Antonio, TX</p>
+  <a class="call" href="tel:+12104323884">Call (210) 432-3884</a>
+  <p>2311 Guadalupe St · <a href="https://www.google.com/maps/search/?api=1&query=Flores%20Garage%202311%20Guadalupe%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a></p>
+ </section>
+ <section class="box b2" id="box2" aria-labelledby="t2">
+  <p class="no"><b>2</b> Photograph</p>
+  <h2 id="t2">Fig. 2 · Front wheel, left side</h2>
+  <svg class="photo" id="wheel" viewBox="0 0 400 400" role="img" aria-label="A drawing, not a photo: a car wheel in its arch — tyre, rim, five lug nuts and a brake disc. It opens close on one lug nut and zooms out as the page scrolls.">
+   <defs><radialGradient id="rim" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8a8a8a"/></radialGradient><linearGradient id="arch" x2="0" y2="1"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient></defs>
+   <rect width="400" height="400" fill="url(#arch)"/>
+   <path d="M0 150 Q200 -40 400 150 V400 H0Z" fill="#2a2a2a"/>
+   <rect y="372" width="400" height="28" fill="#5a5a5a"/>
+   <circle cx="200" cy="230" r="150" fill="#151515"/>
+   <g stroke="#3a3a3a" stroke-width="6"><path id="tread" d="M200 84 v18"/></g>
+   <circle cx="200" cy="230" r="118" fill="#262626"/>
+   <circle cx="200" cy="230" r="104" fill="url(#rim)"/>
+   <circle cx="200" cy="230" r="78" fill="#6f6f6f"/>
+   <g id="spokes" fill="#d9d9d9"></g>
+   <circle cx="200" cy="230" r="40" fill="#bdbdbd" stroke="#5a5a5a" stroke-width="2"/>
+   <g id="nuts"></g>
+   <circle cx="200" cy="230" r="12" fill="#ededed" stroke="#555" stroke-width="2"/>
+  </svg>
+  <p>A drawing stands in for the shop’s own photo. Scroll and it zooms out from one lug nut to the whole wheel.</p>
+ </section>
+ <section class="box b3" id="box3" aria-labelledby="t3">
+  <p class="no"><b>3</b> Minutes</p>
+  <h2 id="t3">Minutes of the meeting</h2>
+  <p class="cap">Meeting of the driver and the shop, held at 2311 Guadalupe St, San Antonio. Minutes taken <span id="today">today</span>.</p>
+  <dl class="min">
+   <dt>Present</dt><dd>The driver. The shop.</dd>
+   <dt>Item 1</dt><dd>The car makes a noise. Discussed.</dd>
+   <dt>Item 2</dt><dd>What it might cost. See box 5.</dd>
+   <dt>Resolved</dt><dd>The driver calls <a href="tel:+12104323884">(210) 432-3884</a>.</dd>
+   <dt>Signed</dt><dd>— The owner <span class="note">(the owner adds their own words here)</span></dd>
+  </dl>
+ </section>
+ <section class="box b4" id="box4" aria-labelledby="t4">
+  <p class="no"><b>4</b> Work requested</p>
+  <h2 id="t4">Sample services — the owner confirms the real list</h2>
+  <p class="cap">Tick what the car needs; the shop says what it really does.</p>
+  <ul class="svc"><li>Oil and filter change</li><li>Brakes: pads, rotors, fluid</li><li>Check-engine light diagnosis</li><li>Tires, rotation and alignment</li><li>A/C and heating</li></ul>
+ </section>
+ <section class="box b5 calc" id="box5" aria-labelledby="t5">
+  <p class="no"><b>5</b> Estimate</p>
+  <h2 id="t5">Sample prices — not real</h2>
+  <p class="cap">Enter the miles you drive a year; the sheet works out a sample year of upkeep.</p>
+  <label for="mi">Miles driven per year<input id="mi" type="number" inputmode="numeric" min="0" max="100000" step="500" value="12000"></label>
+  <table aria-live="polite"><thead><tr><th>Item (sample interval × sample price)</th><th>Sample cost</th></tr></thead>
+   <tbody><tr><td>Oil change every 5,000 mi × $45</td><td id="c-oil"></td></tr><tr><td>Tire rotation every 7,500 mi × $25</td><td id="c-rot"></td></tr></tbody></table>
+  <p class="giant" id="c-tot"></p><p>A sample year of upkeep, in total.</p>
+  <p class="note">Sample prices — not real. Call for the real figures.</p>
+ </section>
+ <section class="box b6" id="box6" aria-labelledby="t6">
+  <p class="no"><b>6</b> Location</p>
+  <h2 id="t6">Where to bring the car</h2>
+  <p class="cap">Bring it to 2311 Guadalupe St, San Antonio, TX 78207. <a href="https://www.google.com/maps/search/?api=1&query=Flores%20Garage%202311%20Guadalupe%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/114589731728123" target="_blank" rel="noopener">Facebook</a></p>
+  <a class="call" href="tel:+12104323884">Call (210) 432-3884</a>
+ </section>
+</main>
+<footer>
+ <nav aria-label="Boxes"><ol><li><a href="#box1">1 Shop</a></li><li><a href="#box2">2 Photograph</a></li><li><a href="#box3">3 Minutes</a></li><li><a href="#box4">4 Work requested</a></li><li><a href="#box5">5 Estimate</a></li><li><a href="#box6">6 Location</a></li></ol></nav>
+ <p>Flores Garage · Automotive repair · 2311 Guadalupe St, San Antonio, TX 78207 · <a href="tel:+12104323884">(210) 432-3884</a></p>
+ <p class="note">Archivo, fallback Helvetica. Drawn, not photographed.</p>
+</footer>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+// draw the wheel's repeated parts
+{ const ns = 'http://www.w3.org/2000/svg', el = (tag, at, to) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); to.appendChild(e); return e; };
+  const sp = document.getElementById('spokes'), nuts = document.getElementById('nuts'), tread = document.getElementById('tread').parentNode;
+  for (let i = 0; i < 5; i++) { const a = i * 72 - 90, r = a * Math.PI / 180;
+    el('path', {d: 'M-14 0 L-22 -70 L22 -70 L14 0Z', transform: `translate(200 230) rotate(${a + 90})`}, sp);
+    const x = 200 + Math.cos(r + .63) * 26, y = 230 + Math.sin(r + .63) * 26;
+    el('polygon', {points: Array.from({length: 6}, (_, k) => `${(x + 7 * Math.cos(k * Math.PI / 3)).toFixed(2)},${(y + 7 * Math.sin(k * Math.PI / 3)).toFixed(2)}`).join(' '), fill: '#f4f4f4', stroke: '#444', 'stroke-width': 1.2}, nuts);
+    el('circle', {cx: x.toFixed(2), cy: y.toFixed(2), r: 3, fill: '#9a9a9a', stroke: '#444', 'stroke-width': .6}, nuts); }
+  for (let i = 0; i < 48; i++) el('path', {d: 'M200 82 v14', transform: `rotate(${i * 7.5} 200 230)`}, tread); }
+// zoom out to read: the viewBox runs from one lug nut to the whole wheel as the page scrolls
+{ const svg = document.getElementById('wheel'), FULL = [0, 0, 400, 400], NUT = [200, 194, 30, 30];
+  const view = p => FULL.map((f, i) => NUT[i] + (f - NUT[i]) * (1 - (1 - p) ** 3));
+  console.assert(view(0).join() === NUT.join() && view(1).join() === FULL.join(), 'zoom: opens on the nut, settles on the whole wheel');
+  let busy = false;
+  const go = () => { busy = false; const p = reduce ? 1 : Math.min(1, Math.max(0, scrollY / (innerHeight * .7))); svg.setAttribute('viewBox', view(p).map(v => v.toFixed(2)).join(' ')); };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(go); } }, {passive: true}); go(); }
+// estimate: sample intervals and prices; old figures are struck through as new ones replace them
+{ const LINES = {oil: [5000, 45], rot: [7500, 25]};
+  const cost = (mi, [every, price]) => Math.ceil(Math.max(0, mi) / every) * price;
+  const est = mi => { const c = {oil: cost(mi, LINES.oil), rot: cost(mi, LINES.rot)}; c.tot = c.oil + c.rot; return c; };
+  console.assert(est(12000).oil === 135 && est(12000).rot === 50 && est(12000).tot === 185 && est(0).tot === 0, 'estimate: sample lines add up');
+  const $ = n => '$' + n.toLocaleString('en-US'), cells = {oil: 'c-oil', rot: 'c-rot', tot: 'c-tot'}, input = document.getElementById('mi');
+  let prev = null;
+  const show = () => { const c = est(Math.min(100000, +input.value || 0));
+    for (const k in cells) { const el = document.getElementById(cells[k]), was = prev && prev[k] !== c[k] ? `<del class="new"><span class="sr" style="position:absolute;left:-9999px">was </span>${$(prev[k])}</del>` : '';
+      el.innerHTML = was + `<ins>${$(c[k])}</ins>`; }
+    prev = c; };
+  input.addEventListener('input', show); show(); }
+</script>
+</body>
+</html>

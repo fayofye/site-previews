@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessie Spa · Day spa · Newark, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* A spa's intake and consent form, signed before you go in: blue ink, red rubber stamps, green stickers taped down. Each schedule zooms closer into the visit, and a steamed-up mirror wipes clear under your hand. */
+:root{--w:#FFFFFF;--b:#0000FF;--r:#FF0000;--g:#00FF00;--u:8px;--pad:clamp(16px,4vw,56px);--bl:'UnifrakturCook','Old English Text MT','Luminari',fantasy,serif;--mono:ui-monospace,'SF Mono',Menlo,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--w);color:var(--b);font:400 16px/1.6 var(--mono)}
+a{color:var(--b);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-family:var(--bl);font-weight:700;line-height:1;text-wrap:balance}
+h1{font-size:clamp(64px,11vw,136px)}
+h2{font-size:clamp(40px,6vw,72px)}
+h3,.lg{font-size:24px}
+p{max-width:64ch;text-wrap:pretty}
+.sm{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notice{padding:var(--u) var(--pad);background:var(--b);color:var(--w)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(2*var(--u));border:3px solid var(--b);background:var(--w);color:var(--b);font:700 16px/1 var(--mono);text-decoration:none;cursor:pointer}
+.btn.f{background:var(--b);color:var(--w)}
+.btn.g{background:var(--g)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+/* rubber stamps: speckled ink, pressed at an angle */
+.stamp{display:inline-block;padding:4px 12px;border:4px double currentColor;color:var(--r);font:700 24px/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:rotate(var(--t,-8deg));--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");-webkit-mask:var(--n);mask:var(--n)}
+/* hero: the intake form, pre-filled */
+.intake{padding:calc(4*var(--u)) var(--pad);display:grid;gap:calc(4*var(--u));border-bottom:4px solid var(--b)}
+#form{position:relative;display:grid;gap:calc(2*var(--u));max-width:880px}
+label{display:grid;gap:4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+input,select{font:400 20px/1.3 var(--mono);color:var(--b);background:var(--w);border:0;border-bottom:3px solid var(--b);padding:6px 2px;min-height:44px;max-width:420px;width:100%;border-radius:0}
+.chk{display:flex;gap:var(--u);align-items:center;text-transform:none;letter-spacing:0;font-size:16px}
+.chk input{width:24px;height:24px;min-height:0;accent-color:var(--b)}
+.approved{position:absolute;right:0;top:calc(12*var(--u));--t:-14deg;font-size:40px;opacity:0;pointer-events:none}
+.signed .approved{opacity:1}
+@media (prefers-reduced-motion:no-preference){.signed .approved{animation:press .45s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes press{from{transform:rotate(-14deg) scale(2.2);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+/* navigation: a command line, with the rooms listed under it */
+.cmd{display:grid;gap:var(--u);max-width:880px;padding:calc(2*var(--u));background:var(--b);color:var(--w)}
+.cmd form{display:flex;flex-wrap:wrap;gap:var(--u);align-items:center}
+.cmd input{flex:1 1 160px;width:auto;background:var(--b);color:var(--w);border-bottom-color:var(--w);font-size:20px}
+.cmd :focus-visible{outline-color:var(--w)}
+.cmd a{color:var(--w)}
+.cmd ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--u) calc(3*var(--u))}
+.cmd li a{display:inline-flex;align-items:center;min-height:44px;font-size:20px}
+.cmd li a::before{content:"./";opacity:.8}
+/* reading direction: each schedule is a closer look (re-cut from lay-05) */
+.view{display:grid;overflow:hidden}
+.lvl{position:relative;display:grid;gap:calc(3*var(--u));align-content:start;padding:calc(5*var(--u)) var(--pad)}
+.js .lvl{grid-area:1/1}
+.in{font:700 1em/1.2 var(--mono);color:var(--w);background:var(--b);border:0;padding:0 6px;cursor:zoom-in}
+.in::after{content:" ⊕"}
+.bar{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center;padding:0 var(--pad) calc(4*var(--u))}
+.out[aria-disabled=true]{border-style:dashed;cursor:default}
+/* layout: a timeline that runs off both edges, stickers taped along it */
+.tl{margin-inline:calc(-1*var(--pad));overflow-x:auto;scroll-snap-type:x proximity;background:linear-gradient(var(--b),var(--b)) 0 72px/100% 4px no-repeat local;scrollbar-color:var(--b) var(--w)}
+.tl ol{list-style:none;display:flex;gap:calc(4*var(--u));width:max-content;padding:calc(4*var(--u)) calc(4*var(--u)) calc(3*var(--u))}
+.ev{position:relative;flex:0 0 250px;display:grid;gap:var(--u);align-content:start;padding:calc(3*var(--u)) calc(2*var(--u)) calc(2*var(--u));background:var(--g);border-radius:18px;box-shadow:0 0 0 5px var(--w),0 0 0 7px var(--b);transform:rotate(var(--t));scroll-snap-align:start}
+.ev:nth-child(even){background:var(--w)}
+.ev::before{content:"";position:absolute;top:-14px;left:calc(50% - 40px);width:80px;height:26px;background:rgba(0,0,255,.22);transform:rotate(var(--t));clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,82% 0,88% 10%,94% 0,100% 8%,100% 92%,94% 100%,88% 90%,82% 100%,18% 100%,12% 90%,6% 100%,0 92%)}
+.ev b{font:700 16px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+/* pricing: a menu with prices */
+.menu{list-style:none;padding:0;display:grid;max-width:760px;border-top:3px solid var(--b)}
+.menu li{position:relative;display:grid;grid-template-columns:auto minmax(16px,1fr) auto;gap:var(--u);align-items:baseline;padding:calc(2*var(--u)) 0;border-bottom:1px solid var(--b)}
+.menu .stamp{color:var(--b);font-size:20px;--t:-2deg}
+.menu i{border-bottom:3px dotted var(--b)}
+.menu b{font:700 24px var(--mono);font-variant-numeric:tabular-nums}
+.menu li.chosen::after{content:"Chosen";position:absolute;right:96px;top:4px;color:var(--r);font:700 24px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:4px double var(--r);padding:0 8px;transform:rotate(-9deg)}
+.sample{--t:6deg;justify-self:start}
+.terms{padding-left:1.6em;display:grid;gap:calc(2*var(--u));max-width:760px}
+.line{display:inline-block;min-width:12ch;border-bottom:2px solid var(--b);font:700 32px/1.2 var(--bl)}
+/* motion: a steamed mirror; the hand wipes it clear and the steam settles back (re-cut from phy-01) */
+.mirror{display:grid;gap:calc(2*var(--u));padding:calc(5*var(--u)) var(--pad);border-top:4px solid var(--b)}
+.mirror canvas{display:block;width:100%;max-width:960px;aspect-ratio:16/9;min-height:220px;border:6px solid var(--b);border-radius:48% 48% 12px 12px / 22% 22% 12px 12px;touch-action:pan-y;cursor:crosshair}
+.find{display:grid;gap:calc(2*var(--u));padding:calc(5*var(--u)) var(--pad);background:var(--g)}
+.find :focus-visible{outline-color:var(--b)}
+</style>
+</head>
+<body>
+<p class="notice sm">Free preview made for Jessie Spa. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header class="intake" id="intake">
+  <form id="form" aria-labelledby="nm">
+    <p class="sm">Form JS-53 · Client intake &amp; consent · fill before entering</p>
+    <h1 id="nm">Jessie Spa</h1>
+    <p class="lg">Day spa · Newark, New Jersey</p>
+    <p class="acts"><a class="btn g" href="tel:+12016674400">Call (201) 667-4400</a><a href="#visit" class="skip">Skip the form ↓</a></p>
+    <p>This agreement is made between <b>Jessie Spa</b>, 53 Wilson Ave, Newark, NJ 07105 (“the Spa”), and the person holding this phone (“the Client”). It has been filled in for you.</p>
+    <label>Client’s name <input name="who" value="A guest" autocomplete="off"></label>
+    <label>The Client would like
+      <select name="want"><option value="facial">A facial</option><option value="massage">A massage</option><option value="mani">A manicure</option><option value="pedi">A pedicure</option><option value="wax">Waxing</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" name="ok" checked> The Client agrees to slow down.</label>
+    <p class="acts"><button class="btn f" type="submit">Sign &amp; enter</button></p>
+    <span class="stamp approved" aria-hidden="true">Approved</span>
+  </form>
+  <nav class="cmd" aria-labelledby="cmd-h">
+    <h2 id="cmd-h" class="sr">Go to a room</h2>
+    <form id="go"><label for="where" class="sm">jessie-spa:~$ go</label><input id="where" placeholder="menu" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn" type="submit">Enter</button></form>
+    <p class="sm" id="said" aria-live="polite">Type a room, or tap one:</p>
+    <ul><li><a href="#visit">visit</a></li><li><a href="#menu">menu</a></li><li><a href="#terms">terms</a></li><li><a href="#mirror">mirror</a></li><li><a href="#find">find</a></li></ul>
+  </nav>
+</header>
+<main id="rest">
+  <section aria-label="The schedules, read by zooming in">
+    <div class="view">
+      <section class="lvl" id="visit" aria-labelledby="h-v" data-name="Schedule A">
+        <p class="sm">Schedule A · level 1 of 3</p>
+        <h2 id="h-v" tabindex="-1">Schedule A. The Visit</h2>
+        <div class="tl" tabindex="0" role="region" aria-label="The visit, as a timeline; scroll sideways">
+          <ol>
+            <li class="ev edge" style="--t:-2deg"><b>Before</b><p>…the Client’s ordinary week.</p></li>
+            <li class="ev" style="--t:2deg"><b>Clause 1 · Arrive</b><p>The Client arrives at 53 Wilson Ave, Newark.</p></li>
+            <li class="ev" style="--t:-3deg"><b>Clause 2 · Sign</b><p>The Client signs this form. Already done.</p></li>
+            <li class="ev" style="--t:1.5deg"><b>Clause 3 · Treat</b><p>The Client receives one <button class="in" type="button" data-to="1"><span class="sr">Zoom into the </span>treatment</button> of their choosing.</p></li>
+            <li class="ev" style="--t:-1deg"><b>Clause 4 · Rest</b><p>The Client sits a while. Hurrying is not permitted.</p></li>
+            <li class="ev" style="--t:3deg"><b>Clause 5 · Leave</b><p>The Client goes home lighter.</p></li>
+            <li class="ev edge" style="--t:-2deg"><b>After</b><p>…and the rest of the week.</p></li>
+          </ol>
+        </div>
+        <p class="sm">The timeline runs off both edges: scroll it sideways.</p>
+      </section>
+      <section class="lvl" id="menu" aria-labelledby="h-m" data-name="Schedule B">
+        <p class="sm">Schedule B · level 2 of 3</p>
+        <h2 id="h-m" tabindex="-1">Schedule B. Treatments</h2>
+        <span class="stamp sample">Sample prices — not real</span>
+        <ul class="menu">
+          <li data-k="facial" data-p="70"><span class="stamp">Facial</span><i></i><b>$70</b></li>
+          <li data-k="massage" data-p="80"><span class="stamp">Massage</span><i></i><b>$80</b></li>
+          <li data-k="mani" data-p="25"><span class="stamp">Manicure</span><i></i><b>$25</b></li>
+          <li data-k="pedi" data-p="40"><span class="stamp">Pedicure</span><i></i><b>$40</b></li>
+          <li data-k="pair" data-pack="65"><span class="stamp">Mani + pedi</span><i></i><b>$65</b></li>
+          <li data-k="wax"><span class="stamp">Waxing</span><i></i><b>Call for price</b></li>
+        </ul>
+        <p class="sm">Sample services and sample prices — not real. The owner confirms the real list and sets the real prices.</p>
+        <p>Every treatment is subject to the <button class="in" type="button" data-to="2"><span class="sr">Zoom into the </span>fine print</button>.</p>
+      </section>
+      <section class="lvl" id="terms" aria-labelledby="h-t" data-name="Schedule C">
+        <p class="sm">Schedule C · level 3 of 3</p>
+        <h2 id="h-t" tabindex="-1">Schedule C. The Fine Print</h2>
+        <ol class="terms">
+          <li>This page is a preview. Its services, prices and pictures are placeholders until the Spa confirms them.</li>
+          <li>The Client may call <a href="tel:+12016674400">(201) 667-4400</a> to ask anything before coming in.</li>
+          <li>The Spa is at 53 Wilson Ave, Newark, NJ 07105. <a href="https://www.google.com/maps/search/?api=1&amp;query=Jessie%20Spa%2053%20Wilson%20Ave%2C%20Newark%2C%20NJ%2007105" target="_blank" rel="noopener">Get directions</a>.</li>
+          <li>Signed for the Spa: <span class="line">— The owner</span><br><span class="sm">The owner adds their own words here before the page goes live.</span></li>
+          <li>Signed for the Client: <span class="line" id="client">A guest</span></li>
+        </ol>
+      </section>
+    </div>
+    <div class="bar"><button class="btn out" type="button" aria-disabled="true">Zoom out</button><span class="sm" id="where-at" aria-live="polite">Schedule A · level 1 of 3</span></div>
+  </section>
+  <section class="mirror" id="mirror" aria-labelledby="h-mi">
+    <h2 id="h-mi">The Steamed Mirror</h2>
+    <p>Wipe the glass with your hand or a finger; the steam settles back on its own.</p>
+    <canvas role="img" aria-label="A bathroom mirror fogged with steam. Wiping it shows blue and green tiles and the words Jessie Spa behind; the steam returns after a few seconds."></canvas>
+    <p class="acts"><button class="btn" type="button" data-act="wipe">Wipe it clear</button><button class="btn" type="button" data-act="steam">Steam it again</button><span class="sm">Drawn in code, not a photo.</span></p>
+  </section>
+  <footer class="find" id="find" aria-labelledby="h-f">
+    <h2 id="h-f">Find the Spa</h2>
+    <p class="lg">53 Wilson Ave, Newark, NJ 07105</p>
+    <p class="acts"><a class="btn f" href="https://www.google.com/maps/search/?api=1&amp;query=Jessie%20Spa%2053%20Wilson%20Ave%2C%20Newark%2C%20NJ%2007105" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:+12016674400">Call (201) 667-4400</a><a href="https://www.facebook.com/109739088332481" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="sm"><a href="#intake">Back to the form ↑</a></p>
+  </footer>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+// pricing self-check: the sample pair is the sum of its two sample prices
+{ const p = k => +$(`.menu [data-k="${k}"]`).dataset.p;
+  console.assert(p('mani') + p('pedi') === +$('[data-pack]').dataset.pack, 'menu: mani + pedi adds up'); }
+// reading direction: zoom into the next schedule from the word you pressed (re-cut from lay-05)
+const view = $('.view'), levels = [...view.children], out = $('.out'), at = $('#where-at'), origins = [];
+console.assert([...view.querySelectorAll('[data-to]')].every(b => levels[+b.dataset.to] && b.closest('.lvl') === levels[b.dataset.to - 1]), 'zoom: each word opens the next level');
+let level = 0, busy = false;
+levels.forEach((l, i) => { l.hidden = i > 0; });
+const go = (to, origin, instant) => {
+  if (busy || to < 0 || to === level) return;
+  const from = levels[level], next = levels[to], deeper = to > level;
+  level = to; out.setAttribute('aria-disabled', to === 0);
+  at.textContent = `${next.dataset.name} · level ${to + 1} of ${levels.length}`;
+  next.hidden = false;
+  const done = () => { from.hidden = true; busy = false; if (!instant) next.querySelector('h2').focus(); };
+  if (reduce || instant) return done();
+  busy = true; from.style.transformOrigin = next.style.transformOrigin = origin;
+  next.animate([{transform: `scale(${deeper ? .25 : 4})`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 480, easing: 'ease-out'});
+  const a = from.animate([{transform: 'none', opacity: 1}, {transform: `scale(${deeper ? 4 : .25})`, opacity: 0}], {duration: 480, easing: 'ease-in', fill: 'forwards'});
+  a.onfinish = () => { done(); a.cancel(); };
+};
+view.addEventListener('click', e => { const b = e.target.closest('.in'); if (!b) return; const l = b.closest('.lvl'), to = +b.dataset.to, r = b.getBoundingClientRect(), q = l.getBoundingClientRect(); origins[to] = `${r.left - q.left + r.width / 2}px ${r.top - q.top + r.height / 2}px`; go(to, origins[to]); });
+const back = () => level > 0 && go(level - 1, origins[level] || 'center');
+out.addEventListener('click', back);
+view.addEventListener('keydown', e => { if (e.key === 'Escape' && level > 0) { e.preventDefault(); back(); } });
+// the hero: a form you fill before you see anything; it starts filled in, and the skip link, the rooms and any link get you past it
+const rest = $('#rest'), form = $('#form');
+let signed = false;
+const unlock = () => {
+  if (signed) return; signed = true; rest.hidden = false; form.classList.add('signed');
+  $('#client').textContent = form.who.value.trim() || 'A guest';
+  document.querySelectorAll('.menu li').forEach(li => { const on = li.dataset.k === form.want.value; li.classList.toggle('chosen', on); on ? li.setAttribute('aria-current', 'true') : li.removeAttribute('aria-current'); });
+  const tl = $('.tl'); tl.scrollLeft = tl.querySelectorAll('.ev')[1].offsetLeft - 48; // start with Before cut off by the left edge
+};
+const open = (id, scroll) => { const t = id && document.getElementById(id); if (!t) return; if (rest.contains(t)) unlock(); const l = t.closest('.lvl'); if (l) { busy = false; go(levels.indexOf(l), 'center', true); } if (scroll) t.scrollIntoView({block: 'start'}); };
+const first = location.hash.slice(1);
+if (first && rest.contains(document.getElementById(first))) open(first, true); else rest.hidden = true;
+form.addEventListener('submit', e => { e.preventDefault(); unlock(); $('#visit').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(a.getAttribute('href').slice(1)); });
+addEventListener('hashchange', () => open(location.hash.slice(1), true));
+// navigation: a command line
+$('#go').addEventListener('submit', e => {
+  e.preventDefault();
+  const w = $('#where').value.trim().toLowerCase().replace(/^(go|cd)\s+/, '').replace(/^\.\//, ''), said = $('#said');
+  if (['visit', 'menu', 'terms', 'mirror', 'find'].includes(w)) { said.textContent = `go: opening ${w}`; history.replaceState(null, '', '#' + w); open(w, true); }
+  else said.textContent = `go: no room called “${w || '(nothing)'}”. Tap one of these:`;
+});
+// motion: a steamed mirror; a liquid wipe under the cursor shows the tiles behind, then the steam settles back (re-cut from phy-01)
+{ const cv = $('.mirror canvas'), ctx = cv.getContext('2d'), C = 3, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'mirror: a full wipe steams back within about three seconds'); }
+  const hash = (x, y) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+  const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const under = document.createElement('canvas'), coat = document.createElement('canvas'), layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0;
+  const paint = () => {
+    for (const c of [under, coat, layer]) { c.width = cv.width; c.height = cv.height; }
+    let g = under.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); // behind the steam: blue tiles, the odd green and red one, and the name
+    const s = Math.max(18, W / 26); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    for (let y = 0, j = 0; y < H; y += s, j++) for (let x = 0, i = 0; x < W; x += s, i++) { const h = hash(i, j); g.fillStyle = h > .93 ? '#FF0000' : h > .8 ? '#00FF00' : '#0000FF'; g.fillRect(x + 1, y + 1, s - 2, s - 2); }
+    g.fillStyle = '#0000FF'; g.fillRect(W * .12, H * .3, W * .76, H * .4);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${Math.round(H * .2)}px UnifrakturCook, 'Old English Text MT', serif`; g.fillText('Jessie Spa', W / 2, H / 2);
+    g = coat.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); // the steam: soft white haze with condensed drops
+    const w = Math.max(1, Math.round(W / 2)), h = Math.max(1, Math.round(H / 2)), t = document.createElement('canvas'); t.width = w; t.height = h;
+    const tg = t.getContext('2d'), im = tg.createImageData(w, h), d = im.data;
+    for (let y = 0, n = 0; y < h; y++) for (let x = 0; x < w; x++, n += 4) { const k = noise(x * .02, y * .02) * .6 + noise(x * .07, y * .07) * .4; d[n] = 214 + k * 36; d[n + 1] = 222 + k * 30; d[n + 2] = 240 + k * 15; d[n + 3] = 255; }
+    tg.putImageData(im, 0, 0); g.drawImage(t, 0, 0, W, H);
+    for (let i = 0; i < 160; i++) { const x = hash(i, 7) * W, y = hash(i, 9) * H, r = 1 + hash(i, 11) * 3; g.fillStyle = 'rgba(0,0,255,.18)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(x - r * .3, y - r * .3, r * .45, 0, 7); g.fill(); }
+  };
+  const stamp = (x, y, r, k) => {
+    const x0 = Math.max(0, (x - r) / C | 0), x1 = Math.min(gw - 1, (x + r) / C | 0), y0 = Math.max(0, (y - r) / C | 0), y1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const q = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / r; if (q < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - q) * (1 - q) * k); } }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+    drops = drops.filter(p => p.life > 0 && p.r > 3); peak = 0;
+    for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return; const d = img.data;
+    for (let n = 0; n < m.length; n++) { const t = Math.min(1, Math.max(0, (m[n] - .2) / .25)); d[n * 4 + 3] = t * t * (3 - 2 * t) * 255; }
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(coat, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr); g.globalCompositeOperation = 'source-over';
+    ctx.drawImage(under, 0, 0); ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((drops.length || peak > 0) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh); drops = []; peak = 0; paint(); draw(); };
+  let lx = null, ly = 0, lt = 0;
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 26, 1); draw(); } // reduced motion: the wipe follows the hand and stays still
+      else { const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy); stamp(x, y, 16 + Math.min(sp / 60, 20), .6); if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 18 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07}); wake(); }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  $('.mirror .acts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'steam') { m.fill(0); drops = []; peak = 0; draw(); return; }
+    if (reduce) { for (let a = 0; a < 12; a += .4) stamp(W / 2 + Math.cos(a) * a * 8, H / 2 + Math.sin(a) * a * 5, 30, 1); draw(); return; }
+    stamp(W / 2, H / 2, 40, 1); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 460, vy: Math.cos(a) * 460, r: 28, life: 1.1, spin: .05}); }
+    peak = 1; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+  document.fonts && document.fonts.ready.then(() => { if (W) { paint(); draw(); } }); }
+</script>
+</body>
+</html>

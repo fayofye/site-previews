@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuxi Houston · Bridal shop · Houston, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nabla&display=swap" rel="stylesheet">
+<style>
+/* A bridal exhibition drawn as a blueprint: the rooms hang off one sideways aisle, layered over each other,
+   each with a museum wall label. A ring walks the aisle line as you go; the departure board lists every room. */
+@font-palette-values --bp{font-family:Nabla;base-palette:0;override-colors:0 #071A30,1 #0B2440,2 #12385F,3 #1C4F80,4 #2A6FA6,5 #3C93C8,6 #4FD2F0,7 #8FE6F7,8 #C9F3FC,9 #EAF6FF,10 #FFFFFF}
+:root{--pr:#0D2B4E;--deep:#071A30;--ink:#EAF6FF;--cy:#4FD2F0;--u:8px;
+  --nab:Nabla,'Arial Black',Impact,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pr);color:var(--ink)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font:16px/1.55 var(--mono);
+  background:linear-gradient(#4FD2F012 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#4FD2F012 1px,transparent 1px) 0 0/24px 24px,var(--pr)}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+a{color:var(--cy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--pr);font-size:13px}
+.nab{font-family:var(--nab);font-palette:--bp;font-weight:400;text-shadow:4px 4px 0 var(--deep)}
+.top{display:contents}
+.id{display:grid;gap:var(--u);padding:calc(2*var(--u))}
+h1{font-size:40px;line-height:1}
+.what{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.call{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 calc(2*var(--u));background:var(--cy);color:var(--deep);font:700 16px var(--mono);text-decoration:none;box-shadow:6px 6px 0 var(--deep)}
+
+/* departure board */
+.board{order:3;margin:calc(2*var(--u));padding:calc(1.5*var(--u)) calc(2*var(--u));background:var(--deep);border:2px solid var(--cy);box-shadow:8px 8px 0 var(--cy)}
+.board p,.board a{display:grid;grid-template-columns:5ch minmax(0,1fr) auto;gap:var(--u);align-items:center}
+.board p{font-size:13px;letter-spacing:.14em;padding-bottom:4px;border-bottom:1px solid var(--cy);color:var(--cy)}
+.board ol{margin:0;padding:0;list-style:none}
+.board a{min-height:44px;color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px dashed #4FD2F055;
+  background:linear-gradient(transparent calc(50% - 1px),#00000066 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.board a span:last-child{color:var(--cy);font-size:13px;white-space:nowrap}
+.board a[aria-current=true]{background-color:var(--cy);color:var(--deep)}
+.board a[aria-current=true] span:last-child{color:var(--deep)}
+
+/* lay-01 re-cut: one sideways aisle; the rooms overlap, none of them line up */
+.aisle{order:2;flex:1;display:flex;flex-direction:column;min-height:0}
+.strip{flex:1;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:calc(3*var(--u)) calc(6*var(--u)) calc(4*var(--u)) calc(2*var(--u));scrollbar-color:var(--cy) var(--deep);scroll-snap-type:x proximity}
+.room{position:relative;flex:0 0 var(--w,min(80vw,440px));margin-left:-40px;margin-top:var(--y,0);z-index:var(--z,1);scroll-snap-align:start;scroll-margin-left:16px;
+  background:var(--pr);border:2px solid var(--cy);box-shadow:10px 10px 0 var(--deep);display:grid;gap:var(--u);align-content:start;padding:calc(2*var(--u))}
+.room:first-child{margin-left:0}
+.label{display:grid;gap:4px;padding-top:var(--u);border-top:1px solid var(--cy);max-width:46ch}
+.label h2,.label h3{font:700 16px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.med{font-size:13px;color:var(--cy)}
+.no{font-size:13px;opacity:.85}
+.satin{position:relative;height:clamp(220px,38vh,330px);margin:calc(-2*var(--u)) calc(-2*var(--u)) 0;background:var(--deep);overflow:hidden}
+.satin canvas,.satin svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.satin svg{display:none}
+.nogl .satin svg{display:block}
+.satin .nab{position:absolute;left:calc(2*var(--u));bottom:calc(1.5*var(--u));font-size:64px;line-height:1}
+.pattern{width:100%;height:auto;max-height:320px}
+.pattern *{fill:none;stroke:var(--cy);stroke-width:1.5}
+.pattern text{fill:var(--ink);stroke:none;font:13px var(--mono);letter-spacing:.1em}
+.pattern .dim{stroke-dasharray:4 4;stroke-width:1}
+
+/* index tabs down the right edge of the collection room */
+.files{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;margin-right:calc(-2*var(--u) - 2px)}
+.idx{display:flex;flex-direction:column;gap:4px;padding-top:var(--u)}
+.idx button{min-height:44px;min-width:96px;padding:0 var(--u);margin-left:-2px;border:2px solid var(--cy);border-left-color:var(--pr);background:var(--deep);color:var(--ink);font:13px var(--mono);text-align:left;cursor:pointer;letter-spacing:.06em}
+.idx button[aria-selected=true]{background:var(--cy);color:var(--deep);transform:translateX(8px)}
+.sheet{padding:var(--u) calc(2*var(--u)) var(--u) 0;min-height:240px}
+.one{font-size:24px;line-height:1.35;text-wrap:pretty}
+.row{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center}
+
+/* the aisle line: a ring walks it as the strip scrolls */
+.walk{display:flex;align-items:center;gap:calc(1.5*var(--u));padding:0 calc(2*var(--u)) calc(2*var(--u))}
+.walk button{min-height:44px;min-width:44px;padding:0 var(--u);border:2px solid var(--cy);background:var(--deep);color:var(--ink);font:16px var(--mono);cursor:pointer}
+.walk button[aria-disabled=true]{opacity:.45;cursor:default}
+.track{position:relative;flex:1;height:28px;background:linear-gradient(var(--cy),var(--cy)) 0 50%/100% 2px no-repeat}
+.ring{position:absolute;top:0;left:calc(var(--p,0) * (100% - 28px));width:28px;height:28px}
+.pos{font-size:13px;min-width:9ch;font-variant-numeric:tabular-nums}
+footer{order:4;padding:0 calc(2*var(--u)) calc(2*var(--u));font-size:13px}
+@media (min-width:900px){
+  body{display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .notice,footer{grid-column:1/-1}
+  .top{display:flex;flex-direction:column;grid-column:1;grid-row:2}
+  .id{padding:calc(4*var(--u)) calc(3*var(--u)) calc(2*var(--u)) calc(5*var(--u))}h1{font-size:64px}
+  .board{margin:calc(2*var(--u)) calc(3*var(--u)) calc(2*var(--u)) calc(5*var(--u))}
+  .aisle{grid-column:2;grid-row:2;min-height:0}.strip{padding-top:calc(5*var(--u))}footer{padding-inline:calc(5*var(--u))}}
+@media (min-width:900px) and (min-height:700px){body{height:100vh;height:100dvh}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Yuxi Houston. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="top">
+  <header class="id">
+    <h1 class="nab">Yuxi Houston</h1>
+    <p class="what">Bridal shop · Houston, TX</p>
+    <a class="call" href="tel:+17135384223">Call (713) 538-4223</a>
+  </header>
+  <nav class="board" aria-label="Departures: every room of this page">
+    <p aria-hidden="true"><span>Gate</span><span>Destination</span><span>Remarks</span></p>
+    <ol>
+      <li><a href="#satin-room"><span>A1</span><span>The satin</span><span>Go to gate</span></a></li>
+      <li><a href="#pattern-room"><span>A2</span><span>The pattern</span><span>Go to gate</span></a></li>
+      <li><a href="#collection"><span>A3</span><span>The collection</span><span>Go to gate</span></a></li>
+      <li><a href="#price"><span>A4</span><span>The price</span><span>Go to gate</span></a></li>
+      <li><a href="#visit"><span>A5</span><span>Harwin Dr.</span><span>Go to gate</span></a></li>
+    </ol>
+  </nav>
+</div>
+
+<main class="aisle">
+  <div class="strip" id="strip" role="region" aria-label="The exhibition, room by room; scrolls sideways" tabindex="0">
+    <section class="room" id="satin-room" style="--z:5;--y:0" aria-labelledby="l1">
+      <div class="satin">
+        <canvas id="liquid" aria-hidden="true"></canvas>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#4FD2F0" stroke-width="1.5"><path d="M-10 60C80 20 140 120 230 80S360 40 420 90"/><path d="M-10 110C70 70 150 170 240 130S350 90 420 140"/><path d="M-10 160C90 120 150 220 230 180S370 140 420 190"/><path d="M-10 210C70 170 140 270 240 230S350 190 420 240"/></g></svg>
+        <p class="nab" aria-hidden="true">Yuxi</p>
+      </div>
+      <div class="label"><h2 id="l1">The satin</h2><p class="med">Live drawing, blueprint cyan on prussian</p><p>Light moves over the cloth as you move over it. It stands in for the shop's own photographs until they arrive.</p><p class="no">Room A1</p></div>
+    </section>
+
+    <section class="room" id="pattern-room" style="--z:4;--y:56px;--w:min(70vw,340px)" aria-labelledby="l2">
+      <svg class="pattern" viewBox="0 0 300 360" role="img" aria-label="A blueprint line drawing of a gown with measurement lines for bust, waist and hem">
+        <path d="M120 40q30 14 60 0l12 70q-42 14-84 0z"/><path d="M108 110q42 14 84 0l70 220q-112 26-224 0z"/><path d="M150 54v52M150 120v206"/>
+        <path class="dim" d="M96 70h108M92 112h116M30 336h240"/><text x="214" y="74">BUST</text><text x="214" y="116">WAIST</text><text x="120" y="356">HEM</text>
+      </svg>
+      <div class="label"><h2 id="l2">The pattern</h2><p class="med">Ink on prussian, drawn for this preview</p><p>Every dress starts as lines like these. Measurements are taken at the fitting.</p><p class="no">Room A2</p></div>
+    </section>
+
+    <section class="room" id="collection" style="--z:6;--y:20px;--w:min(84vw,460px)" aria-labelledby="l3">
+      <div class="files">
+        <div class="sheet">
+          <div class="label" style="border:0;padding:0"><h2 id="l3">The collection</h2><p class="med">Sample services — the owner confirms the real list</p></div>
+          <section role="tabpanel" id="tp1" aria-labelledby="tb1" class="label"><h3>Bridal gowns</h3><p>Gowns to try on at the shop. Styles and sizes: ask the owner.</p></section>
+          <section role="tabpanel" id="tp2" aria-labelledby="tb2" class="label" hidden><h3>Alterations</h3><p>Hems, bustles and taking in, done for the day itself.</p></section>
+          <section role="tabpanel" id="tp3" aria-labelledby="tb3" class="label" hidden><h3>Veils &amp; accessories</h3><p>Veils, headpieces and the small things that finish a dress.</p></section>
+          <section role="tabpanel" id="tp4" aria-labelledby="tb4" class="label" hidden><h3>Quinceañera dresses</h3><p>Full skirts and colour for the fifteenth birthday.</p></section>
+          <section role="tabpanel" id="tp5" aria-labelledby="tb5" class="label" hidden><h3>Bridesmaid &amp; party</h3><p>Dresses for the people standing beside the bride.</p></section>
+        </div>
+        <div class="idx" role="tablist" aria-orientation="vertical" aria-label="Services">
+          <button type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="true">Gowns</button>
+          <button type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false" tabindex="-1">Alterations</button>
+          <button type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false" tabindex="-1">Veils</button>
+          <button type="button" role="tab" id="tb4" aria-controls="tp4" aria-selected="false" tabindex="-1">Quince</button>
+          <button type="button" role="tab" id="tb5" aria-controls="tp5" aria-selected="false" tabindex="-1">Party</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="price" style="--z:3;--y:84px;--w:min(76vw,380px)" aria-labelledby="l4">
+      <p class="one">Every dress is priced in the shop, so call <a href="tel:+17135384223">(713) 538-4223</a> and ask.</p>
+      <div class="label"><h2 id="l4">The price</h2><p class="med">One sentence</p><p class="no">Room A4</p></div>
+    </section>
+
+    <section class="room" id="visit" style="--z:7;--y:28px;--w:min(80vw,420px)" aria-labelledby="l5">
+      <p class="nab" style="font-size:40px;line-height:1.05">On view</p>
+      <p class="one">7333 Harwin Dr. STE 109, Houston, TX 77036</p>
+      <p class="row"><a class="call" href="tel:+17135384223">Call (713) 538-4223</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Yuxi%20Houston%207333%20Harwin%20Dr.%20STE%20109%2C%20Houston%2C%20TX%2077036" target="_blank" rel="noopener">Get directions</a><a href="https://www.facebook.com/187062754654360" target="_blank" rel="noopener">Facebook</a></p>
+      <div class="label"><h2 id="l5">Harwin Dr.</h2><p class="med">Bridal shop, Houston</p><p class="no">Room A5</p></div>
+    </section>
+  </div>
+  <div class="walk">
+    <button type="button" data-step="-1" aria-label="Previous room">←</button>
+    <div class="track" aria-hidden="true"><svg class="ring" viewBox="0 0 28 28"><circle cx="14" cy="16" r="9" fill="#0D2B4E" stroke="#EAF6FF" stroke-width="3"/><path d="M14 1l4 4-4 4-4-4z" fill="#4FD2F0"/></svg></div>
+    <button type="button" data-step="1" aria-label="Next room">→</button>
+    <span class="pos" aria-live="polite">Room 1 of 5</span>
+  </div>
+</main>
+<footer>Yuxi Houston · 7333 Harwin Dr. STE 109, Houston, TX 77036 · <a href="tel:+17135384223">(713) 538-4223</a> · Drawings, not photographs.</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the aisle: wheel moves it sideways until an end, buttons and the board jump room to room, a ring walks the line
+{
+  const box = document.getElementById('strip'), rooms = [...box.children], pos = document.querySelector('.pos'), ring = document.querySelector('.track');
+  const [back, fwd] = document.querySelectorAll('.walk button'), board = [...document.querySelectorAll('.board a')];
+  const max = () => box.scrollWidth - box.clientWidth;
+  const offset = i => rooms[i].offsetLeft - rooms[0].offsetLeft;
+  const nearest = x => rooms.reduce((b, _, i) => Math.abs(offset(i) - x) < Math.abs(offset(b) - x) ? i : b, 0);
+  console.assert(nearest(0) === 0 && nearest(offset(rooms.length - 1)) === rooms.length - 1, 'aisle: nearest room');
+  const at = () => box.scrollLeft >= max() - 1 ? rooms.length - 1 : nearest(box.scrollLeft);
+  box.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    if (e.deltaY > 0 ? box.scrollLeft >= max() - 1 : box.scrollLeft <= 0) return; // at an end the page scrolls on
+    e.preventDefault(); box.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+  }, {passive: false});
+  let queued = false;
+  const show = () => {
+    queued = false;
+    const i = at(), p = max() > 0 ? box.scrollLeft / max() : 0;
+    ring.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+    pos.textContent = `Room ${i + 1} of ${rooms.length}`;
+    back.setAttribute('aria-disabled', box.scrollLeft <= 0); fwd.setAttribute('aria-disabled', box.scrollLeft >= max() - 1);
+    board.forEach((a, j) => { a.setAttribute('aria-current', j === i); a.lastElementChild.textContent = j === i ? 'Now open' : 'Go to gate'; });
+  };
+  const go = i => box.scrollTo({left: offset(Math.max(0, Math.min(rooms.length - 1, i))), behavior: reduce ? 'auto' : 'smooth'});
+  document.querySelector('.walk').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-disabled') !== 'true') go(at() + +b.dataset.step); });
+  board.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); box.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); go(i); }));
+  box.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(show); } }, {passive: true});
+  addEventListener('resize', show); show();
+}
+// index tabs: arrow keys move down the edge
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const pick = i => tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = j !== i; });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', e => { const to = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1}[e.key]; if (to === undefined) return; e.preventDefault(); const k = (to + tabs.length) % tabs.length; pick(k); tabs[k].focus(); });
+  });
+}
+// the satin: the liquid-3d element re-cut to one form (satin), one material (chrome), blueprint colours
+{
+  const cv = document.getElementById('liquid'), gl = cv.getContext('webgl', {antialias: false});
+  const FRAG = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+vec2 hs(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(hs(i),f),dot(hs(i+vec2(1.,0.)),f-vec2(1.,0.)),u.x),mix(dot(hs(i+vec2(0.,1.)),f-vec2(0.,1.)),dot(hs(i+vec2(1.,1.)),f-vec2(1.,1.)),u.x),u.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float field(vec2 p){float w=fb(p*.7+.03*t);return .3*sin((p.y+p.x*.4)*5.+w*6.+t*.5);}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;vec2 p=uv*1.35+(m-.5)*.25;float e=1.5/r.y;
+float h=field(p),hx=field(p+vec2(e,0.)),hy=field(p+vec2(0.,e));vec3 n=normalize(vec3((h-hx)*.8,(h-hy)*.8,e));
+vec3 v=vec3(0.,0.,1.),L=normalize(vec3(-.5,.6,.8)),rd=reflect(-v,n);float y=.5+.5*rd.y;
+vec3 c1=vec3(.03,.10,.19),c2=vec3(.31,.82,.94),c3=vec3(.92,.97,1.);
+vec3 env=mix(c1,c2,smoothstep(.25,.95,y))+vec3(pow(max(dot(rd,L),0.),24.)*.9)+c3*pow(max(dot(rd,normalize(vec3(.7,-.2,.6))),0.),12.)*.5;
+float fr=pow(1.-clamp(n.z,0.,1.),2.);vec3 col=mix(env,env*c3*1.6,fr*.6)*smoothstep(1.9,.3,length(uv));
+gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(.9)),1.);}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl && gl.createProgram();
+  if (gl) { gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); }
+  if (!gl || !gl.getProgramParameter(prog, gl.LINK_STATUS)) document.body.classList.add('nogl');
+  else {
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(prog, n), uR = U('r'), uT = U('t'), uM = U('m');
+    let mouse = [.5, .5], smooth = [.5, .5], raf = 0, seen = false; const t0 = performance.now();
+    cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; });
+    const draw = now => {
+      raf = 0;
+      const w = Math.max(1, Math.round(cv.clientWidth * .6)), h = Math.max(1, Math.round(cv.clientHeight * .6));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      smooth = smooth.map((s, i) => s + (mouse[i] - s) * .04);
+      gl.viewport(0, 0, w, h); gl.uniform2f(uR, w, h); gl.uniform1f(uT, reduce ? 20 : 20 + (now - t0) / 2000); gl.uniform2f(uM, smooth[0], smooth[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!reduce && seen) raf = requestAnimationFrame(draw); // the loop stops off screen
+    };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(draw); }).observe(cv);
+  }
+}
+</script>
+</body>
+</html>

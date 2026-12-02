@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphic Arts. · Graphic designer · Chicago, IL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+/* The studio as a floor plan on a candy-pink pasteboard. Drag from room to room; the first room is a darkroom with one lamp. */
+:root{--pink:#FFE6F1;--plum:#2B1838;--mint:#A8F0D4;--lemon:#FFF07A;--u:8px;
+  --caps:'Six Caps','Bebas Neue','Arial Narrow',Impact,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,'Courier New',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--plum);color:var(--plum);font:15px/1.5 var(--mono)}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px;box-shadow:0 0 0 6px var(--plum)}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--lemon);font:700 13px/1.4 var(--mono)}
+.view{flex:1;min-height:0;overflow:auto;cursor:grab;overscroll-behavior:contain;scrollbar-color:var(--lemon) var(--plum)}
+.view.drag{cursor:grabbing;user-select:none}
+/* walls are the 6px gaps of the plum plane showing through */
+.plane{position:relative;display:grid;gap:6px;padding:0 6px 6px 0;width:max-content;
+  grid-template-columns:var(--vw,100vw) 1180px;grid-template-rows:max(var(--vh,640px),1060px) auto}
+.room{position:relative;padding:calc(4*var(--u)) calc(3*var(--u));background:var(--pink)}
+.room:focus{outline:none}
+.door{position:absolute;background:inherit;z-index:2}
+.door.v{right:-6px;width:6px;height:96px;top:calc(var(--vh,640px)*.55)}
+.door.h{bottom:-6px;height:6px;width:96px;left:40%}
+.tag{font:700 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+h2{font:400 112px/.9 var(--caps);text-transform:uppercase;margin:var(--u) 0 calc(2*var(--u))}
+.horo{max-width:56ch;text-wrap:pretty}
+.horo::before{content:'☾ ';font-weight:700}
+.label{display:inline-block;margin:calc(2*var(--u)) 0;padding:4px var(--u);background:var(--lemon);font-weight:700;transform:rotate(-1deg)}
+.btn{display:inline-block;padding:12px calc(2*var(--u));background:var(--lemon);color:var(--plum);font-weight:700;text-decoration:none;border:3px solid var(--plum);transform:rotate(-2deg)}
+.btn:hover{transform:rotate(1deg)}
+/* tape: a translucent strip across a corner */
+.tape{position:relative}
+.tape::before{content:'';position:absolute;top:-12px;left:calc(50% - 40px);width:80px;height:24px;background:#FFF07ABF;transform:rotate(-4deg);z-index:1}
+
+/* 01 darkroom */
+.dark{background:var(--plum);color:var(--pink);overflow:hidden;cursor:crosshair}
+.wall span{position:absolute;padding:4px 12px;font:400 120px/1 var(--caps);text-transform:uppercase;transform:rotate(var(--r))}
+.hero{position:relative;height:calc(var(--vh,640px) - 64px);display:grid;place-content:center;justify-items:center;gap:calc(2*var(--u));text-align:center}
+h1{font:400 clamp(150px,40vw,300px)/.82 var(--caps);text-transform:uppercase;color:var(--pink)}
+h1 span{display:block}
+.what{font:400 44px/1 var(--caps);letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+.dark .horo{max-width:34ch}
+.lamp{position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse var(--rx,320px) var(--ry,300px) at var(--x,50%) var(--y,40%),#2B183800 70%,#2B1838F5 100%)}
+.dark.lit .lamp{display:none}
+.lights{position:absolute;z-index:4;right:calc(2*var(--u));top:calc(2*var(--u));padding:8px 12px;font:700 13px var(--mono);background:var(--pink);color:var(--plum);border:3px solid var(--pink);cursor:pointer}
+.hint{position:absolute;z-index:4;left:calc(3*var(--u));top:calc(2*var(--u));font:700 13px var(--mono);color:var(--lemon)}
+
+/* 02 print floor: every block at its usual print size, 1 in = 14px */
+.sizes{display:grid;gap:calc(6*var(--u)) calc(5*var(--u));justify-content:start}
+.row{display:flex;align-items:flex-end;gap:calc(5*var(--u))}
+.sz{position:relative;container-type:size;width:calc(var(--w)*14px);height:calc(var(--h)*14px);background:var(--c,var(--mint));border:3px solid var(--plum)}
+.sz>span{position:absolute;inset:0;display:grid;place-items:center;font:400 min(70cqh,44cqw)/1 var(--caps);text-transform:uppercase;overflow:hidden}
+.sz figcaption{position:absolute;top:calc(100% + 10px);left:0;white-space:nowrap;font:700 13px var(--mono)}
+
+/* 03 counter: the fee schedule printed on a receipt, and the reels */
+.mint{background:var(--mint)}
+.counter{display:flex;flex-wrap:wrap;gap:calc(6*var(--u));align-items:flex-start}
+.receipt{position:relative;width:min(340px,100%);padding:calc(3*var(--u)) calc(2*var(--u));background:var(--pink);font-size:13px;transform:rotate(1deg)}
+.receipt::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:10px;
+  background:linear-gradient(-45deg,transparent 7px,var(--pink) 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,var(--pink) 0) 0 0/14px 10px}
+.receipt h3{font:400 56px/1 var(--caps);text-transform:uppercase;text-align:center}
+.receipt p{text-align:center}
+.receipt table{width:100%;border-collapse:collapse;margin:var(--u) 0;font-variant-numeric:tabular-nums}
+.receipt th,.receipt td{padding:4px 0;text-align:left;vertical-align:top}
+.receipt th{border-bottom:2px dashed var(--plum)}
+.receipt td:last-child,.receipt th:last-child{text-align:right}
+.receipt tfoot td{border-top:2px dashed var(--plum);font-weight:700}
+.reelbox{display:grid;gap:calc(2*var(--u));width:min(420px,100%)}
+.reelbox h3{font:400 56px/1 var(--caps);text-transform:uppercase}
+.reels{display:flex;gap:var(--u)}
+.win{flex:1;height:64px;overflow:hidden;background:var(--plum);border:3px solid var(--plum)}
+.strip{will-change:transform}
+.strip span{display:block;height:58px;font:400 48px/58px var(--caps);text-transform:uppercase;text-align:center;color:var(--lemon);white-space:nowrap}
+.spin{justify-self:start;padding:12px calc(3*var(--u));font:700 15px var(--mono);background:var(--plum);color:var(--lemon);border:0;cursor:pointer}
+.result{font-weight:700}
+
+/* 04 door */
+.yel{background:var(--lemon)}
+.street{font:400 clamp(96px,14vw,180px)/.85 var(--caps);text-transform:uppercase}
+.links{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));margin-top:calc(3*var(--u))}
+.links .btn{background:var(--pink)}
+
+/* the floor plan, taped to the screen */
+.plan{position:fixed;left:12px;bottom:12px;z-index:9;width:200px;padding:12px;background:var(--pink);border:3px solid var(--plum);transform:rotate(-2deg);font-size:13px}
+.plan::before{content:'';position:absolute;top:-12px;left:60px;width:72px;height:22px;background:#A8F0D4C0;transform:rotate(5deg)}
+.plan-t{font:400 32px/1 var(--caps);text-transform:uppercase}
+.plan-g{display:grid;grid-template-columns:2fr 3fr;gap:3px;margin:6px 0;padding:3px;background:var(--plum)}
+.plan-g a{display:block;padding:4px;background:var(--pink);font-weight:700;line-height:1.2;text-decoration:none}
+.plan-g a[aria-current]{background:var(--lemon)}
+.plan-call{font-weight:700}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover{transform:none}}
+.nocaps h1{font-size:clamp(84px,22vw,200px)}.nocaps .wall span,.nocaps h2{font-size:64px}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Graphic Arts. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="view" id="view" tabindex="0" role="region" aria-label="The studio floor plan. Drag, scroll or use the arrow keys to move between rooms">
+<div class="plane">
+
+  <section class="room dark" id="darkroom" tabindex="-1" aria-labelledby="t-name">
+    <div class="wall" aria-hidden="true">
+      <span style="left:4%;top:6%;--r:-6deg;background:var(--mint);color:var(--plum)">Posters</span>
+      <span style="right:6%;top:12%;--r:5deg;background:var(--lemon);color:var(--plum)">Flyers</span>
+      <span style="left:10%;top:58%;--r:3deg;background:var(--pink);color:var(--plum)">Banners</span>
+      <span style="right:3%;top:64%;--r:-4deg;background:var(--mint);color:var(--plum)">Signs</span>
+      <span style="left:38%;top:84%;--r:-2deg;background:var(--lemon);color:var(--plum)">Cards</span>
+    </div>
+    <div class="hero">
+      <p class="tag">01 · Darkroom</p>
+      <h1 id="t-name"><span>Graphic</span> <span>Arts.</span></h1>
+      <p class="what">Graphic designer · Chicago, IL</p>
+      <p class="horo">Your week ahead: something of yours wants printing. Lucky number —</p>
+      <a class="btn" href="tel:+17732772030">Call (773) 277-2030</a>
+    </div>
+    <div class="lamp" aria-hidden="true"></div>
+    <p class="hint" aria-hidden="true">Move the lamp · drag the floor →</p>
+    <button class="lights" type="button" aria-pressed="false">Lights on</button>
+    <i class="door v" aria-hidden="true"></i><i class="door h" aria-hidden="true"></i>
+  </section>
+
+  <section class="room" id="print" tabindex="-1" aria-labelledby="t-print">
+    <p class="tag">02 · Print floor</p>
+    <h2 id="t-print">Print floor</h2>
+    <p class="horo">Aries to Pisces, everybody needs something printed. Here is each one at its usual size — one inch is drawn as 14 pixels.</p>
+    <p class="label">Sample services — the owner confirms the real list</p>
+    <div class="sizes">
+      <figure class="sz tape" style="--w:72;--h:24"><span>Banners</span><figcaption>Banner · 2 × 6 ft</figcaption></figure>
+      <div class="row">
+        <figure class="sz tape" style="--w:18;--h:24;--c:var(--lemon)"><span>Posters</span><figcaption>Poster · 18 × 24 in</figcaption></figure>
+        <figure class="sz tape" style="--w:24;--h:18;--c:var(--pink)"><span>Yard signs</span><figcaption>Yard sign · 24 × 18 in</figcaption></figure>
+        <figure class="sz" style="--w:8.5;--h:11"><span>Flyers</span><figcaption>Flyer · 8.5 × 11 in</figcaption></figure>
+        <figure class="sz" style="--w:3.5;--h:2;--c:var(--lemon)"><span>Cards</span><figcaption>Business card · 3.5 × 2 in</figcaption></figure>
+      </div>
+    </div>
+    <i class="door h" aria-hidden="true"></i>
+  </section>
+
+  <section class="room mint" id="counter" tabindex="-1" aria-labelledby="t-counter">
+    <p class="tag">03 · Counter</p>
+    <h2 id="t-counter">Counter</h2>
+    <div class="counter">
+      <div class="receipt tape">
+        <h3>Graphic Arts.</h3>
+        <p>2501 S Homan Ave · Chicago, IL 60623</p>
+        <p>Fee schedule · printed <span class="today">today</span></p>
+        <table>
+          <caption class="label" style="caption-side:bottom">Sample services — the owner confirms the real list</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Size</th><th scope="col">Fee</th></tr></thead>
+          <tbody>
+            <tr><td>Banner</td><td>2×6 ft</td><td>Call for price</td></tr>
+            <tr><td>Poster</td><td>18×24 in</td><td>Call for price</td></tr>
+            <tr><td>Yard sign</td><td>24×18 in</td><td>Call for price</td></tr>
+            <tr><td>Flyer</td><td>8.5×11 in</td><td>Call for price</td></tr>
+            <tr><td>Business card</td><td>3.5×2 in</td><td>Call for price</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Total</td><td>Ask for a quote</td></tr></tfoot>
+        </table>
+        <p>Saturn says: ask before you print.<br><a href="tel:+17732772030">(773) 277-2030</a></p>
+      </div>
+      <div class="reelbox">
+        <h3>Your print horoscope</h3>
+        <div class="reels" aria-hidden="true"><div class="win"><div class="strip"></div></div><div class="win"><div class="strip"></div></div><div class="win"><div class="strip"></div></div></div>
+        <button class="spin" type="button">Spin the reels</button>
+        <p class="result" aria-live="polite"></p>
+        <p class="horo">For fun only. The real reading happens on the phone.</p>
+      </div>
+    </div>
+    <i class="door v" aria-hidden="true"></i>
+  </section>
+
+  <section class="room yel" id="door" tabindex="-1" aria-labelledby="t-door">
+    <p class="tag">04 · Door</p>
+    <h2 id="t-door">Door</h2>
+    <p class="street">2501 S Homan Ave</p>
+    <address style="font-style:normal;font-weight:700">2501 S Homan Ave, Chicago, IL 60623</address>
+    <p class="horo">Your lucky street this month is South Homan Avenue. Call ahead and walk in prepared.</p>
+    <div class="links">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Graphic%20Arts.%202501%20S%20Homan%20Ave%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="tel:+17732772030">Call (773) 277-2030</a>
+      <a class="btn" href="https://www.facebook.com/101283378376988" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+</div>
+</main>
+<nav class="plan" aria-label="Floor plan">
+  <p class="plan-t">Floor plan</p>
+  <div class="plan-g">
+    <a href="#darkroom">01 Darkroom</a><a href="#print">02 Print floor</a>
+    <a href="#counter">03 Counter</a><a href="#door">04 Door</a>
+  </div>
+  <a class="plan-call" href="tel:+17732772030">Call (773) 277-2030</a>
+</nav>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = document.getElementById('view'), plane = view.firstElementChild, rooms = [...plane.querySelectorAll('.room')];
+document.fonts && document.fonts.load('40px "Six Caps"').then(f => { if (!f.length) document.body.classList.add('nocaps'); }).catch(() => {});
+// the first room is always exactly one screen of the view
+const fit = () => { plane.style.setProperty('--vw', view.clientWidth + 'px'); plane.style.setProperty('--vh', view.clientHeight + 'px'); };
+new ResizeObserver(fit).observe(view); fit();
+
+// drag the floor (mouse); touch and trackpads scroll natively, arrow keys scroll once focused
+{
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+    e.preventDefault(); view.focus({preventScroll: true});
+    drag = {x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop}; view.setPointerCapture(e.pointerId); view.classList.add('drag');
+  });
+  view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.l - (e.clientX - drag.x); view.scrollTop = drag.t - (e.clientY - drag.y); } });
+  const end = () => { drag = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+}
+
+// floor plan: each room is a plain link; JS walks the view there and marks where you stand
+{
+  const links = [...document.querySelectorAll('.plan-g a')];
+  console.assert(links.every(a => document.querySelector(a.hash)), 'every floor-plan room exists');
+  links.forEach(a => a.addEventListener('click', e => {
+    const r = document.querySelector(a.hash); e.preventDefault();
+    view.scrollTo({left: r.offsetLeft, top: r.offsetTop, behavior: reduce ? 'auto' : 'smooth'});
+    r.focus({preventScroll: true});
+  }));
+  let raf = 0;
+  const here = () => {
+    raf = 0;
+    const x = view.scrollLeft + view.clientWidth / 2, y = view.scrollTop + view.clientHeight / 3;
+    const r = rooms.find(r => x >= r.offsetLeft && x < r.offsetLeft + r.offsetWidth + 6 && y >= r.offsetTop && y < r.offsetTop + r.offsetHeight + 6) || rooms[0];
+    links.forEach(a => a.hash === '#' + r.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  };
+  view.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(here); }, {passive: true});
+  here();
+}
+
+// the darkroom lamp: rests on the name, follows a cursor or finger on a damped spring, stops when it settles
+{
+  const room = document.getElementById('darkroom'), lamp = room.querySelector('.lamp'), hero = room.querySelector('.hero'), btn = room.querySelector('.lights');
+  const DT = 1 / 60, K = 90, D = .78;
+  const spring = (p, v, g) => { v = (v + (g - p) * K * DT) * D; return [p + v * DT, v]; };
+  { let p = 300, v = 0; for (let i = 0; i < 80; i++) [p, v] = spring(p, v, 0); console.assert(Math.abs(p) < 1, 'the lamp settles within about 1.3s'); }
+  const rest = () => { const h = hero.getBoundingClientRect(), o = room.getBoundingClientRect(); return [h.left - o.left + h.width / 2, h.top - o.top + h.height / 2, h.width * .8, h.height * .8]; };
+  let s = rest(), v = [0, 0, 0, 0], goal = s, raf = 0, last = 0, acc = 0;
+  const paint = () => ['--x', '--y', '--rx', '--ry'].forEach((k, i) => lamp.style.setProperty(k, s[i].toFixed(1) + 'px'));
+  const tick = now => {
+    raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now;
+    while (acc >= DT) { for (let i = 0; i < 4; i++) [s[i], v[i]] = spring(s[i], v[i], goal[i]); acc -= DT; }
+    paint();
+    if (s.some((p, i) => Math.abs(goal[i] - p) > .3 || Math.abs(v[i]) > .3)) raf = requestAnimationFrame(tick);
+  };
+  const aim = g => { goal = g; if (reduce) { s = g.slice(); paint(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  room.addEventListener('pointermove', e => { if (reduce) return; const o = room.getBoundingClientRect(); aim([e.clientX - o.left, e.clientY - o.top, 190, 190]); });
+  const home = () => aim(rest());
+  room.addEventListener('pointerleave', home); room.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') home(); }); room.addEventListener('pointercancel', home);
+  new ResizeObserver(() => { s = rest(); goal = s; paint(); }).observe(room);
+  btn.addEventListener('click', () => { const on = room.classList.toggle('lit'); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Lights off' : 'Lights on'; });
+}
+
+// the receipt prints today's date
+document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US');
+
+// spinning reels: a print horoscope, three springs that land exactly on their pick
+{
+  const R = [['Flyers', 'Posters', 'Banners', 'Yard signs', 'Cards'], ['in mint', 'in lemon', 'in bubblegum', 'in plum'], ['proof twice', 'go bigger', 'call first', 'bold type']];
+  const strips = [...document.querySelectorAll('.strip')], out = document.querySelector('.result'), H = 58;
+  strips.forEach((s, i) => { s.innerHTML = [...R[i], R[i][0]].map(t => `<span>${t}</span>`).join(''); });
+  const DT = 1 / 60, K = 80, D = .8;
+  const idx = (p, n) => ((Math.round(p) % n) + n) % n;
+  const goalFrom = (p, n, pick, laps) => Math.round(p) + n * laps + ((pick - idx(p, n)) % n + n) % n;
+  console.assert(idx(12, 5) === 2 && idx(-1, 4) === 3, 'reel index wraps both ways');
+  console.assert(idx(goalFrom(3, 5, 1, 2), 5) === 1 && goalFrom(3, 5, 1, 2) > 3 + 10, 'a spin lands on its pick after its laps');
+  { let p = 0, v = 0; for (let i = 0; i < 100; i++) { v = (v + (17 - p) * K * DT) * D; p += v * DT; } console.assert(Math.abs(p - 17) < .02, 'a reel settles within about 1.7s'); }
+  const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  let pick = R.map((r, i) => (day * (i + 3)) % r.length), p = pick.slice(), v = [0, 0, 0], goal = p.slice(), wait = [0, 0, 0], raf = 0, last = 0, acc = 0;
+  const draw = () => strips.forEach((s, i) => { const n = R[i].length; s.style.transform = `translateY(${-(((p[i] % n) + n) % n) * H}px)`; });
+  const say = () => { out.textContent = `The stars say: ${R[0][pick[0]]} ${R[1][pick[1]]} — ${R[2][pick[2]]}.`; };
+  const tick = now => {
+    raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now;
+    while (acc >= DT) { for (let i = 0; i < 3; i++) { if (wait[i] > 0) { wait[i]--; continue; } v[i] = (v[i] + (goal[i] - p[i]) * K * DT) * D; p[i] += v[i] * DT; } acc -= DT; }
+    draw();
+    if (p.some((x, i) => wait[i] > 0 || Math.abs(goal[i] - x) > .002 || Math.abs(v[i]) > .01)) raf = requestAnimationFrame(tick);
+    else { p = goal.slice(); draw(); console.assert(p.every((x, i) => idx(x, R[i].length) === pick[i]), 'reels show the pick'); say(); }
+  };
+  document.querySelector('.spin').addEventListener('click', () => {
+    pick = R.map(r => Math.floor(Math.random() * r.length));
+    goal = p.map((x, i) => goalFrom(x, R[i].length, pick[i], reduce ? 0 : 2 + i));
+    if (reduce) { p = goal.slice(); draw(); say(); return; }
+    out.textContent = 'Spinning…'; wait = [0, 12, 24];
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  });
+  draw(); say();
+}
+</script>
+</body>
+</html>

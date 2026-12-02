@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Island Ice Cream · Ice cream shop · Sacramento, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A riso-printed deck of torn paper cards you flip like TV channels; the name is made of sprinkles that scatter under your finger. */
+:root{--paper:#FFE3F1;--ink:#004E55;--pink:#FF3EA5;--teal:#00A5A8;--u:8px;
+  --comic:'Comic Neue','Comic Sans MS','Chalkboard SE',cursive;--times:Times,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--comic)}
+p,h1,h2,ol,ul,address{margin:0;font-style:normal}
+a{color:var(--ink);text-underline-offset:3px;font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:var(--times);font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:40px}
+h2{font-size:24px}
+.small{font-size:14px}
+/* paper grain, printed on every sheet */
+.grain{position:relative;isolation:isolate}
+.grain::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .3 0 0 0 0 .33 1.2 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/200px}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--paper);font:700 14px/1.45 var(--comic)}
+.page{display:grid;gap:calc(2*var(--u));padding:calc(2*var(--u))}
+.page>*{min-width:0}
+@media (max-width:899px){.stack{overflow-x:clip}} /* the deck's turned edges never widen a phone page */
+.mast canvas{display:block;width:100%;aspect-ratio:3/1;max-height:180px;touch-action:pan-y}
+.mast .what{font-weight:700;margin:4px 0 var(--u)}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u));background:var(--pink);color:var(--ink);font:700 24px var(--times);text-decoration:none;border:3px solid var(--ink)}
+.call:hover{background:var(--teal)}
+.scatter{min-height:36px;margin-left:var(--u);padding:0 var(--u);border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 14px var(--comic);cursor:pointer}
+
+/* channel numbers you flip through */
+.dial{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:var(--u);margin-top:calc(2*var(--u))}
+.dial button{height:48px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:700 24px var(--times);cursor:pointer}
+.dial button:hover{background:var(--teal)}
+.num{text-align:center;font:700 24px var(--times)}
+.num b{display:inline-block;min-width:2.2ch;padding:0 4px;background:var(--ink);color:var(--paper);font-variant-numeric:tabular-nums}
+.dial ol{grid-column:1/-1;list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px calc(2*var(--u));font-size:14px}
+.dial a[aria-current=true]{background:var(--pink)}
+
+/* the stack of cards: torn paper, the current channel on top */
+.stack{padding-top:calc(4*var(--u))}
+.card{position:relative;min-width:0;padding:calc(2*var(--u));margin-bottom:calc(3*var(--u));scroll-margin:var(--u)}
+.card>.pp{position:absolute;inset:0;z-index:-2;background:#FFF5FA;border:2px solid var(--ink);filter:url(#tear)}
+.card>h2{display:flex;gap:var(--u);align-items:baseline;margin-bottom:var(--u)}
+.card>h2 span{font:700 14px var(--comic);background:var(--teal);color:var(--ink);padding:0 6px}
+.js .stack{display:grid}
+.js .card{grid-area:1/1;margin:0;z-index:calc(10 - var(--k,0));transform:translate(calc(var(--k,0) * 6px),calc(var(--k,0) * -10px)) rotate(calc(var(--k,0) * 1.4deg))}
+.js .card[inert]{pointer-events:none}
+.card.in{animation:flipin .45s ease-out}
+@keyframes flipin{from{transform:perspective(900px) rotateX(-80deg);opacity:.3}}
+/* vertical columns, read top to bottom, right to left, inside one full-width box per card */
+.cols{width:100%;height:400px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;gap:calc(3*var(--u));overflow-x:auto;overflow-y:hidden;padding:var(--u) 0;scrollbar-color:var(--ink) transparent}
+.cols>*{flex:none}
+.cols p{max-inline-size:360px}
+.fig{font:700 14px var(--comic);color:var(--ink);border-left:2px solid var(--pink);padding-left:4px}
+
+/* the hero: a coin you turn over */
+.coin{writing-mode:horizontal-tb;width:240px;height:240px;perspective:800px;align-self:center}
+.coin .faces{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.coin.over .faces{transform:rotateY(180deg)}
+.coin .face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;display:grid;place-items:center}
+.coin .back{transform:rotateY(180deg);background:var(--teal);border:4px solid var(--ink);padding:calc(4*var(--u));text-align:center;font-size:14px;font-weight:700}
+.coin .back b{display:block;font:700 24px var(--times)}
+.turn{min-height:44px;padding:var(--u) 4px;border:3px solid var(--ink);background:var(--pink);color:var(--ink);font:700 18px var(--comic);cursor:pointer}
+/* notes clipped to a line, at angles */
+.line{display:flex;flex-direction:column;gap:calc(2*var(--u));align-items:flex-start;border-top:3px solid var(--ink);padding:0 var(--u)}
+.note{position:relative;margin-top:calc(3*var(--u));padding:calc(2*var(--u)) var(--u) calc(3*var(--u));inline-size:fit-content;max-inline-size:220px;background:#FFF5FA;
+  transform:rotate(var(--a));transform-origin:50% 0;clip-path:polygon(0 0,100% 0,100% 94%,88% 100%,74% 95%,60% 100%,44% 94%,30% 100%,14% 95%,0 100%);font-weight:700}
+.note:nth-child(odd){background:#D6F2F1}
+.note::before{content:'';position:absolute;left:50%;top:-4px;width:10px;height:22px;margin-left:-5px;background:var(--pink);border:2px solid var(--ink)}
+/* team sheet: the line-up */
+.team{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
+.team li{display:flex;gap:var(--u);padding:var(--u) 4px;border-left:1px solid var(--ink);inline-size:340px;max-inline-size:100%}
+.team li:first-child{border-right:4px double var(--ink);font-size:14px}
+.team b{font-family:var(--times);font-variant-numeric:tabular-nums}
+.team span{flex:1;border-left:2px dotted var(--pink);margin-right:10px}
+@media (min-width:900px){
+  .page{grid-template-columns:400px minmax(0,1fr);gap:calc(5*var(--u));padding:calc(4*var(--u)) calc(5*var(--u))}
+  .mast{position:sticky;top:calc(2*var(--u));align-self:start}
+  h1{font-size:40px}
+  .cols{height:460px}
+}
+@media (prefers-reduced-motion:reduce){.card.in{animation:none}.coin .faces{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for Long Island Ice Cream. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="page">
+  <header class="mast">
+    <canvas role="img" aria-label="The words ICE CREAM drawn in sprinkles. They scatter under your finger or cursor and drift back."></canvas>
+    <h1>Long Island Ice Cream</h1>
+    <p class="what">Ice cream shop · Sacramento, CA</p>
+    <p><a class="call" href="tel:+19167378888">Call (916) 737-8888</a><button class="scatter" type="button">Scatter the sprinkles</button></p>
+    <nav class="dial" aria-label="Channels: each card is a channel">
+      <button class="prev" type="button" aria-label="Previous channel">◂</button>
+      <p class="num" aria-live="polite">CH <b>01</b></p>
+      <button class="next" type="button" aria-label="Next channel">▸</button>
+      <ol>
+        <li><a href="#ch1">01 The coin</a></li>
+        <li><a href="#ch2">02 The notes</a></li>
+        <li><a href="#ch3">03 The line-up</a></li>
+        <li><a href="#ch4">04 The door</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main class="stack">
+    <section class="card grain" id="ch1" aria-labelledby="h1c">
+      <span class="pp" aria-hidden="true"></span>
+      <h2 id="h1c"><span>CH 01</span>The coin</h2>
+      <div class="cols">
+        <p class="fig">Fig. 1 · Read the columns top to bottom, right to left ←</p>
+        <div class="coin">
+          <div class="faces">
+            <svg class="face" viewBox="0 0 200 200" role="img" aria-label="Front of the coin: an ice cream cone ringed by the words Long Island Ice Cream, Sacramento">
+              <defs><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+              <circle cx="100" cy="100" r="96" fill="#FF3EA5" stroke="#004E55" stroke-width="4"/>
+              <circle cx="100" cy="100" r="62" fill="#FFF5FA" stroke="#004E55" stroke-width="2" stroke-dasharray="4 4"/>
+              <text font-family="Times, serif" font-weight="700" font-size="15" letter-spacing="1.5" fill="#004E55"><textPath href="#ring">LONG ISLAND ICE CREAM · SACRAMENTO ·</textPath></text>
+              <path d="M78 98L100 152L122 98Z" fill="#FFF5FA" stroke="#004E55" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M84 104l26 26M92 100l24 24M84 116l14 14M104 100l12 12" stroke="#004E55" stroke-width="2"/>
+              <circle cx="100" cy="82" r="22" fill="#00A5A8" stroke="#004E55" stroke-width="3"/>
+              <circle cx="100" cy="58" r="15" fill="#FF3EA5" stroke="#004E55" stroke-width="3"/>
+            </svg>
+            <div class="face back"><p><b>Back</b>Ice cream shop<br>5017 Stockton Blvd<br>Sacramento, CA 95820</p></div>
+          </div>
+        </div>
+        <p><button class="turn" type="button" aria-pressed="false">Turn the coin over</button></p>
+        <p>Parts: one cone (A), one scoop or more (B). Place B on A. Tools needed: none.</p>
+        <p>Missing a part? Call <a href="tel:+19167378888">(916) 737-8888</a>. Then flip to channel 02 ▸</p>
+      </div>
+    </section>
+    <section class="card grain" id="ch2" aria-labelledby="h2c">
+      <span class="pp" aria-hidden="true"></span>
+      <h2 id="h2c"><span>CH 02</span>The notes</h2>
+      <div class="cols">
+        <p class="fig">Sample services — the owner confirms the real list</p>
+        <div class="line">
+          <p class="note" style="--a:-4deg">A · Scoops, in a cup or a cone</p>
+          <p class="note" style="--a:3deg">B · Sundaes</p>
+          <p class="note" style="--a:-2deg">C · Milkshakes</p>
+          <p class="note" style="--a:5deg">D · Floats</p>
+          <p class="note" style="--a:-3deg">E · Pints to take home</p>
+        </div>
+      </div>
+    </section>
+    <section class="card grain" id="ch3" aria-labelledby="h3c">
+      <span class="pp" aria-hidden="true"></span>
+      <h2 id="h3c"><span>CH 03</span>The line-up</h2>
+      <div class="cols">
+        <p class="fig">Team sheet · prices · call for price</p>
+        <ol class="team">
+          <li><b>No.</b> Position <span></span> Price</li>
+          <li><b>1</b> Single scoop <span></span> call</li>
+          <li><b>2</b> Double scoop <span></span> call</li>
+          <li><b>3</b> Sundae <span></span> call</li>
+          <li><b>4</b> Milkshake <span></span> call</li>
+          <li><b>5</b> Float <span></span> call</li>
+        </ol>
+        <p>No prices are printed yet. Each player's price is one call away: <a href="tel:+19167378888">(916) 737-8888</a>.</p>
+      </div>
+    </section>
+    <section class="card grain" id="ch4" aria-labelledby="h4c">
+      <span class="pp" aria-hidden="true"></span>
+      <h2 id="h4c"><span>CH 04</span>The door</h2>
+      <div class="cols">
+        <p class="fig">Final step · bring the parts together</p>
+        <address>5017 Stockton Blvd<br>Sacramento, CA 95820</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Long%20Island%20Ice%20Cream%205017%20Stockton%20Blvd%2C%20Sacramento%2C%20CA%2095820" target="_blank" rel="noopener">Get directions</a></p>
+        <p><a href="tel:+19167378888">Call (916) 737-8888</a></p>
+        <p><a href="https://www.facebook.com/171956919515297" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the channel stack
+{
+  const cards = [...document.querySelectorAll('.card')], links = [...document.querySelectorAll('.dial a')], num = document.querySelector('.num b');
+  const wrap = i => (i % cards.length + cards.length) % cards.length;
+  console.assert(wrap(4) === 0 && wrap(-1) === 3, 'channels wrap round');
+  let cur = 0;
+  const set = (i, flip) => {
+    i = wrap(i);
+    cur = i;
+    cards.forEach((c, j) => { const k = wrap(j - cur); c.style.setProperty('--k', k); c.inert = k > 0; });
+    if (flip && !reduce) { const c = cards[cur]; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
+    num.textContent = String(cur + 1).padStart(2, '0');
+    links.forEach((a, j) => a.setAttribute('aria-current', j === cur));
+  };
+  links.forEach((a, j) => a.addEventListener('click', e => { e.preventDefault(); set(j, true); history.replaceState(null, '', a.hash); cards[j].scrollIntoView({block: 'nearest'}); }));
+  document.querySelector('.prev').addEventListener('click', () => set(cur - 1, true));
+  document.querySelector('.next').addEventListener('click', () => set(cur + 1, true));
+  const fromHash = () => { const j = cards.findIndex(c => '#' + c.id === location.hash); set(j < 0 ? 0 : j, false); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+  console.assert(cards.filter(c => !c.inert).length === 1, 'one channel on top');
+}
+// the coin
+{
+  const coin = document.querySelector('.coin'), btn = document.querySelector('.turn');
+  btn.addEventListener('click', () => btn.setAttribute('aria-pressed', coin.classList.toggle('over')));
+}
+// the sprinkles: a word made of particles that scatters under the cursor or finger
+{
+  const cv = document.querySelector('.mast canvas'), ctx = cv.getContext('2d');
+  const DT = 1 / 60, K = 70, DAMP = .86, R = 50, PUSH = 9000, BG = 0xFFF1E3FF, PINK = 0xFFA53EFF, TEAL = 0xFF554E00; // little-endian ABGR
+  const spring = (p, v, h) => { v = (v + (h - p) * K * DT) * DAMP; return [p + v * DT, v]; };
+  { let p = 20, v = 0; for (let i = 0; i < 90; i++) [p, v] = spring(p, v, 0); console.assert(Math.abs(p) < .5, 'a sprinkle springs home within a second and a half'); }
+  let W = 0, H = 0, dpr = 1, n = 0, hx, hy, x, y, vx, vy, img = null, buf = null, cur = null, still = 99;
+  const build = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer);
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const g = off.getContext('2d', {willReadFrequently: true}), font = s => `700 ${s}px Times, 'Times New Roman', serif`;
+    let size = H * .8; g.font = font(size);
+    const w = g.measureText('ICE CREAM').width; if (w > W * .96) { size *= W * .96 / w; g.font = font(size); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ICE CREAM', W / 2, H / 2 + size * .04);
+    const data = g.getImageData(0, 0, off.width, off.height).data, max = W < 500 ? 2400 : 5000;
+    let pts = [];
+    for (let gap = 2; ; gap++) {
+      pts = [];
+      for (let j = 0; j < off.height; j += gap) for (let i = 0; i < off.width; i += gap) if (data[(j * off.width + i) * 4 + 3] > 128) pts.push(i, j);
+      if (pts.length / 2 <= max) break;
+    }
+    n = pts.length / 2; hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+    for (let k = 0; k < n; k++) { hx[k] = x[k] = pts[2 * k] + (k * 7919 % 100) / 100; hy[k] = y[k] = pts[2 * k + 1] + (k * 104729 % 100) / 100; }
+    still = 99; draw();
+  };
+  const step = () => {
+    let far = 0;
+    for (let k = 0; k < n; k++) {
+      let ax = (hx[k] - x[k]) * K, ay = (hy[k] - y[k]) * K;
+      if (cur) { const dx = x[k] - cur.x, dy = y[k] - cur.y, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * PUSH / d; ax += dx * f; ay += dy * f; } }
+      vx[k] = (vx[k] + ax * DT) * DAMP; vy[k] = (vy[k] + ay * DT) * DAMP; x[k] += vx[k] * DT; y[k] += vy[k] * DT;
+      const e = Math.abs(hx[k] - x[k]) + Math.abs(hy[k] - y[k]) + (Math.abs(vx[k]) + Math.abs(vy[k])) * DT;
+      if (e > far) far = e;
+    }
+    still = far < .05 ? still + 1 : 0;
+    if (still >= 3 && !cur) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+  };
+  const draw = () => {
+    if (!buf) return;
+    buf.fill(BG);
+    const cw = cv.width, ch = cv.height, s = Math.max(2, Math.round(1.6 * dpr));
+    for (let k = 0; k < n; k++) {
+      const px = x[k] * dpr | 0, py = y[k] * dpr | 0, col = k % 3 ? PINK : TEAL;
+      if (px < 0 || py < 0 || px > cw - s || py > ch - s) continue;
+      for (let j = 0; j < s; j++) buf.fill(col, (py + j) * cw + px, (py + j) * cw + px + s);
+    }
+    ctx.putImageData(img, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((cur || still < 3) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const point = e => { if (reduce) return; const r = cv.getBoundingClientRect(); cur = {x: e.clientX - r.left, y: e.clientY - r.top}; still = 0; wake(); };
+  const leave = () => { cur = null; wake(); };
+  cv.addEventListener('pointermove', point); cv.addEventListener('pointerdown', point);
+  cv.addEventListener('pointerleave', leave); cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); }); cv.addEventListener('pointercancel', leave);
+  document.querySelector('.scatter').addEventListener('click', () => {
+    if (reduce) return;
+    for (let k = 0; k < n; k++) { const dx = hx[k] - W / 2, dy = hy[k] - H / 2, d = Math.hypot(dx, dy) || 1, s = 500 + (k * 7 % 10) * 80; vx[k] += dx / d * s; vy[k] += dy / d * s - 150; }
+    still = 0; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(build).observe(cv);
+}
+</script>
+</body>
+</html>

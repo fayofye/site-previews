@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheers Philly · Sports bar · Philadelphia, PA</title>
+<meta name="description" content="Cheers Philly, a sports bar at 2762 N 2nd St, Philadelphia, PA. Call (267) 422-2698.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* sepia photograph: cork-brown board, paper, brown-black ink, one mid-sepia accent for big marks */
+:root{--board:#4A3220;--paper:#EFE3CB;--ink:#2E1D10;--sep:#8C5A2E;--neon:#F7E9C8;--u:8px;
+--neonf:Monoton,'Bungee Outline','Arial Black',Impact,sans-serif;--mono:'Courier Prime','Courier New',ui-monospace,Menlo,monospace;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .11 0 0 0 0 .06 1.2 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{background:var(--board) var(--grain) 0 0/200px;color:var(--neon);font:16px/1.5 var(--mono)}
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+.slip :focus-visible{outline-color:var(--ink)}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);background:var(--paper);color:var(--ink);font-size:14px}
+/* the big board: every command's output is pinned to it */
+.pinboard{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--u)*3) calc(var(--u)*4);padding:calc(var(--u)*3) calc(var(--u)*4) calc(var(--u)*6);max-width:1400px;margin:0 auto}
+.cmd{margin:0 0 var(--u);font-size:14px;color:var(--neon)}
+.cmd::before{content:'cheers@n-2nd-st:~$ ';opacity:.8}
+.hero{grid-column:1/-1}
+h1{margin:0;font:400 clamp(40px,8.2vw,108px)/1.1 var(--neonf);color:var(--neon);text-shadow:0 0 .06em var(--neon),0 0 .3em #C98B4A;text-wrap:balance}
+.sub{margin:var(--u) 0 0;font-size:18px;text-transform:uppercase;letter-spacing:.1em}
+.call{display:inline-flex;align-items:center;min-height:48px;margin-top:calc(var(--u)*2);padding:0 calc(var(--u)*3);background:var(--neon);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none}
+.call:hover{background:var(--paper)}
+.game{grid-column:1/8;grid-row:span 3}
+.dep{grid-column:8/-1}
+.price{grid-column:8/10}
+.where{grid-column:10/-1}
+/* paper slip (library tex-03): grain on the paper, a displacement tear on its edges, a pin */
+.slip{position:relative;isolation:isolate;padding:calc(var(--u)*3);color:var(--ink);rotate:var(--rot,0deg)}
+.slip>.pp{position:absolute;inset:0;z-index:-1;background:var(--paper);filter:url(#tear)}
+.slip>.pp::after{content:'';position:absolute;inset:0;opacity:.55;background:var(--grain) 0 0/200px}
+.slip::before{content:'';position:absolute;top:-6px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--sep);border:2px solid var(--ink)}
+.slip h2{margin:0 0 var(--u);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+/* departure board nav */
+.dep table{width:100%;border-collapse:collapse;font-size:15px}
+.dep th{text-align:left;font-size:12px;letter-spacing:.12em;border-bottom:2px solid var(--ink);padding:4px}
+.dep td{padding:0;border-bottom:1px dashed var(--ink)}
+.dep td a{display:flex;justify-content:space-between;gap:var(--u);min-height:44px;align-items:center;padding:0 4px;text-decoration:none;text-transform:uppercase;font-weight:700}
+.dep td a:hover{background:var(--ink);color:var(--paper)}
+.dep td a span{font-weight:400;font-size:13px;white-space:nowrap}
+/* the dartboard ring (library lay-08): sections ride the ring, darts pick which one you read */
+.ring{position:relative;width:min(100%,560px);aspect-ratio:1;margin:var(--u) auto;container-type:inline-size;border:2px dashed var(--ink);border-radius:50%}
+.board{position:absolute;inset:76px;width:calc(100% - 152px);height:calc(100% - 152px);cursor:crosshair;touch-action:manipulation}
+.it{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 12px/1.1 var(--mono);text-transform:uppercase;cursor:pointer;transform:rotate(var(--a,0deg)) translateY(calc(36px - 50cqi)) rotate(calc(-1 * var(--a,0deg)));transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.it[aria-current=true]{background:var(--ink);color:var(--paper)}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--u);justify-content:center}
+.ctl button{min-height:44px;padding:0 calc(var(--u)*2);border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px var(--mono);cursor:pointer}
+.ctl .go{background:var(--ink);color:var(--paper)}
+.reels{display:flex;gap:4px;justify-content:center;align-items:center;margin:var(--u) 0}
+.reels b{font-size:13px;letter-spacing:.1em;margin-right:var(--u)}
+.reel{height:1.2em;overflow:hidden;width:1.1em;font:400 44px/1.2 var(--neonf);text-align:center;background:var(--ink);color:var(--neon)}
+.strip{transition:transform var(--t,1s) cubic-bezier(.2,.7,.2,1.04)}
+.strip span{display:block;height:1.2em}
+.log{min-height:3em;margin:0;text-align:center;font-size:15px}
+.ad{margin:var(--u) 0 0;padding-top:var(--u);border-top:2px solid var(--ink);font-size:17px}
+.ad b{text-transform:uppercase}
+.lbl{display:inline-block;padding:2px 6px;border:1px solid var(--ink);font-size:13px}
+/* price tag on a string, hung from a pin */
+.price{display:flex;flex-direction:column;align-items:center}
+.string{width:2px;height:70px;background:var(--neon);transform-origin:top;rotate:8deg}
+.tag{position:relative;width:180px;margin-top:-6px;padding:44px var(--u) calc(var(--u)*2);background:#E2C99A;color:var(--ink);text-align:center;clip-path:polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%);rotate:8deg}
+.tag::before{content:'';position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--board)}
+.tag strong{display:block;font:400 26px/1.2 var(--neonf);color:var(--ink)}
+.tag p{margin:var(--u) 0 0;font-size:15px}
+@media (prefers-reduced-motion:reduce){.it,.strip{transition:none}}
+@media (max-width:959px){.game,.dep,.price,.where{grid-column:1/-1;grid-row:auto}.slip{rotate:0deg}}
+@media (max-width:599px){.pinboard{padding:calc(var(--u)*2);gap:calc(var(--u)*3)}.slip{padding:calc(var(--u)*2)}.board{inset:72px;width:calc(100% - 144px);height:calc(100% - 144px)}.it{width:58px;height:58px;margin:-29px 0 0 -29px;font-size:11px}.cmd{font-size:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for Cheers Philly. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="pinboard">
+  <header class="hero">
+    <p class="cmd">whoami</p>
+    <h1>Cheers Philly</h1>
+    <p class="sub">Sports bar · 2762 N 2nd St · Philadelphia, PA</p>
+    <a class="call" href="tel:+12674222698">Call (267) 422-2698</a>
+  </header>
+
+  <section class="game" id="darts" aria-labelledby="dh">
+    <p class="cmd">play darts --rounds 1</p>
+    <div class="slip" style="--rot:-.6deg"><div class="pp"></div>
+      <h2 id="dh">Wanted: one steady hand</h2>
+      <p style="margin:0">Tap the board to throw (or press Throw). Three darts a round. Each dart turns the ring to the ad nearest where it lands. Score for fun only.</p>
+      <div class="ring" role="group" aria-label="Dartboard with five ads around it">
+        <svg class="board" viewBox="-180 -180 360 360" role="img" aria-label="Dartboard. Darts thrown so far are marked on it."><g id="segs"></g><g id="hits"></g></svg>
+        <button type="button" class="it" data-title="Wanted" data-text="Fans for game day. Loud preferred, no experience needed. Apply within: 2762 N 2nd St.">Wanted</button>
+        <button type="button" class="it" data-title="For viewing" data-text="The big games, on the screens, with a crowd. Ask what's on: (267) 422-2698.">Games</button>
+        <button type="button" class="it" data-title="Poured daily" data-text="Cold drinks at the bar. Ask the bartender what's on tap.">Bar</button>
+        <button type="button" class="it" data-title="Halftime" data-text="Bar food for the break. Menu and prices on request.">Food</button>
+        <button type="button" class="it" data-title="To let" data-text="Room for your watch party or birthday. Call to ask about dates.">Parties</button>
+      </div>
+      <div class="ctl"><button type="button" data-step="-1">← Earlier ad</button><button type="button" class="go" id="throw">Throw a dart</button><button type="button" data-step="1">Later ad →</button></div>
+      <div class="reels" aria-hidden="true"><b>ROUND</b><span class="reel"><span class="strip"></span></span><span class="reel"><span class="strip"></span></span><span class="reel"><span class="strip"></span></span></div>
+      <p class="log" id="log" aria-live="polite">Round score: 0. Three darts to throw.</p>
+      <p class="lbl">Sample services — the owner confirms the real list</p>
+      <p class="ad" id="ad" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <nav class="dep" aria-labelledby="deph">
+    <p class="cmd">departures --all</p>
+    <div class="slip" style="--rot:.8deg"><div class="pp"></div>
+      <h2 id="deph">Departures · every section</h2>
+      <table><thead><tr><th scope="col">Destination · gate · status</th></tr></thead><tbody>
+        <tr><td><a href="#darts">Darts &amp; the ads <span>Gate 1 · boarding</span></a></td></tr>
+        <tr><td><a href="#price">Price tag <span>Gate 2 · on time</span></a></td></tr>
+        <tr><td><a href="#where">Find the bar <span>Gate 3 · on time</span></a></td></tr>
+        <tr><td><a href="tel:+12674222698">Call the bar <span>(267) 422-2698</span></a></td></tr>
+        <tr><td><a href="https://www.facebook.com/701003266423086" target="_blank" rel="noopener">Facebook <span>Gate 4 · external</span></a></td></tr>
+      </tbody></table>
+    </div>
+  </nav>
+
+  <section class="price" id="price" aria-labelledby="prh">
+    <p class="cmd">price --tag</p>
+    <div class="string" aria-hidden="true"></div>
+    <div class="tag"><strong id="prh">Price</strong><p>Call for price. Ask the bar: <a href="tel:+12674222698">(267) 422-2698</a></p></div>
+  </section>
+
+  <section class="where" id="where" aria-labelledby="wh">
+    <p class="cmd">where</p>
+    <div class="slip" style="--rot:-1.2deg"><div class="pp"></div>
+      <h2 id="wh">Located</h2>
+      <p style="margin:0 0 var(--u)">2762 N 2nd St, Philadelphia, PA 19133. Inquire within.</p>
+      <p style="margin:0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheers%20Philly%202762%20N%202nd%20St%2C%20Philadelphia%2C%20PA%2019133" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/701003266423086" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </section>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s);
+
+// darts: a standard board in millimetres, numbers clockwise from the top
+const ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+const angle = (x, y) => (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; // 0 at the top, clockwise
+const score = (x, y) => {
+  const r = Math.hypot(x, y); if (r <= 6.35) return [50, 'Bull']; if (r <= 15.9) return [25, 'Outer bull']; if (r > 170) return [0, 'Miss'];
+  const n = ORDER[((angle(x, y) + 9) % 360) / 18 | 0];
+  return r >= 99 && r <= 107 ? [3 * n, 'T' + n] : r >= 162 ? [2 * n, 'D' + n] : [n, String(n)];
+};
+console.assert(score(0, -103)[0] === 60 && score(0, 0)[0] === 50 && score(0, -165)[0] === 40 && score(103, 0)[0] === 18 && score(0, 50)[0] === 3 && score(0, 200)[0] === 0, 'darts: scoring by ring and segment');
+const P = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)].map(v => v.toFixed(2)).join(' ');
+const wedge = (r0, r1, a0, a1) => `M${P(r0, a0)}L${P(r1, a0)}A${r1} ${r1} 0 0 1 ${P(r1, a1)}L${P(r0, a1)}A${r0} ${r0} 0 0 0 ${P(r0, a0)}Z`;
+$('#segs').innerHTML = '<circle r="180" fill="#2E1D10"/>' + ORDER.map((_, i) => { const a0 = i * 18 - 9, a1 = a0 + 18, d = i % 2, s = d ? '#EFE3CB' : '#2E1D10', k = d ? '#8C5A2E' : '#5C3A1C';
+  return `<path d="${wedge(15.9, 99, a0, a1)}" fill="${s}"/><path d="${wedge(99, 107, a0, a1)}" fill="${k}"/><path d="${wedge(107, 162, a0, a1)}" fill="${s}"/><path d="${wedge(162, 170, a0, a1)}" fill="${k}"/>`; }).join('')
+  + '<circle r="15.9" fill="#8C5A2E"/><circle r="6.35" fill="#EFE3CB"/>';
+
+// reels: three digit strips spin forward at least three turns to land on the round total
+const strips = [...document.querySelectorAll('.strip')];
+strips.forEach((s, i) => { s.innerHTML = Array.from({length: 40}, (_, k) => `<span>${k % 10}</span>`).join(''); s.style.setProperty('--t', (1 + i * .3) + 's'); s.dataset.at = 0; });
+const digits = n => String(n).padStart(3, '0').split('').map(Number);
+console.assert(digits(60).join('') === '060' && digits(180).join('') === '180', 'reels: digits of a round total');
+const spin = n => digits(n).forEach((d, i) => {
+  const s = strips[i], set = (k, anim) => { s.style.transition = anim ? '' : 'none'; s.style.transform = `translateY(${-k * 1.2}em)`; s.dataset.at = k; };
+  if (reduce) return set(d, false);
+  set(+s.dataset.at % 10, false); s.offsetHeight; set(d + 30, true); // same face, earlier turn, then forward three turns
+});
+spin(0);
+
+// the ring (library lay-08): five ads around the board; the one at the top is read below
+const ring = $('.ring'), items = [...ring.querySelectorAll('.it')], n = items.length, stepA = 360 / n;
+const mod = i => ((i % n) + n) % n, delta = (from, to) => { const d = mod(to - from); return d > n / 2 ? d - n : d; };
+console.assert(delta(0, n - 1) === -1 && delta(0, 2) === 2 && mod(-1) === n - 1, 'ring: shortest turn');
+let turn = 0;
+const show = () => { const cur = items[mod(turn)];
+  items.forEach((b, i) => { b.style.setProperty('--a', (i - turn) * stepA + 'deg'); if (b === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  $('#ad').innerHTML = `<b>${cur.dataset.title}:</b> ${cur.dataset.text}`; };
+const by = (d, focus) => { turn += d; show(); if (focus) items[mod(turn)].focus(); };
+ring.addEventListener('click', e => { const b = e.target.closest('.it'); if (b) by(delta(mod(turn), items.indexOf(b)), false); });
+ring.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!d || !e.target.closest('.it')) return; e.preventDefault(); by(d, true); });
+$('.ctl').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) by(+b.dataset.step, false); });
+items.forEach(b => b.style.transition = 'none'); show(); ring.offsetWidth; items.forEach(b => b.style.transition = '');
+
+// throwing: a tap lands near where you aim (a hand is never perfect); the button aims at treble 20
+const board = $('.board'), NS = 'http://www.w3.org/2000/svg';
+let darts = [], total = 0;
+const nearest = a => items.reduce((best, _, i) => { const d = Math.abs(((i - turn) * stepA - a + 540) % 360 - 180); return d < best[1] ? [i, d] : best; }, [0, 999])[0];
+const throwAt = (x, y, wobble) => {
+  if (darts.length === 3) { darts = []; total = 0; $('#hits').innerHTML = ''; }
+  const r = wobble * Math.sqrt(Math.random()), t = Math.random() * Math.PI * 2; x += r * Math.cos(t); y += r * Math.sin(t);
+  const [pts, name] = score(x, y); darts.push(name); total += pts;
+  const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 6); c.setAttribute('fill', '#F7E9C8'); c.setAttribute('stroke', '#2E1D10'); c.setAttribute('stroke-width', 3); $('#hits').append(c);
+  spin(total);
+  $('#log').textContent = `Dart ${darts.length}: ${name} (${pts}). Round score: ${total}.` + (darts.length === 3 ? ' Round over; throw again for a new one.' : '');
+  if (pts) by(delta(mod(turn), nearest(angle(x, y))), false);
+};
+board.addEventListener('click', e => { const r = board.getBoundingClientRect(); throwAt((e.clientX - r.left - r.width / 2) / (r.width / 2) * 180, (e.clientY - r.top - r.height / 2) / (r.height / 2) * 180, 12); });
+$('#throw').addEventListener('click', () => throwAt(0, -103, 28));
+</script>
+</body>
+</html>

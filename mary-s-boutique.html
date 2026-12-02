@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mary's boutique · women's clothing store · Huntington Park, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* A shoebox of sepia photo-cards with marker on them, pinned to a board and read from the bottom of the pile up. */
+:root{--board:#2E2117;--paper:#EFE3C8;--rust:#8C3B1E;--tone:#B08B5A;--u:8px;
+  --mk:'Permanent Marker','Marker Felt','Chalkboard SE','Comic Sans MS',cursive}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--board);color:var(--paper);font:400 18px/1.45 var(--mk)}
+h1,h2,p,ul,ol{margin:0}
+h1{font-size:56px;line-height:1;font-weight:400;text-wrap:balance}
+h2{font-size:36px;line-height:1.05;font-weight:400;text-wrap:balance}
+.s24{font-size:24px;line-height:1.2}.s14{font-size:14px;line-height:1.4}
+p{text-wrap:pretty}
+a{color:var(--rust);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--paper);color:var(--board);font:700 14px/1.4 ui-sans-serif,system-ui,sans-serif;border-bottom:3px solid var(--rust)}
+
+/* the pile: a scroll box that opens at the bottom (lay-04), cards stacked upward */
+.up{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;scrollbar-color:var(--tone) transparent}
+.pile{list-style:none;padding:calc(3*var(--u)) calc(2*var(--u)) calc(4*var(--u));display:flex;flex-direction:column-reverse;align-items:center;gap:calc(3*var(--u))}
+.card{position:relative;width:min(600px,100%);perspective:1600px;transform:translateX(var(--x,0)) rotate(var(--r,0deg))}
+.face{position:relative;padding:calc(3*var(--u));background:var(--paper);color:var(--board);display:grid;gap:calc(2*var(--u));align-content:start}
+/* tex-05: the border lives on its own layer, displaced by turbulence so it wobbles like a marker line */
+.w{position:relative}
+.w::before{content:'';position:absolute;inset:6px;border:3px solid currentColor;border-radius:16px 6px 14px 5px;filter:url(#wob);pointer-events:none}
+.face.w::before{inset:10px}
+.kick{letter-spacing:.04em}
+.call{justify-self:start;display:inline-block;padding:calc(1.5*var(--u)) calc(3*var(--u));background:var(--rust);color:var(--paper);text-decoration:none;font-size:24px}
+.call::before{inset:4px}
+.btn{font:inherit;font-size:18px;min-height:44px;padding:0 calc(2*var(--u));border:0;background:transparent;color:var(--board);cursor:pointer}
+.btn::before{inset:2px}
+
+/* the game: six photo-cards, turn two at a time */
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--u)}
+.gc{position:relative;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .4s}
+.gc>span{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden}
+.gb{background:var(--rust);color:var(--paper);font-size:36px}
+.gf{background:var(--paper);border:3px solid var(--board);transform:rotateY(180deg)}
+.gf svg{width:78%;height:78%}
+.gc.up{transform:rotateY(180deg)}
+.gc.done .gf{border-color:var(--rust);background:#E6D3AE}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(2*var(--u))}
+
+/* flipping a card: front and back share one grid cell */
+.flip{display:none}
+.js .flipper{display:grid}
+.js .flipper>.face{grid-area:1/1;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.js .flipper .back{transform:rotateY(180deg);place-content:center;justify-items:center;text-align:center}
+.js .flipper.over .front{transform:rotateY(-180deg)}
+.js .flipper.over .back{transform:none}
+.js .flip{display:block;grid-area:1/1;align-self:end;justify-self:end;z-index:2;margin:0 calc(2*var(--u)) calc(2*var(--u)) 0;background:var(--paper)}
+.back svg{width:160px;height:160px}
+
+.tracks{list-style:none;padding:0;display:flex;flex-direction:column-reverse;font-size:24px}
+.tracks a{display:flex;gap:var(--u);padding:var(--u) 0;color:var(--board);text-decoration:none}
+.tracks span{flex:1;border-bottom:3px dotted var(--tone)}
+.tracks b{font-weight:400;font-variant-numeric:tabular-nums;color:var(--rust)}
+.tracks a:hover span{color:var(--rust)}
+
+/* one big board, specimens pinned to it */
+.card.board{width:min(1040px,100%)}
+.board .face{background:var(--tone)}
+.board .face.w::before{border-color:var(--board)}
+.pins{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:calc(3*var(--u))}
+.spec{position:relative;padding:calc(3*var(--u)) calc(2*var(--u)) calc(2*var(--u));background:var(--paper);transform:rotate(var(--t));display:grid;justify-items:center;gap:var(--u);text-align:center}
+.spec::after{content:'';position:absolute;top:8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--rust);border:2px solid var(--board)}
+.spec svg{width:96px;height:96px}
+.label{padding:4px var(--u);background:var(--paper);justify-self:start}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:calc(2*var(--u))}
+.cols p{padding-top:var(--u);border-top:3px solid var(--board)}
+.num{font-size:56px;line-height:1}
+.num span{display:inline-block;min-width:4ch;color:var(--rust);font-variant-numeric:tabular-nums}
+address{font-style:normal}
+use{fill:var(--tone);stroke:var(--board);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+@media (min-width:900px){
+  .card{--x:var(--dx,0)}
+  #tracks{--dx:-220px}#ads{--dx:240px}#find{--dx:-200px}#top{--dx:260px}
+}
+@media (prefers-reduced-motion:reduce){.gc,.js .flipper>.face{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <symbol id="dress" viewBox="0 0 64 64"><path d="M25 6h14l-2 14 14 38H13l14-38z"/><path d="M27 20h10M29 6l3 6 3-6" fill="none"/></symbol>
+    <symbol id="top" viewBox="0 0 64 64"><path d="M22 10 9 18l5 11 7-4v31h22V25l7 4 5-11-13-8c-2 6-6 8-10 8s-8-2-10-8z"/></symbol>
+    <symbol id="skirt" viewBox="0 0 64 64"><path d="M21 12h22l12 42H9z"/><path d="M21 19h22M27 19l-6 35M37 19l6 35" fill="none"/></symbol>
+    <symbol id="shoe" viewBox="0 0 64 64"><path d="M6 46c6-1 14-6 20-16l11 6c5 3 11 4 20 4v8H24l-6 4z"/><path d="M50 48l-2 10" fill="none"/></symbol>
+    <symbol id="bag" viewBox="0 0 64 64"><path d="M11 26h42l-4 30H15z"/><path d="M22 26c0-13 20-13 20 0" fill="none"/></symbol>
+    <symbol id="hanger" viewBox="0 0 64 64"><path d="M27 15a5 5 0 1 1 6 5c-1 0-1 1-1 2v4L5 46h54L32 26" fill="none"/></symbol>
+</svg>
+<p class="notice" role="note">Free preview made for Mary's boutique. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main class="up" id="up" aria-label="Mary's boutique, read from the bottom up" tabindex="-1">
+<ol class="pile">
+  <li class="card" id="play" style="--r:-.6deg">
+    <div class="face w">
+      <p class="s14 kick">Women's clothing store · Huntington Park, CA</p>
+      <h1>Mary's boutique</h1>
+      <a class="call w" href="tel:+13236056826">Call (323) 605-6826</a>
+      <section class="game" aria-labelledby="g-h" style="display:grid;gap:var(--u)">
+        <h2 id="g-h" class="s24">FOR SALE: one match game. Turn two cards, find 3 pairs.</h2>
+        <div class="deck" role="group" aria-label="Match game, six cards"></div>
+        <div class="row"><p class="s14" id="score" aria-live="polite">Pairs 0 of 3 · moves 0</p><button class="btn w" type="button" id="deal">Deal again</button></div>
+      </section>
+      <p class="s14">▲ Read upward. <a href="#tracks">Skip the game</a></p>
+    </div>
+  </li>
+
+  <li class="card flipper" id="tracks" style="--r:.9deg">
+    <nav class="face front w" aria-label="Tracklist">
+      <h2>Side A</h2>
+      <ol class="tracks">
+        <li><a href="#play"><span>A1 · The match game</span><b>0:45</b></a></li>
+        <li><a href="#board"><span>A2 · The board</span><b>0:30</b></a></li>
+        <li><a href="#ads"><span>A3 · Classifieds</span><b>0:20</b></a></li>
+        <li><a href="#find"><span>A4 · Find the shop</span><b>0:15</b></a></li>
+      </ol>
+      <p class="s14">Plays from the bottom up. Running times are about how long each card takes to read.</p>
+    </nav>
+    <div class="face back w"><svg aria-hidden="true"><use href="#hanger"/></svg><p class="s24">A mixtape for the fitting room.</p></div>
+    <button class="flip btn w" type="button" aria-pressed="false">Flip it ↻</button>
+  </li>
+
+  <li class="card board" id="board" style="--r:-.4deg">
+    <section class="face w" aria-labelledby="b-h">
+      <h2 id="b-h">WANTED: you, in something new.</h2>
+      <p class="s14 label">Sample services — the owner confirms the real list</p>
+      <ul class="pins">
+        <li class="spec" style="--t:-3deg"><svg aria-hidden="true"><use href="#dress"/></svg><span>Spec. 1 · Dresses</span></li>
+        <li class="spec" style="--t:2deg"><svg aria-hidden="true"><use href="#top"/></svg><span>Spec. 2 · Tops &amp; blouses</span></li>
+        <li class="spec" style="--t:-1.5deg"><svg aria-hidden="true"><use href="#skirt"/></svg><span>Spec. 3 · Skirts &amp; jeans</span></li>
+        <li class="spec" style="--t:3deg"><svg aria-hidden="true"><use href="#bag"/></svg><span>Spec. 4 · Shoes &amp; bags</span></li>
+      </ul>
+      <p class="s24">Every price: call <a href="tel:+13236056826">(323) 605-6826</a> and ask.</p>
+    </section>
+  </li>
+
+  <li class="card flipper" id="ads" style="--r:1.2deg">
+    <section class="face front w" aria-labelledby="a-h">
+      <h2 id="a-h">Classifieds</h2>
+      <div class="cols">
+        <p><b>FOR SALE.</b> Women's clothes, all kinds (sample list pinned below). See them in person, 6509 Pacific Blvd.</p>
+        <p><b>WANTED.</b> One person with somewhere to be and nothing to wear. Apply in person, Huntington Park.</p>
+        <p><b>LOST.</b> Your old look. Last seen at the back of the closet. Reward: something new. Call (323) 605-6826.</p>
+      </div>
+    </section>
+    <div class="face back w"><svg aria-hidden="true"><use href="#dress"/></svg><p class="s24">Clip this ad. Bring it to Pacific Blvd.</p></div>
+    <button class="flip btn w" type="button" aria-pressed="false">Flip it ↻</button>
+  </li>
+
+  <li class="card flipper" id="find" style="--r:-1deg">
+    <section class="face front w" aria-labelledby="f-h">
+      <h2 id="f-h">Find the shop</h2>
+      <p class="num"><span aria-hidden="true">No. <span id="no">6509</span></span><span class="sr">Number 6509</span> Pacific</p>
+      <address>6509 Pacific Blvd, Huntington Park, CA 90255</address>
+      <p class="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mary%27s%20boutique%206509%20Pacific%20Blvd%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a>
+        <a href="tel:+13236056826">Call (323) 605-6826</a>
+        <a href="https://www.facebook.com/239645852557498" target="_blank" rel="noopener">Facebook</a></p>
+    </section>
+    <div class="face back w"><svg aria-hidden="true"><use href="#shoe"/></svg><p class="s24">Wear these. Walk to Pacific Blvd.</p></div>
+    <button class="flip btn w" type="button" aria-pressed="false">Flip it ↻</button>
+  </li>
+
+  <li class="card" id="top" style="--r:.5deg">
+    <div class="face w"><p class="s24">Top of the pile.</p><p class="s14"><a href="#play">▼ Back to the bottom card</a></p></div>
+  </li>
+</ol>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const up = document.getElementById('up');
+up.scrollTop = up.scrollHeight; // engines that start column-reverse at the top jump to the bottom
+// flip a card over; the hidden face is inert so focus never lands on it
+document.querySelectorAll('.flipper').forEach(c => {
+  const [front, back] = c.querySelectorAll('.face'), b = c.querySelector('.flip');
+  back.inert = true;
+  b.addEventListener('click', () => { const on = c.classList.toggle('over'); b.setAttribute('aria-pressed', on); front.inert = on; back.inert = !on; });
+});
+// the match game
+{
+  const KINDS = ['dress', 'shoe', 'bag'], deck = document.querySelector('.deck'), score = document.getElementById('score');
+  const same = (a, b) => a !== b && a.dataset.k === b.dataset.k;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const build = () => shuffle([...KINDS, ...KINDS]);
+  { const t = build(), x = {dataset: {k: 'bag'}}, y = {dataset: {k: 'bag'}}, z = {dataset: {k: 'shoe'}};
+    console.assert(t.length === 6 && KINDS.every(k => t.filter(v => v === k).length === 2), 'game: every kind is dealt twice');
+    console.assert(same(x, y) && !same(x, z) && !same(x, x), 'game: two different cards match only on kind'); }
+  let open = [], pairs = 0, moves = 0, lock = false;
+  const say = () => { score.textContent = pairs === 3 ? `SOLD! All 3 pairs in ${moves} moves. The real racks: 6509 Pacific Blvd.` : `Pairs ${pairs} of 3 · moves ${moves}`; };
+  const show = (b, on) => { b.classList.toggle('up', on); b.setAttribute('aria-label', `Card ${[...deck.children].indexOf(b) + 1}, ${on ? b.dataset.k : 'face down'}`); };
+  const deal = () => {
+    open = []; pairs = 0; moves = 0; lock = false; say();
+    deck.replaceChildren(...build().map((k, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gc'; b.dataset.k = k;
+      b.innerHTML = `<span class="gb" aria-hidden="true">?</span><span class="gf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#${k}"/></svg></span>`;
+      b.setAttribute('aria-label', `Card ${i + 1}, face down`); return b;
+    }));
+  };
+  deck.addEventListener('click', e => {
+    const b = e.target.closest('.gc'); if (!b || lock || b.classList.contains('up')) return;
+    show(b, true); open.push(b);
+    if (open.length < 2) return;
+    moves++;
+    if (same(...open)) { pairs++; open.forEach(c => c.classList.add('done')); open = []; say(); return; }
+    lock = true; say();
+    setTimeout(() => { open.forEach(c => show(c, false)); open = []; lock = false; }, 900);
+  });
+  document.getElementById('deal').addEventListener('click', deal);
+  deal();
+}
+// the street number counts up once its card is seen
+{
+  const el = document.getElementById('no'), N = 6509, val = p => Math.round(N * (1 - Math.pow(1 - p, 3)));
+  console.assert(val(0) === 0 && val(1) === N && val(.5) < N, 'counter: runs from 0 to 6509 and stops there');
+  if (!reduce) {
+    el.textContent = '0';
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now(), tick = now => { const p = Math.min(1, (now - t0) / 1400); el.textContent = val(p); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, {threshold: .5}).observe(el);
+  }
+}
+</script>
+</body>
+</html>

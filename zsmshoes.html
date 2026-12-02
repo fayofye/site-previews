@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zsmshoes · Shoe store in Huntington Park, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+/* One blueprint drawing of an open shoebox. Its lid and base are the pages of a book. */
+:root{--pr:#062B47;--cy:#8DE4F7;--hi:#EAFBFF;--ln:#4C8DB5;--u:8px}
+*{box-sizing:border-box}
+html{background:var(--pr);color:var(--cy)}
+body{margin:0;font:15px/1.5 ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.cap{font-family:'Six Caps',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:.9;margin:0;text-wrap:balance}
+a{color:var(--hi);text-underline-offset:3px}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+h2:focus{outline:none}
+.k{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cy)}
+.sheet{margin:var(--u);padding:calc(var(--u)*2);border:2px solid var(--cy);display:grid;gap:calc(var(--u)*2);grid-template-areas:"rev" "tb" "nav" "box" "rul";
+  background:linear-gradient(#8DE4F714 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#8DE4F714 1px,transparent 1px) 0 0/24px 24px}
+.rev{grid-area:rev;padding:var(--u);border:1px dashed var(--cy);font-size:13px;color:var(--hi)}
+.rev b{color:var(--cy)}
+/* title block */
+.tb{grid-area:tb;display:grid;border:2px solid var(--cy);align-self:start}
+.tb>*{padding:var(--u) calc(var(--u)*1.5);border-top:1px solid var(--ln)}
+.tb>:first-child{border-top:0}
+.tb h1{font-size:120px;color:var(--hi);line-height:.85;padding-top:var(--u)}
+.tb .two{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.tb .two>p{padding:var(--u) calc(var(--u)*1.5)}
+.tb .two>p+p{border-left:1px solid var(--ln)}
+.call{display:block;background:var(--cy);color:var(--pr);text-decoration:none;font-size:24px;font-weight:700}
+.call .k{color:var(--pr)}
+.nav{grid-area:nav;font-size:15px;max-width:72ch}
+.nav a{white-space:nowrap}
+/* the box: halftone walls around a book, index tabs down its right edge */
+.box{grid-area:box;display:grid;grid-template-columns:minmax(0,1fr) 56px;grid-template-areas:"walls tabs" "bar bar";gap:var(--u) 0}
+.walls{grid-area:walls;position:relative;padding:calc(var(--u)*2);border:2px solid var(--cy)}
+.ht{position:absolute;inset:0;isolation:isolate;mix-blend-mode:screen;pointer-events:none}
+.ht::before{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,#777,#fff) 0 0/7px 7px,var(--tone,linear-gradient(135deg,#999,#eee 45%,#eee 55%,#999));background-blend-mode:multiply;filter:contrast(20) invert(1)}
+.ht::after{content:'';position:absolute;inset:0;background:var(--cy);mix-blend-mode:multiply}
+.book{position:relative;z-index:1}
+.face{background:var(--pr);border:1px solid var(--cy);padding:calc(var(--u)*3);overflow:auto}
+.face h2{font-size:56px;color:var(--hi);margin-bottom:var(--u)}
+.face p+p{margin-top:var(--u)}
+.tag{font-size:13px;color:var(--hi);border:1px solid var(--cy);padding:2px 6px;display:inline-block}
+.tabs{grid-area:tabs;display:flex;flex-direction:column;gap:var(--u);padding-top:calc(var(--u)*3)}
+.tabs a{display:block;padding:var(--u) 6px;min-height:48px;border:2px solid var(--cy);border-left:0;text-decoration:none;color:var(--cy);font-size:28px;background:var(--pr)}
+.tabs a[aria-current=true]{background:var(--cy);color:var(--pr)}
+.bar{grid-area:bar;display:flex;gap:calc(var(--u)*2);align-items:center;justify-content:center;flex-wrap:wrap}
+.bar button,.lever{font:700 15px ui-monospace,Menlo,monospace;min-height:48px;padding:0 calc(var(--u)*2);border:2px solid var(--cy);background:var(--pr);color:var(--hi);cursor:pointer}
+.bar button[aria-disabled=true]{opacity:.5;cursor:default}
+/* slot machine */
+.reels{display:grid;grid-template-columns:1.6fr .7fr 1.2fr;gap:var(--u);margin:calc(var(--u)*2) 0 var(--u)}
+.win{height:56px;overflow:hidden;border:2px solid var(--hi);background:#0A3A5E}
+.strip{transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.strip>div{height:56px;display:flex;align-items:center;justify-content:center;font:400 40px/1 'Six Caps',Impact,'Arial Narrow',sans-serif;text-transform:uppercase;color:var(--hi);white-space:nowrap}
+.strip.rolling{animation:roll .16s linear infinite;transition:none}
+@keyframes roll{to{transform:translateY(var(--loop))}}
+.lever{width:100%;background:var(--cy);color:var(--pr);font-size:15px}
+.result{margin-top:var(--u);color:var(--hi);min-height:4.5em}
+/* halftone sneaker drawn in the drawing */
+.shoe{position:relative;height:110px;margin-bottom:calc(var(--u)*2)}
+.shoe .ht{--tone:linear-gradient(#eee,#888);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
+  --m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'><path d='M12 78C12 70 14 62 22 58L70 44C78 40 84 30 92 26L118 22C124 22 126 30 132 34L172 50C186 56 192 62 192 70V78Z'/></svg>")}
+.shoe svg{position:absolute;inset:0;width:100%;height:100%}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--u);padding:6px 0;border-bottom:1px dashed var(--ln)}
+.list b{color:var(--hi);font-weight:700}
+/* prices: a stack of shoeboxes, each as tall as its sample price */
+.stack{display:grid;gap:4px;margin-top:var(--u)}
+.stack div{height:calc(var(--p) * 1px);min-height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 var(--u);border:1px solid var(--cy);border-top-width:4px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--hi)}
+.big{font-size:88px;color:var(--hi);text-decoration:none;display:block;line-height:.9}
+/* the size line, with the marker that slides along it */
+.rul{grid-area:rul;margin:0}
+.line{position:relative;height:56px;border-bottom:2px solid var(--cy);margin:0 calc(var(--u)*2)}
+.ticks{position:absolute;left:0;right:0;bottom:-24px;display:flex;justify-content:space-between;font-size:13px}
+.ticks span{width:0;display:flex;justify-content:center;position:relative}
+.ticks span::before{content:'';position:absolute;bottom:22px;height:12px;border-left:1px solid var(--cy)}
+.mk{position:absolute;bottom:6px;left:var(--at,50%);transform:translateX(-50%);font-size:28px;color:var(--hi);transition:left 1.1s cubic-bezier(.3,1.3,.5,1)}
+.rul figcaption{margin-top:calc(var(--u)*4);font-size:13px}
+@media (min-width:760px){
+  .sheet{margin:calc(var(--u)*2);padding:calc(var(--u)*3);grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"rev rev" "nav tb" "box tb" "rul tb"}
+  .book{width:100%;aspect-ratio:16/9.4;perspective:2200px}
+  .book::after{content:'FOLD';position:absolute;top:-22px;bottom:-22px;left:50%;border-left:1px dashed var(--hi);font-size:13px;padding-left:4px;color:var(--hi)}
+  .leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+  .leaf.turned{transform:rotateY(-180deg)}
+  .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .back{transform:rotateY(180deg)}
+}
+@media (max-width:759px){
+  .tb h1{font-size:96px}
+  .face{display:none}
+  .face.on{display:block}
+}
+@media (prefers-reduced-motion:reduce){.leaf,.strip,.strip.rolling,.mk{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <p class="rev"><b>REV. 0 · PREVIEW —</b> Free preview made for zsmshoes. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+  <header class="tb" aria-label="Title block">
+    <h1 class="cap">zsmshoes</h1>
+    <div class="two"><p><span class="k">Type</span>Shoe store</p><p><span class="k">Site</span>Huntington Park, CA</p></div>
+    <a class="call" href="tel:+15622915849"><span class="k">Hotline · tap to call</span>(562) 291-5849</a>
+    <p><span class="k">Address</span>6621 Pacific Blvd, Huntington Park, CA 90255</p>
+    <div class="two"><p><span class="k">Sheet</span>1 of 1</p><p><span class="k">Issued</span><time id="today">today</time></p></div>
+  </header>
+
+  <nav class="nav" aria-label="Sections"><p><span class="k">Note 1 —</span><a href="#p1">pull today's forecast</a>, <a href="#p2">see what's on the shelves</a>, <a href="#p3">stack up the sample prices</a>, <a href="#p4">find us on Pacific Blvd</a>, <a href="#p0">read the box label</a> or <a href="tel:+15622915849">call (562) 291-5849</a>.</p></nav>
+
+  <div class="box">
+    <div class="walls">
+      <span class="ht" aria-hidden="true"></span>
+      <div class="book" role="region" aria-label="The shoebox, a book of six pages; arrow keys turn them" tabindex="0">
+        <div class="leaf">
+          <section class="face" id="p0" aria-labelledby="h0">
+            <p class="tag">Box label · lid, outside</p>
+            <h2 class="cap" id="h0" tabindex="-1">zsmshoes</h2>
+            <p>Shoe store, 6621 Pacific Blvd, Huntington Park, CA 90255.</p>
+            <ul class="list"><li><span>Style</span><b>Ask</b></li><li><span>Size</span><b>Ask</b></li><li><span>Phone</span><b><a href="tel:+15622915849">(562) 291-5849</a></b></li></ul>
+            <p>Turn the page to lift the lid.</p>
+          </section>
+          <section class="face back" id="p1" aria-labelledby="h1">
+            <p class="tag">Page 2 · today's forecast</p>
+            <h2 class="cap" id="h1" tabindex="-1">Forecast for Pacific Blvd</h2>
+            <p>Pull the lever and the sky over the shop decides your next pair.</p>
+            <div class="reels" id="reels" aria-hidden="true"></div>
+            <button type="button" class="lever" id="pull">Pull the lever</button>
+            <p class="result" id="result" role="status"></p>
+            <p style="font-size:13px">A game, not a stock report. Call to ask what's on the shelf in your size.</p>
+          </section>
+        </div>
+        <div class="leaf">
+          <section class="face" id="p2" aria-labelledby="h2">
+            <div class="shoe" aria-hidden="true"><span class="ht"></span>
+              <svg viewBox="0 0 200 100" fill="none" stroke="#EAFBFF" stroke-width="1.5"><path d="M12 78C12 70 14 62 22 58L70 44C78 40 84 30 92 26L118 22C124 22 126 30 132 34L172 50C186 56 192 62 192 70V78Z"/><path d="M10 78H194V86Q194 94 186 94H18Q10 94 10 86Z"/><path d="M96 32l10 12M104 30l10 12M112 30l10 12" /><path d="M10 98H194M10 95v6M194 95v6" stroke-dasharray="3 3"/></svg>
+            </div>
+            <h2 class="cap" id="h2" tabindex="-1">Outlook: the shelves</h2>
+            <p class="tag">Sample services — the owner confirms the real list</p>
+            <ul class="list">
+              <li><span>Sneakers</span><b>clear all week</b></li>
+              <li><span>Boots &amp; work shoes</span><b>front moving in</b></li>
+              <li><span>Dress shoes</span><b>sunny for parties</b></li>
+              <li><span>Kids' shoes</span><b>growth spurts likely</b></li>
+              <li><span>Sandals &amp; slides</span><b>warm spells</b></li>
+            </ul>
+          </section>
+          <section class="face back" id="p3" aria-labelledby="h3">
+            <h2 class="cap" id="h3" tabindex="-1">Pressure chart: prices</h2>
+            <p class="tag">Sample prices — not real. Each box is as tall as its price.</p>
+            <div class="stack" id="stack">
+              <div style="--p:90" data-p="90"><span>Boots</span><span>$90</span></div>
+              <div style="--p:75" data-p="75"><span>Dress shoes</span><span>$75</span></div>
+              <div style="--p:60" data-p="60"><span>Sneakers</span><span>$60</span></div>
+              <div style="--p:35" data-p="35"><span>Kids' shoes</span><span>$35</span></div>
+              <div style="--p:25" data-p="25"><span>Sandals</span><span>$25</span></div>
+            </div>
+            <p style="margin-top:8px;font-size:13px">Real prices: call and ask.</p>
+          </section>
+        </div>
+        <div class="leaf">
+          <section class="face" id="p4" aria-labelledby="h4">
+            <p class="tag">Page 5 · pinpoint forecast</p>
+            <h2 class="cap" id="h4" tabindex="-1">Where it lands</h2>
+            <p>6621 Pacific Blvd<br>Huntington Park, CA 90255</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=zsmshoes%206621%20Pacific%20Blvd%2C%20Huntington%20Park%2C%20CA%2090255" target="_blank" rel="noopener">Get directions</a> (opens Google Maps)</p>
+            <p><a href="https://www.facebook.com/102061974880105" target="_blank" rel="noopener">Facebook</a></p>
+          </section>
+          <section class="face back" id="p5" aria-labelledby="h5">
+            <p class="tag">Page 6 · the hotline</p>
+            <h2 class="cap" id="h5" tabindex="-1">Call before you come</h2>
+            <a class="big cap" href="tel:+15622915849">(562) 291-5849</a>
+            <p>Ask about your style and size. The forecast is always clearer on the phone.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Index tabs">
+      <a class="cap" href="#p0">Label</a><a class="cap" href="#p1">Spin</a><a class="cap" href="#p2">Shelf</a><a class="cap" href="#p3">Price</a><a class="cap" href="#p4">Find</a><a class="cap" href="#p5">Call</a>
+    </nav>
+    <div class="bar"><button type="button" data-step="-1">← Back</button><span id="where" aria-live="polite"></span><button type="button" data-step="1">Turn →</button></div>
+  </div>
+
+  <figure class="rul">
+    <div class="line"><span class="mk" id="mk" aria-hidden="true">▼</span><div class="ticks" id="ticks"></div></div>
+    <figcaption>Size line, US sizes 6–12. The marker slides to the size your spin lands on: <span id="sz"></span>.</figcaption>
+  </figure>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+
+// Book (re-cut from lay-10): each leaf holds two faces and turns around the fold.
+const book = document.querySelector('.book'), leaves = [...book.querySelectorAll('.leaf')], faces = [...book.querySelectorAll('.face')];
+const where = document.getElementById('where'), [back, fwd] = document.querySelectorAll('.bar button'), tabs = [...document.querySelectorAll('.tabs a')];
+const phone = matchMedia('(max-width: 759px)');
+const n = leaves.length, last = faces.length - 1;
+const spread = f => Math.ceil(f / 2), first = k => Math.max(2 * k - 1, 0);
+console.assert(spread(0) === 0 && spread(1) === 1 && spread(2) === 1 && spread(last) === n && first(spread(3)) === 3, 'book: faces to spreads');
+let f = 1;
+const turning = new Set();
+const show = () => {
+  const k = spread(f);
+  leaves.forEach((leaf, i) => {
+    leaf.classList.toggle('turned', i < k);
+    const stack = i < k ? i : n - i;
+    leaf.style.zIndex = turning.has(i) ? n + 1 + stack : stack;
+  });
+  const seen = (phone.matches ? [f] : [2 * k - 1, 2 * k]).filter(i => i >= 0 && i <= last);
+  faces.forEach((face, i) => { const on = seen.includes(i); face.classList.toggle('on', on); face.inert = !on; });
+  tabs.forEach(t => t.setAttribute('aria-current', seen.some(i => '#' + faces[i].id === t.getAttribute('href'))));
+  where.textContent = (seen.length > 1 ? `Pages ${seen[0] + 1}–${seen[1] + 1}` : `Page ${seen[0] + 1}`) + ` of ${faces.length}`;
+  back.setAttribute('aria-disabled', f === 0);
+  fwd.setAttribute('aria-disabled', phone.matches ? f === last : k === n);
+};
+const to = i => {
+  i = Math.max(0, Math.min(last, i));
+  if (!phone.matches) {
+    const k = spread(f), k2 = spread(i);
+    if (!reduce) for (let j = Math.min(k, k2); j < Math.max(k, k2); j++) turning.add(j);
+    i = first(k2);
+  }
+  f = i;
+  show();
+};
+const go = d => to(phone.matches ? f + d : first(Math.max(0, Math.min(n, spread(f) + d))));
+leaves.forEach((leaf, i) => {
+  const land = e => { if (e.target === leaf && e.propertyName === 'transform') { turning.delete(i); show(); } };
+  leaf.addEventListener('transitionend', land);
+  leaf.addEventListener('transitioncancel', land);
+});
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]');
+  if (b && b.getAttribute('aria-disabled') !== 'true') go(+b.dataset.step);
+});
+book.addEventListener('keydown', e => {
+  const d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+  if (d) { e.preventDefault(); go(d); }
+});
+// every plain #p link turns the book to its page
+const open = (id, focus) => {
+  const i = faces.findIndex(x => x.id === id);
+  if (i < 0) return false;
+  to(i);
+  if (focus) { book.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'}); faces[i].querySelector('h2').focus({preventScroll: true}); }
+  return true;
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#p"]');
+  if (a && open(a.getAttribute('href').slice(1), true)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+});
+phone.addEventListener('change', () => { turning.clear(); show(); });
+if (!open(location.hash.slice(1), false)) show();
+
+// Slot machine hero: three reels, and the size reel drives the marker on the size line.
+const REELS = [
+  {values: ['Sneakers', 'Boots', 'Sandals', 'Dress shoes']},
+  {values: [6, 7, 8, 9, 10, 11, 12]},
+  {values: ['Work', 'School', 'Weekend', 'A party']}
+];
+const forecast = ([style, size, use]) => `Forecast: clear skies over Pacific Blvd, with a strong chance of size ${size} ${style.toLowerCase()} for ${use.toLowerCase()}.`;
+const sizes = REELS[1].values, pos = s => (s - sizes[0]) / (sizes[sizes.length - 1] - sizes[0]) * 100;
+console.assert(pos(6) === 0 && pos(12) === 100 && pos(9) === 50, 'size line: 6 at the left end, 12 at the right');
+console.assert(forecast(['Boots', 9, 'Work']).includes('size 9 boots for work'), 'forecast reads the three reels in order');
+const H = 56, ROLL_MS = reduce ? [0, 0, 0] : [700, 1100, 1500];
+const reels = document.getElementById('reels'), mk = document.getElementById('mk'), sz = document.getElementById('sz'), out = document.getElementById('result');
+document.getElementById('ticks').innerHTML = sizes.map(s => `<span>${s}</span>`).join('');
+const strips = REELS.map(r => {
+  const win = document.createElement('div');
+  win.className = 'win';
+  win.innerHTML = '<div class="strip"></div>';
+  const strip = win.firstChild;
+  for (const v of [...r.values, ...r.values]) strip.appendChild(Object.assign(document.createElement('div'), {textContent: v}));
+  strip.style.setProperty('--loop', `-${r.values.length * H}px`);
+  reels.appendChild(win);
+  return strip;
+});
+let picks = [0, 3, 2], busy = false;
+const land = () => {
+  strips.forEach((s, i) => s.style.transform = `translateY(-${picks[i] * H}px)`);
+  const v = picks.map((p, i) => REELS[i].values[p]);
+  out.textContent = forecast(v);
+  mk.style.setProperty('--at', pos(v[1]) + '%');
+  sz.textContent = 'size ' + v[1];
+};
+document.getElementById('pull').addEventListener('click', () => {
+  if (busy) return;
+  busy = true;
+  out.textContent = 'Reading the sky…';
+  picks = REELS.map(r => Math.floor(Math.random() * r.values.length));
+  strips.forEach((strip, i) => {
+    strip.classList.add('rolling');
+    setTimeout(() => {
+      strip.classList.remove('rolling');
+      strip.style.transform = `translateY(-${picks[i] * H}px)`;
+      if (i === strips.length - 1) { busy = false; land(); }
+    }, ROLL_MS[i]);
+  });
+});
+land();
+console.assert([...document.querySelectorAll('#stack div')].every(d => d.textContent.endsWith('$' + d.dataset.p)), 'price boxes: label matches height');
+</script>
+</body>
+</html>

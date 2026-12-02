@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Hair Studio · Hair salon · Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* Everything sits inside one marker drawing of an old TV, tuned to the salon's match: the ticket prints, the board lists the gates, the commentary types itself, and the whole broadcast runs downhill on a slope. */
+:root{--y:#FFD400;--k:#0A0A0A;--u:8px;--mk:'Permanent Marker','Marker Felt','Chalkboard SE','Comic Sans MS',cursive;--mono:ui-monospace,'SF Mono',Menlo,monospace;--glow:0 0 .35em rgba(255,212,0,.55)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--y);color:var(--k);font:400 18px/1.5 var(--mk)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+h1,h2,h3,p,ul,table{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(44px,6vw,72px)}
+h2{font-size:clamp(36px,4vw,48px);text-shadow:var(--glow)}
+h3,.lg{font-size:24px}
+p{max-width:58ch;text-wrap:pretty}
+.sm{font:400 14px/1.45 var(--mono);letter-spacing:.04em}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--k);color:var(--y)}
+/* the drawing: antenna, cabinet, screen, knobs, feet */
+.tv{max-width:1240px;margin:calc(3*var(--u)) auto calc(4*var(--u));padding:0 var(--u)}
+.ears{display:block;width:220px;height:96px;margin:0 auto -6px;overflow:visible}
+.ears path{fill:none;stroke:var(--k);stroke-width:6;stroke-linecap:round}
+.set{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(2*var(--u));padding:calc(2*var(--u))}
+.set::before,.screen-wrap::before{content:"";position:absolute;inset:0;border:6px solid var(--k);border-radius:32px;filter:url(#wob);pointer-events:none}
+.screen-wrap{position:relative;padding:10px}
+.screen-wrap::before{border-radius:44px / 52px}
+.screen{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1C1A08,var(--k) 75%);color:var(--y);border-radius:36px / 44px;padding:clamp(20px,3.5vw,48px) clamp(14px,3vw,48px)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.42) 2px 3px),radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.6))}
+.screen :focus-visible{outline-color:var(--y)}
+@media (prefers-reduced-motion:no-preference){.screen{animation:flick 6s steps(1) infinite}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.94}48%{opacity:1}83%{opacity:.97}84%{opacity:1}}
+.panel{display:flex;align-items:center;justify-content:space-between;gap:calc(2*var(--u));padding:0 calc(2*var(--u)) var(--u)}
+.knob{width:56px;height:56px;border:5px solid var(--k);border-radius:50%;background:linear-gradient(var(--k),var(--k)) 50% 4px/5px 18px no-repeat;transform:rotate(var(--r))}
+.grille{flex:1;max-width:220px;height:48px;background:repeating-linear-gradient(90deg,var(--k) 0 4px,transparent 4px 12px)}
+.feet{height:28px;margin:0 14%;border-left:8px solid var(--k);border-right:8px solid var(--k)}
+@media (min-width:900px){.set{grid-template-columns:minmax(0,1fr) 128px}.panel{flex-direction:column;justify-content:flex-start;padding:calc(4*var(--u)) 0}.grille{flex:0 0 auto;width:72px;height:200px;background:repeating-linear-gradient(var(--k) 0 4px,transparent 4px 12px)}}
+/* reading direction: the broadcast runs down a slope (re-cut from lay-09) */
+.slope{--n:5;--w:min(600px,86%);position:relative;display:grid;gap:calc(5*var(--u))}
+.rule{position:absolute;top:60px;bottom:60px;left:calc(var(--w)/2);width:calc(100% - var(--w));height:calc(100% - 120px);overflow:visible}
+.rule line{stroke:var(--y);stroke-width:3;stroke-dasharray:10 8;opacity:.7}
+.step{position:relative;width:var(--w);margin-left:calc((100% - var(--w)) * var(--i) / (var(--n) - 1));display:grid;gap:calc(2*var(--u));padding:calc(3*var(--u)) calc(2*var(--u));border:3px solid var(--y);background:var(--k);scroll-margin-top:24px}
+.kick{color:#C9A800}
+/* hero: a ticket that prints */
+.rcpt{display:grid;gap:var(--u);padding:calc(3*var(--u)) calc(2*var(--u)) calc(4*var(--u));background:var(--y);color:var(--k);text-align:center;--z:linear-gradient(45deg,transparent 8px,#000 0) 0 100%/16px 16px repeat-x,linear-gradient(-45deg,transparent 8px,#000 0) 0 100%/16px 16px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 15px) no-repeat;-webkit-mask:var(--z);mask:var(--z)}
+.rcpt :focus-visible{outline-color:var(--k)}
+@media (prefers-reduced-motion:no-preference){.rcpt{animation:unroll 1.6s steps(10,end) both}}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.cut{border-top:3px dashed var(--k);margin:var(--u) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(2*var(--u));background:var(--k);color:var(--y);border:3px solid var(--k);font:400 24px/1 var(--mk);text-decoration:none}
+.btn.o{background:var(--k);border-color:var(--y)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+/* motion: lines type themselves like a terminal */
+.ty{position:relative}
+.ty .gh{color:transparent;text-shadow:none}
+.ty .tt{position:absolute;inset:0}
+.ty.on .tt::after{content:"▌"}
+/* navigation: a departure board */
+.dep{width:100%;border-collapse:collapse;font-size:24px}
+.dep th{font:400 14px var(--mono);letter-spacing:.08em;text-align:left;padding:4px var(--u);border-bottom:3px solid var(--y)}
+.dep td{padding:var(--u);border-bottom:1px dashed var(--y);vertical-align:top}
+.dep td:first-child{font:700 18px var(--mono);width:3.2em}
+.dep td:last-child{font:400 14px/1.6 var(--mono);text-transform:uppercase;text-align:right}
+.dep a{display:block;min-height:32px;text-decoration:none;text-shadow:var(--glow)}
+.dep a::after{content:" ↘"}
+.dep a:hover{text-decoration:underline}
+/* components: specimens pinned on one board */
+.pins{list-style:none;display:flex;flex-wrap:wrap;gap:calc(3*var(--u)) calc(2*var(--u));padding:calc(3*var(--u)) calc(2*var(--u));border:2px dashed var(--y);background:radial-gradient(rgba(255,212,0,.35) 1.5px,transparent 2px) 0 0/16px 16px}
+.pins li{flex:1 1 130px;display:grid;justify-items:center;gap:4px;text-align:center;transform:rotate(var(--r))}
+.pins svg{width:60px;height:120px;overflow:visible}
+.pins svg *{fill:none;stroke:var(--y);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pins svg circle{fill:var(--y)}
+@media (max-width:599px){.slope{--w:88%}.dep{font-size:18px}.dep td:last-child{display:none}.dep th:last-child{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice sm">Free preview made for Fashion Hair Studio. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="tv">
+  <svg class="ears" viewBox="0 0 220 96" aria-hidden="true"><path d="M110 90 46 6M110 90 178 14M78 92a32 26 0 0 1 64 0" filter="url(#wob)"/></svg>
+  <div class="set">
+    <div class="screen-wrap">
+      <main class="screen">
+        <div class="slope">
+          <svg class="rule" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg>
+          <section class="step" id="ticket" style="--i:0" aria-labelledby="nm">
+            <div class="rcpt">
+              <p class="sm ty">*** TICKET Nº 668 · ADMIT ONE ***</p>
+              <h1 id="nm" class="ty">Fashion Hair Studio</h1>
+              <p class="lg ty">Hair salon · Memphis, Tennessee</p>
+              <p class="sm ty">668 WARING RD · MEMPHIS TN 38122</p>
+              <p class="cut"></p>
+              <p><a class="btn" href="tel:+19018183868">Call (901) 818-3868</a></p>
+              <p class="sm ty">KEEP THIS TICKET · THE MATCH RUNS DOWNHILL ↘</p>
+            </div>
+          </section>
+          <nav class="step" id="departures" style="--i:1" aria-labelledby="dep-h">
+            <h2 id="dep-h" class="ty">Departures</h2>
+            <p>Here’s tonight’s line-up, folks. Every gate is open — pick one and go.</p>
+            <table class="dep">
+              <thead><tr><th scope="col">Gate</th><th scope="col">Destination</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><td>01</td><td><a href="#ticket">The ticket</a></td><td class="ty">Printed</td></tr>
+                <tr><td>02</td><td><a href="#styles">The styles</a></td><td class="ty">On the board</td></tr>
+                <tr><td>03</td><td><a href="#price">The price</a></td><td class="ty">One call</td></tr>
+                <tr><td>04</td><td><a href="#chair">The chair</a></td><td class="ty">668 Waring Rd</td></tr>
+              </tbody>
+            </table>
+          </nav>
+          <section class="step" id="styles" style="--i:2" aria-labelledby="st-h">
+            <h2 id="st-h" class="ty">The styles on the board</h2>
+            <p>And look at that board! Five specimens pinned up, and every one of them a contender.</p>
+            <ul class="pins">
+              <li style="--r:-3deg"><svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="32" cy="6" r="5"/><path d="M20 12C18 50 22 80 20 104M28 12C27 50 30 80 28 104M36 12C36 50 38 80 36 104M44 12C45 50 46 80 44 104M12 108H52"/></svg><h3>Cut &amp; style</h3><p class="sm">Clean line, straight across!</p></li>
+              <li style="--r:2deg"><svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="32" cy="6" r="5"/><path d="M22 12C20 50 24 80 22 108M32 12C32 50 34 80 32 108M42 12C43 50 44 80 42 108"/><rect x="16" y="34" width="32" height="14"/><rect x="16" y="68" width="32" height="14"/></svg><h3>Color</h3><p class="sm">Foils in — what a move!</p></li>
+              <li style="--r:-1.5deg"><svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="30" cy="6" r="5"/><path d="M30 12c-12 8-12 16 0 24s12 16 0 24-12 16 0 24 12 16 0 24"/><path d="M30 12c12 8 12 16 0 24s-12 16 0 24 12 16 0 24-12 16 0 24"/></svg><h3>Braids</h3><p class="sm">Tight, even, unstoppable.</p></li>
+              <li style="--r:3deg"><svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="24" cy="6" r="5"/><path d="M14 12c0 40 4 70 22 100M22 12c0 40 4 70 22 100M30 12c0 40 4 70 22 100M44 40l6-4M46 56l6-3"/></svg><h3>Silk press</h3><p class="sm">Smooth all the way to the line.</p></li>
+              <li style="--r:-2.5deg"><svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="30" cy="6" r="5"/><path d="M30 12c14 0 14 13 0 13s-14 13 0 13 14 13 0 13-14 13 0 13 14 13 0 13-14 13 0 13 14 13 0 13"/></svg><h3>Treatments</h3><p class="sm">Bounce like you would not believe.</p></li>
+            </ul>
+            <p class="sm kick">Sample services — the owner confirms the real list.</p>
+          </section>
+          <section class="step" id="price" style="--i:3" aria-labelledby="pr-h">
+            <h2 id="pr-h" class="ty">The price</h2>
+            <p class="lg">The studio is keeping its prices off the scoreboard tonight, folks — one call to <a href="tel:+19018183868">(901) 818-3868</a> and you’ll have every number.</p>
+          </section>
+          <section class="step" id="chair" style="--i:4" aria-labelledby="ch-h">
+            <h2 id="ch-h" class="ty">The chair</h2>
+            <p class="lg">668 Waring Rd, Memphis, TN 38122 — that’s where it all happens.</p>
+            <p class="acts"><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Fashion%20Hair%20Studio%20668%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a><a class="btn o" href="tel:+19018183868">Call (901) 818-3868</a><a href="https://www.facebook.com/405428216253157" target="_blank" rel="noopener">Facebook</a></p>
+            <p class="sm kick">And that’s the final whistle. <a href="#departures">Back to departures ↖</a></p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="panel" aria-hidden="true"><span class="sm">CH 668</span><span class="knob" style="--r:-40deg"></span><span class="knob" style="--r:70deg"></span><span class="grille"></span></div>
+  </div>
+  <div class="feet" aria-hidden="true"></div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+console.assert([...document.querySelectorAll('.dep a')].every(a => document.querySelector(a.hash)), 'departures: every gate leads to a section');
+// motion: each line types itself like a terminal the first time it is on screen; a transparent copy holds its place and is what screen readers read
+if (!reduce && 'IntersectionObserver' in window) {
+  const queue = []; let busy = false;
+  const run = () => {
+    if (busy || !queue.length) return;
+    busy = true;
+    const el = queue.shift(), tt = el.querySelector('.tt'), t = el.dataset.t; let i = 0;
+    el.classList.add('on');
+    const step = () => { tt.textContent = t.slice(0, i += 3); if (i < t.length) setTimeout(step, 16); else { el.classList.remove('on'); busy = false; run(); } };
+    step();
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); run(); } }));
+  document.querySelectorAll('.ty').forEach(el => {
+    const t = el.textContent, gh = document.createElement('span'), tt = document.createElement('span');
+    el.dataset.t = t; gh.className = 'gh'; gh.textContent = t; tt.className = 'tt'; tt.setAttribute('aria-hidden', 'true');
+    el.replaceChildren(gh, tt); io.observe(el);
+  });
+}
+</script>
+</body>
+</html>

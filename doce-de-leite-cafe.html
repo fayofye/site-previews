@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce de Leite Cafe · Cafe · Newark, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,600;10..72,900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* Match day on Merchant Street, filmed on a thermal camera: the clock to Christmas, the ground plan, the players' tunnel, the cards on a slope. */
+:root{--g:#0D0420;--ink:#FFF4D6;--hot:#FF8A1F;--warm:#C2187A;--u:8px;
+  --st:'Big Shoulders Stencil','Stencil Std',Stencil,Impact,'Arial Narrow',sans-serif;
+  --pencil:'Nanum Pen Script','Bradley Hand','Segoe Print','Comic Sans MS',cursive;
+  --ramp:radial-gradient(circle at 50% 55%,#FFFBEA,#FFE15A 22%,var(--hot) 45%,var(--warm) 72%,#3A0B5C)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--ink);font:600 20px/1.4 var(--st);letter-spacing:.02em}
+a{color:var(--ink);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+p,h1,h2,h3,ul{margin:0}
+.small{font-size:16px}
+.notice{padding:var(--u) calc(2*var(--u));font-size:16px;border-bottom:2px solid var(--hot)}
+.wob{position:absolute;inset:0;border:3px solid var(--line,var(--ink));border-radius:14px 6px 12px 5px;filter:url(#wob);pointer-events:none}
+
+/* header: the broadcast caption */
+.top{padding:calc(3*var(--u)) calc(2*var(--u)) calc(2*var(--u));display:grid;gap:var(--u)}
+h1{font:900 clamp(56px,14vw,120px)/.9 var(--st);text-transform:uppercase;letter-spacing:0;text-wrap:balance}
+.cat{font-size:28px;color:var(--hot)}
+.call{position:relative;justify-self:start;display:inline-block;margin-top:var(--u);padding:var(--u) calc(2*var(--u));font-size:28px;text-decoration:none}
+
+/* the hero: a thermal shot of a cup from above, with the clock to Christmas on the coffee */
+.shot{position:relative;display:grid;place-items:center;padding:calc(2*var(--u))}
+.cup{width:min(100%,420px);height:auto;display:block}
+.clock{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--g);pointer-events:none}
+.clock .d{font:900 clamp(56px,14vw,120px)/.85 var(--st);font-variant-numeric:tabular-nums}
+.clock p{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.scale{position:absolute;left:calc(2*var(--u));top:calc(2*var(--u));bottom:calc(2*var(--u));width:16px;background:linear-gradient(#FFFBEA,#FFE15A 20%,var(--hot) 45%,var(--warm) 70%,#3A0B5C)}
+.scale::before,.scale::after{position:absolute;left:24px;font-size:16px}
+.scale::before{content:'HOT';top:0}.scale::after{content:'COLD';bottom:0}
+.call-line{padding:0 calc(2*var(--u)) calc(3*var(--u));max-width:40rem;font-size:28px;line-height:1.2;text-wrap:balance}
+
+/* the ground plan: each room is a section, each pin a place */
+.plan-wrap{padding:calc(3*var(--u)) calc(2*var(--u));display:grid;gap:calc(2*var(--u))}
+.plan{display:grid;grid-template-columns:2fr 2fr 1.4fr;grid-template-rows:repeat(3,minmax(104px,auto));grid-template-areas:"counter counter phone" "tables tables tunnel" "tables tables door";gap:var(--u);max-width:760px}
+.room{position:relative;display:grid;align-content:space-between;justify-items:start;gap:var(--u);padding:calc(2*var(--u)) 12px 12px;text-decoration:none;background:var(--heat,#2A0E4A);border-radius:14px 6px 12px 5px}
+.room b,.room span{background:var(--g);padding:0 6px}
+.room b{font:900 28px/1.1 var(--st);text-transform:uppercase}
+.room span{font-size:16px}
+.pin{position:absolute;top:-8px;right:12px;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--hot);border:3px solid var(--g)}
+.r-counter{grid-area:counter;--heat:var(--ramp)}
+.r-phone{grid-area:phone;--heat:radial-gradient(circle at 60% 40%,var(--hot),var(--warm) 60%,#3A0B5C)}
+.r-tables{grid-area:tables;--heat:radial-gradient(circle at 30% 30%,#FFE15A,var(--hot) 14%,transparent 30%),radial-gradient(circle at 70% 65%,#FFE15A,var(--hot) 12%,transparent 28%),radial-gradient(circle at 35% 80%,var(--hot),transparent 22%),linear-gradient(var(--warm),#3A0B5C)}
+.r-tunnel{grid-area:tunnel;--heat:linear-gradient(#3A0B5C,#1A0733)}
+.r-door{grid-area:door;--heat:linear-gradient(160deg,#2A0E4A,#120530)}
+.note{font:400 28px/1.05 var(--pencil);color:var(--ink);transform:rotate(-3deg);max-width:18rem}
+
+/* the players' tunnel (re-cut from library scr-04) */
+.track{height:240vh}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:500px}
+.tunnel{--r:300px;--gap:260px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r) * .54);height:var(--gap);margin:calc(var(--gap) / -2) 0 0 calc(var(--r) * -.27);padding:10px;display:grid;align-content:end;opacity:var(--fog,1);border:1px solid var(--g);
+  font:900 16px/1.1 var(--st);text-transform:uppercase;overflow:hidden;transform:rotateZ(calc(var(--i) * 30deg)) translateY(calc(var(--r) * -1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile::after{content:'';position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,#FFFBEA 0 1px,transparent 1px 9px)}
+.tile:nth-child(3n+1){background:var(--hot);color:var(--g)}
+.tile:nth-child(3n+2){background:#2A0E4A;color:var(--ink)}
+.tile:nth-child(3n){background:var(--warm);color:var(--ink)}
+.tile b{font-size:48px}
+.centre{position:absolute;left:50%;top:50%;width:min(380px,82%);transform:translate(-50%,-50%);padding:calc(2*var(--u));background:var(--g);text-align:center;font:900 28px/1.1 var(--st);text-transform:uppercase}
+.centre span{display:block;margin-top:var(--u);font:600 16px/1.3 var(--st);text-transform:none;color:var(--hot)}
+
+/* the cards, pinned on a slope (re-cut from library lay-09) */
+.slope{--n:4;--cw:min(560px,86%);position:relative;display:grid;gap:calc(4*var(--u));padding:calc(6*var(--u)) calc(2*var(--u))}
+.slope>svg{position:absolute;top:64px;bottom:64px;left:calc(var(--cw) / 2 + 16px);width:calc(100% - var(--cw) - 32px);height:calc(100% - 128px);overflow:visible}
+.slope line{stroke:var(--hot);stroke-width:3;stroke-dasharray:10 8}
+.card{position:relative;width:var(--cw);margin-left:calc((100% - var(--cw)) * var(--i) / (var(--n) - 1));padding:calc(3*var(--u)) calc(2*var(--u)) calc(2*var(--u));background:var(--g);display:grid;gap:var(--u)}
+.card .pin{left:16px;right:auto;top:-12px}
+.card h2{font:900 48px/1 var(--st);text-transform:uppercase}
+.kick{font-size:16px;color:var(--hot);text-transform:uppercase;letter-spacing:.1em}
+.card ul{padding-left:1.1em}
+.seats{display:grid;gap:var(--u)}
+.seat{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 calc(2*var(--u));align-items:baseline;padding:12px}
+.seat b{font-size:28px;text-transform:uppercase}
+.seat i{font-style:normal;color:var(--hot)}
+.card .note{margin:var(--u) 0 0 calc(2*var(--u))}
+@media (min-width:900px){
+  .top,.plan-wrap,.slope{padding-inline:calc(6*var(--u))}
+  .plan-wrap{grid-template-columns:minmax(0,760px) minmax(0,1fr);align-items:center}
+  .slope{--cw:min(560px,60%)}
+  .card .note{position:absolute;left:calc(100% + 32px);top:24px;width:16rem;margin:0}
+  .card[style*="--i:3"] .note{left:auto;right:calc(100% + 32px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{height:auto}.frame{position:relative;height:560px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice">Free preview made for Doce de Leite Cafe. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="top">
+  <h1>Doce de Leite Cafe</h1>
+  <p class="cat">Cafe · Newark, NJ · 31 Merchant St</p>
+  <a class="call" href="tel:+18628882221"><span class="wob" aria-hidden="true"></span>Call (862) 888-2221</a>
+</header>
+
+<main>
+  <section class="shot" aria-labelledby="clock-h">
+    <svg class="cup" viewBox="0 0 400 400" role="img" aria-label="A cup of coffee seen from above on a thermal camera: the coffee glows white-hot, the saucer cools to violet">
+      <defs>
+        <radialGradient id="heat"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#FFE15A"/><stop offset=".7" stop-color="#FF8A1F"/><stop offset=".9" stop-color="#C2187A"/><stop offset="1" stop-color="#C2187A"/></radialGradient>
+        <radialGradient id="saucer"><stop offset=".6" stop-color="#C2187A"/><stop offset=".85" stop-color="#5A1070"/><stop offset="1" stop-color="#0D0420" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="198" fill="url(#saucer)"/>
+      <rect x="318" y="182" width="72" height="36" rx="18" fill="#FF8A1F"/>
+      <circle cx="200" cy="200" r="142" fill="url(#heat)"/>
+      <circle cx="200" cy="200" r="142" fill="none" stroke="#FFFBEA" stroke-width="3" stroke-dasharray="4 6"/>
+      <path d="M200 30v24M200 346v24M30 200h24M346 200h24" stroke="#FFF4D6" stroke-width="3"/>
+    </svg>
+    <div class="clock" aria-live="off"><p class="d" id="days">23</p><p id="clock-h">days to Christmas</p><p id="hms">00:00:00</p></div>
+    <div class="scale" aria-hidden="true"></div>
+  </section>
+  <p class="call-line" id="commentary">And the clock is running on Merchant Street! Kick-off: Christmas Day. Doce de Leite Cafe is on the ball.</p>
+
+  <nav class="plan-wrap" id="plan" aria-label="Ground plan: each room is a section">
+    <div class="plan">
+      <a class="room r-counter" href="#counter"><i class="pin" aria-hidden="true"></i><b>The counter</b><span>sample services</span></a>
+      <a class="room r-phone" href="tel:+18628882221"><i class="pin" aria-hidden="true"></i><b>Phone</b><span>call</span></a>
+      <a class="room r-tables" href="#seats"><i class="pin" aria-hidden="true"></i><b>The tables</b><span>seat classes</span></a>
+      <a class="room r-tunnel" href="#tunnel"><b>Tunnel</b><span>walk out</span></a>
+      <a class="room r-door" href="#door"><i class="pin" aria-hidden="true"></i><b>Door</b><span>find us</span></a>
+    </div>
+    <p class="note">the ground plan! tap a room and it runs you there</p>
+  </nav>
+
+  <section class="track" id="tunnel" aria-label="The players' tunnel">
+    <div class="frame">
+      <div class="tunnel" aria-hidden="true"></div>
+      <p class="centre">Down the tunnel<span>Scroll to walk out onto Merchant Street. The faster you go, the more the walls stretch.</span></p>
+    </div>
+  </section>
+
+  <div class="slope">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg>
+    <section class="card" style="--i:0" id="counter"><span class="wob" aria-hidden="true"></span><i class="pin" aria-hidden="true"></i>
+      <p class="kick">Pin 1 · the counter</p><h2>Straight to the counter!</h2>
+      <p class="small">Sample services — the owner confirms the real list</p>
+      <ul><li>Coffee and espresso drinks</li><li>Pastries and sweets</li><li>Breakfast</li><li>Sandwiches</li><li>Orders to go</li></ul>
+      <p class="note">owner: swap in the real menu here</p>
+    </section>
+    <section class="card" style="--i:1" id="seats"><span class="wob" aria-hidden="true"></span><i class="pin" aria-hidden="true"></i>
+      <p class="kick">Pin 2 · the tables</p><h2>Where are you watching from?</h2>
+      <div class="seats">
+        <p class="seat"><span class="wob" aria-hidden="true"></span><b>Terrace</b><i>Call for price</i><span class="small">To go: grab it at the counter and run.</span></p>
+        <p class="seat"><span class="wob" aria-hidden="true"></span><b>Stand</b><i>Call for price</i><span class="small">A table: sit down with a cup.</span></p>
+        <p class="seat"><span class="wob" aria-hidden="true"></span><b>Box</b><i>Ask for a quote</i><span class="small">A group order: coffee and sweets for a crew.</span></p>
+      </div>
+      <p class="note">no prices yet — one call settles it</p>
+    </section>
+    <section class="card" style="--i:2" id="door"><span class="wob" aria-hidden="true"></span><i class="pin" aria-hidden="true"></i>
+      <p class="kick">Pin 3 · the door</p><h2>Final whistle</h2>
+      <p>31 Merchant St, Newark, NJ 07105</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Doce%20de%20Leite%20Cafe%2031%20Merchant%20St%2C%20Newark%2C%20NJ%2007105" target="_blank" rel="noopener">Get directions ↗</a> · <a href="https://www.facebook.com/102255605215771" target="_blank" rel="noopener">Facebook ↗</a></p>
+      <p class="note">the door is the pin to aim for</p>
+    </section>
+    <section class="card" style="--i:3"><span class="wob" aria-hidden="true"></span>
+      <p class="kick">Full time</p><h2>One call to win it</h2>
+      <p><a href="tel:+18628882221">(862) 888-2221</a> — and that's the match from Merchant Street.</p>
+      <p class="note">back to the <a href="#plan">ground plan</a>?</p>
+    </section>
+  </div>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// the countdown: always to the next Christmas Day, from today's real date
+{
+  const next = now => { const t = new Date(now.getFullYear(), 11, 25); return now >= t ? new Date(now.getFullYear() + 1, 11, 25) : t; };
+  const split = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; };
+  console.assert(split(next(new Date(2026, 11, 2)) - new Date(2026, 11, 2))[0] === 23, 'doce: 2 Dec to Christmas is 23 days');
+  console.assert(next(new Date(2026, 11, 25, 9)).getFullYear() === 2027 && split(90061000).join() === '1,1,1,1', 'doce: rolls to next year; d/h/m/s split');
+  const days = document.getElementById('days'), hms = document.getElementById('hms'), talk = document.getElementById('commentary'), p2 = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = new Date(), t = next(now), [d, h, m, s] = split(t - now);
+    days.textContent = d; hms.textContent = `${p2(h)}:${p2(m)}:${p2(s)}`;
+    talk.textContent = `And the clock is running on Merchant Street! ${d} days to go. Kick-off: Christmas Day, ${t.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})}. Doce de Leite Cafe is on the ball.`;
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+// the players' tunnel: scroll flies you down it; speed stretches the walls (re-cut from scr-04)
+{
+  const track = document.querySelector('.track'), frame = track.querySelector('.frame'), tunnel = track.querySelector('.tunnel');
+  const words = ['Coffee', 'Pastries', 'Merchant St', 'Newark NJ', 'Doce de Leite', '(862) 888-2221'];
+  const RINGS = 12, SIDES = 12, rings = [];
+  for (let k = 0; k < RINGS; k++) {
+    const ring = document.createElement('div'); ring.className = 'ring';
+    for (let i = 0; i < SIDES; i++) { const t = document.createElement('div'), n = k * SIDES + i; t.className = 'tile'; t.style.setProperty('--i', i); t.innerHTML = i % 4 === 0 ? '<b>31</b>' : words[n % words.length]; ring.append(t); }
+    tunnel.append(ring); rings.push(ring);
+  }
+  const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap));
+  console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'doce: tunnel rings wrap');
+  const place = (cam, stretch) => {
+    const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+    tunnel.style.setProperty('--stretch', stretch.toFixed(3)); tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+    rings.forEach((ring, k) => { const z = depth(k, cam, gap) + gap * .3; ring.style.transform = `translateZ(${z}px)`; ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3)); });
+  };
+  if (reduce) place(0, 1);
+  else {
+    let on = false, raf = 0, lastCam = null, stretch = 1, v = 0;
+    const tick = () => {
+      const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      const cam = p * 5000, d = lastCam === null ? 0 : Math.abs(cam - lastCam); lastCam = cam;
+      v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; stretch = Math.max(1, Math.min(2.5, stretch + v));
+      place(cam, stretch);
+      raf = on && (d > .1 || stretch > 1.002 || Math.abs(v) > .002) ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(tick); }, {passive: true});
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastCam = null; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(track);
+    place(0, 1);
+  }
+}
+</script>
+</body>
+</html>

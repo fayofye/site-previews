@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beebe's 3 Super Mercado · grocery store in Detroit, MI · (313) 254-2114</title>
+<meta name="description" content="Beebe's 3 Super Mercado, a grocery store at 4802 W Vernor Hwy, Detroit, MI 48209. Call (313) 254-2114.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800&display=swap" rel="stylesheet">
+<style>
+/* Survey map: paper #ECE8D8 ground · slate #2E3A46 ink · olive #56602A drawings and rules · ochre #A8741A giant figures only.
+   One grotesk, two sizes: giant and small. Unit 8px. */
+*{box-sizing:border-box}
+html{background:#ECE8D8;color:#2E3A46;font:400 13px/1.55 Archivo,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0}
+.g{font-size:clamp(48px,6.4vw,88px);line-height:.95;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+a{color:#2E3A46;text-underline-offset:3px}
+.idx{position:fixed;left:0;top:0;bottom:0;width:152px;padding:32px 16px;border-right:1px solid #56602A;background:#ECE8D8;z-index:2}
+.idx p{margin:0 0 8px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.idx ol{list-style:none;margin:0;padding:0}
+.idx a{display:flex;justify-content:space-between;gap:8px;padding:6px 0;text-decoration:none;border-bottom:1px dotted #56602A}
+.idx a[aria-current]{font-weight:800}
+.idx .w{display:inline}
+.book{margin-left:152px;display:grid;grid-template-columns:1fr 1fr}
+.page{position:relative;min-height:100vh;padding:40px 40px 48px;border-right:1px solid #56602A}
+.page:nth-child(even){border-right:0;box-shadow:inset 1px 0 0 #56602A}
+.trim{position:relative;height:100%;display:grid;align-content:start;gap:16px}
+.slug{position:absolute;top:12px;left:40px;right:40px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#56602A}
+.c{position:absolute;width:0;height:0}
+.c::before,.c::after{content:"";position:absolute;background:#2E3A46}
+.c::before{width:16px;height:1px}.c::after{width:1px;height:16px}
+.tl{top:0;left:0}.tl::before{right:6px}.tl::after{bottom:6px}
+.tr{top:0;right:0}.tr::before{left:6px}.tr::after{bottom:6px}
+.bl{bottom:0;left:0}.bl::before{right:6px}.bl::after{top:6px}
+.br{bottom:0;right:0}.br::before{left:6px}.br::after{top:6px}
+.reg{position:absolute;top:calc(50% - 8px);width:16px;height:16px}
+.reg.l{left:-32px}.reg.r{right:-32px}
+.bar{position:absolute;bottom:-36px;left:50%;translate:-50% 0;display:flex}
+.bar i{width:16px;height:8px}
+.notice{margin:0;padding:8px;border:1px solid #2E3A46}
+.log{margin:0;padding-left:8px;border-left:3px solid #56602A}
+.log b{font-weight:800}
+figure{margin:0;display:grid;gap:8px}
+figcaption{border-top:1px solid #56602A;padding-top:4px}
+figcaption b{font-weight:800}
+.fig{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start}
+.fig .g{color:#A8741A}
+.sum{display:grid;grid-template-columns:16px auto 1fr;gap:4px 8px;align-items:baseline;max-width:520px}
+.sum .op{font-weight:800}
+.sum .v{font-weight:800}
+.sum hr{grid-column:1/-1;border:0;border-top:2px solid #2E3A46;margin:4px 0;width:100%}
+.sum .eq{grid-column:2/-1}
+.sum .eq h1{margin:0}
+.call{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-left:-16px;font-weight:800}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #56602A;vertical-align:top}
+th{font-weight:800;white-space:nowrap}
+td.n,th.n{text-align:right;padding-right:0}
+tfoot td,tfoot th{border-bottom:3px double #2E3A46;font-weight:800}
+svg.draw{width:100%;max-width:340px;height:auto;stroke:#56602A;fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+svg.draw text{fill:#2E3A46;stroke:none;font:800 13px Archivo,Arial,sans-serif}
+.ask{justify-self:start;font:inherit;font-weight:800;color:#2E3A46;background:transparent;border:1px solid #2E3A46;min-height:44px;padding:0 16px;cursor:pointer}
+.unfold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.unfold.open{grid-template-rows:1fr}
+.unfold>div{overflow:hidden}
+.work{display:grid;justify-content:start;padding:8px 0;font-weight:800}
+.work span{display:grid;grid-auto-flow:column;grid-auto-columns:16px;text-align:center}
+.work .cy{color:#56602A;font-weight:400}
+.work .ru{border-top:2px solid #2E3A46}
+.work p{margin:8px 0 0;font-weight:400;max-width:44ch}
+:focus-visible{outline:2px solid #2E3A46;outline-offset:3px}
+@media (max-width:899px){
+  .idx{width:40px;padding:56px 0 0}
+  .idx p,.idx .w,.idx .pg{display:none}
+  .idx a{justify-content:center;min-height:44px;align-items:center;border-bottom:0}
+  .idx a[aria-current]{background:#2E3A46;color:#ECE8D8}
+  .book{margin-left:40px;grid-template-columns:1fr}
+  .page{min-height:0;padding:32px 24px 48px;border-right:0;border-bottom:1px solid #56602A}
+  .page:nth-child(even){box-shadow:none}
+  .slug{left:24px;right:24px;top:8px}
+  .reg.l{left:-20px}.reg.r{right:-20px}
+}
+@media (prefers-reduced-motion:reduce){.unfold{transition:none}}
+</style>
+</head>
+<body>
+<nav class="idx" aria-label="Index">
+  <p>Index</p>
+  <ol>
+    <li><a href="#p1"><span>1<span class="w"> The sum</span></span><span class="pg">p. 1</span></a></li>
+    <li><a href="#p2"><span>2<span class="w"> Departments</span></span><span class="pg">p. 2</span></a></li>
+    <li><a href="#p3"><span>3<span class="w"> Estimate</span></span><span class="pg">p. 3</span></a></li>
+    <li><a href="#p4"><span>4<span class="w"> Bearings</span></span><span class="pg">p. 4</span></a></li>
+  </ol>
+</nav>
+<main class="book">
+  <section class="page" id="p1" aria-label="Page 1, the sum">
+    <p class="slug" aria-hidden="true">Beebe's 3 Super Mercado · preview proof · 2 Dec 2026 · p. 1</p>
+    <div class="trim">
+      <p class="notice">Free preview made for Beebe's 3 Super Mercado. Not live yet — services and pictures are placeholders until you confirm them.</p>
+      <p class="log"><b>2 Dec 2026 · Entry 1.</b> Position taken at 4802 W Vernor Hwy, Detroit. The store, worked out as a sum:</p>
+      <figure>
+        <div class="sum">
+          <span></span><span class="v">Super Mercado</span><span>a grocery store</span>
+          <span class="op">+</span><span class="v">4802 W Vernor Hwy</span><span>Detroit, MI 48209 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Beebe%27s%203%20Super%20Mercado%204802%20W%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048209" target="_blank" rel="noopener">Get directions</a></span>
+          <span class="op">+</span><a class="v call" href="tel:+13132542114">(313) 254-2114</a><span>tap to call</span>
+          <hr>
+          <span class="op">=</span><div class="eq"><h1 class="g">Beebe's 3 Super Mercado</h1></div>
+        </div>
+        <figcaption><b>Fig. 1</b> The store as a sum: a grocery store in Detroit, MI, plus its address, plus its telephone.</figcaption>
+      </figure>
+      <i class="c tl" aria-hidden="true"></i><i class="c tr" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i><i class="c br" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section class="page" id="p2" aria-label="Page 2, departments">
+    <p class="slug" aria-hidden="true">Beebe's 3 Super Mercado · preview proof · 2 Dec 2026 · p. 2</p>
+    <div class="trim">
+      <div class="fig"><span class="g" aria-hidden="true">2</span><p class="log"><b>2 Dec 2026 · Entry 2.</b> Holds inspected. Five departments set down below, as samples until the owner checks them.</p></div>
+      <figure>
+        <svg class="draw" viewBox="0 0 340 170" role="img" aria-label="Line drawing of a shopping basket">
+          <path d="M40 60h260l-26 92H66z"/><path d="M40 60l-14-8M300 60l14-8M26 52h288"/><path d="M110 52c0-40 120-40 120 0"/>
+          <path d="M80 60l10 92M120 60l4 92M170 60v92M220 60l-4 92M260 60l-10 92M50 90h240M58 122h224"/>
+          <text x="14" y="168">0</text><text x="306" y="168">340 mm</text><path d="M20 158h300M20 154v8M320 154v8" stroke-width="1"/>
+        </svg>
+        <figcaption><b>Fig. 2</b> A shopping basket, line drawing. Scale is a sample.</figcaption>
+      </figure>
+      <table>
+        <caption style="text-align:left;padding-bottom:8px">Sample services — the owner confirms the real list.</caption>
+        <thead><tr><th>Dept.</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><th>01</th><td>Fresh produce</td></tr><tr><th>02</th><td>Meat &amp; deli counter</td></tr><tr><th>03</th><td>Dairy &amp; eggs</td></tr>
+          <tr><th>04</th><td>Pantry staples: rice, beans, flour, spices</td></tr><tr><th>05</th><td>Household goods</td></tr>
+        </tbody>
+      </table>
+      <i class="c tl" aria-hidden="true"></i><i class="c tr" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i><i class="c br" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section class="page" id="p3" aria-label="Page 3, estimate">
+    <p class="slug" aria-hidden="true">Beebe's 3 Super Mercado · preview proof · 2 Dec 2026 · p. 3</p>
+    <div class="trim">
+      <div class="fig"><span class="g" aria-hidden="true">3</span><p class="log"><b>2 Dec 2026 · Entry 3.</b> Provisions estimated for one week's basket. Sample prices — not real; the store sets its own.</p></div>
+      <figure>
+        <table id="est">
+          <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Line</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th colspan="3">Total (sample)</th><td class="n" id="tot"></td></tr></tfoot>
+        </table>
+        <figcaption><b>Fig. 3</b> An itemised estimate. Sample prices — not real. For real prices, call <a href="tel:+13132542114">(313) 254-2114</a>.</figcaption>
+      </figure>
+      <button type="button" class="ask" id="ask" aria-expanded="false" aria-controls="unfold">Show the working</button>
+      <div class="unfold" id="unfold"><div><div class="work" id="work"></div></div></div>
+      <p class="g" aria-hidden="true" style="color:#A8741A" id="big"></p>
+      <i class="c tl" aria-hidden="true"></i><i class="c tr" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i><i class="c br" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section class="page" id="p4" aria-label="Page 4, bearings">
+    <p class="slug" aria-hidden="true">Beebe's 3 Super Mercado · preview proof · 2 Dec 2026 · p. 4</p>
+    <div class="trim">
+      <div class="fig"><span class="g" aria-hidden="true">4</span><p class="log"><b>2 Dec 2026 · Entry 4.</b> Bearings for the dock, from the store's own listing.</p></div>
+      <figure>
+        <svg class="draw" viewBox="0 0 340 150" role="img" aria-label="Line drawing of a street sign reading W Vernor Hwy, 4802">
+          <path d="M60 20h220v40H60zM170 60v86M120 146h100"/><path d="M60 72h110v28H60z"/>
+          <text x="76" y="46">W VERNOR HWY</text><text x="72" y="91">4802</text>
+        </svg>
+        <figcaption><b>Fig. 4</b> Street sign, line drawing. Not to scale.</figcaption>
+      </figure>
+      <table>
+        <tbody>
+          <tr><th>Name</th><td>Beebe's 3 Super Mercado</td></tr>
+          <tr><th>Type</th><td>Grocery store</td></tr>
+          <tr><th>Street</th><td>4802 W Vernor Hwy</td></tr>
+          <tr><th>City</th><td>Detroit, MI 48209</td></tr>
+          <tr><th>Telephone</th><td><a class="call" href="tel:+13132542114">(313) 254-2114</a></td></tr>
+          <tr><th>Directions</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Beebe%27s%203%20Super%20Mercado%204802%20W%20Vernor%20Hwy%2C%20Detroit%2C%20MI%2048209" target="_blank" rel="noopener">Get directions</a></td></tr>
+          <tr><th>Elsewhere</th><td><a href="https://www.facebook.com/646241861906047" target="_blank" rel="noopener">Facebook</a></td></tr>
+        </tbody>
+      </table>
+      <p class="log"><b id="today"></b> You opened this proof.</p>
+      <p class="log"><b>Next entry:</b> the owner's.</p>
+      <i class="c tl" aria-hidden="true"></i><i class="c tr" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i><i class="c br" aria-hidden="true"></i>
+    </div>
+  </section>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Print furniture on every page: registration targets and the colour bar (the page's own four inks).
+const REG = '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" fill="none" stroke="#2E3A46"/><path d="M8 0V16M0 8H16" stroke="#2E3A46"/></svg>';
+document.querySelectorAll('.trim').forEach(t => t.insertAdjacentHTML('beforeend', `<span aria-hidden="true"><span class="reg l">${REG}</span><span class="reg r">${REG}</span><span class="bar"><i style="background:#56602A"></i><i style="background:#A8741A"></i><i style="background:#2E3A46"></i><i style="background:#ECE8D8;outline:1px solid #2E3A46"></i></span></span>`));
+
+// Fig. 3: the itemised estimate, in cents so it adds up exactly. Sample prices — not real.
+const ITEMS = [['Rice, 5 lb bag', 1, 649], ['Dried beans, 2 lb', 2, 279], ['Tortillas, 30 ct', 1, 329], ['Eggs, dozen', 1, 399], ['Limes', 6, 25]];
+const $ = c => (c / 100).toFixed(2);
+const lines = ITEMS.map(([, q, c]) => q * c), total = lines.reduce((a, b) => a + b, 0);
+console.assert(total === 2085 && $(total) === '20.85', 'estimate adds up to 20.85');
+document.querySelector('#est tbody').innerHTML = ITEMS.map(([n, q, c], i) => `<tr><td>${n}</td><td class="n">${q}</td><td class="n">${$(c)}</td><td class="n">${$(lines[i])}</td></tr>`).join('');
+document.getElementById('tot').textContent = '$' + $(total);
+document.getElementById('big').textContent = '$' + $(total);
+
+// The working: column addition of the line totals, carries above, set like a sum on paper.
+const carries = ls => { const cs = [], w = String(Math.max(...ls)).length + 1; let c = 0; for (let k = 0; k < w; k++) { const s = ls.reduce((a, v) => a + Math.floor(v / 10 ** k) % 10, 0) + c; cs.push(c); c = Math.floor(s / 10); } return cs; };
+console.assert(carries([649, 558, 329, 399, 150]).join() === '0,3,2,2', 'carries for the sample basket');
+{
+  const cells = s => s.padStart(5, ' ').split('').map(ch => `<i>${ch.trim()}</i>`).join(''), cy = carries(lines);
+  const cyRow = [3, 2, null, 1, 0].map(k => k !== null && cy[k] ? cy[k] : ''); // digit columns of "dd.dd" -> carry index (0 = hundredths)
+  document.getElementById('work').innerHTML =
+    `<div aria-hidden="true"><span class="cy">${cyRow.map(c => `<i>${c}</i>`).join('')}</span>${lines.map(l => `<span>${cells($(l))}</span>`).join('')}<span class="ru">${cells($(total))}</span></div>` +
+    `<p>Hundredths: 9 + 8 + 9 + 9 + 0 = 35: write 5, carry 3. Tenths: 3 + 4 + 5 + 2 + 9 + 5 = 28: write 8, carry 2. Units: 2 + 6 + 5 + 3 + 3 + 1 = 20: write 0, carry 2. Tens: 2. Total $20.85 — sample figures.</p>`;
+}
+document.getElementById('ask').addEventListener('click', e => {
+  const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+  e.currentTarget.setAttribute('aria-expanded', open); e.currentTarget.textContent = open ? 'Fold the working away' : 'Show the working';
+  const u = document.getElementById('unfold'); u.classList.toggle('open', open); u.inert = !open;
+});
+document.getElementById('unfold').inert = true;
+
+// Ship's log: today's real date; the margin index marks the page in view.
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + ' · Entry 5.';
+{
+  const links = [...document.querySelectorAll('.idx a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('.page').forEach(p => io.observe(p));
+}
+</script>
+</body>
+</html>

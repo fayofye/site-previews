@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Auto Service and Repair · Automotive repair · Columbus, OH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Spectral+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* A shop written up like a short paper on graph paper: one plain table answers the first question, then an index laid out as a timetable (reading time down the side, places in the shop across the top) opens each section where it stands. */
+:root{--g:#EAF3FB;--k:#111418;--l:#CCDDEC;--L:#A9C5DE;--s:#A3221B;--u:8px;--sp:'Spectral','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--sc:'Spectral SC','Iowan Old Style','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--k);font:400 18px/1.6 var(--sp);font-variant-numeric:oldstyle-nums proportional-nums;background:linear-gradient(var(--L) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--L) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(var(--l) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/8px 8px,var(--g)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--k);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+h1,h2,h3,p,ol,ul,table{margin:0}
+h1,h2,h3,.sc{font-family:var(--sc);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,56px);letter-spacing:.01em}
+h2{font-size:32px}
+h3,.ent{font-size:24px}
+p{max-width:66ch;text-wrap:pretty}
+.cap{font-size:14px;line-height:1.5;font-style:italic}
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 16px}
+.notice{margin:0;padding:var(--u) 16px;border-bottom:1px solid var(--k);background:var(--g);font-size:14px}
+.notice span{display:block;max-width:1080px;margin:0 auto}
+/* texture: letterpress bite (re-cut from mo-03) */
+.press{filter:url(#ink);text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(17,20,24,.18)}
+.wd{display:inline-block}
+/* hero: a plain table that answers the first question */
+.hd{display:grid;gap:calc(2*var(--u));padding:calc(5*var(--u)) 0 calc(4*var(--u))}
+.sub{font-size:24px}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left;padding-bottom:var(--u)}
+th,td{text-align:left;vertical-align:baseline;padding:var(--u) calc(2*var(--u)) var(--u) 0;border-bottom:1px solid var(--k);font-weight:400}
+thead th,tbody th{font-family:var(--sc)}
+.qa{max-width:820px;border-top:2px solid var(--k)}
+.qa th{width:13em}
+.call{font-weight:600}
+/* reading direction + layout: the index is a timetable; each entry opens in place */
+.ix{padding-bottom:calc(8*var(--u))}
+.cols,summary{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr));align-items:baseline}
+.cols{border-top:2px solid var(--k);border-bottom:1px solid var(--k);padding:4px 0;font-size:14px}
+summary{list-style:none;cursor:pointer;padding:var(--u) 0;border-bottom:1px solid var(--k)}
+summary::-webkit-details-marker{display:none}
+.t{font-size:14px;font-variant-numeric:oldstyle-nums tabular-nums}
+.t::after{content:" ▸"}
+details[open]>summary .t::after{content:" ▾"}
+.ent{grid-column:var(--c)/-1;font-family:var(--sc)}
+.ent::before{content:"● "}
+summary:hover .ent{text-decoration:underline;text-decoration-thickness:1px}
+.body{display:grid;gap:calc(2*var(--u));padding:calc(3*var(--u)) 0 calc(4*var(--u)) 96px;border-bottom:1px solid var(--k)}
+/* components: rows ruled by hairlines, numbers hanging in the margin */
+.hang{list-style:none;padding:0;counter-reset:n;border-top:1px solid var(--k)}
+.hang li{position:relative;padding:var(--u) 0;border-bottom:1px solid var(--k);counter-increment:n}
+.hang li::before{content:counter(n);position:absolute;left:-48px;width:32px;text-align:right;font-size:24px;line-height:1.2}
+.label{font-size:14px;font-family:var(--sc)}
+/* the maintenance timetable: rows of miles, columns of places on the car */
+.scroll{overflow-x:auto}
+#plan{min-width:680px;font-size:16px}
+#plan td,#plan th{padding-right:var(--u)}
+#plan .nx{white-space:nowrap;font-variant-numeric:oldstyle-nums tabular-nums;text-align:right}
+#plan tr.soon th,#plan tr.soon .nx{color:var(--s);font-weight:600}
+.odo{display:flex;flex-wrap:wrap;gap:var(--u) calc(2*var(--u));align-items:center}
+.odo input{font:400 24px var(--sp);font-variant-numeric:oldstyle-nums tabular-nums;width:8em;padding:4px 8px;border:1px solid var(--k);background:var(--g);color:var(--k)}
+/* pricing: a rate card, one column, prices aligned on the decimal */
+.rate{max-width:520px;border-top:2px solid var(--k)}
+.rate td{text-align:right;padding-right:0;font-variant-numeric:oldstyle-nums tabular-nums;white-space:nowrap}
+.rate tr.sum th,.rate tr.sum td{border-top:2px solid var(--k);font-weight:600}
+.toc{font-size:14px}
+.toc ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.toc [aria-current]{font-weight:600}
+.toc [aria-current]::before{content:"■ "}
+.end{padding:calc(4*var(--u)) 0 calc(6*var(--u));font-size:14px}
+@media (max-width:640px){.cols,summary{grid-template-columns:64px repeat(3,minmax(0,1fr))}.ent{font-size:18px}.body{padding-left:48px}.qa th{width:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<p class="notice"><span>Free preview made for General Auto Service and Repair. Not live yet — services and pictures are placeholders until you confirm them.</span></p>
+<div class="wrap">
+  <header class="hd" id="top">
+    <h1 class="press" id="nm">General Auto Service and Repair</h1>
+    <p class="sub sc">automotive repair · columbus, ohio</p>
+    <table class="qa">
+      <caption class="cap">Table 1. The first question a driver asks — can they look at my car, and how do I reach them? — answered.</caption>
+      <tbody>
+        <tr><th scope="row">What it is</th><td>An automotive repair shop</td></tr>
+        <tr><th scope="row">Where</th><td>1945 Cleveland Ave, Columbus, OH 43211 · <a href="https://www.google.com/maps/search/?api=1&amp;query=General%20Auto%20Service%20and%20Repair%201945%20Cleveland%20Ave%2C%20Columbus%2C%20OH%2043211" target="_blank" rel="noopener">Get directions</a></td></tr>
+        <tr><th scope="row">How to reach it</th><td><a class="call" href="tel:+16142669148">Call (614) 266-9148</a></td></tr>
+        <tr><th scope="row">What it costs</th><td>Ask for a quote</td></tr>
+      </tbody>
+    </table>
+  </header>
+
+  <section class="ix" aria-labelledby="ix-h">
+    <h2 id="ix-h" class="press">Index</h2>
+    <p class="cap">Read down by time, across by place. Each entry opens where it stands.</p>
+    <div class="cols sc" aria-hidden="true"><span>reading time</span><span>counter</span><span>bay</span><span>street</span></div>
+
+    <details id="abstract"><summary><span class="t">0′00″</span><span class="ent" style="--c:2">1 Abstract</span></summary><div class="body">
+      <p><i>Background.</i> General Auto Service and Repair is an automotive repair shop at 1945 Cleveland Ave, Columbus, Ohio. <i>Method.</i> A driver calls (614) 266-9148, describes what the car is doing, and asks whether to bring it in. <i>Results.</i> Sample services appear in §3 and a sample rate card in §5. <i>Limits.</i> Hours, prices and warranties are not stated here (§6).</p>
+    </div></details>
+
+    <details id="method"><summary><span class="t">0′20″</span><span class="ent" style="--c:2">2 Method</span></summary><div class="body">
+      <ol class="hang">
+        <li>Call <a href="tel:+16142669148">(614) 266-9148</a> and describe the symptom: the noise, the light, when it happens.</li>
+        <li>Bring the car to 1945 Cleveland Ave.</li>
+        <li>Ask for a quote before agreeing to any work.</li>
+        <li>Collect the car.</li>
+      </ol>
+      <p class="label">A typical visit — the owner confirms how the shop works.</p>
+    </div></details>
+
+    <details id="results"><summary><span class="t">0′40″</span><span class="ent" style="--c:3">3 Results: services</span></summary><div class="body">
+      <ol class="hang">
+        <li>Oil and filter changes</li>
+        <li>Brakes: pads, rotors and fluid</li>
+        <li>Check-engine light diagnostics</li>
+        <li>Suspension and steering</li>
+        <li>Tires and alignment</li>
+      </ol>
+      <p class="label">Sample services — the owner confirms the real list.</p>
+    </div></details>
+
+    <details id="timetable"><summary><span class="t">0′55″</span><span class="ent" style="--c:3">4 Timetable</span></summary><div class="body">
+      <p>A maintenance timetable: rows are miles, columns are places on the car. Enter your odometer and the right-hand column counts the miles to each row; it changes only when the number does.</p>
+      <p class="odo"><label for="odo" class="sc">odometer, miles</label><input id="odo" type="number" inputmode="numeric" min="0" step="100" value="42000"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Maintenance timetable">
+        <table id="plan">
+          <caption class="cap">Table 2. Sample intervals — a general guide, not this shop’s schedule. Your owner’s manual decides.</caption>
+          <thead><tr><th scope="col">every</th><th scope="col">under the hood</th><th scope="col">at the wheels</th><th scope="col">underneath</th><th scope="col">in the cabin</th><th scope="col" class="nx">next in</th></tr></thead>
+          <tbody>
+            <tr data-every="5000"><th scope="row">5,000 mi</th><td>oil &amp; filter</td><td>rotate tires</td><td>—</td><td>—</td><td class="nx">—</td></tr>
+            <tr data-every="15000"><th scope="row">15,000 mi</th><td>—</td><td>check brakes</td><td>look over exhaust</td><td>wiper blades</td><td class="nx">—</td></tr>
+            <tr data-every="30000"><th scope="row">30,000 mi</th><td>air filter</td><td>brake fluid</td><td>—</td><td>cabin filter</td><td class="nx">—</td></tr>
+            <tr data-every="60000"><th scope="row">60,000 mi</th><td>coolant</td><td>—</td><td>transmission fluid</td><td>battery test</td><td class="nx">—</td></tr>
+            <tr data-every="90000"><th scope="row">90,000 mi</th><td>spark plugs</td><td>—</td><td>timing belt, if fitted</td><td>—</td><td class="nx">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap" id="soonest" aria-live="polite"></p>
+    </div></details>
+
+    <details id="rates"><summary><span class="t">1′35″</span><span class="ent" style="--c:2">5 Rate card</span></summary><div class="body">
+      <table class="rate">
+        <caption class="cap">Table 3. Sample prices — not real. For a real price, ask for a quote: <a href="tel:+16142669148">(614) 266-9148</a>.</caption>
+        <thead><tr><th scope="col">work</th><th scope="col" style="text-align:right">sample price — not real</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Oil and filter change</th><td data-c="3995">$39.95</td></tr>
+          <tr><th scope="row">Tire rotation</th><td data-c="2400">24.00</td></tr>
+          <tr><th scope="row">Diagnostic scan</th><td data-c="8950">89.50</td></tr>
+          <tr><th scope="row">Brake pads, one axle</th><td data-c="14900">149.00</td></tr>
+          <tr class="sum"><th scope="row">Sample visit: oil change and rotation</th><td data-sum="3995+2400">$63.95</td></tr>
+        </tbody>
+      </table>
+    </div></details>
+
+    <details id="limits"><summary><span class="t">2′00″</span><span class="ent" style="--c:2">6 Limits</span></summary><div class="body">
+      <p>This preview does not state opening hours, real prices, warranties, makes serviced, years in business or staff. Figures marked sample are invented for layout. The owner confirms every one before the page goes live.</p>
+    </div></details>
+
+    <details id="location"><summary><span class="t">2′20″</span><span class="ent" style="--c:4">7 Location</span></summary><div class="body">
+      <p class="sub sc">1945 cleveland ave, columbus, oh 43211</p>
+      <ol class="hang">
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=General%20Auto%20Service%20and%20Repair%201945%20Cleveland%20Ave%2C%20Columbus%2C%20OH%2043211" target="_blank" rel="noopener">Get directions</a></li>
+        <li><a href="tel:+16142669148">Call (614) 266-9148</a></li>
+        <li><a href="https://www.facebook.com/973741752645964" target="_blank" rel="noopener">Facebook</a></li>
+      </ol>
+    </div></details>
+  </section>
+  <p class="end cap">Set on graph paper, <span id="today">today</span>. <a href="#top">Back to Table 1 ↑</a></p>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), all = [...document.querySelectorAll('.ix details')];
+$('#today').textContent = new Date().toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric'});
+const BITE = [{transform: 'translateY(-.18em) scale(1.12)', opacity: 0, filter: 'blur(2px)'}, {transform: 'scale(.97)', opacity: 1, filter: 'blur(0)', offset: .6}, {transform: 'none', opacity: 1}];
+// texture: the title is pressed in, word by word, once (re-cut from mo-03)
+{ const h = $('#nm'); h.innerHTML = h.textContent.split(' ').map(w => `<span class="wd">${w}</span>`).join(' ');
+  if (!reduce) [...h.children].forEach((w, i) => w.animate(BITE, {duration: 520, delay: 120 + i * 220, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards'})); }
+// rate card: the sample sum adds up, in cents
+{ const sum = $('[data-sum]'), c = sum.dataset.sum.split('+').reduce((a, b) => a + +b, 0);
+  console.assert(c === 6395 && sum.textContent === '$' + (c / 100).toFixed(2), 'rate card: the sample visit is the sum of its two lines'); }
+// reading times: counted from each section's words at 220 a minute, so the timetable's left column is true
+{ let s = 0; all.forEach(d => { d.querySelector('.t').textContent = `${Math.floor(s / 60)}′${String(Math.round(s % 60)).padStart(2, '0')}″`; s += d.querySelector('.body').textContent.trim().split(/\s+/).length / 220 * 60; }); }
+// navigation: each section ends with the contents, its own entry marked
+all.forEach(d => {
+  const nav = document.createElement('nav'); nav.className = 'toc sc'; nav.setAttribute('aria-label', 'Contents');
+  nav.innerHTML = '<ol>' + all.map(e => `<li${e === d ? ' aria-current="true"' : ''}><a href="#${e.id}">${e.querySelector('.ent').textContent}</a></li>`).join('') + '</ol>';
+  d.querySelector('.body').append(nav);
+});
+// a link to a section opens its entry in place before the browser jumps to it
+const open = id => { const d = id && document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(a.getAttribute('href').slice(1)); });
+addEventListener('hashchange', () => open(location.hash.slice(1)));
+open(location.hash.slice(1));
+// motion: the timetable's numbers change only when the odometer does
+{ const odo = $('#odo'), rows = [...document.querySelectorAll('#plan tbody tr')], note = $('#soonest');
+  const next = (m, every) => m > 0 && m % every === 0 ? 0 : every - m % every;
+  console.assert(next(42000, 5000) === 3000 && next(45000, 5000) === 0 && next(0, 30000) === 30000 && next(89999, 90000) === 1, 'timetable: miles to the next row');
+  let prev = [];
+  const show = () => {
+    const m = Math.max(0, Math.floor(+odo.value || 0)), v = rows.map(r => next(m, +r.dataset.every)), soon = Math.min(...v);
+    rows.forEach((r, i) => {
+      r.classList.toggle('soon', v[i] === soon);
+      if (v[i] === prev[i]) return;
+      const c = r.querySelector('.nx'); c.textContent = v[i] ? v[i].toLocaleString('en-US') + ' mi' : 'due now';
+      if (prev.length && !reduce) c.animate(BITE, 420);
+    });
+    const row = rows[v.indexOf(soon)].querySelector('th').textContent;
+    note.textContent = `At ${m.toLocaleString('en-US')} miles, the nearest row is “every ${row}”: ${soon ? soon.toLocaleString('en-US') + ' miles away' : 'due now'}. Sample intervals.`;
+    prev = v;
+  };
+  odo.addEventListener('input', show); show(); }
+</script>
+</body>
+</html>

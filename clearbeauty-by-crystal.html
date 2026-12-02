@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearBeauty by Crystal — skin care and makeup, Tampa, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* navy = ground and ink, orange = hi-vis signal, paper = the sheet; grid lines are navy at low alpha */
+:root{--n:#0B1F3A;--o:#FF6A00;--p:#F4F1EA;--u:8px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--n);color:var(--p);font:400 17px/1.4 'Big Shoulders Stencil','Arial Narrow','Roboto Condensed',sans-serif}
+h1,h2,h3,p,ol,ul{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.track{position:relative}
+.frame{position:sticky;top:0;height:100svh;display:grid;grid-template:"note note" auto "fx fx" auto "c0 cols" auto "rows main" minmax(0,1fr) "bar bar" auto/32px minmax(0,1fr);overflow:hidden}
+.note{grid-area:note;padding:4px var(--u);background:var(--o);color:var(--n);font-size:14px;font-weight:700;line-height:1.3}
+.fx{grid-area:fx;display:flex;align-items:center;gap:var(--u);padding:4px var(--u);border-bottom:1px solid rgba(244,241,234,.3);font-size:17px}
+.fx i{font-style:normal;color:var(--o);font-weight:700}
+.fx span{flex:1;min-width:0}
+.fx b{font-weight:900}
+.fx a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 12px;background:var(--o);color:var(--n);font-weight:900;text-decoration:none}
+.cols,.rows{display:flex;font-size:14px;color:rgba(244,241,234,.75);overflow:hidden}
+.cols{grid-area:cols}.cols span{flex:1 0 64px;text-align:center;border-left:1px solid rgba(244,241,234,.2)}
+.rows{grid-area:rows;flex-direction:column}.rows span{flex:0 0 32px;text-align:center;border-top:1px solid rgba(244,241,234,.2)}
+.main{grid-area:main;position:relative;perspective:500px;overflow:hidden;display:grid;place-items:center;padding:var(--u)}
+/* tunnel (re-cut from scr-04): the walls are spreadsheet cells, dithered navy to orange */
+.tunnel{--r:300px;--gap:240px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r)*.54);height:var(--gap);margin:calc(var(--gap)/-2) 0 0 calc(var(--r)*-.27);padding:6px;display:grid;align-content:start;opacity:var(--fog,1);border:1px solid var(--n);background:var(--d) 0 0/100% 100%;image-rendering:pixelated;font-size:14px;font-weight:700;color:var(--n);
+  transform:rotateZ(calc(var(--i)*30deg)) translateY(calc(var(--r)*-1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile span{background:var(--p);padding:0 4px;justify-self:start}
+.tile::after{content:'';position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,var(--p) 0 1px,transparent 1px 9px)}
+@media (max-width:599px){.tunnel{--r:180px;--gap:180px}}
+/* the book (re-cut from lay-10): every page is a sheet of the spreadsheet */
+.book{position:relative;width:min(100%,800px);aspect-ratio:800/480;perspective:2200px}
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;padding:24px 20px 40px;overflow:auto;color:var(--n);border:1px solid var(--n);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(rgba(11,31,58,.12) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(11,31,58,.12) 1px,transparent 1px) 0 0/25% 100%,var(--p)}
+.face.back{transform:rotateY(180deg)}
+.face h1,.face h2{font-size:32px;font-weight:900;line-height:1;margin-bottom:var(--u);text-wrap:balance}
+.face h1{font-size:48px}
+.face p{margin-bottom:var(--u);max-width:46ch}
+.folio{position:absolute;left:0;right:0;bottom:var(--u);text-align:center;font-size:14px;margin:0!important}
+.k{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.toc{list-style:none;padding:0;margin:var(--u) 0;counter-reset:t}
+.toc a{display:flex;gap:var(--u);min-height:32px;align-items:center;border-top:1px solid var(--n);text-decoration:none;font-weight:700}
+.toc a::after{content:'';flex:1;order:1;border-bottom:2px dotted}
+.toc a b{order:2}
+.coin{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--d) 0 0/100% 100%;image-rendering:pixelated;border:3px solid var(--n);float:right;margin:0 0 var(--u) var(--u)}
+.coin span{background:var(--p);padding:0 6px;font-weight:900;font-size:24px}
+.cta{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;background:var(--o);color:var(--n);font-weight:900;text-decoration:none;margin:4px var(--u) 4px 0}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:4px 6px;border:1px solid rgba(11,31,58,.35);vertical-align:top}
+th{background:var(--n);color:var(--p);font-weight:700}
+td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--o);padding:4px;margin:var(--u) 0}
+.score div{background:var(--n);color:var(--o);padding:var(--u);text-align:center}
+.score div:last-child{grid-column:1/-1}
+.score b{display:block;font-size:48px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.score small{font-size:14px;color:var(--p)}
+.coupon{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--u);padding:var(--u);border:2px dashed var(--n);margin-bottom:var(--u);transition:transform .5s,opacity .5s}
+.coupon.gone{transform:translate(24px,8px) rotate(6deg);opacity:.35}
+.coupon button{font:inherit;font-weight:900;min-height:44px;padding:0 12px;background:var(--n);color:var(--p);border:0;cursor:pointer;flex:none}
+.bar{grid-area:bar;display:flex;align-items:center;justify-content:center;gap:var(--u);padding:4px var(--u);border-top:1px solid rgba(244,241,234,.3)}
+.bar button{font:inherit;font-weight:900;min-height:44px;padding:0 16px;background:transparent;color:var(--p);border:2px solid var(--p);cursor:pointer}
+.bar button[aria-disabled=true]{opacity:.4;cursor:default}
+.where{min-width:12ch;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:599px){
+  .book{aspect-ratio:auto;height:100%;perspective:none}
+  .leaf{display:contents}
+  .face{display:none;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}
+  .face.on{display:block}
+}
+@media (prefers-reduced-motion:reduce){.leaf,.coupon{transition:none}}
+</style>
+</head>
+<body>
+<div class="track">
+<div class="frame">
+  <p class="note">Free preview made for ClearBeauty by Crystal. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <div class="fx"><i>fx</i><span><b>ClearBeauty by Crystal</b> · skin care &amp; makeup · Tampa, FL</span><a href="tel:+18138386929">Call</a></div>
+  <div class="cols" aria-hidden="true"></div>
+  <div class="rows" aria-hidden="true"></div>
+  <div class="main">
+    <div class="tunnel" aria-hidden="true"></div>
+    <div class="book" role="region" aria-label="ClearBeauty field guide; arrow keys turn the pages" tabindex="0">
+      <div class="leaf">
+        <section class="face front" id="contents">
+          <span class="coin" aria-hidden="true"><span>CB</span></span>
+          <p class="k">A field guide · Tampa, FL</p>
+          <h1>ClearBeauty by Crystal</h1>
+          <p>Skin care and makeup. Contents:</p>
+          <ol class="toc">
+            <li><a href="#guide" data-f="1">How to use this guide<b>2</b></a></li>
+            <li><a href="#specimens" data-f="2">Specimens: the services<b>3</b></a></li>
+            <li><a href="#tally" data-f="3">Tally sheet<b>4</b></a></li>
+            <li><a href="#coupons" data-f="4">Coupons to detach<b>5</b></a></li>
+            <li><a href="#range" data-f="5">Range: 305 E Oak Ave<b>6</b></a></li>
+          </ol>
+          <a class="cta" href="tel:+18138386929">Call (813) 838-6929</a>
+          <p class="folio">1</p>
+        </section>
+        <section class="face back" id="guide">
+          <span class="coin" aria-hidden="true"><span>305</span></span>
+          <p class="k">The coin, turned over</p>
+          <h2>How to use this guide</h2>
+          <p>Every specimen in these pages is a sample. To confirm one, or to ask what it costs, call <a href="tel:+18138386929">(813) 838-6929</a>.</p>
+          <p>Range: 305 E Oak Ave, Tampa, FL 33602. Scroll or turn the pages; detach the coupons on page 5.</p>
+          <p class="folio">2</p>
+        </section>
+      </div>
+      <div class="leaf">
+        <section class="face front" id="specimens">
+          <p class="k">Sample services — the owner confirms the real list</p>
+          <h2>Specimens</h2>
+          <table><thead><tr><th>A · Specimen</th><th>B · Field marks</th><th>C · Price</th></tr></thead><tbody>
+            <tr><td>Facial</td><td>Cleanse, exfoliate, mask</td><td>Call for price</td></tr>
+            <tr><td>Makeup</td><td>For an event or a photo</td><td>Call for price</td></tr>
+            <tr><td>Brows</td><td>Shaping</td><td>Call for price</td></tr>
+            <tr><td>Skin consult</td><td>Talk through a routine</td><td>Call for price</td></tr>
+          </tbody></table>
+          <p class="folio">3</p>
+        </section>
+        <section class="face back" id="tally">
+          <p class="k">Tally sheet · counts from this page</p>
+          <h2>Scoreboard</h2>
+          <div class="score" aria-live="polite">
+            <div><b class="s-page">4</b><small>sheet of 6</small></div>
+            <div><b class="s-kept">0</b><small>coupons kept of 3</small></div>
+            <div><b class="s-date">—</b><small>today's date</small></div>
+          </div>
+          <p class="folio">4</p>
+        </section>
+      </div>
+      <div class="leaf">
+        <section class="face front" id="coupons">
+          <p class="k">Sample coupons — not real offers; the owner sets them</p>
+          <h2>Coupons to detach</h2>
+          <div class="coupon"><span>✂ Facial · call for price</span><button type="button">Detach</button></div>
+          <div class="coupon"><span>✂ Makeup · call for price</span><button type="button">Detach</button></div>
+          <div class="coupon"><span>✂ Brows · call for price</span><button type="button">Detach</button></div>
+          <p class="folio">5</p>
+        </section>
+        <section class="face back" id="range">
+          <p class="k">Range &amp; habitat</p>
+          <h2>305 E Oak Ave, Tampa, FL 33602</h2>
+          <p><a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=ClearBeauty%20by%20Crystal%20305%20E%20Oak%20Ave%2C%20Tampa%2C%20FL%2033602" target="_blank" rel="noopener">Get directions</a><a class="cta" href="tel:+18138386929">Call (813) 838-6929</a></p>
+          <p><a href="https://www.facebook.com/106709675572794" target="_blank" rel="noopener">Facebook</a></p>
+          <p>Opening hours are not recorded in this guide. Call before you set out.</p>
+          <p class="folio">6</p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="bar"><button type="button" data-step="-1">← Back</button><span class="where" aria-live="polite">Page 1 of 6</span><button type="button" data-step="1">Turn →</button></div>
+</div>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelector('.cols').innerHTML = 'ABCDEFGHIJKLMNOP'.split('').map(c => `<span>${c}</span>`).join('');
+document.querySelector('.rows').innerHTML = Array.from({length: 40}, (_, i) => `<span>${i + 1}</span>`).join('');
+document.querySelector('.s-date').textContent = new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+
+// Dithered gradients (re-cut from tex-06): a 4×4 Bayer threshold between navy and orange
+const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const lit = (v, x, y) => v > (B[(y & 3) * 4 + (x & 3)] + .5) / 16;
+console.assert([...B].sort((a, b) => a - b).every((v, i) => v === i) && B.filter((_, i) => lit(.5, i & 3, i >> 2)).length === 8, 'dither: Bayer matrix');
+const dither = (w, h, f) => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), im = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const on = lit(f(x / w, y / h), x, y), i = (y * w + x) * 4; im.data.set(on ? [255, 106, 0, 255] : [11, 31, 58, 255], i); }
+  g.putImageData(im, 0, 0); return `url(${c.toDataURL()})`;
+};
+const fades = [dither(24, 48, (x, y) => y), dither(24, 48, (x, y) => 1 - y), dither(24, 48, (x, y) => x * .7)];
+document.querySelectorAll('.coin').forEach(c => c.style.setProperty('--d', dither(32, 32, (x, y) => 1 - Math.hypot(x - .35, y - .35) * 1.3)));
+
+// Tunnel (re-cut from scr-04): the page's own scroll flies down it; speed stretches the cells
+const track = document.querySelector('.track'), frame = document.querySelector('.frame'), tunnel = document.querySelector('.tunnel');
+const words = ['FACIAL', 'MAKEUP', 'BROWS', 'TAMPA', '305 E OAK', 'SKIN'], RINGS = 12, SIDES = 12, rings = [];
+for (let k = 0; k < RINGS; k++) {
+  const ring = document.createElement('div'); ring.className = 'ring';
+  for (let i = 0; i < SIDES; i++) {
+    const t = document.createElement('div'), n = k * SIDES + i;
+    t.className = 'tile'; t.style.setProperty('--i', i); t.style.setProperty('--d', fades[n % 3]);
+    t.innerHTML = `<span>${'ABCDEFGHIJKL'[i]}${k + 1}${i % 3 ? '' : ' · ' + words[n % words.length]}</span>`;
+    ring.append(t);
+  }
+  tunnel.append(ring); rings.push(ring);
+}
+const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap));
+console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'tunnel: rings wrap');
+const place = (cam, stretch) => {
+  const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+  tunnel.style.setProperty('--stretch', stretch.toFixed(3));
+  tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+  rings.forEach((ring, k) => { const z = depth(k, cam, gap) + gap * .3; ring.style.transform = `translateZ(${z}px)`; ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3)); });
+};
+
+// Book (re-cut from lay-10): scroll progress picks the page; buttons and contents links scroll to it
+const book = document.querySelector('.book'), leaves = [...book.querySelectorAll('.leaf')], faces = [...book.querySelectorAll('.face')];
+const where = document.querySelector('.where'), [back, fwd] = document.querySelectorAll('.bar button');
+const phone = matchMedia('(max-width: 599px)'), n = leaves.length, last = faces.length - 1;
+const spread = f => Math.ceil(f / 2), first = k => Math.max(2 * k - 1, 0);
+const turns = () => phone.matches ? last : n;
+const faceAt = p => phone.matches ? Math.round(p * last) : first(Math.round(p * n));
+const progressOf = f => phone.matches ? f / last : spread(f) / n;
+console.assert(spread(0) === 0 && spread(2) === 1 && spread(last) === n && first(spread(3)) === 3, 'book: faces to spreads');
+let f = -1;
+const show = to => {
+  if (to === f) return;
+  const from = f; f = to;
+  const k = spread(f);
+  leaves.forEach((leaf, i) => { leaf.classList.toggle('turned', i < k); leaf.style.zIndex = i < k ? i : n - i; });
+  if (from >= 0 && !phone.matches) leaves.forEach((leaf, i) => { if (i >= Math.min(spread(from), k) && i < Math.max(spread(from), k)) leaf.style.zIndex = n + 1 + i; });
+  const seen = (phone.matches ? [f] : [2 * k - 1, 2 * k]).filter(i => i >= 0 && i <= last);
+  faces.forEach((face, i) => { const on = seen.includes(i); face.classList.toggle('on', on); face.inert = !on; });
+  if (phone.matches && from >= 0 && !reduce) faces[f].animate([{transform: `rotateY(${to > from ? 70 : -70}deg)`, opacity: .3}, {transform: 'none', opacity: 1}], 380);
+  where.textContent = (seen.length > 1 ? `Pages ${seen[0] + 1}–${seen[1] + 1}` : `Page ${seen[0] + 1}`) + ` of ${faces.length}`;
+  document.querySelector('.s-page').textContent = Math.max(...seen) + 1;
+  back.setAttribute('aria-disabled', f === 0);
+  fwd.setAttribute('aria-disabled', phone.matches ? f === last : k === n);
+};
+const span = () => track.offsetHeight - frame.offsetHeight;
+const progress = () => { const s = span(); return s > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / s)) : 0; };
+const goTo = to => scrollTo({top: track.offsetTop + progressOf(Math.max(0, Math.min(last, to))) * span(), behavior: reduce ? 'auto' : 'smooth'});
+const size = () => { track.style.height = `calc(100svh + ${turns()} * 70svh)`; f = -1; show(faceAt(progress())); };
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]');
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  goTo(phone.matches ? f + +b.dataset.step : first(Math.max(0, Math.min(n, spread(f) + +b.dataset.step))));
+});
+book.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); goTo(phone.matches ? f + d : first(spread(f) + d)); } });
+document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.f); }));
+phone.addEventListener('change', size);
+
+let raf = 0, lastCam = null, stretch = 1, v = 0;
+const tick = () => {
+  const p = progress(), cam = p * 6000, d = lastCam === null ? 0 : Math.abs(cam - lastCam); lastCam = cam;
+  show(faceAt(p));
+  if (reduce) { raf = 0; return; }
+  v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; stretch = Math.max(1, Math.min(2.5, stretch + v));
+  place(cam, stretch);
+  raf = d > .1 || stretch > 1.002 || Math.abs(v) > .002 ? requestAnimationFrame(tick) : 0;
+};
+addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive: true});
+size(); place(0, 1);
+
+// Coupons to detach; the scoreboard counts the ones kept
+const coupons = [...document.querySelectorAll('.coupon')], kept = () => coupons.filter(c => c.classList.contains('gone')).length;
+coupons.forEach(c => c.querySelector('button').addEventListener('click', e => {
+  const gone = c.classList.toggle('gone');
+  e.currentTarget.textContent = gone ? 'Put back' : 'Detach';
+  document.querySelector('.s-kept').textContent = kept();
+}));
+console.assert(kept() === 0 && coupons.length === 3, 'coupons: none kept at load, three to keep');
+</script>
+</body>
+</html>

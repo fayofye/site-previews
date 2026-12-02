@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JC Tattoos · tattoo and piercing in Denver, CO</title>
+<meta name="description" content="JC Tattoos, tattoo and piercing at 975 Federal Blvd, Denver, CO 80204. Call (720) 288-4278.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Vaporwave: cyan ground, pink accent, deep-purple ink, sticker paper. Comic Neue against Times. Unit 8px. Sizes 13/16/21/34/56. */
+:root{--cy:#8AF3FF;--pk:#FF5FC8;--ink:#1D0830;--pp:#FFF5FB;--u:8px;--times:'Times New Roman',Times,'Liberation Serif',serif;--comic:'Comic Neue','Comic Sans MS','Chalkboard SE','Comic Relief',cursive}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100svh;background:var(--cy);color:var(--ink);font:400 16px/1.45 var(--comic)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{flex:none;margin:0;padding:var(--u) calc(var(--u)*2);background:var(--ink);color:var(--pp);font-size:13px;line-height:1.4}
+.view{flex:1;min-height:0;overflow:auto;cursor:grab;scrollbar-color:var(--ink) var(--cy)}
+.view.drag{cursor:grabbing;user-select:none}
+.plane{position:relative;width:1600px;height:1250px;background:linear-gradient(#FF5FC866 2px,transparent 2px) 0 0/80px 80px,linear-gradient(90deg,#FF5FC866 2px,transparent 2px) 0 0/80px 80px,var(--cy)}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lbl{margin:0;font:700 13px/1.3 var(--times);letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font-family:var(--times);font-weight:700;margin:0}
+h1{font-size:56px;line-height:1}
+h2{font-size:34px;line-height:1.05}
+/* Stickers and tape */
+.stk{position:absolute;background:var(--pp);border:3px solid var(--ink);box-shadow:0 0 0 6px var(--pp),0 0 0 9px var(--ink)}
+.tape::before,.tape::after{content:"";position:absolute;width:112px;height:30px;background:#FF5FC8A6;top:-16px;left:18px;transform:rotate(-7deg)}
+.tape::after{left:auto;right:18px;transform:rotate(6deg);background:#8AF3FFC0}
+.pass{left:20px;top:24px;width:min(470px,calc(100vw - 48px));transform:rotate(-1deg);z-index:2}
+.ph{display:flex;justify-content:space-between;padding:var(--u) calc(var(--u)*2);background:var(--pk);border-bottom:3px solid var(--ink)}
+.pb{padding:calc(var(--u)*2)}
+.what{margin:var(--u) 0 calc(var(--u)*2);font-size:21px;font-weight:700}
+.call{display:inline-block;padding:var(--u) calc(var(--u)*2);background:var(--ink);color:var(--pp);font:700 21px var(--comic);text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--pk)}
+.count{margin-top:calc(var(--u)*2);padding-top:var(--u);border-top:3px double var(--ink)}
+.digits{margin:0;font:700 34px/1.1 var(--times);font-variant-numeric:tabular-nums}
+.small{margin:0;font-size:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:var(--u) calc(var(--u)*2);margin:calc(var(--u)*2) 0 0}
+.fields div{border-top:1px solid var(--ink);padding-top:4px}
+.fields dt{font:700 13px var(--times);letter-spacing:.12em;text-transform:uppercase}
+.fields dd{margin:0;font-weight:700;min-height:1.45em}
+.tw.on::after{content:"▌";animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stub{padding:calc(var(--u)*2);border-top:3px dashed var(--ink)}
+/* Ledger rows */
+.ledger{margin:var(--u) 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.ledger li{border-bottom:1px solid var(--ink)}
+.ledger a,.ledger .row{display:flex;align-items:center;gap:var(--u);min-height:44px;text-decoration:none}
+.ledger a:hover .t{text-decoration:underline}
+.no{flex:none;width:2.6em;align-self:stretch;display:flex;align-items:center;border-right:4px double var(--pk);font:700 13px var(--times)}
+.t{font-weight:700}
+.dots{flex:1;min-width:16px;border-bottom:2px dotted var(--ink);margin-top:10px}
+.r{flex:none;font:italic 16px var(--times)}
+#services{position:absolute;left:640px;top:350px;width:470px}
+#services .ledger{border-top-color:var(--ink)}
+#fare{position:absolute;left:470px;top:748px;width:820px;text-align:center}
+#fare p{margin:0;font:700 21px/1.35 var(--comic)}
+.gate{left:56px;top:760px;width:340px;padding:calc(var(--u)*2);transform:rotate(1.5deg)}
+.gate p{margin:var(--u) 0 0}
+.chip{left:1250px;top:560px;padding:var(--u) calc(var(--u)*2);font:700 16px var(--comic);transform:rotate(9deg)}
+.chip2{left:1130px;top:1010px;padding:var(--u) calc(var(--u)*2);font:700 21px var(--times);letter-spacing:.1em;transform:rotate(-6deg)}
+@media (prefers-reduced-motion:reduce){.tw.on::after{animation:none}}
+</style>
+</head>
+<body>
+<p class="note">Free preview made for JC Tattoos. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="view" role="region" aria-label="One flash sheet; drag, scroll or use the arrow keys to move around it" tabindex="0">
+<div class="plane">
+  <svg class="art" viewBox="0 0 1600 1250" aria-hidden="true" fill="none" stroke="#1D0830" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(880 560) rotate(35)">
+      <path d="M-26 -400 L26 -400 L20 380 L0 470 L-20 380 Z" fill="#FFF5FB"/><path d="M0 -380 L0 380" stroke-width="4"/>
+      <rect x="-20" y="-560" width="40" height="130" fill="#FF5FC8"/><path d="M-20 -530 L20 -515 M-20 -500 L20 -485 M-20 -470 L20 -455" stroke-width="5"/>
+      <rect x="-90" y="-440" width="180" height="34" rx="17" fill="#FFF5FB"/><circle cy="-582" r="26" fill="#FFF5FB"/>
+    </g>
+    <path d="M880 910 C640 770 520 630 520 470 C520 340 610 255 720 255 C800 255 858 305 880 368 C902 305 960 255 1040 255 C1150 255 1240 340 1240 470 C1240 630 1120 770 880 910 Z" fill="#FF5FC8" stroke-width="11"/>
+    <path d="M1105 318 C1160 330 1195 372 1202 425" stroke="#FFF5FB" stroke-width="16"/>
+    <path d="M470 760 L350 760 L395 815 L350 872 L470 872 Z" fill="#FFF5FB"/><path d="M1290 760 L1410 760 L1365 815 L1410 872 L1290 872 Z" fill="#FFF5FB"/>
+    <path d="M430 730 Q880 700 1330 730 L1330 848 Q880 818 430 848 Z" fill="#FFF5FB"/>
+    <path d="M0 1250 L170 1010 L250 1090 L380 930 L520 1110 L600 1040 L760 1250 Z" fill="#FF5FC8"/>
+    <path d="M335 993 L380 930 L425 993 L400 980 L380 1002 L358 980 Z M138 1055 L170 1010 L202 1055 L184 1046 L168 1062 L152 1046 Z" fill="#FFF5FB" stroke-width="6"/>
+    <path d="M1380 120 l18 40 44 4 -33 29 10 43 -39 -22 -39 22 10 -43 -33 -29 44 -4 Z M1480 380 l11 24 26 3 -20 17 6 26 -23 -13 -23 13 6 -26 -20 -17 26 -3 Z M1470 900 l14 32 35 3 -26 23 8 34 -31 -17 -31 17 8 -34 -26 -23 35 -3 Z" fill="#FFF5FB" stroke-width="7"/>
+    <g fill="#1D0830" stroke="none"><circle cx="1290" cy="300" r="7"/><circle cx="1330" cy="460" r="5"/><circle cx="1530" cy="640" r="7"/><circle cx="820" cy="1080" r="6"/><circle cx="950" cy="1150" r="8"/><circle cx="1260" cy="1150" r="5"/></g>
+  </svg>
+
+  <article class="pass stk tape" id="pass" tabindex="-1" aria-labelledby="name">
+    <div class="ph"><span class="lbl">Boarding pass</span><span class="lbl">Flight JC 975</span></div>
+    <div class="pb">
+      <p class="lbl ty">Passenger: you · Destination:</p>
+      <h1 id="name">JC Tattoos</h1>
+      <p class="what">Tattoo and piercing · Denver, CO</p>
+      <a class="call" href="tel:+17202884278">Call (720) 288-4278</a>
+      <div class="count">
+        <p class="lbl">Boards in — next Friday the 13th, <time id="d13">Fri, Aug 13, 2027</time></p>
+        <p class="digits" id="cd" aria-live="off">—</p>
+        <p class="small">The old tattoo flash-day date. A calendar fact, not a booked event: ask JC Tattoos whether they mark it.</p>
+      </div>
+      <dl class="fields">
+        <div><dt>From</dt><dd class="ty">your idea</dd></div>
+        <div><dt>To</dt><dd class="ty">your skin</dd></div>
+        <div><dt>Gate</dt><dd class="ty">975 Federal Blvd</dd></div>
+        <div><dt>Seat</dt><dd class="ty">the chair</dd></div>
+      </dl>
+    </div>
+    <nav class="stub" aria-label="Contents">
+      <p class="lbl">Itinerary · contents of this sheet</p>
+      <ol class="ledger">
+        <li><a href="#services"><span class="no">01</span><span class="t">Services</span><span class="dots"></span><span class="r">in the heart</span></a></li>
+        <li><a href="#fare"><span class="no">02</span><span class="t">Fare</span><span class="dots"></span><span class="r">on the banner</span></a></li>
+        <li><a href="#gate"><span class="no">03</span><span class="t">Gate</span><span class="dots"></span><span class="r">by the mountains</span></a></li>
+        <li><a href="tel:+17202884278"><span class="no">04</span><span class="t">Check-in</span><span class="dots"></span><span class="r">(720) 288-4278</span></a></li>
+      </ol>
+    </nav>
+  </article>
+
+  <section id="services" tabindex="-1" aria-labelledby="sv-h">
+    <p class="lbl">01 · Flights from this gate</p>
+    <h2 id="sv-h">Services</h2>
+    <p class="small"><b>Sample services — the owner confirms the real list</b></p>
+    <ul class="ledger">
+      <li class="row"><span class="no">A1</span><span class="t">Custom tattoo</span><span class="dots"></span><span class="r">ask for a quote</span></li>
+      <li class="row"><span class="no">A2</span><span class="t">Flash tattoo</span><span class="dots"></span><span class="r">ask for a quote</span></li>
+      <li class="row"><span class="no">A3</span><span class="t">Cover-up</span><span class="dots"></span><span class="r">ask for a quote</span></li>
+      <li class="row"><span class="no">A4</span><span class="t">Touch-up</span><span class="dots"></span><span class="r">ask for a quote</span></li>
+      <li class="row"><span class="no">A5</span><span class="t">Piercing</span><span class="dots"></span><span class="r">ask for a quote</span></li>
+    </ul>
+    <p class="small"><a href="#pass">↖ Back to the boarding pass</a></p>
+  </section>
+
+  <section id="fare" tabindex="-1" aria-labelledby="fare-h">
+    <p class="lbl" id="fare-h">02 · Fare</p>
+    <p>Every piece is priced on size and spot, so call (720) 288-4278 for a quote.</p>
+  </section>
+
+  <section class="gate stk tape" id="gate" tabindex="-1" aria-labelledby="gate-h">
+    <p class="lbl">03 · Gate</p>
+    <h2 id="gate-h">975 Federal Blvd</h2>
+    <p>975 Federal Blvd, Denver, CO 80204</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=JC%20Tattoos%20975%20Federal%20Blvd%2C%20Denver%2C%20CO%2080204" target="_blank" rel="noopener">Get directions ↗</a> · <a href="tel:+17202884278">Call (720) 288-4278</a> · <a href="https://www.facebook.com/107267297834867" target="_blank" rel="noopener">Facebook ↗</a></p>
+    <p class="small"><a href="#pass">↖ Back to the boarding pass</a></p>
+  </section>
+
+  <p class="stk chip" aria-hidden="true">tattoo + piercing</p>
+  <p class="stk chip2" aria-hidden="true">DENVER, CO</p>
+</div>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Countdown to the next Friday the 13th, counted from today's real date.
+{
+  const next13 = from => { const d = new Date(from.getFullYear(), from.getMonth(), 13); while (d <= from || d.getDay() !== 5) d.setMonth(d.getMonth() + 1); return d; };
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 86400)}d ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; };
+  console.assert(+next13(new Date(2026, 11, 2)) === +new Date(2027, 7, 13), 'countdown: after 2 Dec 2026 the next Friday the 13th is 13 Aug 2027');
+  console.assert(+next13(new Date(2026, 1, 1)) === +new Date(2026, 1, 13), 'countdown: Feb 2026 has one');
+  console.assert(fmt(90061000) === '1d 01:01:01', 'countdown: days and clock format');
+  const target = next13(new Date()), cd = document.getElementById('cd'), d13 = document.getElementById('d13');
+  d13.textContent = target.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+  d13.dateTime = `${target.getFullYear()}-${pad(target.getMonth() + 1)}-13`;
+  const tick = () => { cd.textContent = fmt(target - new Date()); };
+  tick();
+  setInterval(tick, 1000);
+}
+
+// Terminal typing: the pass prints its fields one character at a time; screen readers get the whole text at once.
+{
+  const els = [...document.querySelectorAll('.ty')].map(el => {
+    const text = el.textContent, sr = document.createElement('span'), tw = document.createElement('span');
+    sr.className = 'sr'; sr.textContent = text;
+    tw.className = 'tw'; tw.setAttribute('aria-hidden', 'true');
+    el.replaceChildren(sr, tw);
+    return {tw, text};
+  });
+  if (reduce) els.forEach(e => { e.tw.textContent = e.text; });
+  else {
+    let i = 0, c = 0;
+    const type = () => {
+      const e = els[i];
+      if (!e) return;
+      e.tw.classList.add('on');
+      e.tw.textContent = e.text.slice(0, ++c);
+      if (c >= e.text.length) { e.tw.classList.remove('on'); i++; c = 0; }
+      setTimeout(type, c ? 45 : 220);
+    };
+    setTimeout(type, 300);
+  }
+}
+
+// Drag-around sheet (re-cut from lay-06): mouse drags, touch and trackpads scroll natively, keys scroll once focused.
+{
+  const view = document.querySelector('.view');
+  const centre = el => ({left: el.offsetLeft - (view.clientWidth - el.offsetWidth) / 2, top: el.offsetTop - (view.clientHeight - el.offsetHeight) / 2});
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+    e.preventDefault();
+    view.focus({preventScroll: true});
+    drag = {x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop};
+    view.setPointerCapture(e.pointerId);
+    view.classList.add('drag');
+  });
+  view.addEventListener('pointermove', e => { if (drag) { view.scrollLeft = drag.left - (e.clientX - drag.x); view.scrollTop = drag.top - (e.clientY - drag.y); } });
+  const end = () => { drag = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+  const links = [...document.querySelectorAll('a[href^="#"]')];
+  console.assert(links.every(a => document.querySelector(a.hash)), 'contents: every entry points at a section of the sheet');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'), el = a && document.querySelector(a.hash);
+    if (!el) return;
+    e.preventDefault();
+    view.scrollTo({...centre(el), behavior: reduce ? 'auto' : 'smooth'});
+    el.focus({preventScroll: true});
+    history.replaceState(null, '', a.hash);
+  });
+}
+</script>
+</body>
+</html>

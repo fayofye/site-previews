@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Dreams Studio &amp; Boutique · Fashion boutique · Dallas, TX</title>
+<meta name="description" content="2 Dreams Studio & Boutique, a fashion boutique at 237 W Jefferson Blvd, Dallas, TX. Call (972) 639-1870.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,400..900&display=swap" rel="stylesheet">
+<style>
+/* A recipe for an outfit, pegged on a clothesline. Pure RGB: white ground, blue ink, red accent (24px+ only), green signal. Sizes 14/18/28/48/xl, unit 8px */
+:root{--w:#FFFFFF;--b:#0000FF;--r:#FF0000;--g:#00FF00;--u:8px;--f:'Big Shoulders Stencil','Big Shoulders Stencil Text','Stencil Std',Stencil,'Arial Narrow',Impact,sans-serif;--xl:clamp(64px,13vw,168px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--b);font:600 18px/1.45 var(--f)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px;box-shadow:0 0 0 8px var(--g)}
+h1,h2,h3,p{margin:0}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--b);color:var(--w);font-size:14px}
+header{padding:calc(3*var(--u)) calc(3*var(--u)) calc(4*var(--u));display:grid;gap:calc(2*var(--u))}
+h1{font-size:var(--xl);line-height:.86;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:var(--r)}
+.what{font-size:28px;font-weight:800;line-height:1.1}
+.sent{font-size:28px;line-height:1.3;max-width:34ch;text-wrap:pretty;font-weight:700}
+.sent a{text-decoration-color:var(--r)}
+.acts{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));align-items:center}
+.call{display:inline-flex;align-items:center;min-height:56px;padding:0 calc(3*var(--u));background:var(--g);color:var(--b);border:4px solid var(--b);font-size:28px;font-weight:900;text-decoration:none}
+small,.small{font-size:14px;font-weight:600}
+/* halftone (tex-01 re-cut): soft dots × a grey tone drawing, thresholded, then inked red */
+.ht{position:relative;isolation:isolate;mix-blend-mode:multiply;overflow:hidden}
+.ht::before{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,#888,#fff) 0 0/10px 10px,var(--tone,linear-gradient(#777,#ddd));background-blend-mode:multiply;filter:contrast(24)}
+.ht::after{content:'';position:absolute;inset:0;background:var(--r);mix-blend-mode:screen}
+/* the machine */
+.machine{position:relative;padding:calc(5*var(--u)) calc(3*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:calc(4*var(--u));align-items:center;border-block:4px solid var(--b)}
+.machine>.ht{position:absolute;inset:0;z-index:-1;--tone:radial-gradient(circle at 80% 50%,#666,#fff 60%)}
+h2{font-size:48px;line-height:.95;font-weight:900;text-transform:uppercase;text-wrap:balance}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(2*var(--u))}
+.reel{display:grid;gap:var(--u)}
+.reel span{justify-self:start;background:var(--w);padding:0 var(--u)}
+.win{height:64px;overflow:hidden;background:var(--w);border:4px solid var(--b)}
+.win ul{margin:0;padding:0;list-style:none}
+.win li{height:56px;display:grid;place-items:center;font-size:28px;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.spin{font:900 28px var(--f);text-transform:uppercase;min-height:56px;padding:0 calc(3*var(--u));background:var(--b);color:var(--w);border:0;cursor:pointer}
+.out{background:var(--w);border:4px solid var(--b);padding:calc(2*var(--u))}
+/* the line: a timeline of the method, running off both edges */
+.line{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:var(--b) var(--w);border-bottom:4px solid var(--b)}
+.rope{display:flex;align-items:flex-start;gap:calc(5*var(--u));width:max-content;padding:calc(4*var(--u)) 24vw calc(6*var(--u));background:linear-gradient(var(--b),var(--b)) 0 48px/100% 4px no-repeat}
+.note{position:relative;width:min(84vw,520px);margin-top:calc(2*var(--u));padding:calc(4*var(--u)) calc(3*var(--u)) calc(3*var(--u));background:var(--w);border:4px solid var(--b);transform:rotate(var(--t,-2deg));transform-origin:50% 0;scroll-snap-align:center;display:grid;gap:calc(2*var(--u))}
+.note::before{content:'';position:absolute;top:-36px;left:calc(50% - 10px);width:20px;height:56px;background:var(--g);border:4px solid var(--b)}
+.step{font-size:28px;font-weight:900;color:var(--r);text-transform:uppercase}
+.go{display:flex;gap:var(--u);padding:0 calc(3*var(--u)) calc(3*var(--u))}
+.go button{font:900 18px var(--f);min-height:48px;padding:0 calc(2*var(--u));background:var(--w);color:var(--b);border:4px solid var(--b);cursor:pointer}
+/* the round rack (lay-08 re-cut) */
+.ring{position:relative;width:min(100%,400px);aspect-ratio:1;justify-self:center;border-radius:50%;border:4px solid var(--b)}
+.ring>.ht{position:absolute;inset:18%;border-radius:50%;--tone:radial-gradient(#bbb,#fff 70%)}
+.hang{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:4px solid var(--b);background:var(--w);color:var(--b);font:900 14px/1.05 var(--f);text-transform:uppercase;cursor:pointer;transform:rotate(var(--a,0deg)) translateY(calc(-1 * var(--R,150px))) rotate(calc(-1*var(--a,0deg)));transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.hang[aria-current=true]{background:var(--b);color:var(--w)}
+.mid{position:absolute;left:50%;top:50%;width:52%;transform:translate(-50%,-50%);text-align:center;background:var(--w);padding:var(--u)}
+.mid h3{font-size:28px;line-height:1;font-weight:900;text-transform:uppercase}
+.mid p{font-size:14px}
+/* blocks sized by price: area follows the sample price */
+.blocks{display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(2*var(--u))}
+.blk{display:grid;gap:4px;font-size:14px}
+.blk .ht{width:calc(var(--s) * 1px);height:calc(var(--s) * 1px);border:4px solid var(--b);--tone:linear-gradient(135deg,#555,#ccc)}
+.blk b{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+footer{padding:calc(4*var(--u)) calc(3*var(--u));display:grid;gap:calc(2*var(--u))}
+@media (max-width:760px){
+ header,.machine,footer{padding-inline:calc(2*var(--u))}
+ .machine{grid-template-columns:minmax(0,1fr)}
+ .reels{grid-template-columns:minmax(0,1fr)}
+ .reel{grid-template-columns:72px minmax(0,1fr);align-items:center}
+ h2{font-size:48px}
+ .sent{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hang{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for 2 Dreams Studio &amp; Boutique. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<header id="top">
+ <h1><span>2</span> Dreams Studio &amp; Boutique</h1>
+ <p class="what">Fashion boutique · Dallas, TX</p>
+ <div class="acts">
+  <a class="call" href="tel:+19726391870">Call (972) 639-1870</a>
+  <p>237 W Jefferson Blvd, Dallas, TX 75208 · <a href="https://www.google.com/maps/search/?api=1&query=2%20Dreams%20Studio%20%26%20Boutique%20237%20W%20Jefferson%20Blvd%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener">Get directions</a></p>
+ </div>
+ <nav aria-label="Sections"><p class="sent">Spin <a href="#machine">the outfit machine</a>, walk <a href="#rack">round the rack</a>, size up <a href="#tags">the tags</a>, then <a href="#visit">come by Jefferson Blvd</a>.</p></nav>
+</header>
+
+<section class="machine" id="machine" aria-labelledby="m-h">
+ <div class="ht" aria-hidden="true"></div>
+ <div style="display:grid;gap:calc(2*var(--u))"><p class="step">Recipe nº 1 · serves one</p><h2 id="m-h">Spin up today’s outfit.</h2><p class="out">Three reels: a top, a bottom, a finish. Sample pieces — the owner confirms what is in the shop.</p></div>
+ <div style="display:grid;gap:calc(2*var(--u))">
+  <div class="reels" aria-hidden="true">
+   <div class="reel"><span class="small">Top</span><div class="win"><ul></ul></div></div>
+   <div class="reel"><span class="small">Bottom</span><div class="win"><ul></ul></div></div>
+   <div class="reel"><span class="small">Finish</span><div class="win"><ul></ul></div></div>
+  </div>
+  <button type="button" class="spin" id="spin">Spin the reels</button>
+  <p class="out" id="got" aria-live="polite">Ingredients: 1 blouse, 1 wide-leg, 1 hoops. Method: try it on in the shop.</p>
+ </div>
+</section>
+
+<section class="line" id="method" aria-label="The method, pegged on a line: scroll sideways" tabindex="0">
+ <div class="rope">
+  <article class="note" id="rack" style="--t:-2deg" aria-labelledby="r-h">
+   <p class="step">Step 1 · Ingredients</p>
+   <h2 id="r-h">Walk round the rack</h2>
+   <p class="small">Sample services — the owner confirms the real list. Turn the rack; the piece at the top is read in the middle.</p>
+   <div class="ring" role="group" aria-label="The round rack of sample services">
+    <div class="ht" aria-hidden="true"></div>
+    <button type="button" class="hang" data-t="Dresses" data-x="Day dresses to going-out dresses.">Dress</button>
+    <button type="button" class="hang" data-t="Tops &amp; denim" data-x="Blouses, tees and jeans to build on.">Tops</button>
+    <button type="button" class="hang" data-t="Accessories" data-x="Jewelry, bags and the finishing piece.">Extras</button>
+    <button type="button" class="hang" data-t="Big days" data-x="Something for a party, a quince or a wedding.">Events</button>
+    <button type="button" class="hang" data-t="Styling help" data-x="Bring an idea; leave with an outfit.">Style</button>
+    <div class="mid" aria-live="polite"><h3></h3><p></p></div>
+   </div>
+   <div class="go" style="padding:0;justify-content:center"><button type="button" data-step="-1">← Turn</button><button type="button" data-step="1">Turn →</button></div>
+  </article>
+  <article class="note" id="tags" style="--t:1.5deg" aria-labelledby="t-h">
+   <p class="step">Step 2 · Measure</p>
+   <h2 id="t-h">Size up the tags</h2>
+   <p class="small">Sample prices — not real. Each block’s area follows its price: the $56 block is twice the $28 one.</p>
+   <div class="blocks" id="blocks"></div>
+  </article>
+  <article class="note" id="visit" style="--t:-1deg" aria-labelledby="v-h">
+   <p class="step">Step 3 · Serve</p>
+   <h2 id="v-h">Come by Jefferson Blvd</h2>
+   <p>237 W Jefferson Blvd<br>Dallas, TX 75208</p>
+   <p><a href="https://www.google.com/maps/search/?api=1&query=2%20Dreams%20Studio%20%26%20Boutique%20237%20W%20Jefferson%20Blvd%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/490156420841304" target="_blank" rel="noopener">Facebook</a></p>
+   <a class="call" href="tel:+19726391870">Call (972) 639-1870</a>
+  </article>
+ </div>
+</section>
+<div class="go"><button type="button" data-go="-1">← Back along the line</button><button type="button" data-go="1">On along the line →</button></div>
+
+<footer>
+ <h2>2 Dreams Studio &amp; Boutique</h2>
+ <p>Fashion boutique · 237 W Jefferson Blvd, Dallas, TX 75208 · <a href="tel:+19726391870">(972) 639-1870</a> · <a href="#top">Back to the top</a></p>
+ <small>Big Shoulders Stencil · fallback Arial Narrow. Drawn dots, no photos.</small>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the outfit machine: three reels, each lands on its own piece
+{ const R = [['Blouse', 'Crop top', 'Jacket', 'Corset'], ['Wide-leg', 'Midi skirt', 'Jeans', 'Mini'], ['Hoops', 'Clutch', 'Heels', 'Scarf']];
+  const CYC = 6, H = 56, uls = [...document.querySelectorAll('.win ul')], out = document.getElementById('got'), at = [0, 0, 0];
+  const stopAt = k => (CYC - 1) * 4 + k; // land in the last cycle so the reel always runs forward
+  console.assert(R.every(r => r.length === 4) && R[1][stopAt(2) % 4] === 'Jeans', 'machine: the landing cell shows the chosen piece');
+  uls.forEach((ul, i) => ul.innerHTML = Array.from({length: 4 * CYC}, (_, k) => `<li>${R[i][k % 4]}</li>`).join(''));
+  const set = (ul, cell, t) => { ul.style.transition = t ? `transform ${t}s cubic-bezier(.15,.85,.25,1)` : 'none'; ul.style.transform = `translateY(${4 - cell * H}px)`; };
+  const say = () => out.textContent = `Ingredients: 1 ${R[0][at[0]].toLowerCase()}, 1 ${R[1][at[1]].toLowerCase()}, 1 ${R[2][at[2]].toLowerCase()}. Method: try it on in the shop.`;
+  document.getElementById('spin').addEventListener('click', () => uls.forEach((ul, i) => {
+    set(ul, at[i], 0); ul.offsetHeight; at[i] = Math.floor(Math.random() * 4); set(ul, stopAt(at[i]), reduce ? 0 : 1 + i * .45); say(); }));
+  uls.forEach(ul => set(ul, 0, 0)); say(); }
+// the round rack: read around the circle, the top piece in the centre
+{ const ring = document.querySelector('.ring'), items = [...ring.querySelectorAll('.hang')], n = items.length, step = 360 / n;
+  const h = ring.querySelector('.mid h3'), p = ring.querySelector('.mid p'), mod = i => ((i % n) + n) % n;
+  const delta = (a, b) => { const d = mod(b - a); return d > n / 2 ? d - n : d; };
+  console.assert(delta(0, n - 1) === -1 && delta(0, 2) === 2 && mod(-1) === n - 1, 'rack: turns the short way round');
+  let turn = 0;
+  const show = () => { const cur = items[mod(turn)];
+    items.forEach((b, i) => { b.style.setProperty('--a', (i - turn) * step + 'deg'); if (b === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    h.textContent = cur.dataset.t; p.textContent = cur.dataset.x; };
+  const by = (d, focus) => { turn += d; show(); if (focus) items[mod(turn)].focus(); };
+  ring.addEventListener('click', e => { const b = e.target.closest('.hang'); if (b) by(delta(mod(turn), items.indexOf(b))); });
+  ring.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d && e.target.closest('.hang')) { e.preventDefault(); by(d, true); } });
+  document.querySelector('#rack .go').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) by(+b.dataset.step); });
+  new ResizeObserver(() => ring.style.setProperty('--R', ring.offsetWidth / 2 - 38 + 'px')).observe(ring); // radius in px: container units misread inside the max-content line
+  items.forEach(b => b.style.transition = 'none'); show(); ring.offsetWidth; items.forEach(b => b.style.transition = ''); }
+// blocks sized by price: side = sqrt(price / max) so the AREA follows the price
+{ const P = [['Accessories', 15], ['Tops', 28], ['Denim', 42], ['Dresses', 56], ['Event dress', 95]], box = document.getElementById('blocks');
+  const max = Math.max(...P.map(x => x[1])), side = (v, S) => Math.round(Math.sqrt(v / max) * S);
+  const S = () => innerWidth < 600 ? 124 : 210;
+  console.assert(Math.abs((side(56, 1000) ** 2) / (side(28, 1000) ** 2) - 2) < .02, 'blocks: the $56 block has twice the area of the $28 one');
+  const draw = () => box.innerHTML = P.map(([name, v]) => `<div class="blk"><div class="ht" style="--s:${side(v, S())}" aria-hidden="true"></div><b>$${v}</b><span>${name} · sample</span></div>`).join('');
+  draw(); addEventListener('resize', draw); }
+// along the line: step one note at a time
+{ const line = document.getElementById('method'), notes = [...line.querySelectorAll('.note')];
+  document.querySelector('body > .go').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return;
+    const mid = line.scrollLeft + line.clientWidth / 2, centres = notes.map(n => n.offsetLeft + n.offsetWidth / 2);
+    const near = centres.reduce((k, c, j) => Math.abs(c - mid) < Math.abs(centres[k] - mid) ? j : k, 0), i = Math.max(0, Math.min(notes.length - 1, near + +b.dataset.go));
+    line.scrollTo({left: centres[i] - line.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth'}); }); }
+</script>
+</body>
+</html>

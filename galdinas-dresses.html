@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galdinas Dresses · Women’s clothing store · San Antonio, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* Idea: the dress shop as a little museum seen through a heat camera. You enter on the ground floor and climb; every dress is an exhibit with an admission ticket. */
+:root{--v:#14002B;--w:#FFF4D1;--o:#FF6A00;--y:#FFD23F;--m:#C2187A;--u:8px;--mk:'Permanent Marker','Marker Felt','Chalkboard SE','Comic Sans MS',cursive}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--v);color:var(--w);font:400 17px/1.5 var(--mk)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+h1,h2,h3,p{margin:0;font-weight:400}
+.up{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column-reverse;scrollbar-color:var(--o) var(--v)}
+.up>*{flex:none;position:relative}
+.small{font-size:14px}
+.notice{padding:calc(var(--u)*2);background:var(--y);color:var(--v);font-size:14px}
+.notice b{display:block;font-size:17px;font-weight:400}
+.heat{height:12px;background:linear-gradient(90deg,var(--v),var(--m),var(--o),var(--y),var(--w))}
+/* entrance */
+.entrance{display:grid;gap:var(--u);padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*2);margin-left:clamp(0px,6vw,120px)}
+h1{font-size:clamp(44px,10vw,96px);line-height:1;margin-bottom:var(--u);color:var(--y);transform:rotate(-2deg);text-wrap:balance}
+.what{font-size:24px;color:var(--w);transform:translateX(18px) rotate(1deg)}
+.call{justify-self:start;display:inline-flex;align-items:center;min-height:52px;padding:0 calc(var(--u)*3);background:var(--o);color:var(--v);font-size:24px;text-decoration:none;transform:rotate(-1.5deg);box-shadow:0 0 0 4px var(--v),0 0 0 7px var(--o)}
+.call:hover{background:var(--y)}
+/* quiz with flipping pages */
+.quiz{margin:0 calc(var(--u)*2) calc(var(--u)*-3) clamp(16px,30vw,460px);max-width:560px;padding:calc(var(--u)*3);background:var(--m);transform:rotate(1.5deg);z-index:1;display:grid;gap:calc(var(--u)*2)}
+.quiz h2{font-size:36px;line-height:1.05}
+.book{display:grid;perspective:1200px}
+.pg{grid-area:1/1;margin:0;padding:calc(var(--u)*2);border:3px solid var(--w);display:grid;gap:var(--u);transform-origin:0 50%;background:var(--m)}
+.pg legend,.pg h3{font-size:24px;line-height:1.2;padding:0}
+.pg button,.res a{min-height:48px;padding:0 calc(var(--u)*2);border:3px solid var(--v);background:var(--w);color:var(--v);font:400 17px var(--mk);text-align:left;cursor:pointer;text-decoration:none;display:flex;align-items:center}
+.pg button:hover,.res a:hover{background:var(--y)}
+[hidden]{display:none!important}
+/* marquees */
+.mq{overflow:hidden;white-space:nowrap;background:var(--o);color:var(--v);font-size:24px;line-height:1.6;transform:rotate(-2deg);margin:calc(var(--u)*2) -20px;z-index:2}
+.mq:nth-of-type(even){background:var(--y);transform:rotate(1.5deg)}
+.mq>div{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.mq>div{animation:mq 22s linear infinite}.mq:nth-of-type(even)>div{animation-direction:reverse}}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* floor plan: a section through the building, hot at the door, cold at the top */
+.plan{padding:calc(var(--u)*3) calc(var(--u)*2);margin-left:clamp(0px,12vw,220px);max-width:640px}
+.plan h2{font-size:36px;transform:rotate(-1deg)}
+.rooms{display:grid;margin-top:calc(var(--u)*2)}
+.rooms a{display:block;min-height:64px;padding:var(--u) calc(var(--u)*2) calc(var(--u)*2);margin-top:-6px;text-decoration:none;font-size:24px;line-height:1.2;transform:rotate(var(--r)) translateX(var(--x));border:3px solid var(--v)}
+.rooms a small{display:block;font-size:14px}
+.rooms a:hover{outline:3px solid var(--w)}
+/* tickets with stubs */
+.racks{padding:calc(var(--u)*4) calc(var(--u)*2);display:flex;flex-direction:column-reverse}
+.racks>h2{font-size:36px;margin-left:clamp(0px,40vw,620px)}
+.tk{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto;max-width:520px;margin:calc(var(--u)*-1) 0 0 var(--x);transform:rotate(var(--r))}
+.tk::before{content:"";position:absolute;inset:-14px -48px;z-index:-1;background:radial-gradient(closest-side,var(--y),var(--o) 45%,var(--m) 72%,transparent)}
+.tk .bd{padding:calc(var(--u)*2);background:var(--w);color:var(--v);display:grid;gap:4px}
+.tk h3{font-size:24px}
+.tk .stub{position:relative;width:96px;padding:calc(var(--u)*2) var(--u);background:var(--o);color:var(--v);border-left:3px dashed var(--v);display:grid;align-content:space-between;text-align:center;font-size:14px}
+.tk .stub::before,.tk .stub::after{content:"";position:absolute;left:-12px;width:20px;height:20px;border-radius:50%;background:var(--v)}
+.tk .stub::before{top:-10px}.tk .stub::after{bottom:-10px}
+/* plan machine: one reel */
+.fit{margin:0 calc(var(--u)*2) 0 clamp(0px,22vw,360px);max-width:520px;padding:calc(var(--u)*3);border:3px dashed var(--y);transform:rotate(-1deg);display:grid;gap:calc(var(--u)*2)}
+.fit h2{font-size:36px}
+.win{height:70px;overflow:hidden;background:var(--w);color:var(--v);border:3px solid var(--o)}
+.win ul{list-style:none;margin:0;padding:0}
+.win li{height:64px;display:grid;place-items:center;font-size:36px;line-height:1}
+.pull{justify-self:start;min-height:52px;padding:0 calc(var(--u)*3);border:0;background:var(--y);color:var(--v);font:400 24px var(--mk);cursor:pointer;transform:rotate(1deg)}
+.door{padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*6);margin-left:clamp(0px,50vw,700px);display:grid;gap:var(--u);max-width:520px}
+.door h2{font-size:36px}
+@media (max-width:600px){.quiz{margin-left:40px}.tk{margin-left:0}.tk .stub{width:80px}.rooms a{transform:rotate(var(--r))}}
+</style>
+</head>
+<body>
+<main class="up" role="region" aria-label="Galdinas Dresses, read from the bottom up" tabindex="0">
+  <p class="notice"><b>▲ Ground floor. Start here and read upward.</b>Free preview made for Galdinas Dresses. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <div class="heat" aria-hidden="true"></div>
+  <header class="entrance" id="entrance">
+    <p class="small">Gallery 1 · The entrance</p>
+    <h1>Galdinas Dresses</h1>
+    <p class="what">Women’s clothing store · San Antonio, TX</p>
+    <a class="call" href="tel:+12106725863">Call (210) 672-5863</a>
+    <p>1721 Guadalupe St, San Antonio, TX 78207 · <a href="https://www.google.com/maps/search/?api=1&query=Galdinas%20Dresses%201721%20Guadalupe%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a></p>
+  </header>
+  <section class="quiz" id="quiz" aria-labelledby="qz">
+    <h2 id="qz">Gallery 2 · Which room is yours?</h2>
+    <a class="small" href="#racks">Skip the quiz: see every dress ↑</a>
+    <div class="book">
+      <fieldset class="pg"><legend>1 of 2 · Where will you wear it?</legend>
+        <button type="button" data-a="0">To a party</button><button type="button" data-a="1">To a formal night</button><button type="button" data-a="2">Every day</button></fieldset>
+      <fieldset class="pg" hidden><legend>2 of 2 · What should it do?</legend>
+        <button type="button" data-a="0">Turn every head</button><button type="button" data-a="1">Look polished</button><button type="button" data-a="2">Move with me</button></fieldset>
+      <div class="pg res" hidden><h3>Your room: <span id="room">Party dresses</span></h3><p id="why">To turn every head.</p><a id="go" href="#t-party">Go up and see it ↑</a><button type="button" class="again">Turn back to page 1</button></div>
+    </div>
+  </section>
+  <div class="mq" aria-hidden="true"><div>GALDINAS DRESSES ✶ 1721 GUADALUPE ST ✶ SAN ANTONIO ✶ (210) 672-5863 ✶ </div></div>
+  <nav class="plan" id="plan" aria-label="Floor plan: each room is a section">
+    <h2>Floor plan</h2>
+    <p class="small">Read it like the building: the door is at the bottom, the top floor at the top. A sample plan for this preview.</p>
+    <div class="rooms">
+      <a href="#door" style="--r:2deg;--x:12%;background:var(--v);color:var(--w);border-color:var(--w)">Top floor<small>Visit, phone, Facebook</small></a>
+      <a href="#fitting" style="--r:-2.5deg;--x:3%;background:var(--m);color:var(--w)">Gallery 4 · The fitting room<small>The plan machine</small></a>
+      <a href="#racks" style="--r:1deg;--x:18%;background:var(--o);color:var(--v)">Gallery 3 · The racks<small>Every dress, with its ticket</small></a>
+      <a href="#quiz" style="--r:-1.5deg;--x:6%;background:var(--y);color:var(--v)">Gallery 2 · The quiz<small>Which room is yours</small></a>
+      <a href="#entrance" style="--r:2.5deg;--x:0%;background:var(--w);color:var(--v)">Gallery 1 · Entrance<small>Call and directions</small></a>
+    </div>
+  </nav>
+  <div class="mq" aria-hidden="true"><div>HOT ON THE CAMERA ✶ SAMPLE SERVICES ✶ THE OWNER CONFIRMS THE REAL LIST ✶ </div></div>
+  <section class="racks" id="racks" aria-labelledby="rk">
+    <h2 id="rk">Gallery 3 · The racks</h2>
+    <article class="tk" id="t-party" style="--r:2.5deg;--x:40%"><div class="bd"><h3>Party dresses</h3><p class="small">Galdinas Dresses, San Antonio, Texas. Shown 2026.</p><p>Colour, shine and a skirt that moves. Made to be seen across a dance floor.</p><p class="small">Sample piece — the owner confirms the real list.</p></div><div class="stub"><span>ADMIT ONE</span><b>Ask for a quote</b><span>No. 01</span></div></article>
+    <article class="tk" id="t-formal" style="--r:-1deg;--x:14%"><div class="bd"><h3>Formal &amp; evening dresses</h3><p class="small">Galdinas Dresses, San Antonio, Texas. Shown 2026.</p><p>Long hems, quiet fabric, a back worth turning round for. For galas, weddings and the night you dress up for.</p><p class="small">Sample piece — the owner confirms the real list.</p></div><div class="stub"><span>ADMIT ONE</span><b>Ask for a quote</b><span>No. 02</span></div></article>
+    <article class="tk" id="t-help" style="--r:1.5deg;--x:34%"><div class="bd"><h3>Fitting room help</h3><p class="small">Galdinas Dresses, San Antonio, Texas. Shown 2026.</p><p>A mirror, a curtain and a second opinion. Try it on before you take it home.</p><p class="small">Sample service — the owner confirms the real list.</p></div><div class="stub"><span>ADMIT ONE</span><b>Ask in store</b><span>No. 03</span></div></article>
+    <article class="tk" id="t-everyday" style="--r:-2deg;--x:8%"><div class="bd"><h3>Everyday dresses</h3><p class="small">Galdinas Dresses, San Antonio, Texas. Shown 2026.</p><p>Cotton, knit, a pocket if you are lucky. Made for a whole day on your feet.</p><p class="small">Sample piece — the owner confirms the real list.</p></div><div class="stub"><span>ADMIT ONE</span><b>Ask for a quote</b><span>No. 04</span></div></article>
+  </section>
+  <div class="mq" aria-hidden="true"><div>CALL (210) 672-5863 ✶ GALDINAS DRESSES ✶ SAN ANTONIO, TX ✶ </div></div>
+  <section class="fit" id="fitting" aria-labelledby="ft">
+    <h2 id="ft">Gallery 4 · The fitting room</h2>
+    <p>The plan machine. Pull it and it lands on a plan for your visit. No prices are online yet: every plan is ask for a quote.</p>
+    <div class="win" aria-hidden="true"><ul></ul></div>
+    <button class="pull" type="button">Pull ↓</button>
+    <p class="land" aria-live="polite">Party look. Sample plan — ask for a quote.</p>
+  </section>
+  <footer class="door" id="door">
+    <h2>Top floor · The door</h2>
+    <p>Galdinas Dresses. Women’s clothing store. 1721 Guadalupe St, San Antonio, TX 78207.</p>
+    <p><a href="tel:+12106725863">Call (210) 672-5863</a> · <a href="https://www.google.com/maps/search/?api=1&query=Galdinas%20Dresses%201721%20Guadalupe%20St%2C%20San%20Antonio%2C%20TX%2078207" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.facebook.com/1496856503880239" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="small">You reached the top. Scroll down to go back to the entrance.</p>
+  </footer>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const up = document.querySelector('.up');
+up.scrollTop = up.scrollHeight; // engines that start column-reverse at the top jump to the bottom; the rest clamp to it
+// marquees: double the strip so the loop has no seam
+document.querySelectorAll('.mq>div').forEach(d => { d.textContent = d.textContent.repeat(4); d.innerHTML += d.innerHTML; });
+// quiz: pages that flip
+{
+  const ROOMS = [['Party dresses', 't-party'], ['Formal & evening dresses', 't-formal'], ['Everyday dresses', 't-everyday']];
+  const WHY = ['To turn every head.', 'To look polished all night.', 'To move with you.'];
+  const result = (a, b) => ({room: ROOMS[a][0], id: ROOMS[a][1], why: WHY[b]});
+  console.assert([0, 1, 2].every(a => [0, 1, 2].every(b => { const r = result(a, b); return document.getElementById(r.id) && r.why; })), 'quiz: every answer leads to a ticket on the page');
+  const pages = [...document.querySelectorAll('.pg')], picks = [];
+  const turn = (from, to) => {
+    const done = () => { from.hidden = true; to.hidden = false; to.querySelector('button,a').focus({preventScroll: true}); };
+    if (reduce) return done();
+    from.animate([{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 260, easing: 'ease-in'}).onfinish = () => {
+      done(); to.animate([{transform: 'rotateY(90deg)'}, {transform: 'rotateY(0deg)'}], {duration: 300, easing: 'ease-out'});
+    };
+  };
+  document.querySelector('.book').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = pages.indexOf(b.closest('.pg'));
+    if (b.classList.contains('again')) { picks.length = 0; return turn(pages[2], pages[0]); }
+    picks[i] = +b.dataset.a;
+    if (i === 1) { const r = result(picks[0], picks[1]); document.getElementById('room').textContent = r.room; document.getElementById('why').textContent = r.why; document.getElementById('go').href = '#' + r.id; }
+    turn(pages[i], pages[i + 1]);
+  });
+}
+// plan machine: one reel that lands on a plan
+{
+  const PLANS = ['Party look', 'Formal look', 'Everyday look', 'Fitting help'], N = PLANS.length, H = 64;
+  const ul = document.querySelector('.win ul'), land = document.querySelector('.land'), pull = document.querySelector('.pull');
+  ul.innerHTML = [0, 1, 2].map(() => PLANS.map(p => `<li>${p}</li>`).join('')).join('');
+  const stopAt = t => 2 * N + t; // the third copy, so every pull turns two full loops first
+  console.assert(PLANS.every((p, t) => ul.children[stopAt(t)].textContent === p && ul.children[t].textContent === p), 'slot: each stop shows the plan it lands on');
+  let at = 0, busy = false;
+  const show = t => { ul.style.transform = `translateY(${-t * H}px)`; land.textContent = `${PLANS[t]}. Sample plan — ask for a quote.`; };
+  show(at);
+  pull.addEventListener('click', () => {
+    if (busy) return;
+    const t = (at + 1 + Math.floor(Math.random() * (N - 1))) % N;
+    console.assert(t !== at, 'slot: a pull lands on a new plan');
+    if (reduce) { at = t; return show(t); }
+    busy = true; land.textContent = 'Spinning…';
+    const a = ul.animate([{transform: `translateY(${-at * H}px)`}, {transform: `translateY(${-stopAt(t) * H}px)`}], {duration: 1400, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards'});
+    a.onfinish = () => { a.cancel(); at = t; show(t); busy = false; };
+  });
+}
+</script>
+</body>
+</html>

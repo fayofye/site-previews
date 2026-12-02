@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jebena Bistro · Ethiopian restaurant · Chamblee, GA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* The whole page is one hand-drawn floor plan of the bistro: rooms read in columns, right to left, and a hallway you fly down. */
+:root{--bg:#241035;--ink:#FDF6FF;--pink:#FF71CE;--cyan:#01CDFE;--u:8px;
+  --px:'Silkscreen','Press Start 2P',ui-monospace,'Courier New',monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--px);
+  background:linear-gradient(#01CDFE14 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#01CDFE14 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+p,h1,h2,ul,dl,dd,address,fieldset{margin:0;font-style:normal}
+a{color:var(--cyan);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:28px;color:var(--pink)}
+h2{font-size:24px;color:var(--pink)}
+.small{font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* a wobbly hand-drawn line lives on its own layer, so text stays crisp */
+.w{position:absolute;inset:0;border:3px solid var(--cyan);border-radius:14px 5px 12px 6px;filter:url(#wob);pointer-events:none}
+.w.p{border-color:var(--pink)}
+
+.plan{position:relative;margin:var(--u);padding:calc(2*var(--u))}
+.plan>.w{border-width:5px}
+.notice{position:relative;padding:var(--u) calc(2*var(--u));margin-bottom:calc(2*var(--u));background:var(--ink);color:var(--bg);font:700 13px/1.45 ui-monospace,'Courier New',monospace}
+
+.top{display:grid;gap:calc(2*var(--u))}
+.tb{position:relative;padding:calc(2*var(--u));display:grid;gap:var(--u)}
+.tb .what{font-weight:700}
+.call{display:inline-block;padding:var(--u) calc(2*var(--u));background:var(--pink);color:var(--bg);font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none}
+.call:hover{background:var(--cyan)}
+.cells{display:grid;grid-template-columns:auto 1fr;gap:0 calc(2*var(--u));font-size:12px;border-top:2px solid var(--cyan);padding-top:var(--u)}
+.cells dt{color:var(--cyan)}
+
+/* the key plan: every room is a link to its part of the page */
+.key{position:relative;display:grid;grid-template-columns:1fr 1.4fr 1fr;grid-template-areas:"door coffee coffee" "hall kitchen counter"}
+.key a{position:relative;display:grid;align-content:end;padding:4px var(--u);color:var(--ink);text-decoration:none;font-size:12px;min-height:48px}
+.key a b{font-size:16px;color:var(--pink)}
+.key a:hover b,.key a:focus-visible b{text-decoration:underline}
+.key .door{grid-area:door}.key .coffee{grid-area:coffee}.key .hall{grid-area:hall}.key .kitchen{grid-area:kitchen}.key .counter{grid-area:counter}
+.key .door::before{content:'';position:absolute;right:6px;top:6px;width:20px;height:20px;border:2px solid var(--cyan);border-width:2px 2px 0 0;border-radius:0 28px 0 0}
+.key-cap{font-size:12px;margin:var(--u) 0 0;color:var(--cyan)}
+
+/* the rooms: one full-width box written in vertical columns, read top to bottom, right to left */
+.cols{position:relative;width:100%;height:clamp(440px,64vh,540px);margin-top:calc(3*var(--u));writing-mode:vertical-rl;text-orientation:mixed;
+  display:flex;flex-direction:column;gap:calc(3*var(--u));overflow-x:auto;overflow-y:hidden;padding:calc(2*var(--u)) var(--u);scrollbar-color:var(--pink) transparent}
+.cols>section{position:relative;flex:none;padding:calc(2*var(--u)) calc(2*var(--u));scroll-margin:var(--u)}
+.cols h2{text-orientation:upright;letter-spacing:-.1em;margin-left:var(--u)}
+.cols p{max-block-size:none;margin-left:4px}
+.tag{color:var(--cyan);font-size:12px}
+.quiz{border:0;padding:0;display:flex;gap:4px;margin-left:var(--u)}
+.quiz legend{padding:0;margin-left:4px}
+.quiz label{display:flex;align-items:center;gap:var(--u);padding:var(--u) 4px;cursor:pointer;min-inline-size:44px}
+.quiz input{accent-color:var(--pink);width:20px;height:20px;margin:0}
+.quiz label:has(:checked){background:var(--pink);color:var(--bg)}
+.read{color:var(--ink);border-right:3px dotted var(--cyan);padding-right:var(--u)}
+.read b{color:var(--cyan)}
+/* ledger rows, turned upright: name, dotted leader, price */
+.ledger{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
+.ledger li{display:flex;gap:var(--u);padding:4px 6px;border-left:1px solid #01CDFE66}
+.ledger li:first-child{border-right:3px double var(--cyan)}
+.ledger span{flex:1;border-left:2px dotted var(--pink);margin:0 10px 0 0;min-block-size:16px}
+.ledger i{font-style:normal;color:var(--cyan)}
+
+/* the hallway: scroll flies you down it, and the walls stretch with your speed */
+.track{height:240vh;margin-top:calc(3*var(--u))}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:500px;background:#160822}
+.tunnel{--r:300px;--gap:260px;--stretch:1;--streak:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.tile{position:absolute;width:calc(var(--r) * .54);height:var(--gap);margin:calc(var(--gap) / -2) 0 0 calc(var(--r) * -.27);padding:10px;display:grid;align-content:end;opacity:var(--fog,1);
+  border:1px solid #160822;font:700 12px/1.2 var(--px);overflow:hidden;transform:rotateZ(calc(var(--i) * 30deg)) translateY(calc(var(--r) * -1)) rotateX(90deg) scaleY(var(--stretch))}
+.tile::after{content:"";position:absolute;inset:0;opacity:var(--streak);background:repeating-linear-gradient(90deg,#FDF6FF 0 1px,transparent 1px 9px)}
+.tile:nth-child(3n+1){background:var(--pink);color:var(--bg)}
+.tile:nth-child(3n+2){background:var(--bg);color:var(--cyan)}
+.tile:nth-child(3n){background:var(--cyan);color:var(--bg)}
+.centre{position:absolute;left:50%;top:50%;width:min(380px,84%);transform:translate(-50%,-50%);margin:0;padding:calc(2*var(--u));background:var(--bg);text-align:center;border:3px solid var(--pink)}
+.centre span{display:block;margin-top:var(--u);font-size:12px;color:var(--cyan)}
+.end{position:relative;margin-top:calc(3*var(--u));padding:calc(2*var(--u));display:flex;flex-wrap:wrap;gap:var(--u) calc(3*var(--u));align-items:center}
+@media (max-width:599px){.tunnel{--r:180px;--gap:200px}}
+@media (max-width:859px){.sheet{display:none}}
+@media (min-width:860px){
+  .key a{min-height:64px;padding:var(--u)}
+  .call{font-size:24px}
+  .plan{margin:calc(2*var(--u));padding:calc(3*var(--u))}
+  .top{grid-template-columns:1fr minmax(0,460px)}
+  .tb{order:2}
+  h1{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){.track{height:auto}.frame{position:relative;height:560px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="plan">
+  <span class="w" aria-hidden="true"></span>
+  <p class="notice">Free preview made for Jebena Bistro. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <div class="top">
+    <header class="tb">
+      <span class="w p" aria-hidden="true"></span>
+      <h1>Jebena Bistro</h1>
+      <p class="what">Ethiopian restaurant · Chamblee, GA</p>
+      <p><a class="call" href="tel:+14049874466">Call (404) 987-4466</a></p>
+      <dl class="cells"><dt>Site</dt><dd>3654 Clairmont Rd, Chamblee, GA 30341</dd><dt class="sheet">Sheet</dt><dd class="sheet">1 of 1 · a drawing, not to scale</dd></dl>
+    </header>
+    <nav aria-label="Floor plan: each room is a part of this page">
+      <div class="key">
+        <a class="coffee" href="#coffee"><span class="w" aria-hidden="true"></span><b>Coffee</b>your stars</a>
+        <a class="door" href="#door"><span class="w" aria-hidden="true"></span><b>Door</b>find us</a>
+        <a class="kitchen" href="#kitchen"><span class="w" aria-hidden="true"></span><b>Kitchen</b>dishes</a>
+        <a class="counter" href="#counter"><span class="w" aria-hidden="true"></span><b>Counter</b>price</a>
+        <a class="hall" href="#hall"><span class="w" aria-hidden="true"></span><b>Hall</b>fly</a>
+      </div>
+      <p class="key-cap">Key plan · tap a room · the rooms below read in columns, top to bottom, right to left ←</p>
+    </nav>
+  </div>
+
+  <main class="cols" tabindex="0" aria-label="The rooms, read in columns from right to left">
+    <section id="coffee" aria-labelledby="h-coffee">
+      <span class="w p" aria-hidden="true"></span>
+      <h2 id="h-coffee">Coffee</h2>
+      <p class="tag">Room 1 · your horoscope</p>
+      <fieldset class="quiz">
+        <legend>Which element rules you today?</legend>
+        <label><input type="radio" name="sign" value="fire" checked> Fire</label>
+        <label><input type="radio" name="sign" value="earth"> Earth</label>
+        <label><input type="radio" name="sign" value="air"> Air</label>
+        <label><input type="radio" name="sign" value="water"> Water</label>
+      </fieldset>
+      <p class="read" aria-live="polite"><b id="dish">Tibs.</b> <span id="why"></span></p>
+      <p class="small">A sample reading. The kitchen says what is cooking today.</p>
+    </section>
+    <section id="kitchen" aria-labelledby="h-kitchen">
+      <span class="w" aria-hidden="true"></span>
+      <h2 id="h-kitchen">Kitchen</h2>
+      <p class="tag">Sample services — the owner confirms the real list</p>
+      <ul class="ledger">
+        <li>Dish<span></span><i>Price</i></li>
+        <li>Doro wat<span></span><i>call</i></li>
+        <li>Tibs<span></span><i>call</i></li>
+        <li>Shiro<span></span><i>call</i></li>
+        <li>Veggie combo<span></span><i>call</i></li>
+        <li>Coffee<span></span><i>call</i></li>
+      </ul>
+    </section>
+    <section id="counter" aria-labelledby="h-counter">
+      <span class="w p" aria-hidden="true"></span>
+      <h2 id="h-counter">Counter</h2>
+      <p>The stars print no prices, so call <a href="tel:+14049874466">(404) 987-4466</a> and the counter will read them to you.</p>
+    </section>
+    <section id="door" aria-labelledby="h-door">
+      <span class="w" aria-hidden="true"></span>
+      <h2 id="h-door">Door</h2>
+      <p>A short journey is favoured.</p>
+      <address>3654 Clairmont Rd, Chamblee, GA 30341</address>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Jebena%20Bistro%203654%20Clairmont%20Rd%2C%20Chamblee%2C%20GA%2030341" target="_blank" rel="noopener">Get directions</a></p>
+      <p><a href="https://www.facebook.com/222110510993608" target="_blank" rel="noopener">Facebook</a></p>
+    </section>
+  </main>
+
+  <section class="track" id="hall" aria-label="The hallway">
+    <div class="frame">
+      <div class="tunnel" aria-hidden="true"></div>
+      <p class="centre">The hallway<span>Scroll to fly down it; scroll faster and the walls stretch. The walls list sample dishes.</span></p>
+    </div>
+  </section>
+  <footer class="end">
+    <span class="w p" aria-hidden="true"></span>
+    <a class="call" href="tel:+14049874466">Call (404) 987-4466</a>
+    <a href="#coffee">Back to the coffee room</a>
+  </footer>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the horoscope quiz: each element points at one dish from the kitchen's sample list
+{
+  const READ = {fire: ['Tibs.', 'Quick, hot and sure of itself. A loud week, well fed.'],
+    earth: ['Shiro.', 'Slow and steady, like ground chickpeas on the stove. Patience pays.'],
+    air: ['Coffee.', 'Roasted, then poured three times. Conversation finds you.'],
+    water: ['Doro wat.', 'Long simmered and deep. Share the plate; luck follows.']};
+  const kitchen = [...document.querySelectorAll('.ledger li')].map(li => li.firstChild.textContent.trim());
+  console.assert(Object.values(READ).every(([d]) => kitchen.includes(d.replace('.', ''))), 'every reading names a dish from the kitchen list');
+  const dish = document.getElementById('dish'), why = document.getElementById('why');
+  const show = v => { [dish.textContent, why.textContent] = READ[v]; };
+  document.querySelector('.quiz').addEventListener('change', e => show(e.target.value));
+  show(document.querySelector('.quiz :checked').value);
+  console.assert(dish.textContent === 'Tibs.', 'the quiz opens pre-filled');
+}
+// the hallway tunnel (scroll-driven, stops at rest and off screen)
+{
+  const track = document.querySelector('.track'), frame = document.querySelector('.frame'), tunnel = document.querySelector('.tunnel');
+  const words = ['Doro wat', 'Tibs', 'Shiro', 'Veggie combo', 'Coffee', 'Injera'];
+  const RINGS = 12, SIDES = 12, rings = [];
+  for (let k = 0; k < RINGS; k++) {
+    const ring = document.createElement('div'); ring.className = 'ring';
+    for (let i = 0; i < SIDES; i++) {
+      const t = document.createElement('div'), n = k * SIDES + i;
+      t.className = 'tile'; t.style.setProperty('--i', i);
+      t.textContent = i % 4 === 0 ? 'Jebena' : words[n % words.length];
+      ring.append(t);
+    }
+    tunnel.append(ring); rings.push(ring);
+  }
+  // ring depth wraps: a ring that passes the camera goes back to the far end
+  const depth = (k, cam, gap) => -((((k * gap - cam) % (RINGS * gap)) + RINGS * gap) % (RINGS * gap));
+  console.assert(depth(0, 0, 100) === 0 && depth(1, 0, 100) === -100 && depth(0, 50, 100) === -1150, 'tunnel rings wrap');
+  const place = (cam, stretch) => {
+    const gap = parseFloat(getComputedStyle(tunnel).getPropertyValue('--gap'));
+    tunnel.style.setProperty('--stretch', stretch.toFixed(3));
+    tunnel.style.setProperty('--streak', Math.min(1, (stretch - 1) * 1.5).toFixed(3));
+    rings.forEach((ring, k) => {
+      const z = depth(k, cam, gap) + gap * .3;
+      ring.style.transform = `translateZ(${z}px)`;
+      ring.style.setProperty('--fog', Math.min(1, 1 + z / (RINGS * gap)).toFixed(3));
+    });
+  };
+  if (reduce) place(0, 1);
+  else {
+    let on = false, raf = 0, lastCam = null, stretch = 1, v = 0;
+    const tick = () => {
+      const r = track.getBoundingClientRect(), span = r.height - frame.offsetHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      const cam = p * 5000, d = lastCam === null ? 0 : Math.abs(cam - lastCam); lastCam = cam;
+      v = (v + (1 + Math.min(1.5, d / 30) - stretch) * .2) * .7; stretch = Math.max(1, Math.min(2.5, stretch + v));
+      place(cam, stretch);
+      raf = on && (d > .1 || stretch > 1.002 || Math.abs(v) > .002) ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(tick); }, {passive: true});
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastCam = null; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(track);
+    place(0, 1);
+  }
+}
+</script>
+</body>
+</html>

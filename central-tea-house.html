@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central Tea House · bubble tea shop · Charlotte, NC</title>
+<meta name="description" content="Central Tea House, a bubble tea shop at 3000 Central Ave #6, Charlotte, NC 28205. Call (704) 595-7223.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* one idea: ordering a bubble tea is a conversation at the counter; the cup, seen from above, is the ring you read it around */
+:root{--g:#12091F;--ink:#F6EEFF;--pink:#FF5FCB;--cyan:#2EE6F6;--u:8px;
+  --script:'Pinyon Script','Snell Roundhand','Apple Chancery','Segoe Script',cursive;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--g);color:var(--ink);font:15px/1.6 var(--mono)}
+body{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.notice{margin:0;padding:var(--u) calc(var(--u)*2);font-size:12px;line-height:1.5;background:var(--cyan);color:var(--g)}
+h1,h2,h3{font-family:var(--script);font-weight:400;margin:0;text-wrap:balance}
+/* hero: a dark room; the name hangs in it as the exhibit, one spotlight under the cursor; the wall label is always lit */
+.hero{position:relative;display:grid;align-content:end;min-height:calc(100svh - 72px);padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*3);overflow:hidden}
+.room{position:absolute;inset:0;--x:50%;--y:24%;--r:84px}
+.room svg{position:absolute;inset:0;width:100%;height:100%}
+.exhibit{position:absolute;left:4%;right:4%;top:9%;margin:0;font:400 clamp(64px,15vw,190px)/.9 var(--script);text-align:center;color:var(--ink);text-shadow:0 0 4px var(--g),0 0 18px var(--g)}
+.room::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0 var(--r),rgb(18 9 31/.95) calc(var(--r) * 2.2))}
+.plate{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--u)*3)}
+.label{margin:0;max-width:38ch;padding:calc(var(--u)*2);background:var(--ink);color:var(--g);font-size:12px;line-height:1.5;transform:rotate(-1deg);position:relative}
+.label h1{font-size:30px;line-height:1.1}
+.label p{margin:0}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.call{display:inline-block;padding:calc(var(--u)*1.5) calc(var(--u)*3);background:var(--pink);color:var(--g);font:700 20px/1.2 var(--mono);text-decoration:none;transform:rotate(1.5deg);box-shadow:0 0 0 3px var(--ink);position:relative}
+.call::before,.label::before,.msg::before{content:'';position:absolute;top:-10px;left:18px;width:64px;height:20px;background:repeating-linear-gradient(90deg,rgb(46 230 246/.7) 0 6px,rgb(46 230 246/.45) 6px 12px);transform:rotate(-6deg)}
+.hint{margin:0;width:100%;font-size:12px;color:var(--cyan)}
+@media (min-width:860px){.cli{padding-inline:calc(var(--u)*6)}.hero{min-height:680px;padding:calc(var(--u)*6)}.room{--r:130px;--y:30%}}
+/* navigation: a command line */
+.cli{padding:calc(var(--u)*3) calc(var(--u)*2);border-top:1px solid var(--pink);border-bottom:1px solid var(--pink);max-width:none}
+.cli form,.cli ul{max-width:640px}
+.cli form{display:flex;gap:var(--u);align-items:center;flex-wrap:wrap}
+.cli label{width:100%;font-size:12px;color:var(--cyan)}
+.cli .ps{color:var(--pink);font-weight:700}
+.cli input{flex:1;min-width:0;min-height:44px;padding:0 var(--u);font:15px var(--mono);background:var(--g);color:var(--ink);border:2px solid var(--ink)}
+.cli button{min-height:44px;padding:0 calc(var(--u)*2);font:700 15px var(--mono);background:var(--ink);color:var(--g);border:0;cursor:pointer}
+.cli ul{list-style:none;margin:var(--u) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*3)}
+.cli ul a{display:inline-block;min-height:44px;line-height:44px;color:var(--cyan)}
+.cli ul a::before{content:'./';color:var(--pink)}
+.cli output{display:block;font-size:12px;min-height:1.5em;color:var(--pink)}
+/* the transcript lies back into a vaporwave floor as you scroll */
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1300px;perspective-origin:50% 8%;background:linear-gradient(var(--g) 30%,rgb(255 95 203/.28))}
+.floor{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(640px,94%);transform-origin:50% 0;will-change:transform;display:flex;flex-direction:column;gap:calc(var(--u)*4);padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*8);
+  background:linear-gradient(rgb(46 230 246/.35) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgb(46 230 246/.35) 1px,transparent 1px) 0 0/48px 48px,var(--g)}
+.day{align-self:center;margin:0;font-size:12px;color:var(--cyan)}
+.msg{position:relative;max-width:min(100%,520px);margin:0;padding:calc(var(--u)*2.5) calc(var(--u)*2) calc(var(--u)*2);background:var(--ink);color:var(--g)}
+.msg.you{align-self:flex-end;background:var(--pink);max-width:80%}
+.msg.you::before{left:auto;right:18px;background:repeating-linear-gradient(90deg,rgb(246 238 255/.8) 0 6px,rgb(246 238 255/.5) 6px 12px);transform:rotate(5deg)}
+.who{display:block;font-size:12px;opacity:.85;margin-bottom:var(--u)}
+.msg h2{font-size:30px;line-height:1.1;margin-bottom:var(--u)}
+.msg p{margin:0 0 var(--u);text-wrap:pretty}
+.note{font-size:12px}
+.sticker{position:absolute;right:-12px;top:-18px;width:56px;height:56px;transform:rotate(12deg)}
+/* components: ledger rows */
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:var(--u) 0}
+.ledger th,.ledger td{padding:var(--u) 0;border-bottom:1px solid rgb(18 9 31/.35);vertical-align:top;text-align:left;font-weight:400}
+.ledger th span{display:block;font-size:12px;line-height:1.5}
+.ledger td{text-align:right;white-space:nowrap;padding-left:calc(var(--u)*2);font-weight:700}
+.ledger tr.sum th,.ledger tr.sum td{border-bottom:3px double var(--g);font-weight:700}
+.ledger caption{caption-side:top;text-align:left;font-size:12px;padding-bottom:var(--u)}
+/* reading direction: around the cup, seen from above (lay-08, re-cut) */
+.ring{position:relative;width:min(100%,360px);aspect-ratio:1;margin:calc(var(--u)*2) auto;container-type:inline-size;border:2px dashed var(--g);border-radius:50%;background:radial-gradient(circle,rgb(46 230 246/.25) 0 58%,transparent 58.5%)}
+.pearl{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:0;background:var(--g);color:var(--ink);font:400 20px/1 var(--script);cursor:pointer;
+  transform:rotate(var(--a,0deg)) translateY(calc(34px - 50cqi)) rotate(calc(-1 * var(--a,0deg)));transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.pearl[aria-current=true]{background:var(--pink);color:var(--g);box-shadow:0 0 0 3px var(--g)}
+.centre{position:absolute;left:50%;top:50%;width:54%;transform:translate(-50%,-50%);text-align:center}
+.centre h3{font-size:30px;line-height:1}
+.centre p{margin:4px 0 0;font-size:12px;line-height:1.45}
+.turn{display:flex;gap:var(--u);justify-content:center}
+.turn button{min-height:44px;padding:0 calc(var(--u)*2);font:700 15px var(--mono);background:transparent;color:var(--g);border:2px solid var(--g);cursor:pointer}
+.big{display:inline-block;padding:var(--u) calc(var(--u)*2);background:var(--g);color:var(--ink);font-weight:700;text-decoration:none;margin:0 var(--u) var(--u) 0;min-height:44px}
+footer{padding:calc(var(--u)*4) calc(var(--u)*2);font-size:12px;border-top:1px solid var(--pink)}
+footer p{margin:0 0 var(--u);max-width:72ch}
+@media (prefers-reduced-motion:reduce){.track{height:auto!important}.frame{position:static;height:auto;perspective:none}.floor{position:static;transform:none!important}.pearl{transition:none}}
+</style>
+</head>
+<body>
+<p class="notice" role="note">Free preview made for Central Tea House. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="hero" id="top">
+  <div class="room" aria-hidden="true">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax slice">
+      <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2EE6F6" stroke-width="1"/></pattern></defs>
+      <rect width="400" height="300" fill="#12091F"/>
+      <circle cx="290" cy="128" r="84" fill="#FF5FCB"/>
+      <g fill="#12091F"><rect x="200" y="150" width="200" height="6"/><rect x="200" y="166" width="200" height="8"/><rect x="200" y="184" width="200" height="11"/></g>
+      <path d="M0 205H400V300H0Z" fill="url(#grid)" opacity=".55"/>
+      <path d="M0 205H400" stroke="#2EE6F6" stroke-width="2"/>
+      <path d="M268 40l34 120" stroke="#FF5FCB" stroke-width="16" stroke-linecap="round"/>
+      <path d="M226 92H354L338 284H242Z" fill="#F6EEFF" fill-opacity=".22" stroke="#F6EEFF" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M232 150H348L338 284H242Z" fill="#2EE6F6" fill-opacity=".45"/>
+      <g fill="#12091F" stroke="#F6EEFF" stroke-width="2"><circle cx="258" cy="268" r="10"/><circle cx="280" cy="272" r="10"/><circle cx="302" cy="270" r="10"/><circle cx="323" cy="266" r="10"/><circle cx="268" cy="250" r="10"/><circle cx="291" cy="252" r="10"/><circle cx="314" cy="248" r="10"/></g>
+      <path d="M90 70l9 22 23 2-18 15 6 23-20-13-20 13 6-23-18-15 23-2z" fill="#2EE6F6" stroke="#F6EEFF" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="140" cy="200" r="26" fill="#FF5FCB" stroke="#F6EEFF" stroke-width="6"/>
+    </svg>
+    <p class="exhibit">Central Tea House</p>
+  </div>
+  <div class="plate">
+    <div class="label">
+      <p class="kicker">Bubble tea shop · Charlotte, NC</p>
+      <h1>Central Tea House</h1>
+      <p>3000 Central Ave #6, Charlotte, North Carolina. Tea, milk, tapioca pearls and ice, sealed in a cup. On view now.</p>
+    </div>
+    <a class="call" href="tel:+17045957223">Call (704) 595-7223</a>
+    <p class="hint">Point or drag across the dark room to move the light.</p>
+  </div>
+</header>
+
+<nav class="cli" aria-label="Go to a section">
+  <form>
+    <label for="go">Type where to go, then press Enter</label>
+    <span class="ps" aria-hidden="true">&gt;</span><input id="go" name="go" autocomplete="off" spellcheck="false" value="menu"><button type="submit">Go</button>
+  </form>
+  <output for="go" aria-live="polite"></output>
+  <ul><li><a href="#menu">menu</a></li><li><a href="#cup">cup</a></li><li><a href="#visit">visit</a></li><li><a href="tel:+17045957223">call</a></li></ul>
+</nav>
+
+<main class="track">
+  <div class="frame">
+    <div class="floor">
+      <p class="day">Today · <time></time></p>
+      <p class="msg you"><span class="who">You</span>hi! what do you have?</p>
+      <section class="msg" id="menu" aria-labelledby="menu-h">
+        <span class="who">Central Tea House</span>
+        <svg class="sticker" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="#FF5FCB" stroke="#F6EEFF" stroke-width="5"/><circle cx="21" cy="30" r="5" fill="#12091F"/><circle cx="34" cy="30" r="5" fill="#12091F"/><circle cx="28" cy="20" r="5" fill="#12091F"/></svg>
+        <h2 id="menu-h">The collection</h2>
+        <p class="note"><b>Sample services — the owner confirms the real list.</b> <b>Sample prices — not real.</b></p>
+        <table class="ledger">
+          <tbody>
+            <tr><th scope="row">Classic milk tea<span>Black tea, milk, cane syrup, ice. Sealed cup.</span></th><td>$5.25</td></tr>
+            <tr><th scope="row">Taro milk tea<span>Taro root, milk, black tea. Lilac, served cold.</span></th><td>$5.75</td></tr>
+            <tr><th scope="row">Brown sugar milk tea<span>Brown sugar syrup down the walls of the cup, fresh milk.</span></th><td>$6.00</td></tr>
+            <tr><th scope="row">Mango fruit tea<span>Green tea, mango, ice. No milk.</span></th><td>$5.50</td></tr>
+            <tr><th scope="row">Tapioca pearls, added<span>Cassava, cooked soft, kept in syrup.</span></th><td>$0.75</td></tr>
+          </tbody>
+        </table>
+        <table class="ledger" id="order">
+          <caption>A sample order, entered as a ledger (sample prices — not real)</caption>
+          <tbody>
+            <tr><th scope="row">Taro milk tea</th><td data-v="5.75">$5.75</td></tr>
+            <tr><th scope="row">Tapioca pearls, added</th><td data-v="0.75">$0.75</td></tr>
+            <tr class="sum"><th scope="row">Total</th><td data-total="6.50">$6.50</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p class="msg you"><span class="who">You</span>how is one put together?</p>
+      <section class="msg" id="cup" aria-labelledby="cup-h">
+        <span class="who">Central Tea House</span>
+        <h2 id="cup-h">Read around the cup</h2>
+        <p class="note">The cup seen from above. The pearl at the top is read in the middle. Sample steps — the owner confirms how the shop makes them.</p>
+        <div class="ring" role="group" aria-label="How a cup is put together, read around the rim">
+          <button type="button" class="pearl" data-t="Tea" data-x="Black, green or oolong, brewed strong and cooled. Medium: leaves, water.">Tea</button>
+          <button type="button" class="pearl" data-t="Milk" data-x="Fresh milk or non-dairy — ask what there is today. Medium: milk.">Milk</button>
+          <button type="button" class="pearl" data-t="Sweetness" data-x="Asked as a percentage: 0, 25, 50, 75 or 100. Medium: syrup.">Sweet</button>
+          <button type="button" class="pearl" data-t="Ice" data-x="None, less or regular. Medium: frozen water.">Ice</button>
+          <button type="button" class="pearl" data-t="Pearls" data-x="Tapioca, cooked soft, sweetened. Medium: cassava.">Pearls</button>
+          <button type="button" class="pearl" data-t="The seal" data-x="Film pressed over the cup; the wide straw goes through it. Medium: heat.">Seal</button>
+          <div class="centre" aria-live="polite"><h3></h3><p></p></div>
+        </div>
+        <div class="turn"><button type="button" data-step="-1">← Back</button><button type="button" data-step="1">Next →</button></div>
+      </section>
+      <p class="msg you"><span class="who">You</span>where are you?</p>
+      <section class="msg" id="visit" aria-labelledby="visit-h">
+        <span class="who">Central Tea House</span>
+        <h2 id="visit-h">Location</h2>
+        <p>3000 Central Ave #6<br>Charlotte, NC 28205</p>
+        <p><a class="big" href="https://www.google.com/maps/search/?api=1&amp;query=Central%20Tea%20House%203000%20Central%20Ave%20%236%2C%20Charlotte%2C%20NC%2028205" target="_blank" rel="noopener">Get directions ↗</a><a class="big" href="tel:+17045957223">Call (704) 595-7223</a><a class="big" href="https://www.facebook.com/1927290810668868" target="_blank" rel="noopener">Facebook ↗</a></p>
+        <p class="note">Opening hours: the owner adds them here.</p>
+      </section>
+      <p class="msg you"><span class="who">You</span>see you soon.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Central Tea House · bubble tea shop · 3000 Central Ave #6, Charlotte, NC 28205 · <a href="tel:+17045957223">(704) 595-7223</a></p>
+  <p>Free preview. Drinks, steps and prices above are samples until the owner confirms them. Type: Pinyon Script, with a system monospace.</p>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelector('.day time').textContent = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'});
+// the spotlight: pointer or finger moves it; the drawing is decoration, every word sits outside it
+{
+  const hero = document.querySelector('.hero'), wall = hero.querySelector('.room');
+  const at = e => { const r = wall.getBoundingClientRect(); wall.style.setProperty('--x', e.clientX - r.left + 'px'); wall.style.setProperty('--y', e.clientY - r.top + 'px'); };
+  hero.addEventListener('pointermove', at); hero.addEventListener('pointerdown', at);
+}
+// the ledger has to add up
+{
+  const cents = s => Math.round(parseFloat(s) * 100);
+  const sum = [...document.querySelectorAll('#order [data-v]')].reduce((a, td) => a + cents(td.dataset.v), 0);
+  console.assert(sum === cents(document.querySelector('#order [data-total]').dataset.total), 'ledger: sample order adds up');
+}
+// the floor (scr-01, re-cut): flat at the top and the bottom, lying back in between; one px of scroll is one px of travel
+let goTo = id => document.getElementById(id)?.scrollIntoView();
+if (!reduce) {
+  const track = document.querySelector('.track'), frame = track.querySelector('.frame'), page = track.querySelector('.floor');
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t), MAX = 46;
+  const tilt = p => MAX * ease(clamp(p / .15)) * (1 - ease(clamp((p - .85) / .15)));
+  console.assert(tilt(0) === 0 && tilt(1) === 0 && Math.abs(tilt(.5) - MAX) < 1e-9, 'floor: flat at both ends, tilted between');
+  let H = 0, len = 0, on = false, raf = 0;
+  const size = () => { H = frame.offsetHeight; len = Math.max(1, page.offsetHeight - H * .5); track.style.height = len + H + 'px'; draw(); };
+  const draw = () => {
+    raf = 0;
+    const p = clamp(-track.getBoundingClientRect().top / len), pivot = H * .62;
+    page.style.transform = `translateY(${pivot}px) rotateX(${tilt(p)}deg) translateY(${H * .15 - pivot - p * len}px)`;
+  };
+  goTo = (id, now) => {
+    const el = document.getElementById(id); if (!el) return;
+    const p = clamp((el.offsetTop - H * .47) / len); // lands the message on the pivot line, where the floor is nearest
+    scrollTo({top: track.getBoundingClientRect().top + scrollY + p * len, behavior: now ? 'auto' : 'smooth'});
+  };
+  frame.addEventListener('scroll', () => { frame.scrollTop = 0; }); // focus must not scroll the clipped frame itself
+  page.addEventListener('focusin', e => { const m = e.target.closest('[id]'); if (m && m !== page) goTo(m.id); });
+  addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(draw); }, {passive: true});
+  size(); new ResizeObserver(size).observe(page);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) draw(); }).observe(track);
+}
+// navigation: plain links, and a command line that understands the same words
+{
+  const cli = document.querySelector('.cli'), out = cli.querySelector('output'), input = cli.querySelector('input');
+  const words = {menu: 'menu', drinks: 'menu', prices: 'menu', cup: 'cup', how: 'cup', visit: 'visit', map: 'visit', where: 'visit', directions: 'visit', call: 'tel:+17045957223', phone: 'tel:+17045957223'};
+  const route = s => words[s.trim().toLowerCase().replace(/^[.\/]+/, '')];
+  console.assert(route(' ./Menu ') === 'menu' && route('call').startsWith('tel:') && route('xyz') === undefined, 'cli: routes');
+  cli.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const to = route(input.value);
+    if (!to) { out.textContent = `no room called "${input.value}". try: menu, cup, visit, call`; return; }
+    out.textContent = '';
+    if (to.startsWith('tel:')) location.href = to; else { history.replaceState(null, '', '#' + to); goTo(to); }
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); goTo(a.getAttribute('href').slice(1));
+  });
+  if (location.hash.length > 1) addEventListener('load', () => setTimeout(() => goTo(location.hash.slice(1), true), 60)); // after the browser's own fragment jump
+}
+// the ring (lay-08, re-cut): always turns the short way round
+{
+  const ring = document.querySelector('.ring'), items = [...ring.querySelectorAll('.pearl')], n = items.length, step = 360 / n;
+  const title = ring.querySelector('.centre h3'), text = ring.querySelector('.centre p');
+  const mod = i => ((i % n) + n) % n, delta = (a, b) => { const d = mod(b - a); return d > n / 2 ? d - n : d; };
+  console.assert(delta(0, n - 1) === -1 && delta(0, 2) === 2 && mod(-1) === n - 1, 'ring: shortest turn');
+  let turn = 0;
+  const show = () => {
+    const cur = items[mod(turn)];
+    items.forEach((b, i) => { b.style.setProperty('--a', (i - turn) * step + 'deg'); if (b === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    title.textContent = cur.dataset.t; text.textContent = cur.dataset.x;
+  };
+  const by = (d, focus) => { turn += d; show(); if (focus) items[mod(turn)].focus(); };
+  ring.addEventListener('click', e => { const b = e.target.closest('.pearl'); if (b) by(delta(mod(turn), items.indexOf(b)), false); });
+  ring.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!d || !e.target.closest('.pearl')) return; e.preventDefault(); by(d, true); });
+  document.querySelector('.turn').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) by(+b.dataset.step, false); });
+  items.forEach(b => b.style.transition = 'none'); show(); ring.offsetWidth; items.forEach(b => b.style.transition = '');
+}
+</script>
+</body>
+</html>

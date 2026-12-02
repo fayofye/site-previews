@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Triunfo Restaurant · Honduran restaurant in Memphis, TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* The comal through a heat camera: everything round, everything hot, receipts taped on top. */
+:root{--gr:#120420;--ink:#FFF3C4;--or:#FF7A1A;--mg:#E8247A;--u:8px;--f1:14px;--f2:18px;--f3:26px;--f4:44px;--f5:clamp(52px,8vw,104px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--gr);color:var(--ink);font:var(--f2)/1.5 "Comic Neue","Comic Sans MS","Chalkboard SE",cursive;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Times New Roman",Times,serif;font-style:italic;font-weight:700;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.notice{position:relative;z-index:5;padding:var(--u) calc(var(--u)*2) var(--u) calc(var(--u)*4);font-size:var(--f1);border-bottom:1px solid var(--mg)}
+main{position:relative;max-width:1180px;margin:0 auto;padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*12) calc(var(--u)*4)}
+.head{position:relative;z-index:3}
+h1{font-size:var(--f5);line-height:.92;max-width:8em}
+.what{font-size:var(--f3);margin:var(--u) 0 calc(var(--u)*2)}
+.call{display:inline-block;padding:calc(var(--u)*1.5) calc(var(--u)*3);background:var(--or);color:var(--gr);font-weight:700;font-size:var(--f2);text-decoration:none;border-radius:999px;transform:rotate(-3deg)}
+.skip{margin-left:calc(var(--u)*2);font-size:var(--f1)}
+.layer{position:relative;margin-left:var(--x,0);width:min(var(--w,100%),100%);transform:rotate(var(--r,0deg));background:var(--gr);border:2px solid var(--c,var(--mg));padding:calc(var(--u)*3);margin-top:calc(var(--u)*-4)}
+h2{font-size:var(--f4);line-height:1}
+.small{font-size:var(--f1);max-width:52ch;margin:var(--u) 0 calc(var(--u)*2)}
+/* receipts, tape and stickers */
+.rc{position:relative;background:var(--ink);color:var(--gr);padding:calc(var(--u)*2) calc(var(--u)*2) var(--u);font-size:var(--f1);transform:rotate(var(--r,2deg))}
+.rc::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:conic-gradient(from 135deg at top,var(--ink) 90deg,transparent 0) 0 0/16px 10px}
+.rc .row{display:flex;justify-content:space-between;gap:var(--u);border-top:1px dashed var(--gr);padding:4px 0}
+.rc b{font-size:var(--f2)}
+.tape{position:absolute;top:-14px;left:calc(50% - 44px);width:88px;height:26px;background:#FF7A1A99;transform:rotate(-6deg)}
+.stk{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--mg);color:var(--gr);font:700 var(--f1)/1.1 "Comic Neue","Comic Sans MS",cursive;text-align:center;transform:rotate(14deg);border:3px dashed var(--gr);outline:3px solid var(--mg)}
+/* the comal game */
+.game{--w:620px;--x:auto;--r:1.5deg;--c:var(--or);margin-left:auto;margin-top:calc(var(--u)*-2)}
+.comal{position:relative;width:min(100%,440px);aspect-ratio:1;margin:calc(var(--u)*2) auto;container-type:inline-size;border-radius:50%;background:radial-gradient(circle,#3A0F5C 0 30%,var(--gr) 31% 62%,#3A0F5C 63% 66%,var(--gr) 67%);border:3px solid var(--mg)}
+.tort{position:absolute;left:50%;top:50%;width:24cqi;height:24cqi;margin:-12cqi 0 0 -12cqi;border-radius:50%;border:2px solid var(--gr);background:radial-gradient(circle at 30% 35%,#0002 0 6%,transparent 7%),radial-gradient(circle at 65% 60%,#0002 0 5%,transparent 6%),var(--heat,#2A0B4A);transform:rotate(var(--a)) translateY(-35cqi) rotate(calc(-1*var(--a)));color:var(--gr);font-weight:700;font-size:var(--f1)}
+.tort[data-s=raw]{color:var(--ink)}
+.hub{position:absolute;inset:32%;display:grid;place-items:center;align-content:center;gap:4px;text-align:center}
+.btn{min-height:44px;padding:0 calc(var(--u)*2);border:0;border-radius:999px;background:var(--ink);color:var(--gr);font-weight:700}
+.score{--r:-3deg;width:220px;margin:0 auto calc(var(--u)*3)}
+.msg{min-height:1.5em;font-size:var(--f1);text-align:center}
+/* the ring menu (layout specimen lay-08) */
+.menu{--w:760px;--x:0;--r:-1.5deg;--c:var(--ink)}
+.ring{position:relative;width:min(100%,460px);aspect-ratio:1;margin:calc(var(--u)*2) auto;container-type:inline-size;border:2px dashed var(--mg);border-radius:50%}
+.item{position:absolute;left:50%;top:50%;width:24cqi;height:24cqi;margin:-12cqi 0 0 -12cqi;border-radius:50%;border:2px solid var(--ink);background:var(--gr);color:var(--ink);font-weight:700;font-size:clamp(11px,3.2cqi,15px);line-height:1.1;padding:4px;transform:rotate(var(--a,0deg)) translateY(calc(12cqi - 50cqi)) rotate(calc(-1 * var(--a,0deg)));transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.item[aria-current=true]{background:var(--or);color:var(--gr);border-color:var(--or)}
+.centre{position:absolute;left:50%;top:50%;width:48%;transform:translate(-50%,-50%);text-align:center}
+.centre h3{font:italic 700 clamp(18px,6cqi,30px)/1.1 "Times New Roman",Times,serif;margin-bottom:4px}
+.centre p{font-size:clamp(12px,3.4cqi,16px);line-height:1.35}
+.centre .lat{font-style:italic;color:var(--or)}
+.bar{display:flex;gap:var(--u);justify-content:center}
+.bar button{min-height:44px;padding:0 calc(var(--u)*2);background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;font-weight:700}
+/* slot machine */
+.plan{--w:640px;--x:30%;--r:2deg;--c:var(--or)}
+.slot{display:flex;gap:var(--u);margin:calc(var(--u)*2) 0}
+.reel{flex:1 1 0;min-width:0;height:60px;overflow:hidden;border:2px solid var(--mg);border-radius:12px}
+.strip div{height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;font-weight:700;font-size:15px;line-height:1.1}
+.out{--r:-2deg;margin-top:calc(var(--u)*3);max-width:360px}
+.visit{--w:520px;--x:6%;--r:-2.5deg;--c:var(--mg);margin-top:calc(var(--u)*2)}
+.visit .rc{--r:1.5deg;font-size:var(--f2);margin-top:calc(var(--u)*3)}
+/* the dial: a stove knob */
+.dial{position:relative;width:200px;height:132px;margin-top:calc(var(--u)*3)}
+.knob{position:absolute;left:50px;top:42px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#3A0F5C 0 40%,var(--ink) 41% 46%,var(--gr) 47%);border:3px solid var(--ink);transform:rotate(var(--k,-60deg));transition:transform .4s cubic-bezier(.3,.7,.2,1);cursor:grab}
+.knob::after{content:"";position:absolute;left:calc(50% - 4px);top:4px;width:8px;height:30px;border-radius:4px;background:var(--or)}
+.dial a{position:absolute;left:100px;top:92px;width:56px;margin-left:-28px;text-align:center;font-size:var(--f1);font-weight:700;transform:rotate(var(--a)) translateY(-84px) rotate(calc(-1*var(--a)))}
+.dial a[aria-current=true]{color:var(--or)}
+/* a marker moving along a line */
+.line{position:fixed;left:12px;top:12px;bottom:12px;width:2px;background:var(--mg);z-index:6;pointer-events:none}
+.mark{position:absolute;left:-7px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--or) 26% 60%,var(--mg) 61%);top:calc(var(--p,0)*(100% - 16px))}
+@media (min-width:900px){.dial{position:fixed;right:24px;bottom:16px;z-index:6;margin:0;background:var(--gr);border:2px solid var(--mg);border-radius:100px 100px 12px 12px}.head{margin-bottom:-220px}.game{width:620px}}
+@media (max-width:599px){:root{--f3:20px;--f4:34px}.layer{padding:calc(var(--u)*2);margin-top:calc(var(--u)*-2)}.plan{--x:4%}.visit{--x:0}.stk{width:64px;height:64px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item,.knob{transition:none}}
+</style>
+</head>
+<body>
+<div class="line" aria-hidden="true"><span class="mark"></span></div>
+<p class="notice">Free preview made for El Triunfo Restaurant. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<main>
+  <header class="head">
+    <h1>El Triunfo Restaurant</h1>
+    <p class="what">Honduran restaurant · Memphis, Tennessee</p>
+    <a class="call" href="tel:+19012830276">Call (901) 283-0276</a><a class="skip" href="#menu">Skip the game</a>
+    <nav class="dial" aria-label="Sections: turn the stove knob">
+      <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Section dial" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="Game"></div>
+      <a href="#game" style="--a:-60deg">Game</a><a href="#menu" style="--a:-20deg">Menu</a><a href="#plan" style="--a:20deg">Plan</a><a href="#visit" style="--a:60deg">Visit</a>
+    </nav>
+  </header>
+
+  <section class="layer game" id="game" aria-labelledby="game-h">
+    <h2 id="game-h">Field test: the comal</h2>
+    <p class="small">Six tortillas on a round comal, seen through a heat camera. Tap one when it glows orange to fold it into a baleada; white means burnt. <a href="#menu">Skip to the menu</a>.</p>
+    <div class="comal">
+      <button type="button" class="tort" style="--a:0deg">1</button><button type="button" class="tort" style="--a:60deg">2</button><button type="button" class="tort" style="--a:120deg">3</button>
+      <button type="button" class="tort" style="--a:180deg">4</button><button type="button" class="tort" style="--a:240deg">5</button><button type="button" class="tort" style="--a:300deg">6</button>
+      <div class="hub"><button type="button" class="btn" id="start">Light the comal</button></div>
+    </div>
+    <div class="rc score" aria-live="polite"><span class="tape" aria-hidden="true"></span><p class="row"><span>Folded</span><b id="folded">0</b></p><p class="row"><span>Burnt</span><b id="burnt">0</b></p><p class="row"><span>Time</span><b id="time">30</b></p></div>
+    <p class="msg" id="msg" aria-live="polite">A game: thirty seconds, scores invented.</p>
+  </section>
+
+  <section class="layer menu" id="menu" aria-labelledby="menu-h">
+        <h2 id="menu-h">A field guide to the plate</h2>
+    <p class="small">Sample services — the owner confirms the real list. Read around the plate: each dish has its field note in the middle.</p>
+    <div class="ring" role="group" aria-label="Dishes, around the plate">
+      <span class="stk" style="right:0;top:0" aria-hidden="true">read it round</span>
+      <button type="button" class="item" data-title="Baleadas" data-lat="Baleada hondurensis" data-text="A flour tortilla folded over refried beans, cheese and cream.">Baleadas</button>
+      <button type="button" class="item" data-title="Plato típico" data-lat="Platus plenus" data-text="The full plate: meat, beans, plantain, cheese and cream.">Plato típico</button>
+      <button type="button" class="item" data-title="Pollo con tajadas" data-lat="Gallus crocans" data-text="Fried chicken over green-plantain chips, with cabbage and sauce.">Pollo con tajadas</button>
+      <button type="button" class="item" data-title="Sopa de caracol" data-lat="Strombus cocosus" data-text="Conch soup with coconut milk.">Sopa de caracol</button>
+      <button type="button" class="item" data-title="Nacatamales" data-lat="Tamalis magnus" data-text="Corn dough and meat, wrapped and steamed in plantain leaf.">Nacatamales</button>
+      <div class="centre" aria-live="polite"><h3></h3><p class="lat"></p><p class="txt"></p><p>Price: ask at the counter</p></div>
+    </div>
+    <div class="bar"><button type="button" data-step="-1">← Turn back</button><button type="button" data-step="1">Turn on →</button></div>
+  </section>
+
+  <section class="layer plan" id="plan" aria-labelledby="plan-h">
+    <h2 id="plan-h">Spin a plate plan</h2>
+    <p class="small">Three reels: a dish, a side, a drink. Sample items; the price on the receipt is the honest one.</p>
+    <div class="slot" aria-hidden="true"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
+    <button type="button" class="btn" id="pull" style="background:var(--or)">Pull the lever</button>
+    <div class="rc out" id="out" aria-live="polite"></div>
+  </section>
+
+  <section class="layer visit" id="visit" aria-labelledby="visit-h">
+    <h2 id="visit-h">Where it lives</h2>
+    <div class="rc"><span class="tape" aria-hidden="true"></span>
+      <p><b>EL TRIUNFO RESTAURANT</b><br>Honduran restaurant</p>
+      <p class="row"><span>694 Waring Rd<br>Memphis, TN 38122</span></p>
+      <p class="row"><span>Get there</span><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Triunfo%20Restaurant%20694%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="row"><span>Phone</span><a href="tel:+19012830276">(901) 283-0276</a></p>
+      <p class="row"><span>Also on</span><a href="https://www.facebook.com/182457748283761" target="_blank" rel="noopener">Facebook</a></p>
+      <p class="row"><span>Field note: a free preview. Dishes and pictures are placeholders.</span></p>
+    </div>
+    <span class="stk" style="left:-14px;bottom:-30px" aria-hidden="true">hot off the comal</span>
+  </section>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Heat-camera ramp: cold purple, magenta, orange, yellow, white-hot.
+const STOPS = [[0, [42, 11, 74]], [.3, [122, 31, 160]], [.55, [232, 36, 122]], [.7, [255, 122, 26]], [.85, [255, 224, 102]], [1, [255, 255, 255]]];
+const heat = h => { h = Math.min(1, Math.max(0, h)); let i = 1; while (STOPS[i][0] < h) i++; const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], t = (h - a) / (b - a); return `rgb(${ca.map((c, k) => Math.round(c + (cb[k] - c) * t)).join()})`; };
+const state = h => h < .55 ? 'raw' : h < .85 ? 'ready' : 'burnt';
+console.assert(heat(0) === 'rgb(42,11,74)' && heat(1) === 'rgb(255,255,255)' && heat(.7) === 'rgb(255,122,26)', 'game: heat ramp');
+console.assert(state(.2) === 'raw' && state(.6) === 'ready' && state(.84) === 'ready' && state(.9) === 'burnt', 'game: heat to state');
+
+// The comal game: tortillas heat at their own rates; fold them while they are orange.
+const torts = [...document.querySelectorAll('.tort')], msg = document.getElementById('msg'), start = document.getElementById('start');
+const out = id => document.getElementById(id);
+const H = [.1, .32, .5, .66, .78, .95], R = H.map(() => 0);
+let folded = 0, burnt = 0, left = 30, timer = 0, last = [];
+const paint = () => torts.forEach((b, i) => { const s = state(H[i]); b.style.setProperty('--heat', heat(H[i])); b.dataset.s = s; if (last[i] !== s) b.setAttribute('aria-label', `Tortilla ${i + 1}: ${s === 'raw' ? 'not ready' : s === 'ready' ? 'ready, fold it' : 'burning'}`); last[i] = s; });
+const score = () => { out('folded').textContent = folded; out('burnt').textContent = burnt; out('time').textContent = left; };
+const step = dt => { H.forEach((h, i) => { H[i] = h + R[i] * dt; if (H[i] >= 1) { burnt++; H[i] = 0; } }); };
+{ const save = H.slice(); R.fill(.5); step(1); console.assert(burnt === 4 && H[5] === 0, 'game: tortillas past white-hot count as burnt'); burnt = 0; H.splice(0, 6, ...save); R.fill(0); }
+const go = () => {
+  folded = burnt = 0; left = 30; H.forEach((_, i) => { H[i] = Math.random() * .3; R[i] = .1 + Math.random() * .12; });
+  start.textContent = 'Playing…'; start.disabled = true; msg.textContent = 'Watch for orange.'; score(); paint();
+  let ticks = 0;
+  timer = setInterval(() => {
+    step(.1); paint();
+    if (++ticks % 10 === 0) { left--; score(); }
+    if (left <= 0) { clearInterval(timer); timer = 0; start.textContent = 'Light it again'; start.disabled = false; msg.textContent = `Time. You folded ${folded} and burnt ${burnt} (invented scores). For real baleadas, call (901) 283-0276.`; }
+  }, 100);
+};
+start.addEventListener('click', go);
+torts.forEach((b, i) => b.addEventListener('click', () => {
+  if (!timer) return go();
+  const s = state(H[i]);
+  if (s === 'ready') { folded++; H[i] = 0; msg.textContent = 'Folded. Beans, cheese, cream.'; } else msg.textContent = s === 'raw' ? 'Not yet — still cold.' : 'Too hot!';
+  score(); paint();
+}));
+paint(); score();
+
+// Ring menu (layout specimen lay-08).
+{
+  const ring = document.querySelector('.ring'), items = [...ring.querySelectorAll('.item')], n = items.length, stepA = 360 / n;
+  const [title, lat, txt] = ['h3', '.lat', '.txt'].map(s => ring.querySelector('.centre ' + s));
+  const mod = i => ((i % n) + n) % n, delta = (a, b) => { const d = mod(b - a); return d > n / 2 ? d - n : d; };
+  console.assert(delta(0, n - 1) === -1 && delta(0, 2) === 2 && mod(-1) === n - 1, 'ring: shortest turn');
+  let turn = 0;
+  const show = () => { const cur = items[mod(turn)]; items.forEach((b, i) => { b.style.setProperty('--a', (i - turn) * stepA + 'deg'); if (b === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); title.textContent = cur.dataset.title; lat.textContent = cur.dataset.lat; txt.textContent = cur.dataset.text; };
+  const by = (d, focus) => { turn += d; show(); if (focus) items[mod(turn)].focus(); };
+  ring.addEventListener('click', e => { const b = e.target.closest('.item'); if (b) by(delta(mod(turn), items.indexOf(b)), false); });
+  ring.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d && e.target.closest('.item')) { e.preventDefault(); by(d, true); } });
+  document.querySelector('.menu .bar').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) by(+b.dataset.step, false); });
+  items.forEach(b => b.style.transition = 'none'); show(); ring.offsetWidth; items.forEach(b => b.style.transition = '');
+}
+
+// Slot machine: lands on a dish, a side and a drink. No prices are known, so the receipt says so.
+const REELS = [['Baleadas', 'Plato típico', 'Pollo con tajadas', 'Sopa de caracol', 'Nacatamales'], ['Tajadas', 'Frijoles', 'Arroz'], ['Horchata', 'Tamarindo', 'Café']];
+const strips = [...document.querySelectorAll('.strip')], RH = 56, row = (r, i) => REELS[r].length * 2 + i;
+strips.forEach((s, r) => s.innerHTML = [0, 1, 2].flatMap(() => REELS[r]).map(t => `<div>${t}</div>`).join(''));
+console.assert(strips.every((s, r) => REELS[r].every((t, i) => s.children[row(r, i)].textContent === t)), 'slot: the stop row shows the chosen item');
+let cur = [0, 0, 0];
+const land = anim => strips.forEach((s, r) => { s.style.transition = anim ? `transform ${1 + r * .3}s cubic-bezier(.2,.8,.2,1)` : 'none'; s.style.transform = `translateY(${2 - row(r, cur[r]) * RH}px)`; });
+const receipt = () => out('out').innerHTML = '<span class="tape" aria-hidden="true"></span><p><b>Your plate plan</b> · sample</p>' + cur.map((i, r) => `<p class="row"><span>1 × ${REELS[r][i]}</span><span>ask</span></p>`).join('') + '<p class="row"><span><b>Total</b></span><span>call (901) 283-0276</span></p>';
+land(false); receipt();
+out('pull').addEventListener('click', () => {
+  cur = REELS.map(r => Math.floor(Math.random() * r.length));
+  strips.forEach(s => { s.style.transition = 'none'; s.style.transform = 'translateY(0)'; }); strips[0].offsetWidth;
+  land(!reduce); setTimeout(receipt, reduce ? 0 : 1600);
+});
+
+// The stove-knob dial picks a section; it also follows the scroll. A marker rides the line.
+const knob = out('knob'), links = [...document.querySelectorAll('.dial a')], ANG = [-60, -20, 20, 60], mark = document.querySelector('.mark');
+const setDial = i => { knob.style.setProperty('--k', ANG[i] + 'deg'); knob.setAttribute('aria-valuenow', i); knob.setAttribute('aria-valuetext', links[i].textContent); links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+const goTo = i => { i = (i + 4) % 4; setDial(i); const t = document.querySelector(links[i].getAttribute('href')); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+knob.addEventListener('click', () => goTo(+knob.getAttribute('aria-valuenow') + 1));
+knob.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (d) { e.preventDefault(); goTo(+knob.getAttribute('aria-valuenow') + d); } });
+links.forEach((a, i) => a.addEventListener('click', () => setDial(i)));
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const follow = () => {
+  const max = document.documentElement.scrollHeight - innerHeight; mark.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+  let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) i = k; }); setDial(i);
+};
+addEventListener('scroll', follow, {passive: true}); follow();
+</script>
+</body>
+</html>

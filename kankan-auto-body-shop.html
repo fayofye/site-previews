@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kankan Auto Body Shop · Auto body shop · Columbus, OH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500..700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* The minutes of a first meeting between a car and a body shop, set as a book page and measured against a body-shop ruler. */
+:root{--stone:#D5D9DD;--page:#ECEEF0;--ink:#1E2226;--wine:#7A1F2B;--u:8px;
+  --wide:'Archivo','Verdana','Helvetica Neue',sans-serif;--book:'Crimson Pro','Iowan Old Style','Palatino',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;padding-left:40px;background:var(--stone);color:var(--ink);font:400 19px/1.55 var(--book)}
+p,h1,h2,h3,ol,ul,address,figure{margin:0;font-style:normal}
+a{color:var(--wine);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.caps{font-family:var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:.04em}
+h1,h2{font-family:var(--wide);font-stretch:125%;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:24px}
+h2{font-size:18px}
+.no{color:var(--wine);font-variant-numeric:tabular-nums;margin-right:var(--u)}
+.small{font-size:14px;line-height:1.5}
+.notice{padding:var(--u) calc(2*var(--u));background:var(--ink);color:var(--page);font:600 14px/1.45 var(--book)}
+
+/* navigation: a ruler down the left edge, its marks are the sections */
+.ruler{position:fixed;left:0;top:0;bottom:0;width:40px;z-index:5;border-right:1px solid var(--ink);background:
+  linear-gradient(var(--ink) 0 1px,transparent 1px) 100% 0/10px 8px repeat-y,
+  linear-gradient(var(--ink) 0 1px,transparent 1px) 100% 0/22px 40px repeat-y,var(--page)}
+.ruler a{position:absolute;left:0;top:var(--y);display:flex;align-items:center;gap:var(--u);min-height:32px;padding:0 4px;background:var(--page);color:var(--wine);text-decoration:none;
+  font:700 14px var(--wide);font-stretch:125%;border-top:2px solid var(--wine)}
+.ruler a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ruler a:hover,.ruler a:focus-visible{background:var(--wine);color:var(--page)}
+
+/* the book page: wide outer margin for sidenotes, a running head, a folio */
+.sheet{background:var(--page);padding:calc(2*var(--u)) calc(2*var(--u)) calc(4*var(--u))}
+.head{display:flex;justify-content:space-between;gap:calc(2*var(--u));font-size:14px;font-family:var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:.06em}
+.r{display:block;height:0;border:0;border-top:1px solid var(--ink);margin:var(--u) 0 calc(3*var(--u))}
+.r.wine{border-top:2px solid var(--wine)}
+.js .r{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .r.drawn{transform:none}
+.cl{display:grid;gap:var(--u) calc(4*var(--u));scroll-margin-top:calc(2*var(--u))}
+.cl+.cl{margin-top:calc(4*var(--u))}
+.body{display:grid;gap:var(--u);max-width:34em}
+.body p{text-wrap:pretty}
+.sub{padding-left:calc(3*var(--u))}
+.sub .sub{padding-left:calc(3*var(--u))}
+.side{font-size:14px;line-height:1.5;border-left:2px solid var(--wine);padding-left:var(--u);align-self:start;max-width:30em}
+.call{font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:18px}
+
+/* the hero: before and after, two plain columns of text */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:calc(2*var(--u));margin-top:var(--u)}
+.ba h3{font:700 14px var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:.06em;color:var(--wine);border-bottom:1px solid var(--ink);padding-bottom:4px;margin-bottom:var(--u)}
+.ba p{font-size:18px;line-height:1.5}
+.plate{display:block;width:100%;height:auto;margin-top:var(--u);filter:url(#duo)}
+
+/* rates: one line per plan, like a timetable row */
+.tt{list-style:none;padding:0;font-variant-numeric:tabular-nums}
+.tt li{display:flex;align-items:baseline;gap:var(--u);padding:4px 0}
+.tt .lead{flex:1;border-bottom:2px dotted var(--ink);min-width:var(--u)}
+.tt .q{font-family:var(--wide);font-stretch:125%;font-size:14px;color:var(--wine);text-transform:uppercase;white-space:nowrap}
+.fn{padding-left:calc(3*var(--u));font-size:14px;display:grid;gap:4px}
+sup a{text-decoration:none;font-weight:600;padding:0 2px}
+.folio{margin-top:calc(3*var(--u));text-align:right;font:700 14px var(--wide);font-stretch:125%}
+
+@media (min-width:900px){
+  body{padding-left:150px}
+  .ruler{width:150px;background-size:14px 8px,34px 40px,auto}
+  .ruler a{width:112px;padding:0 var(--u)}
+  .ruler a span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:14px;font-weight:500}
+  .sheet{max-width:1040px;margin:calc(4*var(--u)) 0 calc(4*var(--u)) calc(4*var(--u));padding:calc(4*var(--u)) calc(5*var(--u)) calc(5*var(--u)) calc(8*var(--u))}
+  .cl{grid-template-columns:minmax(0,34em) minmax(0,15em)}
+  h1{font-size:36px}
+  h2{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){.js .r{transform:none;transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".478 .925"/><feFuncG type="table" tableValues=".122 .933"/><feFuncB type="table" tableValues=".169 .941"/></feComponentTransfer></filter>
+  <defs>
+    <linearGradient id="studio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#9aa"/><stop offset="1" stop-color="#444"/></linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee"/><stop offset=".45" stop-color="#777"/><stop offset="1" stop-color="#222"/></linearGradient>
+    <radialGradient id="dent" cx=".45" cy=".5" r=".5"><stop offset="0" stop-color="#000"/><stop offset=".6" stop-color="#333"/><stop offset="1" stop-color="#777" stop-opacity="0"/></radialGradient>
+    <symbol id="car" viewBox="0 0 320 160">
+      <rect width="320" height="160" fill="url(#studio)"/>
+      <ellipse cx="160" cy="134" rx="150" ry="10" fill="#222"/>
+      <path d="M18 116L26 86Q32 77 52 75L98 70L130 44Q138 38 152 38L214 38Q228 38 238 46L266 70L292 76Q304 80 304 93L304 116Z" fill="url(#paint)" stroke="#111" stroke-width="2"/>
+      <path d="M108 70L136 48Q140 45 150 45L180 45L180 70ZM188 45L212 45Q224 45 232 52L252 70L188 70Z" fill="#ddd" stroke="#111" stroke-width="2"/>
+      <path d="M30 92L300 92" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <circle cx="78" cy="116" r="21" fill="#111"/><circle cx="78" cy="116" r="9" fill="#bbb"/>
+      <circle cx="248" cy="116" r="21" fill="#111"/><circle cx="248" cy="116" r="9" fill="#bbb"/>
+    </symbol>
+  </defs>
+</svg>
+<nav class="ruler" aria-label="Ruler: the sections of these minutes">
+  <a href="#c1" style="--y:12%">1<span>Present</span></a>
+  <a href="#c2" style="--y:28%">2<span>The panel</span></a>
+  <a href="#c3" style="--y:44%">3<span>The work</span></a>
+  <a href="#c4" style="--y:60%">4<span>Rates</span></a>
+  <a href="#c5" style="--y:76%">5<span>Next meeting</span></a>
+</nav>
+<p class="notice">Free preview made for Kankan Auto Body Shop. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="sheet">
+  <header class="head"><span>Kankan Auto Body Shop · Minutes</span><span>Columbus, Ohio</span></header>
+  <hr class="r">
+  <main>
+    <section class="cl" id="c1" aria-labelledby="h-c1">
+      <div class="body">
+        <h1 id="h-c1"><span class="no">1</span>Kankan Auto Body Shop</h1>
+        <p class="sub"><span class="no">1.1</span>Business: auto body shop, Columbus, Ohio.</p>
+        <p class="sub"><span class="no">1.2</span>To book: <a class="call" href="tel:+16146226170">call (614) 622-6170</a>.</p>
+        <p class="sub"><span class="no">1.3</span>Held at: 1550 Cleveland Ave, Columbus, OH 43211. <a href="https://www.google.com/maps/search/?api=1&amp;query=Kankan%20Auto%20Body%20Shop%201550%20Cleveland%20Ave%2C%20Columbus%2C%20OH%2043211" target="_blank" rel="noopener">Get directions</a></p>
+        <p class="sub"><span class="no">1.4</span>Present: your car, the shop and you. Apologies: none.</p>
+      </div>
+      <p class="side">These minutes are a free preview of a website. Every clause marked “sample” waits for the owner to confirm it.</p>
+    </section>
+    <hr class="r wine">
+    <section class="cl" id="c2" aria-labelledby="h-c2">
+      <div class="body">
+        <h2 id="h-c2"><span class="no">2</span>The matter of the panel<sup><a href="#f1" id="r1">1</a></sup></h2>
+        <div class="ba">
+          <div><h3>2.1 Before</h3><p>The rear quarter panel is pushed in. Paint has cracked along the crease, and the line of the door no longer meets it.</p>
+            <svg class="plate" viewBox="0 0 320 160" role="img" aria-label="Drawing of a car with a dent in the rear panel"><use href="#car"/><ellipse cx="266" cy="96" rx="30" ry="17" fill="url(#dent)"/><path d="M244 88q22 16 44 2M250 104q14-8 30 0" stroke="#fff" stroke-width="2.5" fill="none"/></svg></div>
+          <div><h3>2.2 After</h3><p>The panel is pulled, filled and sanded. Primer, colour and clear coat are laid on, and the crease line runs straight again.</p>
+            <svg class="plate" viewBox="0 0 320 160" role="img" aria-label="Drawing of the same car with the panel repaired"><use href="#car"/></svg></div>
+        </div>
+      </div>
+      <p class="side">A sample case written for this preview, not a real job. The plates are drawings standing in for the shop's own photographs, printed in the page's two inks.</p>
+    </section>
+    <hr class="r wine">
+    <section class="cl" id="c3" aria-labelledby="h-c3">
+      <div class="body">
+        <h2 id="h-c3"><span class="no">3</span>Work the shop may take on<sup><a href="#f2" id="r2">2</a></sup></h2>
+        <p class="sub"><span class="no">3.1</span>Collision repair.</p>
+        <p class="sub"><span class="no">3.2</span>Dent repair.</p>
+        <p class="sub"><span class="no">3.3</span>Paint and refinish.</p>
+        <div class="sub"><p class="sub"><span class="no">3.3.1</span>Colour matched to the rest of the car.</p></div>
+        <p class="sub"><span class="no">3.4</span>Bumper repair and replacement.</p>
+      </div>
+      <p class="side">Sample services — the owner confirms the real list.</p>
+    </section>
+    <hr class="r wine">
+    <section class="cl" id="c4" aria-labelledby="h-c4">
+      <div class="body">
+        <h2 id="h-c4"><span class="no">4</span>Rates<sup><a href="#f3" id="r3">3</a></sup></h2>
+        <ol class="tt">
+          <li><span class="no">4.1</span>Collision repair<span class="lead"></span><span class="q">Ask for a quote</span></li>
+          <li><span class="no">4.2</span>Dent repair<span class="lead"></span><span class="q">Ask for a quote</span></li>
+          <li><span class="no">4.3</span>Paint and refinish<span class="lead"></span><span class="q">Ask for a quote</span></li>
+          <li><span class="no">4.4</span>Bumper repair<span class="lead"></span><span class="q">Ask for a quote</span></li>
+        </ol>
+        <p class="sub"><span class="no">4.5</span>Resolved: every job is quoted after the shop has seen the car.</p>
+      </div>
+      <p class="side">No prices are printed. Call <a href="tel:+16146226170">(614) 622-6170</a> for a quote.</p>
+    </section>
+    <hr class="r wine">
+    <section class="cl" id="c5" aria-labelledby="h-c5">
+      <div class="body">
+        <h2 id="h-c5"><span class="no">5</span>Next meeting</h2>
+        <p class="sub"><span class="no">5.1</span>Place: <span translate="no">1550 Cleveland Ave, Columbus, OH 43211</span>. <a href="https://www.google.com/maps/search/?api=1&amp;query=Kankan%20Auto%20Body%20Shop%201550%20Cleveland%20Ave%2C%20Columbus%2C%20OH%2043211" target="_blank" rel="noopener">Get directions</a></p>
+        <p class="sub"><span class="no">5.2</span>Action: <a class="call" href="tel:+16146226170">call (614) 622-6170</a> to set the time.</p>
+        <p class="sub"><span class="no">5.3</span>Also on <a href="https://www.facebook.com/101996401690482" target="_blank" rel="noopener">Facebook</a>.</p>
+      </div>
+      <p class="side">There being no other business, the meeting closed.</p>
+    </section>
+    <hr class="r">
+    <ol class="fn small">
+      <li id="f1">A sample case, written for this preview. <a href="#r1" aria-label="Back to clause 2">↩</a></li>
+      <li id="f2">Sample services — the owner confirms the real list. <a href="#r2" aria-label="Back to clause 3">↩</a></li>
+      <li id="f3">Prices are not known yet; the shop quotes each job. <a href="#r3" aria-label="Back to clause 4">↩</a></li>
+    </ol>
+    <p class="folio">— 1 —</p>
+  </main>
+</div>
+<script>
+// rules draw themselves once, the first time they come into view
+{
+  const rules = [...document.querySelectorAll('.r')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }));
+  rules.forEach(r => io.observe(r));
+  console.assert([...document.querySelectorAll('.ruler a')].every(a => document.querySelector(a.hash)), 'every ruler mark has a section');
+}
+</script>
+</body>
+</html>

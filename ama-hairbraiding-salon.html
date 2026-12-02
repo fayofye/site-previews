@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMA HairBraiding Salon · hair salon in Memphis, TN · (901) 584-5582</title>
+<meta name="description" content="AMA HairBraiding Salon, a hair salon at 700 Waring Rd, Memphis, TN 38122. Call (901) 584-5582.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Stencil+Text:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Mid-grey only: ground #8A8A8A · cell #9C9C9C · rule #6E6E6E · ink #000. Sizes 12 / 15 / 20 / 32 / 48. Row 32px, unit 8px. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#8A8A8A;color:#000;font:500 15px/32px 'Big Shoulders Stencil Text','Arial Narrow','Helvetica Neue Condensed',sans-serif}
+.app{height:100dvh;display:flex;flex-direction:column}
+.st{font-family:'Big Shoulders Stencil Display','Arial Black',Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.notice{margin:0;padding:4px 8px;font-size:12px;line-height:16px;border-bottom:2px solid #000;background:#9C9C9C}
+.fbar{display:flex;align-items:stretch;border-bottom:2px solid #000;background:#9C9C9C;height:48px;flex:none}
+.nb{width:64px;height:46px;flex:none;border-right:2px solid #000;overflow:hidden;position:relative;font-size:20px}
+.nb ol{list-style:none;margin:0;padding:0;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.nb li{height:46px;display:grid;place-items:center}
+.fx{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:15px;min-width:0}
+.fx i{font-style:italic;font-weight:700}
+.fx a{color:#000;font-size:20px;text-underline-offset:4px;white-space:nowrap}
+.scroll{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:28px;scrollbar-color:#000 #9C9C9C;--c:60px}
+.sheet{display:flex;height:100%;min-width:max-content;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--c) - 1px),#6E6E6E calc(var(--c) - 1px) var(--c)) 28px 0/auto,repeating-linear-gradient(transparent 0 31px,#6E6E6E 31px 32px) 0 24px/auto;background-repeat:repeat}
+.rows{position:sticky;left:0;z-index:3;flex:none;width:28px;background:#9C9C9C;border-right:2px solid #000;font-size:12px;text-align:center;padding-top:24px}
+.rows span{display:block;height:32px;line-height:32px;border-bottom:1px solid #6E6E6E}
+.cols{position:absolute;top:0;left:0;right:0;height:24px;display:flex;background:#9C9C9C;border-bottom:2px solid #000;font-size:12px;line-height:22px}
+.cols span{flex:0 0 var(--c);text-align:center;border-right:1px solid #6E6E6E}
+.sec{position:relative;flex:none;width:calc(6 * var(--c));padding:24px 12px 0;scroll-snap-align:start;overflow:hidden}
+.sec:focus{outline:none}
+.sec h2{margin:32px 0 0;font-size:32px;line-height:32px}
+.sec p{margin:0;max-width:44ch}
+.cell{display:inline-block;background:#9C9C9C;border:2px solid #000;box-shadow:6px 6px 0 #000;padding:0 8px;margin:0 0 8px}
+.lede{font-size:20px}
+h1{margin:32px 0 8px;font-size:48px;line-height:48px;padding:8px}
+.spot{position:absolute;inset:24px 0 0;z-index:1;background:radial-gradient(circle 150px at var(--x,50%) var(--y,30%),transparent 0 55%,rgba(0,0,0,.86) 100%);pointer-events:none}
+.braid{position:absolute;inset:24px 0 0;width:100%;height:calc(100% - 24px)}
+.front>*:not(.spot):not(.braid){position:relative;z-index:2}
+.reel{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.win{display:block;height:32px;overflow:hidden;vertical-align:top;border:2px solid #000;background:#8A8A8A;min-width:152px}
+.win ol{list-style:none;margin:0;padding:0 8px;transition:transform 1.2s cubic-bezier(.2,1.3,.4,1)}
+.win li{height:28px;line-height:28px;font-size:20px}
+button,.btn{font:inherit;font-weight:700;color:#000;background:#9C9C9C;border:2px solid #000;box-shadow:4px 4px 0 #000;min-height:44px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:active,.btn:active{transform:translate(4px,4px);box-shadow:none}
+.call{font-size:20px;margin:8px 0}
+.stamps{display:flex;flex-wrap:wrap;gap:16px 8px;margin:16px 0}
+.stamp{display:inline-block;padding:0 8px;border:3px double #000;font-size:20px;line-height:36px;transform:rotate(var(--r,-3deg));background:#9C9C9C;box-shadow:6px 6px 0 #000;-webkit-mask:repeating-linear-gradient(115deg,#000 0 7px,#000c 7px 9px)}
+.small{font-size:12px;line-height:16px}
+.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-left:40px;position:relative;line-height:32px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:24px;line-height:24px;text-align:center;background:#000;color:#9C9C9C;font-weight:700}
+.coupon{position:relative;display:grid;gap:0;padding:4px 12px 8px;margin:16px 8px 0 0;border:3px dashed #000;background:#9C9C9C;box-shadow:6px 6px 0 #000;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.coupon b{font-size:20px}
+.coupon button{justify-self:start;font-size:12px;min-height:44px}
+.coupon.torn{transform:translate(12px,8px) rotate(4deg);border-style:solid}
+.plan{flex:none;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:44px 44px;gap:0;margin:8px;border:4px solid #000;background:#9C9C9C;max-width:420px;position:relative}
+.plan a{display:flex;flex-direction:column;justify-content:center;padding:0 8px;color:#000;text-decoration:none;font-size:12px;line-height:14px;border:1px solid #000}
+.plan a b{font-size:15px;line-height:18px}
+.plan a[aria-current]{background:#000;color:#9C9C9C}
+.plan .r1{grid-column:span 3}.plan .r2{grid-column:span 3}.plan .r3{grid-column:span 2;border-radius:0 0 0 36px}.plan .r4{grid-column:span 2}.plan .r5{grid-column:span 2}
+.foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:8px}
+.foot .small{max-width:28ch}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 6px #9C9C9C}
+@media (min-width:900px){.scroll{--c:76px}.foot{flex-wrap:nowrap}}
+@media (max-height:760px){h1{font-size:32px;line-height:32px;margin-top:8px}.sec h2{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.nb ol,.win ol,.coupon{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <p class="notice">Free preview made for AMA HairBraiding Salon. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <div class="fbar">
+    <div class="nb" aria-hidden="true"><ol id="nb"><li>A1</li><li>G1</li><li>M1</li><li>S1</li><li>Y1</li></ol></div>
+    <div class="fx"><i>fx</i><span>=CALL(</span><a href="tel:+19015845582">(901) 584-5582</a><span>)</span></div>
+  </div>
+
+  <div class="scroll" id="scroll" role="region" aria-label="The salon as one spreadsheet; scrolls sideways" tabindex="0">
+    <div class="sheet" style="position:relative">
+      <div class="cols" id="cols" aria-hidden="true"></div>
+      <div class="rows" id="rows" aria-hidden="true"></div>
+
+      <section class="sec front" id="front" aria-labelledby="t0" tabindex="-1">
+        <svg class="braid" viewBox="0 0 360 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round">
+          <path id="strand" d="M150 0C230 46 230 94 150 140S70 234 150 280 230 374 150 420 70 514 150 560"/>
+          <use href="#strand" x="40" y="-46"/><use href="#strand" x="80" y="-92"/>
+          <path d="M40 520L300 40M60 540L320 60" stroke-width="2" stroke-dasharray="8 8"/>
+        </svg>
+        <div class="spot" id="spot" aria-hidden="true"></div>
+        <p class="small cell">Sheet 1 of 1 · Assembly manual · move a finger or the cursor to light the drawing</p>
+        <h1 class="st cell" id="t0">AMA HairBraiding Salon</h1>
+        <p class="lede cell">Hair salon · Memphis, TN</p>
+        <div class="cell reel">Model to ask about: <div class="win" aria-live="polite"><ol id="reel"><li>Box braids</li><li>Knotless braids</li><li>Cornrows</li><li>Twists</li><li>Kids' braids</li></ol></div><button type="button" id="spin">Spin</button></div>
+        <p><a class="btn call st" href="tel:+19015845582">Call (901) 584-5582</a></p>
+        <p class="small cell">Scroll sideways → parts list starts in column G.</p>
+      </section>
+
+      <section class="sec" id="parts" aria-labelledby="t1" tabindex="-1">
+        <h2 class="st" id="t1">Parts list</h2>
+        <p class="small cell">Sample services — the owner confirms the real list.</p>
+        <div class="stamps">
+          <span class="stamp st" style="--r:-4deg">Box braids</span><span class="stamp st" style="--r:3deg">Knotless braids</span>
+          <span class="stamp st" style="--r:-2deg">Cornrows</span><span class="stamp st" style="--r:5deg">Twists</span>
+          <span class="stamp st" style="--r:-6deg">Kids' braids</span>
+        </div>
+        <p class="cell">Tools required: none. Bring the head of hair.</p>
+      </section>
+
+      <section class="sec" id="steps" aria-labelledby="t2" tabindex="-1">
+        <h2 class="st" id="t2">Assembly</h2>
+        <ol class="steps cell">
+          <li>Call <a href="tel:+19015845582" style="color:#000">(901) 584-5582</a>.</li>
+          <li>Pick one part from column G.</li>
+          <li>Take a seat at 700 Waring Rd.</li>
+          <li>Part the hair. Three strands.</li>
+          <li>Left over middle.</li>
+          <li>Right over middle.</li>
+          <li>Repeat to the ends.</li>
+        </ol>
+        <p class="small cell">Warning: steps 4–7 are done for you.</p>
+      </section>
+
+      <section class="sec" id="coupons" aria-labelledby="t3" tabindex="-1">
+        <h2 class="st" id="t3">Coupons</h2>
+        <p class="small cell">Sample coupons, no prices — the owner sets any real offer.</p>
+        <div class="coupon"><b class="st">One quote · any braid</b><span>Ask for a quote: (901) 584-5582</span><button type="button" aria-pressed="false">✂ Tear off</button></div>
+        <div class="coupon"><b class="st">One quote · kids' braids</b><span>Call for price</span><button type="button" aria-pressed="false">✂ Tear off</button></div>
+        <div class="coupon"><b class="st">One quote · twists</b><span>Call for price</span><button type="button" aria-pressed="false">✂ Tear off</button></div>
+      </section>
+
+      <section class="sec" id="door" aria-labelledby="t4" tabindex="-1">
+        <h2 class="st" id="t4">The door</h2>
+        <p class="lede cell">700 Waring Rd, Memphis, TN 38122</p>
+        <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=AMA%20HairBraiding%20Salon%20700%20Waring%20Rd%2C%20Memphis%2C%20TN%2038122" target="_blank" rel="noopener">Get directions</a></p>
+        <p><a class="btn" href="tel:+19015845582">Call (901) 584-5582</a></p>
+        <p><a class="btn" href="https://www.facebook.com/107202034957850" target="_blank" rel="noopener">Facebook</a></p>
+        <div class="stamps"><span class="stamp st" style="--r:-5deg">End of sheet</span></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot">
+    <nav class="plan" aria-label="Floor plan: each room is a section">
+      <a class="r1" href="#front"><b>Window</b>A · name</a><a class="r2" href="#parts"><b>Chairs</b>G · parts</a>
+      <a class="r3" href="#door"><b>Door</b>Y · address</a><a class="r4" href="#coupons"><b>Counter</b>S · coupons</a><a class="r5" href="#steps"><b>Bench</b>M · steps</a>
+    </nav>
+    <p class="small">Floor plan: a drawing to move around this page, not the real salon.</p>
+  </div>
+</div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scroll = document.getElementById('scroll'), secs = [...document.querySelectorAll('.sec')], rooms = [...document.querySelectorAll('.plan a')];
+// Spreadsheet furniture: column letters A…AD and row numbers.
+const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : '') + String.fromCharCode(65 + i % 26);
+console.assert(col(0) === 'A' && col(6) === 'G' && col(24) === 'Y' && col(29) === 'AD', 'column letters');
+document.getElementById('cols').innerHTML = '<span style="flex:0 0 28px"></span>' + Array.from({length: 30}, (_, i) => `<span>${col(i)}</span>`).join('');
+document.getElementById('rows').innerHTML = Array.from({length: 24}, (_, i) => `<span>${i + 1}</span>`).join('');
+
+// Name box reel: spins to the section in view; the floor plan marks its room.
+const nb = document.getElementById('nb');
+let cur = -1;
+const at = () => { const x = scroll.scrollLeft + 28; return scroll.scrollLeft >= scroll.scrollWidth - scroll.clientWidth - 2 ? secs.length - 1 : secs.reduce((b, s, i) => Math.abs(s.offsetLeft - x) < Math.abs(secs[b].offsetLeft - x) ? i : b, 0); };
+const show = () => {
+  const i = at(); if (i === cur) return; cur = i;
+  nb.style.transform = `translateY(${-46 * i}px)`;
+  rooms.forEach(r => r.getAttribute('href') === '#' + secs[i].id ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current'));
+};
+scroll.addEventListener('scroll', show, {passive: true});
+show();
+rooms.forEach(r => r.addEventListener('click', e => {
+  const s = document.querySelector(r.getAttribute('href')); e.preventDefault();
+  scroll.scrollTo({left: s.offsetLeft - 28, behavior: reduce ? 'auto' : 'smooth'});
+  history.replaceState(null, '', r.hash); s.focus({preventScroll: true});
+}));
+if (location.hash && document.querySelector(location.hash)) scroll.scrollLeft = document.querySelector(location.hash).offsetLeft - 28;
+// A mouse wheel moves the sheet sideways until an end, then lets go.
+scroll.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+  const max = scroll.scrollWidth - scroll.clientWidth;
+  if (e.deltaY > 0 ? scroll.scrollLeft >= max - 1 : scroll.scrollLeft <= 0) return;
+  e.preventDefault(); scroll.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+}, {passive: false});
+
+// Spotlight under the cursor or finger, eased with damping; it stops when it arrives.
+{
+  const front = document.getElementById('front'), spot = document.getElementById('spot');
+  let x = 180, y = 190, tx = x, ty = y, raf = 0;
+  const put = () => { spot.style.setProperty('--x', x + 'px'); spot.style.setProperty('--y', y + 'px'); };
+  const tick = () => { x += (tx - x) * .18; y += (ty - y) * .18; put(); raf = Math.hypot(tx - x, ty - y) > .5 ? requestAnimationFrame(tick) : 0; };
+  const aim = e => { const r = front.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top - 24; if (reduce) { x = tx; y = ty; put(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  front.addEventListener('pointermove', aim); front.addEventListener('pointerdown', aim);
+  put();
+}
+
+// Style reel: spins and lands on one of the five sample styles.
+{
+  const reel = document.getElementById('reel'), n = reel.children.length;
+  const land = (i, spins) => -(spins * n + i) * 28;
+  console.assert(land(0, 0) === 0 && land(3, 0) === -84 && land(2, 2) === -(12 * 28), 'reel landing offsets');
+  for (let k = 0; k < 2; k++) for (const li of [...reel.children].slice(0, n)) reel.append(li.cloneNode(true)); // three laps of the strip
+  for (const li of [...reel.children].slice(n)) li.setAttribute('aria-hidden', 'true');
+  let pick = 0;
+  document.getElementById('spin').addEventListener('click', () => {
+    pick = (pick + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    if (reduce) { reel.style.transform = `translateY(${land(pick, 0)}px)`; return; }
+    reel.style.transition = 'none'; reel.style.transform = `translateY(${land(reel.dataset.at | 0, 0)}px)`; void reel.offsetWidth;
+    reel.style.transition = ''; reel.style.transform = `translateY(${land(pick, 2)}px)`; reel.dataset.at = pick;
+    for (const [i, li] of [...reel.children].entries()) li.setAttribute('aria-hidden', i === pick ? 'false' : 'true');
+  });
+}
+
+// Coupons tear off and can be put back.
+document.querySelectorAll('.coupon button').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); b.closest('.coupon').classList.toggle('torn', on); b.textContent = on ? 'Put it back' : '✂ Tear off';
+}));
+</script>
+</body>
+</html>

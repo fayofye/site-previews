@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Havana Shirt Store · Clothing store · Miami, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Pure RGB primaries, one job each: blue ground, white ink, green accent, red signal (shapes and fringes only: red text fails on blue). */
+:root{--b:#0000FF;--w:#FFFFFF;--g:#00FF00;--r:#FF0000;--u:8px;--off:3px;
+--script:'Pinyon Script','Snell Roundhand','Apple Chancery','Segoe Script',cursive;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+--s1:13px;--s2:16px;--s3:26px;--s4:44px;--s5:clamp(56px,12vw,104px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100svh;background:var(--b);color:var(--w);font:var(--s2)/1.5 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+.bar{display:grid;gap:var(--u);padding:var(--u) calc(var(--u)*2);border-bottom:1px solid var(--w)}
+.notice{margin:0;font-size:var(--s1);line-height:1.35}
+.dial{display:flex;align-items:center;gap:var(--u)}
+.dial .now{font:400 var(--s3)/1 var(--script);color:var(--g);min-width:2.6em;white-space:nowrap}
+.dial button{min-width:36px;min-height:40px;border:1px solid var(--w);font-size:var(--s1)}
+.chs{display:flex;gap:3px;margin:0 0 0 auto;padding:0;list-style:none}
+.chs a{display:grid;place-items:center;min-width:34px;min-height:40px;font-size:var(--s1);text-decoration:none;border:1px solid var(--w)}
+.chs a[aria-current=true]{background:var(--g);color:var(--b);border-color:var(--g)}
+.chs .nm{display:none}
+.strip{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-color:var(--g) var(--b)}
+.track{position:relative;display:flex;height:100%;width:max-content}
+.chn{flex:0 0 min(100vw,640px);height:100%;overflow-y:auto;scroll-snap-align:start;padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*13);display:flex;flex-direction:column;gap:calc(var(--u)*2);border-right:1px dashed rgb(255 255 255/.4)}
+.chn>*{margin:0;max-width:58ch}
+.tag{font-size:var(--s1);letter-spacing:.08em;text-transform:uppercase}
+h1,h2{margin:0;font:400 var(--s4)/1.05 var(--script)}
+.split{position:relative;isolation:isolate;font-size:var(--s5);line-height:.95;text-wrap:balance}
+.split .real{position:relative;z-index:1}
+.split .c{position:absolute;inset:0;z-index:0;pointer-events:none}
+.split .a{color:var(--r);transform:translateX(calc(var(--off)*-1))}
+.split .b{color:var(--g);transform:translateX(var(--off))}
+@media (prefers-reduced-motion:no-preference){.split .a{animation:jit 3.4s steps(1) infinite}.split .b{animation:jit 3.4s steps(1) infinite -1.3s}}
+@keyframes jit{0%,84%,100%{clip-path:inset(0);translate:0 0}86%{clip-path:inset(18% 0 58% 0);translate:-8px 0}89%{clip-path:inset(62% 0 12% 0);translate:7px 0}92%{clip-path:inset(38% 0 40% 0);translate:-4px 0}}
+.what{font-size:var(--s3);font-family:var(--script)}
+.count{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 calc(var(--u)*2)}
+.count b{font:400 var(--s5)/1 var(--script);color:var(--g);font-variant-numeric:tabular-nums}
+.label{border-left:2px solid var(--w);padding-left:calc(var(--u)*2);font-size:var(--s2)}
+.label i{font-style:normal;font-family:var(--script);font-size:var(--s3);display:block;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(var(--u)*2);border:2px solid var(--g);background:var(--g);color:var(--b);font-weight:700;text-decoration:none;font-size:var(--s2)}
+.btn.o{background:none;color:var(--w);border-color:var(--w)}
+.row{display:flex;flex-wrap:wrap;gap:var(--u)}
+#cloth{display:block;width:100%;height:min(44svh,72vw);border:1px solid var(--w);touch-action:pan-x;cursor:crosshair;background:#fff}
+.ix{display:grid;grid-template-columns:minmax(0,1fr) auto;max-width:100%}
+.ix [role=tablist]{display:flex;flex-direction:column;gap:4px;padding-top:var(--u)}
+.ix [role=tab]{writing-mode:vertical-rl;min-width:44px;padding:calc(var(--u)*2) var(--u);border:1px solid var(--w);border-left:0;font-size:var(--s1);letter-spacing:.06em;text-transform:uppercase;text-align:start}
+.ix [role=tab][aria-selected=true]{background:var(--w);color:var(--b);margin-left:-1px}
+.ix [role=tabpanel]{background:var(--w);color:var(--b);padding:calc(var(--u)*3) calc(var(--u)*2);min-height:100%}
+.ix [role=tabpanel] p{margin:0 0 var(--u)}
+.ix [role=tabpanel] i{font-style:normal;font:400 var(--s4)/1.05 var(--script)}
+.cps{list-style:none;padding:0;display:grid;gap:calc(var(--u)*2)}
+.cp{position:relative;border:2px dashed var(--w);padding:var(--u);display:grid;gap:var(--u)}
+.cp::before{content:'✂';position:absolute;top:-14px;left:12px;background:var(--b);color:var(--r);font-size:var(--s3);line-height:1;padding:0 4px}
+.cp-body{background:var(--w);color:var(--b);padding:var(--u) calc(var(--u)*2);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cp-body p{margin:0}.cp-body .k{font:400 var(--s3)/1.2 var(--script)}
+.cp[data-torn] .cp-body{transform:translate(10px,6px) rotate(-3deg)}
+.cp button{justify-self:start;min-height:44px;padding:0 calc(var(--u)*2);border:1px solid var(--w);font-size:var(--s1)}
+.rail{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*10);background:var(--b);border-top:2px solid var(--w);pointer-events:none}
+.rail i{position:absolute;top:-7px;height:12px;border-left:2px solid var(--w);font-style:normal}
+.rail i span{position:absolute;top:16px;left:-1.4em;font-size:var(--s1);white-space:nowrap}
+.rail i.today{border-color:var(--g);height:24px;top:-13px}.rail i.today span{color:var(--g);top:24px}
+.rail i.noche{border:0;top:-11px;left:0}
+.rail i.noche::before{content:'';position:absolute;left:-10px;width:20px;height:20px;border-radius:50%;background:var(--r)}
+.rail i.noche span{top:-30px;left:-2.6em;color:var(--w)}
+@media (min-width:760px){.chs .nm{display:inline;margin-left:6px}.chs a{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.cp-body{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <p class="notice">Free preview made for The Havana Shirt Store. Not live yet — services and pictures are placeholders until you confirm them.</p>
+  <nav class="dial" aria-label="Channels">
+    <span class="now" aria-live="polite">Ch. 01</span>
+    <button type="button" data-step="-1" aria-label="Previous channel">▲</button>
+    <button type="button" data-step="1" aria-label="Next channel">▼</button>
+    <ol class="chs">
+      <li><a href="#ch1">01<span class="nm"> Countdown</span></a></li>
+      <li><a href="#ch2">02<span class="nm"> Exhibit</span></a></li>
+      <li><a href="#ch3">03<span class="nm"> Racks</span></a></li>
+      <li><a href="#ch4">04<span class="nm"> Coupons</span></a></li>
+      <li><a href="#ch5">05<span class="nm"> Visit</span></a></li>
+    </ol>
+  </nav>
+</header>
+<main class="strip" tabindex="0" aria-label="The shop on five channels; scrolls sideways">
+ <div class="track">
+  <section class="chn" id="ch1" aria-labelledby="h-1">
+    <p class="tag">Channel 01 · Countdown · Calle Ocho</p>
+    <h1 id="h-1" class="split"><span class="real">The Havana Shirt Store</span><span class="c a" aria-hidden="true">The Havana Shirt Store</span><span class="c b" aria-hidden="true">The Havana Shirt Store</span></h1>
+    <p class="what">Clothing store · Miami, Florida</p>
+    <p class="count" aria-live="off"><b id="cd-d">—</b><span id="cd-t">days until Nochebuena, December 24</span></p>
+    <p class="label"><i>Countdown to Nochebuena</i>Live figures, counted from your own clock. A shirt for the table on the 24th: call and ask what is on the rack.</p>
+    <div class="row"><a class="btn" href="tel:+17867177474">Call (786) 717-7474</a><a class="btn o" href="#ch5">Address</a></div>
+  </section>
+  <section class="chn" id="ch2" aria-labelledby="h-2">
+    <p class="tag">Channel 02 · The exhibit</p>
+    <h2 id="h-2">Guayabera, front, over its pattern</h2>
+    <canvas id="cloth" role="img" aria-label="A drawing of a white linen guayabera front with pleats, four pockets and a button placket. Stirring it like liquid wipes the cloth away to show the blue paper pattern drawn beneath; the cloth settles back after a few seconds."></canvas>
+    <div class="row"><button type="button" class="btn" data-act="stir">Stir the cloth</button><button type="button" class="btn o" data-act="settle">Lay it flat</button></div>
+    <p class="label"><i>Linen and pattern paper</i>Both drawn in code for this preview, not photographs of the shop's stock. Move across the cloth, or press Stir, to see the paper pattern beneath; it settles back in a few seconds.</p>
+  </section>
+  <section class="chn" id="ch3" aria-labelledby="h-3">
+    <p class="tag">Channel 03 · Sample services — the owner confirms the real list</p>
+    <h2 id="h-3">On the racks</h2>
+    <div class="ix">
+      <div role="tabpanel" id="tp" aria-labelledby="tb1" tabindex="0"></div>
+      <div role="tablist" aria-orientation="vertical" aria-label="Sample services">
+        <button type="button" role="tab" id="tb1" aria-selected="true" aria-controls="tp" data-t="Guayaberas" data-m="Cotton or linen · long or short sleeve · four pockets, pleated front" data-p="The pleated shirt of weddings, offices and Nochebuena tables. Ask which sizes and colours are on the rack.">Guayaberas</button>
+        <button type="button" role="tab" id="tb2" aria-selected="false" aria-controls="tp" tabindex="-1" data-t="Linen shirts" data-m="Linen · open collar · light for Miami weather" data-p="Plain linen for the heat. Ask what colours are in today.">Linen</button>
+        <button type="button" role="tab" id="tb3" aria-selected="false" aria-controls="tp" tabindex="-1" data-t="Cuban-collar shirts" data-m="Camp collar · straight hem · worn untucked" data-p="The flat, open collar that lies on the jacket. Ask about prints and plain colours.">Cuban collar</button>
+        <button type="button" role="tab" id="tb4" aria-selected="false" aria-controls="tp" tabindex="-1" data-t="Fittings and alterations" data-m="Sleeves · hems · a better fit" data-p="Ask whether a shirt can be taken in or shortened before you buy it.">Fittings</button>
+      </div>
+    </div>
+  </section>
+  <section class="chn" id="ch4" aria-labelledby="h-4">
+    <p class="tag">Channel 04 · Coupons to detach</p>
+    <h2 id="h-4">Cut on the dotted line</h2>
+    <p>Sample coupons — not real offers, and no discount is promised. Price on request: call (786) 717-7474.</p>
+    <ul class="cps">
+      <li class="cp"><div class="cp-body"><p class="k">Admit one: a look at the guayaberas</p><p>Call for price</p></div><button type="button" aria-pressed="false">✂ Detach</button></li>
+      <li class="cp"><div class="cp-body"><p class="k">Admit one: a fitting question</p><p>Call for price</p></div><button type="button" aria-pressed="false">✂ Detach</button></li>
+      <li class="cp"><div class="cp-body"><p class="k">Admit one: a Nochebuena gift idea</p><p>Call for price</p></div><button type="button" aria-pressed="false">✂ Detach</button></li>
+    </ul>
+  </section>
+  <section class="chn" id="ch5" aria-labelledby="h-5">
+    <p class="tag">Channel 05 · On view at</p>
+    <h2 id="h-5">1421 SW 8th St, Miami</h2>
+    <p class="label"><i>The Havana Shirt Store</i>Clothing store. 1421 SW 8th St, Miami, FL 33135, on Calle Ocho. Call before you visit to ask what is on the racks.</p>
+    <div class="row"><a class="btn" href="tel:+17867177474">Call (786) 717-7474</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Havana%20Shirt%20Store%201421%20SW%208th%20St%2C%20Miami%2C%20FL%2033135" target="_blank" rel="noopener">Get directions</a><a class="btn o" href="https://www.facebook.com/1719917024907029" target="_blank" rel="noopener">Facebook</a></div>
+    <p class="tag">The line below is the calendar: each tick a day, today in green, Nochebuena in red.</p>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+ </div>
+</main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, DAY = 864e5;
+// The countdown: Nochebuena is December 24 every year; after it passes, count to next year's.
+const nextNoche = d => d >= new Date(d.getFullYear(), 11, 25) ? new Date(d.getFullYear() + 1, 11, 24) : new Date(d.getFullYear(), 11, 24);
+console.assert(+nextNoche(new Date(2026, 11, 2)) === +new Date(2026, 11, 24) && nextNoche(new Date(2026, 11, 25)).getFullYear() === 2027 && nextNoche(new Date(2026, 11, 24, 20)).getDate() === 24, 'countdown: next Nochebuena');
+const tick = () => {
+  const now = new Date(), t = nextNoche(now), ms = t - now, d = document.getElementById('cd-d'), s = document.getElementById('cd-t');
+  if (ms <= 0) { d.textContent = 'Tonight'; s.textContent = 'is Nochebuena, December 24'; return; }
+  const days = Math.floor(ms / DAY), hrs = Math.floor(ms % DAY / 36e5);
+  d.textContent = days; s.textContent = `${days === 1 ? 'day' : 'days'} and ${hrs} ${hrs === 1 ? 'hour' : 'hours'} until Nochebuena, December ${t.getDate()}, ${t.getFullYear()}`;
+};
+tick(); setInterval(tick, 60000);
+// The timeline: one tick a day, from two days ago to three days past Nochebuena, running off both ends of the strip.
+{
+  const rail = document.querySelector('.rail'), now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 2), end = nextNoche(now);
+  const n = Math.round((new Date(end.getFullYear(), end.getMonth(), end.getDate() + 3) - t0) / DAY), fmt = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric'});
+  console.assert(n >= 5 && n <= 372, 'timeline: day count in range');
+  for (let i = 0; i <= n; i++) {
+    const day = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i), el = document.createElement('i'), sp = document.createElement('span');
+    const isToday = i === 2, isNoche = +day === +new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    sp.textContent = isToday ? 'Today' : isNoche ? 'Nochebuena' : fmt.format(day);
+    if (isToday) el.className = 'today'; if (isNoche) el.className = 'noche';
+    el.style.left = (i + .5) / (n + 1) * 100 + '%'; el.append(sp); rail.append(el);
+  }
+}
+// Channels: the dial shows the channel in view; ▲ ▼ flip one channel; the numbers are plain links.
+{
+  const strip = document.querySelector('.strip'), panels = [...document.querySelectorAll('.chn')], now = document.querySelector('.dial .now'), links = [...document.querySelectorAll('.chs a')];
+  const at = () => panels.reduce((b, p, i) => Math.abs(p.offsetLeft - strip.scrollLeft) < Math.abs(panels[b].offsetLeft - strip.scrollLeft) ? i : b, 0);
+  const show = () => { const i = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2 ? panels.length - 1 : at(); now.textContent = `Ch. 0${i + 1}`; links.forEach((a, j) => a.setAttribute('aria-current', i === j)); };
+  const go = i => strip.scrollTo({left: panels[Math.max(0, Math.min(panels.length - 1, i))].offsetLeft, behavior: reduce ? 'auto' : 'smooth'});
+  document.querySelectorAll('.dial button').forEach(b => b.addEventListener('click', () => go(at() + +b.dataset.step)));
+  links.forEach((a, j) => a.addEventListener('click', e => { e.preventDefault(); go(j); history.replaceState(null, '', a.hash); }));
+  strip.addEventListener('wheel', e => { // a vertical wheel moves the strip sideways; at either end the wheel is let go
+    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    if (e.deltaY > 0 ? strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1 : strip.scrollLeft <= 0) return;
+    const c = e.target.closest('.chn'); if (c && (e.deltaY > 0 ? c.scrollTop < c.scrollHeight - c.clientHeight - 1 : c.scrollTop > 0)) return; // a tall channel scrolls itself to its end first
+    e.preventDefault(); strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+  }, {passive: false});
+  strip.addEventListener('scroll', show, {passive: true}); show();
+  console.assert(panels.length === links.length, 'channels: one link per channel');
+}
+// Index tabs down the right edge: arrow keys move between them.
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')], panel = document.getElementById('tp');
+  const sel = i => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; }); const t = tabs[i];
+    panel.setAttribute('aria-labelledby', t.id); panel.innerHTML = `<p><i>${t.dataset.t}</i></p><p>${t.dataset.m}</p><p>${t.dataset.p}</p><p><b>Price on request.</b> <a href="tel:+17867177474">Call (786) 717-7474</a></p>`; };
+  tabs.forEach((t, i) => t.addEventListener('click', () => sel(i)));
+  document.querySelector('[role=tablist]').addEventListener('keydown', e => { const d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault();
+    const i = (tabs.findIndex(t => t.tabIndex === 0) + d + tabs.length) % tabs.length; sel(i); tabs[i].focus(); });
+  sel(0);
+}
+// Coupons: detach tears the coupon off the sheet, press again to put it back.
+document.querySelectorAll('.cp button').forEach(b => b.addEventListener('click', () => {
+  const li = b.closest('.cp'), on = !li.hasAttribute('data-torn'); li.toggleAttribute('data-torn', on); b.setAttribute('aria-pressed', on);
+  b.textContent = on ? 'Detached — put it back' : '✂ Detach';
+}));
+// Liquid reveal (re-cut from phy-01): the linen front wipes away like liquid to show the paper pattern under it, then heals.
+{
+  const cv = document.getElementById('cloth'), ctx = cv.getContext('2d'), C = 4, DT = 1 / 60, heal = v => Math.max(0, v * .985 - .0015);
+  { let v = 1, n = 0; while (v > 0 && n < 1000) { v = heal(v); n++; } console.assert(n < 200, 'cloth: a full wipe heals within about three seconds'); }
+  const under = document.createElement('canvas'), coat = document.createElement('canvas'), layer = document.createElement('canvas'), mc = document.createElement('canvas');
+  let W = 0, H = 0, dpr = 1, gw = 0, gh = 0, m = new Float32Array(0), img = null, drops = [], peak = 0;
+  const shirt = g => {
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(0,0,255,.07)'; g.lineWidth = 1; g.beginPath(); // the linen weave
+    for (let x = 0; x < W; x += 3) { g.moveTo(x + .5, 0); g.lineTo(x + .5, H); } for (let y = 0; y < H; y += 3) { g.moveTo(0, y + .5); g.lineTo(W, y + .5); } g.stroke();
+    const cx = W / 2; g.strokeStyle = 'rgba(0,0,255,.8)'; g.lineWidth = 1.2; g.beginPath();
+    g.moveTo(cx - 7, 0); g.lineTo(cx - 7, H); g.moveTo(cx + 7, 0); g.lineTo(cx + 7, H); // the button placket
+    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = cx + s * (W * .13 + k * 6); g.moveTo(x, H * .06); g.lineTo(x, H); } // three pintucks a side
+    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = cx + s * (W * .4 + k * 6); g.moveTo(x, H * .06); g.lineTo(x, H); }
+    g.stroke();
+    for (let y = H * .1; y < H; y += H * .17) { g.beginPath(); g.arc(cx, y, 4, 0, 7); g.stroke(); }
+    for (const s of [-1, 1]) for (const [py, pw, ph] of [[.24, .17, .2], [.62, .2, .24]]) { // four pockets with pointed flaps
+      const x = cx + s * W * .265 - W * pw / 2, y = H * py; g.strokeRect(x, y, W * pw, H * ph);
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + W * pw / 2, y + H * .06); g.lineTo(x + W * pw, y); g.moveTo(x + W * pw / 2 + 3, y + H * .06); g.arc(x + W * pw / 2, y + H * .06, 3, 0, 7); g.stroke();
+    }
+  };
+  const pattern = g => {
+    g.fillStyle = '#0000FF'; g.fillRect(0, 0, W, H); g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.5;
+    const piece = () => { g.beginPath(); g.moveTo(W * .08, H * .16); g.quadraticCurveTo(W * .17, H * .15, W * .19, H * .07); g.lineTo(W * .42, H * .13);
+      g.quadraticCurveTo(W * .38, H * .3, W * .47, H * .38); g.lineTo(W * .49, H * .92); g.lineTo(W * .08, H * .92); g.closePath(); g.stroke(); };
+    piece(); g.save(); g.setLineDash([6, 5]); g.translate(W * .28, H * .5); g.scale(.9, .9); g.translate(-W * .28, -H * .5); piece(); g.restore();
+    g.beginPath(); g.moveTo(W * .28, H * .3); g.lineTo(W * .28, H * .78); for (const [y, d] of [[.3, 1], [.78, -1]]) { g.moveTo(W * .28 - 6, H * y + d * 10); g.lineTo(W * .28, H * y); g.lineTo(W * .28 + 6, H * y + d * 10); } g.stroke(); // grain line
+    g.strokeRect(W * .58, H * .14, W * .3, H * .3); g.setLineDash([6, 5]); g.strokeRect(W * .58 + 8, H * .14 + 8, W * .3 - 16, H * .3 - 16); g.setLineDash([]);
+    g.beginPath(); g.moveTo(W * .58, H * .58); g.lineTo(W * .92, H * .58); g.lineTo(W * .92, H * .72); g.lineTo(W * .58, H * .72); g.closePath(); g.stroke(); // collar band
+    g.fillStyle = '#00FF00'; g.font = `600 ${Math.max(11, Math.min(14, W / 34))}px 'Helvetica Neue',Arial,sans-serif`;
+    g.fillText('FRONT · CUT 2', W * .12, H * .87); g.fillText('POCKET · CUT 4', W * .6, H * .5); g.fillText('COLLAR BAND · CUT 1', W * .58, H * .8);
+  };
+  const paint = () => { for (const [c, fn] of [[under, pattern], [coat, shirt]]) { c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); fn(g); } layer.width = cv.width; layer.height = cv.height; };
+  const stamp = (x, y, r, k) => {
+    const x0 = Math.max(0, (x - r) / C | 0), x1 = Math.min(gw - 1, (x + r) / C | 0), y0 = Math.max(0, (y - r) / C | 0), y1 = Math.min(gh - 1, (y + r) / C | 0);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) / r; if (d < 1) { const n = j * gw + i; m[n] = Math.min(1, m[n] + (1 - d) * (1 - d) * k); } }
+    peak = 1;
+  };
+  const step = () => {
+    for (const p of drops) { const s = Math.sin(p.spin), c = Math.cos(p.spin); [p.vx, p.vy] = [(p.vx * c - p.vy * s) * .93, (p.vx * s + p.vy * c) * .93]; p.x += p.vx * DT; p.y += p.vy * DT; p.r *= .985; p.life -= DT; stamp(p.x, p.y, p.r, .3); }
+    drops = drops.filter(p => p.life > 0 && p.r > 3); peak = 0;
+    for (let n = 0; n < m.length; n++) { const v = heal(m[n]); m[n] = v; if (v > peak) peak = v; }
+  };
+  const draw = () => {
+    if (!img) return; const d = img.data;
+    for (let n = 0; n < m.length; n++) { const t = Math.min(1, Math.max(0, (m[n] - .2) / .25)); d[n * 4 + 3] = t * t * (3 - 2 * t) * 255; }
+    mc.getContext('2d').putImageData(img, 0, 0);
+    const g = layer.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(coat, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0, gw * C * dpr, gh * C * dpr); g.globalCompositeOperation = 'source-over';
+    ctx.drawImage(under, 0, 0); ctx.drawImage(layer, 0, 0);
+  };
+  let raf = 0, last = 0, acc = 0, seen = false, lx = null, ly = 0, lt = 0;
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if ((drops.length || peak > 0) && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    gw = Math.ceil(W / C); gh = Math.ceil(H / C); m = new Float32Array(gw * gh); mc.width = gw; mc.height = gh; img = new ImageData(gw, gh); drops = []; peak = 0; paint(); draw(); };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp;
+    if (lx !== null && t > lt) {
+      if (reduce) { stamp(x, y, 22, 1); draw(); } // reduced motion: the wipe follows the hand and stays still
+      else { const vx = (x - lx) / (t - lt) * 1000, vy = (y - ly) / (t - lt) * 1000, sp = Math.hypot(vx, vy); stamp(x, y, 14 + Math.min(sp / 60, 20), .6);
+        if (drops.length < 140) drops.push({x, y, vx: vx * .5, vy: vy * .5, r: 16 + Math.min(sp / 45, 28), life: .9, spin: drops.length % 2 ? .07 : -.07}); wake(); }
+    }
+    lx = x; ly = y; lt = t;
+  });
+  cv.addEventListener('pointerleave', () => { lx = null; });
+  document.querySelector('#ch2 .row').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'settle') { m.fill(0); drops = []; peak = 0; draw(); return; }
+    if (reduce) { for (let a = 0; a < 12; a += .4) stamp(W / 2 + Math.cos(a) * a * 6, H / 2 + Math.sin(a) * a * 4, 26, 1); draw(); return; }
+    stamp(W / 2, H / 2, 34, 1); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; drops.push({x: W / 2 + Math.cos(a) * 20, y: H / 2 + Math.sin(a) * 20, vx: -Math.sin(a) * 420, vy: Math.cos(a) * 420, r: 24, life: 1.1, spin: .05}); }
+    peak = 1; wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

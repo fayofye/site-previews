@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norma's Beauty Salon · Beauty salon · Dallas, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: the salon as a flat-pack kit. An assembly manual for a new look, in grey print, with a spotlight like the mirror lamp. */
+:root{--g:#8E8E8E;--k:#111;--l:#C4C4C4;--d:#3A3A3A;--u:8px;--sh:-6px 6px 0 var(--k);--px:'Silkscreen',ui-monospace,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--k);font:400 16px/1.6 var(--px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px dashed currentColor;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.notice{padding:var(--u) calc(var(--u)*2);background:var(--l);font-size:14px;line-height:1.5;border-bottom:3px solid var(--k)}
+.sec{position:relative;display:grid;gap:calc(var(--u)*2);align-content:start;min-height:320px;padding:calc(var(--u)*4) calc(var(--u)*7) calc(var(--u)*5) calc(var(--u)*2);border-bottom:3px solid var(--k)}
+.sec>p{max-width:60ch}
+.tab{position:absolute;z-index:3;right:0;top:calc(var(--i)*48px + 16px);writing-mode:vertical-rl;padding:12px 6px;background:var(--l);color:var(--k);border:3px solid var(--k);border-right:0;font:700 14px/1 var(--px);letter-spacing:.1em;box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 calc(var(--u)*2);background:var(--l);color:var(--k);border:3px solid var(--k);box-shadow:var(--sh);font:700 16px var(--px);text-decoration:none;cursor:pointer}
+.btn:active{transform:translate(-3px,3px);box-shadow:-3px 3px 0 var(--k)}
+/* cover: dark, lit by a spotlight under the cursor */
+.hero{background:var(--d);color:var(--l);overflow:hidden;--x:70%;--y:60%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 180px at var(--x) var(--y),transparent 55%,rgba(8,8,8,.94) 100%)}
+.hero.on::after{display:none}
+.lit{position:relative;z-index:2;display:grid;gap:calc(var(--u)*2);justify-items:start}
+.small{font-size:14px}
+h1{font:700 clamp(40px,7vw,80px)/1.05 var(--px);text-wrap:balance}
+.what{font-size:22px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2)}
+.lights{background:var(--d);color:var(--l);border-color:var(--l);box-shadow:-6px 6px 0 #000}
+.fig{position:relative;margin:0;max-width:420px}
+.fig figcaption{position:relative;z-index:2;margin-top:var(--u)}
+.fig svg{display:block;width:100%;height:auto}
+/* rooms */
+.fp{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:"chairs chairs colour" "chairs chairs closet" "desk door door";gap:6px;max-width:640px;background:var(--k);border:6px solid var(--k);box-shadow:var(--sh)}
+.fp a{display:grid;align-content:space-between;gap:var(--u);min-height:96px;padding:var(--u);background:var(--l);font-weight:700;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+.fp a:nth-child(1){min-height:200px}
+.fp a:hover{background:var(--g)}
+.fp small{font-weight:400}
+/* steps: columns read top to bottom, right to left; each as wide as its sample minutes */
+.vbox{width:100%;height:440px;writing-mode:vertical-rl;display:flex;flex-direction:column;gap:calc(var(--u)*2);overflow-x:auto;overflow-y:hidden;padding:calc(var(--u)*2);background:var(--l);border:3px solid var(--k);box-shadow:var(--sh);scrollbar-color:var(--k) transparent}
+.col{flex:none;block-size:calc(var(--m)*4px);padding-inline:var(--u);border-left:3px solid var(--k);display:flex;flex-direction:column;gap:var(--u)}
+.col:last-child{border-left:0}
+.col h3{font:700 16px/1.4 var(--px)}
+.n{font:700 32px/1 var(--px)}
+.tcy{text-combine-upright:all}
+/* price machine */
+.machine{display:grid;gap:calc(var(--u)*2);max-width:520px;padding:calc(var(--u)*2);background:var(--l);border:3px solid var(--k);box-shadow:var(--sh)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u)}
+.reel{height:56px;overflow:hidden;background:var(--g);border:3px solid var(--k)}
+.reel ul{list-style:none;margin:0;padding:0}
+.reel li{height:50px;display:grid;place-items:center;font:700 14px var(--px)}
+.land{font-weight:700}
+/* supply tray */
+canvas{display:block;width:100%;max-width:760px;aspect-ratio:16/9;min-height:240px;border:3px solid var(--k);box-shadow:var(--sh);touch-action:pan-y;cursor:pointer}
+@media (min-width:900px){
+  .sec{padding:calc(var(--u)*6) calc(var(--u)*10) calc(var(--u)*6) calc(var(--u)*6)}
+  .hero{grid-template-columns:1fr 1fr;align-items:center}
+}
+</style>
+</head>
+<body>
+<p class="notice">Free preview made for Norma's Beauty Salon. Not live yet — services and pictures are placeholders until you confirm them.</p>
+
+<header class="sec hero" id="cover">
+  <h2 class="tab" style="--i:0">COVER</h2>
+  <div class="lit">
+    <p class="small">ASSEMBLY MANUAL · KIT No. 238 · READ BEFORE YOU SIT</p>
+    <h1>Norma's Beauty Salon</h1>
+    <p class="what">Beauty salon · Dallas, TX</p>
+    <div class="row"><a class="btn" href="tel:+19728036867">CALL (972) 803-6867</a><button class="btn lights" type="button" aria-pressed="false">LIGHTS ON</button></div>
+    <p class="small">238 W Jefferson Blvd, Dallas, TX 75208 · <a href="https://www.google.com/maps/search/?api=1&query=Norma%27s%20Beauty%20Salon%20238%20W%20Jefferson%20Blvd%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener">GET DIRECTIONS</a></p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 320 300" role="img" aria-label="Figure 1: an exploded drawing of a salon chair, a hood dryer and a mirror, with numbered parts." fill="none" stroke="#C4C4C4" stroke-width="3">
+      <path d="M70 70q50-50 100 0v10H70z"/><path d="M120 80v40" stroke-dasharray="4 6"/>
+      <rect x="80" y="130" width="80" height="70"/><rect x="70" y="200" width="100" height="22"/><path d="M120 222v40M90 270h60"/><path d="M60 250h30" />
+      <rect x="220" y="60" width="70" height="150"/><path d="M230 75l20 20M230 100l40 40"/>
+      <g stroke-width="1.5"><path d="M170 60h40M168 165h40M175 262h30M290 230v20"/></g>
+      <g fill="#C4C4C4" stroke="none" font-family="Silkscreen,monospace" font-size="14"><text x="212" y="56">1</text><text x="210" y="170">2</text><text x="208" y="268">3</text><text x="284" y="268">4</text></g>
+    </svg>
+    <figcaption class="small">FIG. 1 — PARTS: 1 DRYER · 2 CHAIR · 3 FOOTREST · 4 MIRROR. 1× YOU, NOT INCLUDED.</figcaption>
+  </figure>
+</header>
+
+<nav class="sec" id="rooms" aria-label="Floor plan: each room is a section">
+  <h2 class="tab" style="--i:1">ROOMS</h2>
+  <p>FIG. 2 — FLOOR PLAN. TAP A ROOM TO GO THERE. SAMPLE PLAN: THE OWNER CONFIRMS THE REAL ROOMS.</p>
+  <div class="fp">
+    <a href="#steps" style="grid-area:chairs">THE CHAIRS<small>STEPS: SERVICES</small></a>
+    <a href="#plan" style="grid-area:colour">COLOUR BAR<small>PLAN: PRICES</small></a>
+    <a href="#tray" style="grid-area:closet">SUPPLY CLOSET<small>LOOSE PARTS</small></a>
+    <a href="#cover" style="grid-area:desk">FRONT DESK<small>COVER</small></a>
+    <a href="#visit" style="grid-area:door">THE DOOR<small>VISIT AND CALL</small></a>
+  </div>
+</nav>
+
+<section class="sec" id="steps" aria-labelledby="t-steps">
+  <h2 class="tab" id="t-steps" style="--i:2">STEPS</h2>
+  <p>FIG. 3 — READ EACH COLUMN TOP TO BOTTOM, THEN MOVE LEFT. EACH COLUMN IS AS WIDE AS ITS SAMPLE TIME IN THE CHAIR.</p>
+  <div class="vbox" role="region" aria-label="Sample services, read in columns from right to left" tabindex="0">
+    <section class="col" style="--m:40"><h3>SAMPLE SERVICES — THE OWNER CONFIRMS THE REAL LIST.</h3><p>Times are samples too.</p></section>
+    <section class="col" style="--m:30"><h3>STEP 1 · WASH &amp; BLOW-DRY</h3><p class="n"><span class="tcy">30</span> MIN</p><p>Lean back. Rinse. Dry.</p></section>
+    <section class="col" style="--m:45"><h3>STEP 2 · WASH &amp; SET</h3><p class="n"><span class="tcy">45</span> MIN</p><p>Rollers in. Dryer down. Wait. Do not skip the wait.</p></section>
+    <section class="col" style="--m:60"><h3>STEP 3 · CUT &amp; STYLE</h3><p class="n"><span class="tcy">60</span> MIN</p><p>Say the length you want. Sit still. Check both sides in the mirror before you stand.</p></section>
+    <section class="col" style="--m:75"><h3>STEP 4 · UPDO FOR AN EVENT</h3><p class="n"><span class="tcy">75</span> MIN</p><p>Bring a photo of the look. Pins go in one by one; spray holds the lot. Turn your head slowly for the rest of the night.</p></section>
+    <section class="col" style="--m:120"><h3>STEP 5 · COLOUR</h3><p class="n"><span class="tcy">120</span> MIN</p><p>Choose the shade. The stylist mixes it, paints it on in sections and sets a timer. Wait under the dryer. Rinse. Look in the mirror. Assembly complete.</p></section>
+  </div>
+</section>
+
+<section class="sec" id="plan" aria-labelledby="t-plan">
+  <h2 class="tab" id="t-plan" style="--i:3">PLAN</h2>
+  <p>FIG. 4 — PRICE MACHINE. PULL THE LEVER AND IT LANDS ON A PLAN. PRICES ARE NOT ONLINE YET, SO EVERY PLAN IS CALL FOR PRICE.</p>
+  <div class="machine">
+    <div class="reels" aria-hidden="true"><div class="reel"><ul></ul></div><div class="reel"><ul></ul></div><div class="reel"><ul></ul></div></div>
+    <button class="btn" type="button" id="pull">PULL THE LEVER</button>
+    <p class="land" aria-live="polite">PLAN: CUT &amp; STYLE — CALL FOR PRICE</p>
+  </div>
+</section>
+
+<section class="sec" id="tray" aria-labelledby="t-tray">
+  <h2 class="tab" id="t-tray" style="--i:4">PARTS</h2>
+  <p>FIG. 5 — LOOSE PARTS: ROLLERS AND HAIR TIES. MOVE THROUGH THE TRAY TO KNOCK THEM AROUND. NOTHING HERE BREAKS.</p>
+  <canvas role="img" aria-label="A grey tray of hair rollers and hair ties that tumble under gravity; moving the cursor or a finger through them pushes them."></canvas>
+  <div class="row"><button class="btn" type="button" id="shove">SHAKE THE TRAY</button></div>
+</section>
+
+<footer class="sec" id="visit">
+  <h2 class="tab" style="--i:5">VISIT</h2>
+  <p>FINAL STEP. TAKE THIS MANUAL TO 238 W JEFFERSON BLVD, DALLAS, TX 75208. ASK FOR ANY PART BY PHONE FIRST.</p>
+  <div class="row">
+    <a class="btn" href="tel:+19728036867">CALL (972) 803-6867</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Norma%27s%20Beauty%20Salon%20238%20W%20Jefferson%20Blvd%2C%20Dallas%2C%20TX%2075208" target="_blank" rel="noopener">GET DIRECTIONS</a>
+    <a class="btn" href="https://www.facebook.com/113742336672856" target="_blank" rel="noopener">FACEBOOK</a>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cover: the mirror lamp follows the cursor or finger; it rests on figure 1
+{
+  const hero = document.getElementById('cover'), fig = hero.querySelector('.fig'), btn = hero.querySelector('.lights');
+  const put = (x, y) => { hero.style.setProperty('--x', x + 'px'); hero.style.setProperty('--y', y + 'px'); };
+  const home = () => { const h = hero.getBoundingClientRect(), f = fig.getBoundingClientRect(); put(f.left - h.left + f.width / 2, f.top - h.top + f.height / 2); };
+  const follow = e => { const h = hero.getBoundingClientRect(); put(e.clientX - h.left, e.clientY - h.top); };
+  hero.addEventListener('pointermove', follow); hero.addEventListener('pointerdown', follow);
+  hero.addEventListener('pointerleave', home); addEventListener('resize', home); home();
+  const set = on => { hero.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'LIGHTS OFF' : 'LIGHTS ON'; };
+  btn.addEventListener('click', () => set(!hero.classList.contains('on')));
+  if (reduce) set(true);
+}
+// price machine: three reels land on the same plan
+{
+  const SHORT = ['WASH', 'SET', 'CUT', 'UPDO', 'COLOUR'], PLANS = ['WASH & BLOW-DRY', 'WASH & SET', 'CUT & STYLE', 'UPDO FOR AN EVENT', 'COLOUR'], N = SHORT.length, H = 50;
+  const strips = [...document.querySelectorAll('.reel ul')], land = document.querySelector('.land');
+  strips.forEach(ul => { ul.innerHTML = [0, 1, 2].map(() => SHORT.map(s => `<li>${s}</li>`).join('')).join(''); });
+  const stopAt = t => 2 * N + t; // the third copy of the strip, so every spin turns at least two full loops
+  console.assert(SHORT.every((s, t) => strips[0].children[stopAt(t)].textContent === s && PLANS[t].startsWith(s === 'SET' ? 'WASH & SET' : s)), 'slot: every stop shows the plan it names');
+  let at = 2, busy = false;
+  const show = t => { strips.forEach(ul => { ul.style.transform = `translateY(${-t * H}px)`; }); land.textContent = `PLAN: ${PLANS[t]} — CALL FOR PRICE`; };
+  show(at);
+  document.getElementById('pull').addEventListener('click', () => {
+    if (busy) return;
+    const t = (at + 1 + Math.floor(Math.random() * (N - 1))) % N; // never lands on the same plan twice running
+    console.assert(t !== at && t >= 0 && t < N, 'slot: a pull lands on a new plan');
+    if (reduce) { at = t; return show(t); }
+    busy = true; land.textContent = 'SPINNING…';
+    const runs = strips.map((ul, i) => ul.animate([{transform: `translateY(${-at * H}px)`}, {transform: `translateY(${-stopAt(t) * H}px)`}], {duration: 900 + i * 350, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards'}));
+    runs[2].onfinish = () => { runs.forEach(a => a.cancel()); at = t; show(t); busy = false; };
+  });
+}
+// supply tray: rollers and hair ties the cursor knocks around (re-cut from the fastener tray)
+{
+  const cv = document.querySelector('#tray canvas'), ctx = cv.getContext('2d'), DT = 1 / 60, G = 1500;
+  const sep = (a, b, e) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+    if (o <= 0) return;
+    const nx = dx / d, ny = dy / d;
+    a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
+    const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (vn < 0) { const j = -(1 + e) * vn / 2; a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny; }
+  };
+  { const a = {x: 0, y: 0, r: 10, vx: 50, vy: 0}, b = {x: 15, y: 0, r: 10, vx: -50, vy: 0}; sep(a, b, .4);
+    console.assert(Math.hypot(b.x - a.x, b.y - a.y) >= 19.99 && a.vx < 0 && b.vx > 0 && Math.abs(a.vx + b.vx) < 1e-9, 'tray: overlapping parts separate and keep their momentum'); }
+  let W = 0, H = 0, dpr = 1, bodies = [], quiet = 0, idle = 0, cur = null, lt = 0, raf = 0, last = 0, acc = 0, seen = false;
+  const fill = () => { const n = W < 500 ? 14 : 22; bodies = []; for (let i = 0; i < n; i++) { const r = (W < 500 ? 14 : 20) + (i * 7 % 5) * 2.4; bodies.push({x: r + (i * 37 % 100) / 100 * (W - 2 * r), y: -i * 26 - r, r, vx: 0, vy: 0, a: i, tie: i % 3 === 0, px: 0, py: 0}); } };
+  const step = () => {
+    for (const b of bodies) { b.px = b.x; b.py = b.y; b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; }
+    if (cur && cur.on) for (const b of bodies) {
+      const dx = b.x - cur.x, dy = b.y - cur.y, d = Math.hypot(dx, dy) || .01, R = 26 + b.r;
+      if (d < R) { const nx = dx / d, ny = dy / d, vn = (cur.vx - b.vx) * nx + (cur.vy - b.vy) * ny; b.x = cur.x + nx * R; b.y = cur.y + ny * R; if (vn > 0) { b.vx += nx * vn * 1.1; b.vy += ny * vn * 1.1; } }
+    }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) sep(bodies[i], bodies[j], .3);
+      for (const b of bodies) {
+        if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) b.vy = b.vy > 60 ? -b.vy * .3 : 0; b.vx *= .96; }
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.5; }
+        if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.5; }
+      }
+    }
+    let move = 0;
+    for (const b of bodies) { move = Math.max(move, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)); if (Math.hypot(b.vx, b.vy) < 40) { b.vx *= .7; b.vy *= .7; } }
+    quiet = move < .12 ? quiet + 1 : 0;
+    if (++idle > 240) quiet = Math.max(quiet, 40); // still jittering four seconds after the last push: put it to rest
+    if (quiet >= 40) for (const b of bodies) b.vx = b.vy = 0;
+    if (cur) cur.on = false;
+  };
+  const ring = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#C4C4C4'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(17,17,17,.12)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = 20; x < W; x += 20) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); } for (let y = 20; y < H; y += 20) { ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); } ctx.stroke();
+    for (const b of bodies) { ctx.fillStyle = '#111'; ring(b.x - 4, b.y + 4, b.r); ctx.fill(); } // hard offset shadows first
+    for (const b of bodies) {
+      if (b.tie) { ctx.strokeStyle = '#3A3A3A'; ctx.lineWidth = b.r * .45; ring(b.x, b.y, b.r * .76); ctx.stroke(); continue; }
+      ctx.fillStyle = '#8E8E8E'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ring(b.x, b.y, b.r); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#111'; for (let k = 0; k < 10; k++) { const t = k * Math.PI / 5 + b.a; ring(b.x + Math.cos(t) * b.r * .7, b.y + Math.sin(t) * b.r * .7, 1.8); ctx.fill(); }
+      ctx.fillStyle = '#C4C4C4'; ring(b.x, b.y, b.r * .38); ctx.fill(); ctx.stroke();
+    }
+  };
+  const tick = now => { raf = 0; acc = Math.min(acc + (now - last) / 1000, .1); last = now; while (acc >= DT) { step(); acc -= DT; } draw(); if (quiet < 40 && seen) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const settle = () => { quiet = 0; idle = 0; for (let i = 0; i < 3000 && quiet < 40; i++) step(); draw(); };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fill(); settle(); };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dt = Math.max(8, e.timeStamp - lt) / 1000, c = v => Math.max(-2500, Math.min(2500, v));
+    cur = cur && lt ? {x, y, vx: c((x - cur.x) / dt), vy: c((y - cur.y) / dt), on: !reduce} : {x, y, vx: 0, vy: 0, on: false};
+    lt = e.timeStamp; if (!reduce) { quiet = 0; idle = 0; wake(); }
+  });
+  cv.addEventListener('pointerleave', () => { cur = null; lt = 0; });
+  document.getElementById('shove').addEventListener('click', () => {
+    for (const p of bodies) { p.vx += (Math.random() - .5) * 900; p.vy -= 300 + Math.random() * 500; p.a += Math.random(); }
+    quiet = 0; idle = 0; reduce ? settle() : wake();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(cv);
+  new ResizeObserver(fit).observe(cv);
+}
+</script>
+</body>
+</html>

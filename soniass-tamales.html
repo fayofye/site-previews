@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soniass tamales · Fast food restaurant · Chicago, IL</title>
+<meta name="description" content="Soniass tamales, a fast food restaurant at 3448 W 26th St, Chicago, IL. Call (773) 715-1677.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* Riso, two inks: fluorescent pink and teal on paper; --deep is where the two inks overprint. */
+:root{--paper:#F4EEE3;--teal:#00676D;--pink:#FF48B0;--deep:#2B1630;--g:40px;--u:8px;
+--mk:'Permanent Marker','Marker Felt','Chalkboard SE','Comic Sans MS',cursive;
+--mono:ui-monospace,Menlo,Consolas,monospace;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .2 0 0 0 0 .21 1.2 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--teal);font:17px/1.5 var(--mk);background:var(--grain) 0 0/220px 220px,linear-gradient(90deg,#00676D24 1px,transparent 1px) var(--g) 0/96px 40px,linear-gradient(#00676D24 1px,transparent 1px) 0 0/96px 40px,var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.notice{margin:0;padding:var(--u) 16px;background:var(--deep);color:var(--paper);font:13px/1.45 var(--mono)}
+.fx{display:flex;gap:16px;align-items:center;padding:4px 16px;border-bottom:2px solid var(--teal);background:#FFF9F0;font:13px/1.6 var(--mono);white-space:nowrap;overflow:hidden}
+.fx b{min-width:40px}.fx i{font-style:italic;color:var(--deep)}
+.letters{display:flex;margin-left:var(--g);overflow:hidden;border-bottom:2px solid var(--teal);background:#FFF9F0}
+.letters span{flex:0 0 96px;text-align:center;font:13px/24px var(--mono);border-right:1px solid #00676D55}
+main{counter-reset:r;margin-left:var(--g);position:relative}
+.row{position:relative;counter-increment:r;border-bottom:1px solid #00676D55}
+.row::before{content:counter(r);position:absolute;left:calc(var(--g) * -1);top:0;bottom:0;width:var(--g);border-right:2px solid var(--teal);background:#FFF9F0;font:13px/40px var(--mono);text-align:center;color:var(--teal)}
+/* The order sheet: the form comes first and fills the first screen */
+.hero{min-height:min(calc(100svh - 120px),760px);display:flex;flex-direction:column}
+.title{padding:16px 16px 8px}
+.kick{margin:0 0 var(--u);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:0;font:400 clamp(48px,10vw,112px)/1 var(--mk);text-shadow:4px 3px 0 var(--pink);text-wrap:balance}
+.what{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding:16px}
+.what p{margin:0;font-size:24px}
+.stamp{display:inline-block;padding:4px 16px;border:3px solid currentColor;outline:2px solid currentColor;outline-offset:3px;font:24px/1.25 var(--mk);text-transform:uppercase;text-decoration:none;letter-spacing:.03em;transform:rotate(-3deg);filter:url(#ink)}
+.call{color:var(--deep);background:var(--pink)}
+.call:hover{transform:rotate(-3deg) scale(1.04)}
+.cellrow{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:56px;align-items:stretch}
+.cellrow>.lab{padding:12px 16px;border-right:1px solid #00676D55;align-self:center}
+.cellrow input,.cellrow select{width:100%;padding:8px 16px;font:24px var(--mk);color:var(--deep);background:#FFF9F0;border:0;border-left:4px solid var(--pink)}
+.go{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:8px 16px}
+button{font:24px/1.2 var(--mk);padding:8px 24px;color:var(--paper);background:var(--teal);border:3px solid var(--deep);cursor:pointer}
+button:active{transform:translateY(2px)}
+.skip{font-size:17px}
+output{display:block;padding:12px 16px;background:var(--pink);color:var(--deep);grid-column:1/-1}
+/* Tracklist */
+.tracks{padding:24px 16px 32px;display:grid;justify-items:end}
+.tracks>div{width:min(100%,560px);padding:16px 24px;background:var(--teal);color:var(--paper);transform:rotate(1.5deg)}
+.tracks h2{margin:0 0 var(--u);font:400 24px/1.2 var(--mk)}
+.tracks ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.tracks li{display:flex;gap:var(--u);align-items:baseline;padding:4px 0;counter-increment:t}
+.tracks li::before{content:counter(t,decimal-leading-zero);font:13px var(--mono)}
+.tracks li i{flex:1;border-bottom:3px dotted currentColor;transform:translateY(-6px)}
+.tracks a{text-decoration-thickness:1px}
+.tracks .t{font-variant-numeric:tabular-nums}
+/* Each tier is a torn sheet taped onto the spreadsheet; inside, columns read top to bottom, right to left */
+.tier{padding:32px 0 8px;transform-origin:50% 100%}
+.clip{overflow:hidden;padding-bottom:24px;margin:0 16px 0 auto;width:fit-content;max-width:calc(100% - 32px)}
+#menu .clip{margin-right:12%}
+.sheet{position:relative;isolation:isolate}
+.paper{position:absolute;inset:-30px -30px 0 -30px;z-index:-1;background:var(--grain) 0 0/220px 220px,#FFF9F0;filter:url(#tear)}
+.vbox{writing-mode:vertical-rl;width:max-content;max-width:100%;height:440px;display:flex;flex-direction:column;overflow-x:auto;overflow-y:hidden;scrollbar-color:var(--teal) transparent}
+.cell{flex:none;display:flex;flex-direction:row;border-block-end:2px solid var(--teal);position:relative}
+.ref{flex:none;inline-size:48px;padding:8px 4px;font:13px/1.4 var(--mono);text-align:center;border-inline-end:1px solid #00676D88}
+.c{flex:1;padding:16px 8px;margin:0}
+.c h3{margin:0 0 0 var(--u);font:400 24px/1.3 var(--mk)}
+.c p{margin:0;max-inline-size:20em}
+.head{background:var(--teal);color:var(--paper)}
+.head h2{margin:0;padding:16px 8px;font:400 36px/1.15 var(--mk)}
+.head .lab2{margin:0;padding:16px 8px 16px 0;font:13px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.price{flex:none;inline-size:128px;padding:12px 8px;margin:0;border-inline-start:1px dashed #00676D88;font-variant-numeric:tabular-nums}
+.item.pick{background:var(--pink);color:var(--deep)}
+.sum{background:var(--deep);color:var(--paper)}
+.bigstamp{left:6%;top:42%;transform:rotate(-12deg);position:absolute;pointer-events:none;color:var(--pink);mix-blend-mode:multiply;font:400 64px/1 var(--mk);border:6px solid;outline:3px solid;outline-offset:6px;padding:0 16px;text-transform:uppercase;filter:url(#ink)}
+.round{display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;border:4px double var(--pink);color:var(--pink);font:13px/1.2 var(--mono);text-align:center;transform:rotate(12deg);mix-blend-mode:multiply;filter:url(#ink)}
+footer{margin-left:var(--g);padding:24px 16px 48px;font:13px/1.6 var(--mono)}
+footer p{margin:0 0 var(--u);max-width:70ch}
+@media (max-width:699px){
+  :root{--g:28px}
+  .cellrow{grid-template-columns:minmax(0,1fr)}
+  .cellrow>.lab{border-right:0;padding-bottom:0}
+  .round{display:none}
+  .vbox{height:460px}
+  #menu .clip{margin-right:16px}
+  .bigstamp{font-size:36px;left:auto;top:auto;right:24px;bottom:4px;transform:rotate(-4deg)}
+  #menu{padding-bottom:64px}
+  .what p{font-size:17px}
+  .hero{min-height:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="tear" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="ink" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<p class="notice">Free preview made for Soniass tamales. Not live yet — services and pictures are placeholders until you confirm them.</p>
+<div class="fx" aria-hidden="true"><b>A1</b><i>fx</i><span id="fx">=ORDER("Soniass tamales", "Chicago, IL")</span></div>
+<div class="letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span></div>
+
+<main>
+<form class="hero" id="pregame" aria-labelledby="name">
+  <div class="row title">
+    <p class="kick">Pre-game show · fill in the order sheet first, the sheet comes out after</p>
+    <h1 id="name">Soniass tamales</h1>
+  </div>
+  <div class="row what">
+    <p>Fast food restaurant · Chicago, IL</p>
+    <a class="stamp call" href="tel:+17737151677">Call (773) 715-1677</a>
+    <span class="round" aria-hidden="true">3448 W 26th St<br>· Chicago ·<br>IL</span>
+  </div>
+  <div class="row cellrow"><label class="lab" for="dz">How many dozen?</label><input id="dz" name="dz" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+  <div class="row cellrow"><label class="lab" for="fl">Which tamal? <small>(sample flavors)</small></label>
+    <select id="fl" name="fl"><option value="red">Red pork</option><option value="green">Green chicken</option><option value="rajas">Rajas con queso</option><option value="sweet">Sweet</option></select></div>
+  <div class="row go"><button type="submit">Run the play ▸</button><a class="skip" href="#lineup">Skip the form — show me the sheet</a></div>
+  <div class="row"><output id="out" for="dz fl" aria-live="polite">The sheet is pre-filled: 1 dozen red pork. Hit the button, or skip it.</output></div>
+</form>
+
+<nav class="row tracks" aria-labelledby="tl"><div>
+  <h2 id="tl">Side A · the broadcast · 2:00</h2>
+  <ol>
+    <li><a href="#pregame">Pre-game: the order sheet</a><i></i><span class="t">0:20</span></li>
+    <li><a href="#lineup">The lineup</a><i></i><span class="t">0:40</span></li>
+    <li><a href="#menu">The menu</a><i></i><span class="t">0:45</span></li>
+    <li><a href="#stand">Find the stand</a><i></i><span class="t">0:15</span></li>
+  </ol>
+</div></nav>
+
+<section class="row tier" id="lineup" aria-labelledby="h-lineup"><div class="clip"><div class="sheet"><div class="paper" aria-hidden="true"></div>
+  <div class="vbox" role="region" aria-label="The lineup, read in columns from right to left" tabindex="0">
+    <div class="cell head"><h2 id="h-lineup">The lineup</h2><p class="lab2">Sample services — the owner confirms the real list</p></div>
+    <div class="cell"><b class="ref">B2</b><div class="c"><h3>By the dozen</h3><p>And he takes the whole dozen, folks! Twelve husks, one bag, no hesitation.</p></div></div>
+    <div class="cell"><b class="ref">C2</b><div class="c"><h3>By the piece</h3><p>Just one? A bold opening move. The crowd respects it.</p></div></div>
+    <div class="cell"><b class="ref">D2</b><div class="c"><h3>Party orders</h3><p>The big play of the night. Call ahead and let the kitchen set up the formation.</p></div></div>
+    <div class="cell"><b class="ref">E2</b><div class="c"><h3>To go</h3><p>Wrapped, bagged and out the door. A clean break down the sideline.</p></div></div>
+    <div class="cell"><b class="ref">F2</b><div class="c"><h3>The replay</h3><p>Tap the call button, say what you want. That's the whole playbook.</p></div></div>
+  </div>
+</div></div></section>
+
+<section class="row tier" id="menu" aria-labelledby="h-menu"><div class="clip"><div class="sheet"><div class="paper" aria-hidden="true"></div>
+  <div class="vbox" role="region" aria-label="The menu, read in columns from right to left" tabindex="0">
+    <div class="cell head"><h2 id="h-menu">The menu</h2><p class="lab2">Sample prices — not real · the owner confirms flavors and prices</p></div>
+    <div class="cell item" data-f="red"><b class="ref">B3</b><h3 class="c">Red pork</h3><p class="price">$3.00 each</p><p class="price">$36.00 a dozen</p></div>
+    <div class="cell item" data-f="green"><b class="ref">C3</b><h3 class="c">Green chicken</h3><p class="price">$3.00 each</p><p class="price">$36.00 a dozen</p></div>
+    <div class="cell item" data-f="rajas"><b class="ref">D3</b><h3 class="c">Rajas con queso</h3><p class="price">$3.00 each</p><p class="price">$36.00 a dozen</p></div>
+    <div class="cell item" data-f="sweet"><b class="ref">E3</b><h3 class="c">Sweet</h3><p class="price">$2.50 each</p><p class="price">$30.00 a dozen</p></div>
+    <div class="cell sum"><b class="ref">F3</b><div class="c"><h3>=SUM(B3:E3)</h3><p>A dozen of everything: the full stadium.</p></div><p class="price">sample</p><p class="price">$138.00</p></div>
+  </div>
+</div></div><span class="bigstamp" aria-hidden="true">Sample</span></section>
+
+<section class="row tier" id="stand" aria-labelledby="h-stand"><div class="clip"><div class="sheet"><div class="paper" aria-hidden="true"></div>
+  <div class="vbox" role="region" aria-label="Where to find Soniass tamales, read in columns from right to left" tabindex="0">
+    <div class="cell head"><h2 id="h-stand">Find the stand</h2></div>
+    <div class="cell"><b class="ref">B4</b><div class="c"><h3>The address</h3><p>3448 W 26th St, Chicago, IL 60623</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Soniass%20tamales%203448%20W%2026th%20St%2C%20Chicago%2C%20IL%2060623" target="_blank" rel="noopener">Get directions</a></p></div></div>
+    <div class="cell"><b class="ref">C4</b><div class="c"><h3>The phone</h3><p><a href="tel:+17737151677">(773) 715-1677</a></p><p>Call it in before you come. Nobody likes a delay of game.</p></div></div>
+    <div class="cell"><b class="ref">D4</b><div class="c"><h3>The feed</h3><p><a href="https://www.facebook.com/1679621878925521" target="_blank" rel="noopener">Facebook</a></p></div></div>
+    <div class="cell"><b class="ref">E4</b><div class="c"><h3>Final whistle</h3><p>That's the broadcast from 26th Street. Back to you in the studio.</p></div></div>
+  </div>
+</div></div></section>
+</main>
+
+<footer>
+  <p>Soniass tamales · fast food restaurant · 3448 W 26th St, Chicago, IL 60623 · <a href="tel:+17737151677">(773) 715-1677</a></p>
+  <p>Flavors, services and prices on this page are samples, not real. The order sheet sends nothing: call to order. <a href="#pregame">Back to the order sheet</a></p>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Order sheet: sample prices in cents, so the sums stay exact
+const each = {red: 300, green: 300, rajas: 300, sweet: 250};
+const total = (dz, f) => dz * 12 * each[f];
+const money = c => '$' + (c / 100).toFixed(2);
+console.assert(total(1, 'red') === 3600 && money(total(2, 'sweet')) === '$60.00', 'order: dozen maths');
+console.assert(money(Object.keys(each).reduce((s, f) => s + total(1, f), 0)) === '$138.00', 'menu: a dozen of each matches the SUM cell');
+console.assert([20, 40, 45, 15].reduce((a, b) => a + b) === 120, 'tracklist: running times add up to 2:00');
+const form = document.getElementById('pregame'), out = document.getElementById('out'), fx = document.getElementById('fx');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const dz = Math.max(1, Math.min(20, Math.round(+form.dz.value) || 1)), f = form.fl.value;
+  form.dz.value = dz;
+  out.textContent = `AND IT'S IN! ${dz} dozen ${form.fl.selectedOptions[0].text.toLowerCase()}: sample price ${money(total(dz, f))}. This page takes no orders, so call (773) 715-1677 to place it.`;
+  fx.textContent = `=${dz}*12*${(each[f] / 100).toFixed(2)}`;
+  document.querySelectorAll('.item').forEach(c => c.classList.toggle('pick', c.dataset.f === f));
+});
+// Each sheet stays upright while you read it, then lies back into a floor as it leaves the top of the screen
+const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+const tilt = b => 55 * ease(clamp((.6 - b) / .6));
+console.assert(tilt(.6) === 0 && tilt(.9) === 0 && tilt(0) === 55, 'tilt: upright low on the screen, flat at the top');
+if (!reduce) {
+  const tiers = [...document.querySelectorAll('.tier')];
+  let raf = 0;
+  const draw = () => {
+    raf = 0;
+    const vh = innerHeight;
+    for (const t of tiers) {
+      const r = t.getBoundingClientRect();
+      if (r.bottom < -40 || r.top > vh) continue;
+      const a = tilt(r.bottom / vh);
+      t.style.transform = a ? `perspective(900px) rotateX(${a.toFixed(2)}deg)` : '';
+    }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, {passive: true});
+  addEventListener('resize', draw);
+  draw();
+}
+</script>
+</body>
+</html>
